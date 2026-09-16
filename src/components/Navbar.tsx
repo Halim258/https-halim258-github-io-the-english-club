@@ -133,7 +133,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.05, rotate: 2 }}
             transition={{ type: "spring", stiffness: 400 }}
           />
-          <span className="hidden flex-col leading-none min-[390px]:flex">
+          <span className="hidden flex-col leading-none min-[390px]:flex mt-1.5">
             <span className="text-[9px] font-editorial-mono uppercase tracking-[0.22em] text-foreground/60">Est. 2019</span>
             <span className="text-lg font-bold text-foreground font-display tracking-tight whitespace-nowrap group-hover:text-primary transition-colors duration-200 mt-0.5">
               The English Club
