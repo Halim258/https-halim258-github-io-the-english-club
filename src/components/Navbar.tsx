@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTTS } from "@/hooks/useTTS";
 import { useUnfinishedAudiobook } from "@/hooks/useUnfinishedAudiobook";
 import { supabase } from "@/integrations/supabase/client";
-import logo from "@/assets/logo.jpg";
+import logo from "@/assets/logo-transparent.png";
 
 const primaryLinks = [
   { to: "/", label: "Home" },
