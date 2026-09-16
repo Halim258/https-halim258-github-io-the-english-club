@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTTS } from "@/hooks/useTTS";
 import { useUnfinishedAudiobook } from "@/hooks/useUnfinishedAudiobook";
 import { supabase } from "@/integrations/supabase/client";
-import logo from "@/assets/logo.jpg";
+import logo from "@/assets/logo-transparent.png";
 
 const primaryLinks = [
   { to: "/", label: "Home" },
@@ -129,7 +129,7 @@ export default function Navbar() {
           <motion.img 
             src={logo} 
             alt="The English Club Logo" 
-            className="h-10 w-10 flex-shrink-0 rounded-none border border-foreground/15"
+            className="h-10 w-10 flex-shrink-0 object-contain"
             whileHover={{ scale: 1.05, rotate: 2 }}
             transition={{ type: "spring", stiffness: 400 }}
           />
