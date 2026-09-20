@@ -507,10 +507,13 @@ function storyScenario(title: string): StoryScenario {
   };
 }
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 /**
- * A1/A2 readings are short, topic-specific stories. The scenario is selected
- * from the lesson title, while the learner's own vocabulary is woven into it,
- * so "At School", "Numbers", and "My Family" never receive the same passage.
+ * A1/A2 readings are short, topic-specific stories. The scenario is chosen from
+ * the lesson title and the learner's own vocabulary is woven in, so no two
+ * lessons share a passage. Three narrative shapes per level (diary, scene,
+ * letter / report) keep the format from feeling repetitive across a course.
  */
 function buildStoryReading(lesson: LessonData, level: Cefr) {
   const vocab = lesson.vocabulary ?? [];
@@ -520,34 +523,82 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   const time = STORY_TIMES[seed % STORY_TIMES.length];
   const day = STORY_DAYS[seed % STORY_DAYS.length];
   const topic = lesson.title.toLowerCase();
-  const scenario = storyScenario(lesson.title);
+  const sc = storyScenario(lesson.title);
   const words = vocab.slice(0, level === "a1" ? 3 : 5).map((v) => v.word);
   const wordList = words.join(", ");
   const examples = vocab.map((v) => v.example?.trim()).filter((e): e is string => Boolean(e)).slice(0, 2);
+  const she = person.she === "she";
+  const S = she ? "She" : "He";
+  const him = she ? "her" : "him";
+  const shape = seed % 3;
 
-  const a1 = [
-    `${person.name}'s ${lesson.title} Story`, "",
-    `My name is ${person.name}. I am ${person.age} years old and I live in ${person.city}. On ${day}, I go to ${scenario.place}.`,
-    "",
-    `Today I ${scenario.action}. I see ${scenario.object}. My lesson words are ${wordList}. I say each word slowly and write them in my notebook.`,
-    "",
-    `${examples[0] ?? `My teacher helps me talk about ${topic}.`} ${scenario.result.charAt(0).toUpperCase()}${scenario.result.slice(1)}.`,
-    "",
-    `At ${time}, I go home. I tell my family about my day. I am happy because I can talk about ${topic} in English.`,
+  const a1Shapes: string[][] = [
+    [
+      `${person.name}'s Day: ${lesson.title}`, "",
+      `My name is ${person.name}. I am ${person.age} years old. I live in ${person.city}.`,
+      "",
+      `On ${day} I go to ${sc.place}. I want to ${sc.action}. I see ${sc.object}. I also see ${sc.detail}.`,
+      "",
+      `First it is difficult. My problem is ${sc.challenge}. So I speak slowly. I use my lesson words: ${wordList}. ${examples[0] ?? `I ask my teacher for help.`}`,
+      "",
+      `Then ${sc.result}. I am happy. At ${time} I go home and I tell my family about ${topic}.`,
+    ],
+    [
+      `At ${cap(sc.place)}`, "",
+      `It is ${day} morning in ${person.city}. ${person.name} is ${person.age} years old. ${S} walks to ${sc.place}.`,
+      "",
+      `There is ${sc.object} on the table. Next to it there is ${sc.detail}. ${person.name} looks and waits.`,
+      "",
+      `"Can you help me?" ${she ? "she" : "he"} asks. ${S} wants to ${sc.action}. It is not easy: ${sc.challenge} is a problem. ${S} tries again with three words: ${wordList}.`,
+      "",
+      `${cap(sc.result)}. At ${time} ${person.name} goes home. Now ${she ? "she" : "he"} can talk about ${topic}.`,
+    ],
+    [
+      `A Message from ${person.name}`, "",
+      `Hello! I am ${person.name} from ${person.city}. I am ${person.age} years old. I study English at The English Club.`,
+      "",
+      `I have good news about ${day}. I go to ${sc.place}. I ${sc.action}. I see ${sc.object} and ${sc.detail}.`,
+      "",
+      `My English is not perfect. ${cap(sc.challenge)} is difficult for me. But I use my new words: ${wordList}. ${examples[0] ?? `I say every word slowly.`}`,
+      "",
+      `Good news: ${sc.result}! At ${time} I am at home. Please write to me about your ${topic} too. Goodbye, ${person.name}.`,
+    ],
   ];
 
-  const a2 = [
-    `${person.name}'s Real-Life Practice: ${lesson.title}`, "",
-    `${person.name} lives in ${person.city} and studies English at The English Club. Last ${day}, ${person.she} went to ${scenario.place} to practise ${topic} in a real situation.`,
-    "",
-    `At first, ${person.she} was not sure what to do. Then ${person.she} decided to ${scenario.action}. ${person.she === "she" ? "She" : "He"} noticed ${scenario.object}, and used the key words ${wordList} to explain what ${person.she} needed.`,
-    "",
-    `${examples[0] ? `${person.she === "she" ? "She" : "He"} said, "${examples[0]}"` : `The teacher's advice helped ${person.her} speak clearly.`} ${scenario.result.charAt(0).toUpperCase()}${scenario.result.slice(1)}. After that, ${person.she} wrote down what happened, so ${person.she} could remember the useful language.`,
-    "",
-    `At ${time}, ${person.name} reviewed the lesson with a friend. The experience showed ${person.her === "her" ? "her" : "him"} that ${topic} is easier when ${person.she} connects new words to everyday life.`,
+  const a2Shapes: string[][] = [
+    [
+      `${person.name} and the ${lesson.title} Problem`, "",
+      `${person.name} is ${person.age} and lives in ${person.city}. Last ${day}, ${person.she} went to ${sc.place}, because ${person.she} had to ${sc.action} for the first time.`,
+      "",
+      `When ${person.she} arrived, ${person.she} saw ${sc.object} and, a moment later, ${sc.detail}. Everything looked simple — until ${person.she} had to speak. ${cap(sc.challenge)} was the real problem, and ${person.she} stopped in the middle of the sentence.`,
+      "",
+      `So ${person.she} tried a different way. ${S} used the words from the lesson (${wordList}) and kept the sentences short. ${examples[0] ? `"${examples[0]}", ${person.she} said.` : `${S} asked the other person to repeat slowly.`} It worked better than a long, perfect sentence.`,
+      "",
+      `In the end, ${sc.result}. At ${time}, ${person.name} wrote the useful phrases in a notebook, because ${person.she} knew ${person.she} would need them again soon.`,
+    ],
+    [
+      `Report: One Afternoon at ${cap(sc.place)}`, "",
+      `Place: ${sc.place}, ${person.city}. Day: ${day}. Person: ${person.name}, ${person.age} years old, a student at The English Club.`,
+      "",
+      `${person.name} went there to ${sc.action}. ${S} first looked at ${sc.object}, then read ${sc.detail} carefully. ${S} had prepared five words before leaving home: ${wordList}.`,
+      "",
+      `One thing went wrong. ${cap(sc.challenge)} slowed the conversation, and ${person.she} had to ask twice. ${examples[0] ? `The sentence that helped most was simple: "${examples[0]}".` : `Asking the other person to repeat solved most of it.`}`,
+      "",
+      `Result: ${sc.result}. At ${time}, ${person.name} reviewed the notes with a classmate. ${S} now believes that ${topic} becomes easy only when you use it somewhere real.`,
+    ],
+    [
+      `Interview: "I Was Nervous About ${lesson.title}"`, "",
+      `We asked ${person.name}, ${person.age}, from ${person.city}, about last ${day}.`,
+      "",
+      `"I went to ${sc.place}," ${person.she} says. "I needed to ${sc.action}. I remember ${sc.object} very clearly, and also ${sc.detail}. My heart was beating fast."`,
+      "",
+      `"The difficult part was ${sc.challenge}. I used the words I had studied — ${wordList} — and I spoke slowly. ${examples[0] ? `I said, '${examples[0]}'.` : `When I did not understand, I asked again.`} Nobody laughed at me."`,
+      "",
+      `"Then ${sc.result}," ${person.she} adds. "At ${time} I went home and wrote everything down. Now I know that ${topic} is not a test; it is something you simply do."`,
+    ],
   ];
 
-  const text = (level === "a1" ? a1 : a2).join("\n");
+  const text = (level === "a1" ? a1Shapes[shape] : a2Shapes[shape]).join("\n");
   const opts = (correct: string, decoys: string[]) => {
     const options = shuffleDeterministic([correct, ...decoys], seed + 71);
     return { options, correct: options.indexOf(correct) };
@@ -555,12 +606,17 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   const questions: MCQItem[] = [];
   questions.push({ question: "What is the name of the student in the passage?", ...opts(person.name, STORY_PEOPLE.filter((p) => p.name !== person.name).slice(0, 3).map((p) => p.name)) });
   questions.push({ question: `Where does ${person.name} live?`, ...opts(person.city, ["Cairo", "Aswan", "Luxor", "Tanta", "Alexandria"].filter((c) => c !== person.city).slice(0, 3)) });
-  questions.push({ question: `Where does ${person.name} go on ${day}?`, ...opts(scenario.place, ["the cinema", "the library", "the airport"].filter((p) => p !== scenario.place)) });
-  questions.push({ question: `What does ${person.name} see there?`, ...opts(scenario.object, ["a red bicycle", "a big window", "an old book"]) });
-  questions.push({ question: "When does the student study English?", ...opts(day, STORY_DAYS.filter((d) => d !== day).slice(0, 3)) });
+  questions.push({ question: `Where does ${person.name} go on ${day}?`, ...opts(sc.place, ["the cinema", "the police station", "the airport"].filter((p) => p !== sc.place).slice(0, 3)) });
+  questions.push({ question: `What does ${person.name} see there?`, ...opts(sc.object, ["a red bicycle", "a broken window", "an empty box"]) });
+  questions.push({ question: "What else is mentioned in the passage?", ...opts(sc.detail, ["a football match on television", "a letter from the bank", "a taxi outside the door"]) });
+  questions.push({ question: `Why does ${person.name} go there?`, ...opts(`To ${sc.action}`, ["To sleep for an hour", "To sell an old phone", "To wait for a doctor"]) });
+  questions.push({ question: "What is difficult for the student?", ...opts(cap(sc.challenge), ["Reading the alphabet", "Counting to five", "Writing the date"]) });
+  questions.push({ question: "What happens at the end of the passage?", ...opts(cap(sc.result), ["The student goes home angry", "Nobody understands the student", "The lesson is cancelled"]) });
+  questions.push({ question: "When does the story happen?", ...opts(day, STORY_DAYS.filter((d) => d !== day).slice(0, 3)) });
   questions.push({ question: level === "a1" ? "What time does the student go home?" : "What time does the student review the lesson?", ...opts(time, STORY_TIMES.filter((t) => t !== time).slice(0, 3)) });
   questions.push({ question: "What is the passage mainly about?", ...opts(lesson.title, ["Sports and hobbies", "Money and banking", "Animals in the zoo"]) });
-  questions.push({ question: `True or false? ${person.name} writes the new words in a notebook.`, options: ["True", "False"], correct: 0 });
+  questions.push({ question: `True or false? ${person.name} uses the new words from the lesson.`, options: ["True", "False"], correct: 0 });
+  questions.push({ question: `True or false? Everything was easy for ${person.name} from the first minute.`, options: ["True", "False"], correct: 1 });
   questions.push({ question: `True or false? ${person.name} gives up and stops studying English.`, options: ["True", "False"], correct: 1 });
 
   const meaningWord = vocab[seed % vocab.length];
@@ -569,9 +625,14 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
     if (decoys.length >= 2) questions.push({ question: `In the passage, what does "${meaningWord.word}" mean?`, ...opts(meaningWord.meaning, decoys) });
   }
 
+  const task =
+    level === "a1"
+      ? `YOUR TASK\n1. Read the passage two times.\n2. Underline the new words: ${wordList}.\n3. Say three sentences about your own ${topic}.`
+      : `YOUR TASK\n1. Read once for the story, then again for the details.\n2. Write the problem and the solution in one sentence each.\n3. Retell the story in 5 sentences using: ${wordList}.`;
+
   return {
     title: `Reading (${level.toUpperCase()}): ${lesson.title}`,
-    text: `${text}\n\nYOUR TASK\nRead the passage twice. Underline the new words, then answer the questions below.`,
+    text: `${text}\n\n${task}`,
     questions,
   };
 }
