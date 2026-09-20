@@ -692,21 +692,41 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
   const wordList = words.join(", ");
   const quoted = vocab.map((v) => v.example?.trim()).filter((e): e is string => Boolean(e))[0];
 
+  const b1Paragraphs = [
+    `${lesson.title.toUpperCase()}: WHAT REALLY HAPPENS`,
+    "",
+    `It is ${day1(seed)} afternoon at ${scenario.place} in ${city}, and the queue is not moving. A young woman has come to ${scenario.action}, but she is stuck on one sentence. In front of her is ${scenario.object}; beside it, ${scenario.detail}. Nothing about the situation is unusual — and that is exactly why it is worth looking at.`,
+    "",
+    `Her difficulty is a familiar one: ${scenario.challenge}. Teachers hear about it constantly. A survey carried out in ${city} in ${year} found that ${stat} of learners at this level said they understood far more than they were able to say, especially in situations like this one. The words themselves were not the problem. Terms such as ${wordList} were already familiar; producing them at the right moment was not.`,
+    "",
+    `There is a practical reason for that. ${cap(scenario.fact)}. ${expert.name}, ${expert.role}, puts it simply: "${cap(scenario.challenge)} is not a vocabulary gap. It is a practice gap." ${expert.name.split(" ").pop()} recommends rehearsing two or three fixed sentences before entering the situation, rather than trying to translate on the spot.${quoted ? ` One sentence is often enough to begin: "${quoted}".` : ""}`,
+    "",
+    `Back at ${scenario.place}, the young woman tries again, slower and shorter. After a second attempt, ${scenario.result}. She leaves with the phrase written on her hand.`,
+    "",
+    `${cap(scenario.benefit)}. That is why this lesson treats ${topic} as something to be used, not only understood: ${cfg.closing(topic)}`,
+  ];
+
+  const b2Paragraphs = [
+    `${lesson.title.toUpperCase()}: A CLOSER LOOK`,
+    "",
+    `Ask a group of learners what makes ${topic} difficult and most will mention vocabulary. Watch them at ${scenario.place} in ${city}, however, and a different picture appears. People who go there to ${scenario.action} rarely lack words; what they lack is a routine for using them while something else is happening. They glance at ${scenario.object}, hesitate over ${scenario.detail}, and abandon the sentence halfway through.`,
+    "",
+    `The recurring obstacle is specific rather than general: ${scenario.challenge}. Data from ${year} lend some support to this reading. Of the adults surveyed in ${city}, ${stat} reported that their most useful English in exactly these circumstances had been acquired outside formal instruction. Vocabulary of the kind covered here — ${wordList} — appears in their accounts not as isolated items but as fragments of remembered situations, which is arguably why it survives at all.`,
+    "",
+    `The underlying mechanism is not mysterious. ${cap(scenario.fact)}. ${expert.name}, ${expert.role}, is careful not to overstate the case. "Exposure alone explains very little," ${expert.name.split(" ").pop()} argues. "What matters is whether the speaker is held responsible for being understood." That condition, rather than any particular method, appears to separate learners who stall from those who progress.${quoted ? ` The point is visible even in a sentence as unremarkable as "${quoted}".` : ""}`,
+    "",
+    `There is a counter-argument, and it deserves a hearing: unstructured practice can leave errors firmly in place, and fluency is not the same thing as accuracy. A learner who improvises successfully may never notice a mistake that a listener politely ignores. Yet in the situations described above, ${scenario.result}, and the errors that remained did not prevent it.`,
+    "",
+    `The practical value is easy to state. ${cap(scenario.benefit)}. ${cfg.closing(topic)}`,
+  ];
+
   const paragraphs =
     level === "b1"
-      ? [
-          `WHY ${lesson.title.toUpperCase()} MATTERS`,
-          "",
-          `Every week, hundreds of people arrive at ${scenario.place} in ${city} and discover that they need English for something ordinary. Some come to ${scenario.action}; others simply want to understand what is written on ${scenario.object}. Whatever the reason, ${topic} stops being a school subject and becomes a practical tool.`,
-          "",
-          `A study published in ${year} found that ${stat} of adult learners in ${city} use English at least once a day outside the classroom. The same study reported that learners who practise in real situations remember new words far longer than learners who only complete written exercises. Words such as ${wordList} are a clear example: they are easy to recognise on a page, but harder to produce under pressure.`,
-          "",
-          `${expert.name}, ${expert.role}, explains the difference. "Learners do not fail because they lack vocabulary," ${expert.name.split(" ").pop()} says. "They hesitate because they have never used the words when something real depended on them."${quoted ? ` A sentence as simple as "${quoted}" can be enough to start the conversation.` : ""} In most cases, ${scenario.result}.`,
-          "",
-          cfg.closing(topic),
-        ]
+      ? b1Paragraphs
+      : level === "b2"
+      ? b2Paragraphs
       : [
-          `${lesson.title.toUpperCase()}: ${level === "b2" ? "A CLOSER LOOK" : level === "c1" ? "AN ARGUMENT" : "A CRITICAL READING"}`,
+          `${lesson.title.toUpperCase()}: ${level === "c1" ? "AN ARGUMENT" : "A CRITICAL READING"}`,
           "",
           `The conventional account of ${topic} treats it as a set of items to be memorised and later retrieved. Observation at ${scenario.place} in ${city} suggests something less tidy. People who go there to ${scenario.action} rarely produce complete, well-formed language; they improvise, borrow phrases, point at ${scenario.object}, and repair their own sentences halfway through. The result is imperfect but effective.`,
           "",
@@ -727,12 +747,15 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
 
   const questions: MCQItem[] = [
     { question: `According to the passage, what percentage of adults in ${city} is reported in the study?`, ...opts(stat, ARTICLE_STATS.filter((s) => s !== stat).slice(0, 3)) },
-    { question: "In which year was the study published?", ...opts(year, ARTICLE_YEARS.filter((y) => y !== year).slice(0, 3)) },
+    { question: "In which year was the study carried out?", ...opts(year, ARTICLE_YEARS.filter((y) => y !== year).slice(0, 3)) },
     { question: "Which city does the passage refer to?", ...opts(city, ARTICLE_CITIES.filter((c) => c !== city).slice(0, 3)) },
     { question: "Who is quoted in the passage?", ...opts(expert.name, ARTICLE_EXPERTS.filter((e) => e.name !== expert.name).slice(0, 3).map((e) => e.name)) },
     { question: `What is ${expert.name}'s profession?`, ...opts(expert.role, ["a hospital manager", "a travel journalist", "a software engineer"]) },
     { question: "Where do the situations in the passage take place?", ...opts(scenario.place, ["a football stadium", "an airport lounge", "a television studio"]) },
-    { question: "What is the writer's main point?", ...opts(`Real situations make ${topic} stick`, ["Grammar rules should be memorised first", "Only young learners can improve", "Written exams are the best measure of skill"]) },
+    { question: "Which difficulty does the passage describe?", ...opts(cap(scenario.challenge), ["Reading printed text aloud", "Learning the alphabet", "Writing long essays at home"]) },
+    { question: "Why does the passage say this language is worth learning?", ...opts(cap(scenario.benefit), ["Because it appears in every written exam", "Because it is easier than grammar", "Because employers test it once a year"]) },
+    { question: "What happens in the situation described in the passage?", ...opts(cap(scenario.result), ["The conversation ends without a solution", "The speaker leaves without trying", "Nobody understands the request"]) },
+    { question: "What is the writer's main point?", ...opts(`${cap(topic)} improves when it is used in real situations`, ["Grammar rules should be memorised first", "Only young learners can improve", "Written exams are the best measure of skill"]) },
     { question: `True or false? The passage claims that learners mainly fail because they know too few words.`, options: ["True", "False"], correct: 1 },
     { question: "True or false? The writer accepts that unstructured practice has a disadvantage.", options: ["True", "False"], correct: level === "b1" ? 1 : 0 },
   ];
