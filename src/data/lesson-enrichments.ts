@@ -529,7 +529,6 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   const examples = vocab.map((v) => v.example?.trim()).filter((e): e is string => Boolean(e)).slice(0, 2);
   const she = person.she === "she";
   const S = she ? "She" : "He";
-  const him = she ? "her" : "him";
   const shape = seed % 3;
 
   const a1Shapes: string[][] = [
@@ -695,7 +694,7 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
   const b1Paragraphs = [
     `${lesson.title.toUpperCase()}: WHAT REALLY HAPPENS`,
     "",
-    `It is ${day1(seed)} afternoon at ${scenario.place} in ${city}, and the queue is not moving. A young woman has come to ${scenario.action}, but she is stuck on one sentence. In front of her is ${scenario.object}; beside it, ${scenario.detail}. Nothing about the situation is unusual — and that is exactly why it is worth looking at.`,
+    `It is ${STORY_DAYS[seed % STORY_DAYS.length]} afternoon at ${scenario.place} in ${city}, and the queue is not moving. A young woman has come to ${scenario.action}, but she is stuck on one sentence. In front of her is ${scenario.object}; beside it, ${scenario.detail}. Nothing about the situation is unusual — and that is exactly why it is worth looking at.`,
     "",
     `Her difficulty is a familiar one: ${scenario.challenge}. Teachers hear about it constantly. A survey carried out in ${city} in ${year} found that ${stat} of learners at this level said they understood far more than they were able to say, especially in situations like this one. The words themselves were not the problem. Terms such as ${wordList} were already familiar; producing them at the right moment was not.`,
     "",
