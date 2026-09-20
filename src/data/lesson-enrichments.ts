@@ -497,9 +497,13 @@ function storyScenario(title: string): StoryScenario {
   const normalized = stripDiacritics(title).toLowerCase();
   return STORY_SCENARIOS.find(({ keys }) => keys.some((key) => normalized.includes(stripDiacritics(key))))?.scenario ?? {
     place: "a new place in the city",
-    action: "uses English to solve a small problem",
+    action: "use English to solve a small problem",
     object: "a lesson notebook",
     result: "the whole conversation goes well",
+    detail: "a list of new words on the first page",
+    challenge: "finding the right words quickly",
+    fact: "language learned in a real situation is remembered much longer than language learned from a list",
+    benefit: "practice in real situations turns knowledge into confidence",
   };
 }
 
