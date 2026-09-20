@@ -452,48 +452,68 @@ const STORY_PEOPLE = [
 const STORY_TIMES = ["five o'clock", "six o'clock", "seven o'clock", "four o'clock"];
 const STORY_DAYS = ["Monday", "Tuesday", "Wednesday", "Saturday", "Sunday"];
 
-type StoryScenario = { place: string; action: string; object: string; result: string };
+type StoryScenario = {
+  place: string;
+  action: string;
+  object: string;
+  result: string;
+  /** one extra concrete detail from the scene (used in the story + questions) */
+  detail: string;
+  /** the small difficulty the learner meets */
+  challenge: string;
+  /** a topic fact used in B1/B2 article paragraphs */
+  fact: string;
+  /** why the topic is useful — used in the article conclusion */
+  benefit: string;
+};
 
 const STORY_SCENARIOS: { keys: string[]; scenario: StoryScenario }[] = [
-  { keys: ["greeting", "hello", "introduc"], scenario: { place: "a new English class", action: "meet and greet two new classmates", object: "a name card on the teacher's desk", result: "the classmates give a friendly welcome" } },
-  { keys: ["number", "count", "age", "quantity"], scenario: { place: "a busy market", action: "help count the fruit", object: "a basket with ten apples", result: "the seller hands over the right change" } },
-  { keys: ["family", "relative", "parent"], scenario: { place: "the family home", action: "help prepare a family meal", object: "an old family photograph", result: "everyone sits together and shares stories" } },
-  { keys: ["color", "clothes", "fashion", "wear"], scenario: { place: "a small clothes shop", action: "choose an outfit for a school event", object: "a blue shirt and comfortable shoes", result: "the shop assistant finds the right size" } },
-  { keys: ["food", "drink", "restaurant", "meal", "cook"], scenario: { place: "a quiet café", action: "order breakfast for the first time", object: "a sandwich and a glass of juice", result: "the waiter smiles and brings the food" } },
-  { keys: ["weather", "season", "climate"], scenario: { place: "the park near home", action: "plan an afternoon outside", object: "a small umbrella in a school bag", result: "the rain stops and a short walk becomes possible" } },
-  { keys: ["time", "routine", "daily", "calendar", "schedule"], scenario: { place: "the family kitchen", action: "check the clock before leaving", object: "a timetable beside the door", result: "the whole class starts on time" } },
-  { keys: ["home", "house", "room", "furniture"], scenario: { place: "a newly rented apartment", action: "put things in the correct rooms", object: "a lamp beside the sofa", result: "the living room feels warm and tidy" } },
-  { keys: ["school", "class", "student", "lesson"], scenario: { place: "the English Club classroom", action: "prepare a short class presentation", object: "three new words on the board", result: "the teacher gives a warm congratulation" } },
-  { keys: ["health", "body", "doctor", "medical"], scenario: { place: "the local clinic", action: "describe a small problem to the doctor", object: "a glass of water and a health card", result: "the doctor gives helpful advice" } },
-  { keys: ["animal", "pet", "dog", "cat"], scenario: { place: "the animal centre", action: "look after a friendly rescue dog", object: "a blue bowl and a red ball", result: "the dog feels safe and starts to play" } },
-  { keys: ["hobby", "free time", "leisure"], scenario: { place: "the community centre", action: "join a new afternoon club", object: "a camera and a notebook", result: "a new friendship begins that afternoon" } },
-  { keys: ["sport", "football", "exercise"], scenario: { place: "the school sports field", action: "practise with the school team", object: "a ball near the goal", result: "the team scores its first point" } },
-  { keys: ["travel", "trip", "holiday", "airport"], scenario: { place: "the train station", action: "check the ticket before a trip", object: "a small suitcase and a map", result: "the right platform is easy to find" } },
-  { keys: ["transport", "bus", "train", "direction"], scenario: { place: "the city bus stop", action: "ask for directions", object: "a bus going to the city centre", result: "the driver explains where to get off" } },
-  { keys: ["work", "job", "office", "career", "business"], scenario: { place: "a new office on the first working day", action: "meet a new colleague", object: "a notebook with the day's work tasks", result: "the next task becomes clear" } },
-  { keys: ["technology", "gadget", "computer", "internet"], scenario: { place: "the library computer room", action: "learn to use a new website", object: "a laptop and a useful password", result: "the online task is finished successfully" } },
-  { keys: ["celebration", "festival", "party"], scenario: { place: "a neighbour's celebration", action: "help decorate the room", object: "bright cards and a birthday cake", result: "the guests sing together" } },
-  { keys: ["environment", "nature", "recycle"], scenario: { place: "the city beach", action: "collect plastic with a volunteer group", object: "a large bag and a pair of gloves", result: "the beach looks cleaner" } },
-  { keys: ["past", "yesterday", "irregular", "regular", "verb"], scenario: { place: "the old town museum", action: "describe the events of yesterday", object: "a photo from a weekend walk", result: "a friend understands the whole story" } },
-  { keys: ["plan", "arrangement", "future", "appointment"], scenario: { place: "the library café", action: "make plans for the weekend", object: "a calendar and two cinema tickets", result: "the friends agree on a time" } },
-  { keys: ["compar", "superlative", "adjective"], scenario: { place: "a city park", action: "compare three trees for a drawing", object: "the tallest tree beside a bench", result: "the best view wins the drawing" } },
-  { keys: ["experience", "present perfect", "ever", "already", "yet"], scenario: { place: "a travel club meeting", action: "share a memorable experience", object: "a postcard from a different city", result: "the group asks many more questions" } },
+  { keys: ["greeting", "hello", "introduc"], scenario: { place: "a new English class", action: "meet and greet two new classmates", object: "a name card on the teacher's desk", result: "the classmates give a friendly welcome", detail: "a short introduction in front of the group", challenge: "forgetting the second classmate's name", fact: "first meetings usually last less than a minute, so the first three sentences carry most of the meaning", benefit: "a clear introduction decides how comfortable the rest of the conversation feels" } },
+  { keys: ["number", "count", "age", "quantity"], scenario: { place: "a busy market", action: "help count the fruit", object: "a basket with ten apples", result: "the seller hands over the right change", detail: "the price written on a small paper sign", challenge: "hearing prices spoken very quickly", fact: "prices, phone numbers and dates are the numbers people most often mishear", benefit: "saying numbers accurately protects people from paying the wrong amount" } },
+  { keys: ["family", "relative", "parent"], scenario: { place: "the family home", action: "help prepare a family meal", object: "an old family photograph", result: "everyone sits together and shares stories", detail: "the names of three cousins on the back of the photo", challenge: "explaining who is related to whom", fact: "family words differ between languages, so direct translation often confuses listeners", benefit: "describing a family clearly is one of the first things people are asked to do" } },
+  { keys: ["color", "clothes", "fashion", "wear"], scenario: { place: "a small clothes shop", action: "choose an outfit for a school event", object: "a blue shirt and comfortable shoes", result: "the shop assistant finds the right size", detail: "a price label showing a discount", challenge: "asking for a different size politely", fact: "shoppers who can describe size, colour and material get served faster in every country", benefit: "a few precise words replace a long, frustrating explanation" } },
+  { keys: ["food", "drink", "restaurant", "meal", "cook"], scenario: { place: "a quiet café", action: "order breakfast for the first time", object: "a sandwich and a glass of juice", result: "the waiter smiles and brings the food", detail: "a menu with pictures next to each dish", challenge: "asking what is inside one of the dishes", fact: "menus use short noun phrases, which is why learners understand them faster than spoken orders", benefit: "ordering confidently turns a stressful moment into an ordinary one" } },
+  { keys: ["weather", "season", "climate"], scenario: { place: "the park near home", action: "plan an afternoon outside", object: "a small umbrella in a school bag", result: "the rain stops and a short walk becomes possible", detail: "a weather app showing clouds all afternoon", challenge: "deciding what to take before leaving", fact: "weather talk opens most conversations in English because it is safe and shared", benefit: "a short weather sentence gives anyone an easy way to start talking" } },
+  { keys: ["time", "routine", "daily", "calendar", "schedule"], scenario: { place: "the family kitchen", action: "check the clock before leaving", object: "a timetable beside the door", result: "the whole class starts on time", detail: "a note with two appointments on the same morning", challenge: "explaining a change of time to a friend", fact: "times and dates are the details most often written down wrongly in messages", benefit: "clear times prevent missed classes, missed buses and missed appointments" } },
+  { keys: ["home", "house", "room", "furniture"], scenario: { place: "a newly rented apartment", action: "put things in the correct rooms", object: "a lamp beside the sofa", result: "the living room feels warm and tidy", detail: "an empty shelf under the window", challenge: "describing where each thing should go", fact: "prepositions of place cause more misunderstandings than vocabulary does", benefit: "describing a space well is needed for moving, renting and giving directions" } },
+  { keys: ["school", "class", "student", "lesson"], scenario: { place: "the English Club classroom", action: "prepare a short class presentation", object: "three new words on the board", result: "the teacher gives a warm congratulation", detail: "a checklist of the lesson goals", challenge: "speaking without reading from the paper", fact: "learners remember words they had to use in front of other people far longer", benefit: "classroom practice is the safest place to make the mistakes that teach the most" } },
+  { keys: ["health", "body", "doctor", "medical"], scenario: { place: "the local clinic", action: "describe a small problem to the doctor", object: "a glass of water and a health card", result: "the doctor gives helpful advice", detail: "a form asking about pain and sleep", challenge: "naming the right part of the body", fact: "patients who describe symptoms precisely are diagnosed faster and more safely", benefit: "health vocabulary is rarely needed, but when it is needed it matters most" } },
+  { keys: ["animal", "pet", "dog", "cat"], scenario: { place: "the animal centre", action: "look after a friendly rescue dog", object: "a blue bowl and a red ball", result: "the dog feels safe and starts to play", detail: "a card with the dog's name and age", challenge: "understanding the volunteer's quick instructions", fact: "instructions given while doing something are understood better than written rules", benefit: "following spoken instructions is a daily skill at work and in training" } },
+  { keys: ["hobby", "free time", "leisure"], scenario: { place: "the community centre", action: "join a new afternoon club", object: "a camera and a notebook", result: "a new friendship begins that afternoon", detail: "a poster listing the club times", challenge: "explaining why the club looked interesting", fact: "people speak longest and most freely about their own interests", benefit: "talking about free time is the fastest route to real conversation" } },
+  { keys: ["sport", "football", "exercise"], scenario: { place: "the school sports field", action: "practise with the school team", object: "a ball near the goal", result: "the team scores its first point", detail: "the coach's plan drawn on paper", challenge: "understanding fast instructions during the game", fact: "sport language is full of fixed phrases that rarely change", benefit: "learning set phrases lets people react quickly instead of translating" } },
+  { keys: ["travel", "trip", "holiday", "airport"], scenario: { place: "the train station", action: "check the ticket before a trip", object: "a small suitcase and a map", result: "the right platform is easy to find", detail: "a departure board changing every minute", challenge: "reading the platform number in time", fact: "travel announcements are short, loud and repeated, which makes them good listening practice", benefit: "one understood announcement can save a whole journey" } },
+  { keys: ["transport", "bus", "train", "direction"], scenario: { place: "the city bus stop", action: "ask for directions", object: "a bus going to the city centre", result: "the driver explains where to get off", detail: "a route map fixed to the shelter", challenge: "repeating the directions back correctly", fact: "asking someone to repeat information is a skill, not a sign of weakness", benefit: "checking what you heard prevents most travel mistakes" } },
+  { keys: ["work", "job", "office", "career", "business"], scenario: { place: "a new office on the first working day", action: "meet a new colleague", object: "a notebook with the day's work tasks", result: "the next task becomes clear", detail: "an email asking for a short update", challenge: "asking for help without sounding unsure", fact: "most workplace English is short, repeated and predictable, not advanced", benefit: "confident everyday phrases matter more at work than a large vocabulary" } },
+  { keys: ["technology", "gadget", "computer", "internet"], scenario: { place: "the library computer room", action: "learn to use a new website", object: "a laptop and a useful password", result: "the online task is finished successfully", detail: "an error message on the screen", challenge: "understanding the instructions on the page", fact: "screens use the same small set of verbs: click, choose, enter, save, submit", benefit: "knowing a few interface words opens almost every website and app" } },
+  { keys: ["celebration", "festival", "party"], scenario: { place: "a neighbour's celebration", action: "help decorate the room", object: "bright cards and a birthday cake", result: "the guests sing together", detail: "a list of the things still missing", challenge: "inviting a neighbour politely", fact: "invitations, thanks and congratulations follow fixed patterns in English", benefit: "the right social phrase makes a good impression in seconds" } },
+  { keys: ["environment", "nature", "recycle"], scenario: { place: "the city beach", action: "collect plastic with a volunteer group", object: "a large bag and a pair of gloves", result: "the beach looks cleaner", detail: "a sign asking visitors not to drop litter", challenge: "explaining the project to curious visitors", fact: "environmental words appear in news, school and work in almost identical forms", benefit: "this vocabulary lets people take part in a conversation that affects everyone" } },
+  { keys: ["past", "yesterday", "irregular", "regular", "verb"], scenario: { place: "the old town museum", action: "describe the events of yesterday", object: "a photo from a weekend walk", result: "a friend understands the whole story", detail: "a ticket with yesterday's date on it", challenge: "keeping the events in the right order", fact: "listeners follow a past story by its time markers, not by its verbs alone", benefit: "telling what happened clearly is needed in reports, complaints and stories" } },
+  { keys: ["plan", "arrangement", "future", "appointment"], scenario: { place: "the library café", action: "make plans for the weekend", object: "a calendar and two cinema tickets", result: "the friends agree on a time", detail: "two possible times written side by side", challenge: "suggesting a change without refusing the plan", fact: "arrangements are usually made in three steps: suggest, check, confirm", benefit: "people who confirm arrangements in English waste far less time" } },
+  { keys: ["compar", "superlative", "adjective"], scenario: { place: "a city park", action: "compare three trees for a drawing", object: "the tallest tree beside a bench", result: "the best view wins the drawing", detail: "three quick sketches on one page", challenge: "explaining why one choice was better", fact: "comparisons carry opinion, which is why they appear in reviews and adverts", benefit: "comparing options clearly helps in shopping, study and decisions at work" } },
+  { keys: ["experience", "present perfect", "ever", "already", "yet"], scenario: { place: "a travel club meeting", action: "share a memorable experience", object: "a postcard from a different city", result: "the group asks many more questions", detail: "a map with four visited cities marked", challenge: "answering questions about the details", fact: "talking about experience separates what happened from when it happened", benefit: "this is the language of interviews, introductions and personal stories" } },
 ];
 
 function storyScenario(title: string): StoryScenario {
   const normalized = stripDiacritics(title).toLowerCase();
   return STORY_SCENARIOS.find(({ keys }) => keys.some((key) => normalized.includes(stripDiacritics(key))))?.scenario ?? {
     place: "a new place in the city",
-    action: "uses English to solve a small problem",
+    action: "use English to solve a small problem",
     object: "a lesson notebook",
     result: "the whole conversation goes well",
+    detail: "a list of new words on the first page",
+    challenge: "finding the right words quickly",
+    fact: "language learned in a real situation is remembered much longer than language learned from a list",
+    benefit: "practice in real situations turns knowledge into confidence",
   };
 }
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 /**
- * A1/A2 readings are short, topic-specific stories. The scenario is selected
- * from the lesson title, while the learner's own vocabulary is woven into it,
- * so "At School", "Numbers", and "My Family" never receive the same passage.
+ * A1/A2 readings are short, topic-specific stories. The scenario is chosen from
+ * the lesson title and the learner's own vocabulary is woven in, so no two
+ * lessons share a passage. Three narrative shapes per level (diary, scene,
+ * letter / report) keep the format from feeling repetitive across a course.
  */
 function buildStoryReading(lesson: LessonData, level: Cefr) {
   const vocab = lesson.vocabulary ?? [];
@@ -503,34 +523,81 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   const time = STORY_TIMES[seed % STORY_TIMES.length];
   const day = STORY_DAYS[seed % STORY_DAYS.length];
   const topic = lesson.title.toLowerCase();
-  const scenario = storyScenario(lesson.title);
+  const sc = storyScenario(lesson.title);
   const words = vocab.slice(0, level === "a1" ? 3 : 5).map((v) => v.word);
   const wordList = words.join(", ");
   const examples = vocab.map((v) => v.example?.trim()).filter((e): e is string => Boolean(e)).slice(0, 2);
+  const she = person.she === "she";
+  const S = she ? "She" : "He";
+  const shape = seed % 3;
 
-  const a1 = [
-    `${person.name}'s ${lesson.title} Story`, "",
-    `My name is ${person.name}. I am ${person.age} years old and I live in ${person.city}. On ${day}, I go to ${scenario.place}.`,
-    "",
-    `Today I ${scenario.action}. I see ${scenario.object}. My lesson words are ${wordList}. I say each word slowly and write them in my notebook.`,
-    "",
-    `${examples[0] ?? `My teacher helps me talk about ${topic}.`} ${scenario.result.charAt(0).toUpperCase()}${scenario.result.slice(1)}.`,
-    "",
-    `At ${time}, I go home. I tell my family about my day. I am happy because I can talk about ${topic} in English.`,
+  const a1Shapes: string[][] = [
+    [
+      `${person.name}'s Day: ${lesson.title}`, "",
+      `My name is ${person.name}. I am ${person.age} years old. I live in ${person.city}.`,
+      "",
+      `On ${day} I go to ${sc.place}. I want to ${sc.action}. I see ${sc.object}. I also see ${sc.detail}.`,
+      "",
+      `First it is difficult. My problem is ${sc.challenge}. So I speak slowly. I use my lesson words: ${wordList}. ${examples[0] ?? `I ask my teacher for help.`}`,
+      "",
+      `Then ${sc.result}. I am happy. At ${time} I go home and I tell my family about ${topic}.`,
+    ],
+    [
+      `At ${cap(sc.place)}`, "",
+      `It is ${day} morning in ${person.city}. ${person.name} is ${person.age} years old. ${S} walks to ${sc.place}.`,
+      "",
+      `There is ${sc.object} on the table. Next to it there is ${sc.detail}. ${person.name} looks and waits.`,
+      "",
+      `"Can you help me?" ${she ? "she" : "he"} asks. ${S} wants to ${sc.action}. It is not easy: ${sc.challenge} is a problem. ${S} tries again with three words: ${wordList}.`,
+      "",
+      `${cap(sc.result)}. At ${time} ${person.name} goes home. Now ${she ? "she" : "he"} can talk about ${topic}.`,
+    ],
+    [
+      `A Message from ${person.name}`, "",
+      `Hello! I am ${person.name} from ${person.city}. I am ${person.age} years old. I study English at The English Club.`,
+      "",
+      `I have good news about ${day}. I go to ${sc.place}. I ${sc.action}. I see ${sc.object} and ${sc.detail}.`,
+      "",
+      `My English is not perfect. ${cap(sc.challenge)} is difficult for me. But I use my new words: ${wordList}. ${examples[0] ?? `I say every word slowly.`}`,
+      "",
+      `Good news: ${sc.result}! At ${time} I am at home. Please write to me about your ${topic} too. Goodbye, ${person.name}.`,
+    ],
   ];
 
-  const a2 = [
-    `${person.name}'s Real-Life Practice: ${lesson.title}`, "",
-    `${person.name} lives in ${person.city} and studies English at The English Club. Last ${day}, ${person.she} went to ${scenario.place} to practise ${topic} in a real situation.`,
-    "",
-    `At first, ${person.she} was not sure what to do. Then ${person.she} decided to ${scenario.action}. ${person.she === "she" ? "She" : "He"} noticed ${scenario.object}, and used the key words ${wordList} to explain what ${person.she} needed.`,
-    "",
-    `${examples[0] ? `${person.she === "she" ? "She" : "He"} said, "${examples[0]}"` : `The teacher's advice helped ${person.her} speak clearly.`} ${scenario.result.charAt(0).toUpperCase()}${scenario.result.slice(1)}. After that, ${person.she} wrote down what happened, so ${person.she} could remember the useful language.`,
-    "",
-    `At ${time}, ${person.name} reviewed the lesson with a friend. The experience showed ${person.her === "her" ? "her" : "him"} that ${topic} is easier when ${person.she} connects new words to everyday life.`,
+  const a2Shapes: string[][] = [
+    [
+      `${person.name} and the ${lesson.title} Problem`, "",
+      `${person.name} is ${person.age} and lives in ${person.city}. Last ${day}, ${person.she} went to ${sc.place}, because ${person.she} had to ${sc.action} for the first time.`,
+      "",
+      `When ${person.she} arrived, ${person.she} saw ${sc.object} and, a moment later, ${sc.detail}. Everything looked simple — until ${person.she} had to speak. ${cap(sc.challenge)} was the real problem, and ${person.she} stopped in the middle of the sentence.`,
+      "",
+      `So ${person.she} tried a different way. ${S} used the words from the lesson (${wordList}) and kept the sentences short. ${examples[0] ? `"${examples[0]}", ${person.she} said.` : `${S} asked the other person to repeat slowly.`} It worked better than a long, perfect sentence.`,
+      "",
+      `In the end, ${sc.result}. At ${time}, ${person.name} wrote the useful phrases in a notebook, because ${person.she} knew ${person.she} would need them again soon.`,
+    ],
+    [
+      `Report: One Afternoon at ${cap(sc.place)}`, "",
+      `Place: ${sc.place}, ${person.city}. Day: ${day}. Person: ${person.name}, ${person.age} years old, a student at The English Club.`,
+      "",
+      `${person.name} went there to ${sc.action}. ${S} first looked at ${sc.object}, then read ${sc.detail} carefully. ${S} had prepared five words before leaving home: ${wordList}.`,
+      "",
+      `One thing went wrong. ${cap(sc.challenge)} slowed the conversation, and ${person.she} had to ask twice. ${examples[0] ? `The sentence that helped most was simple: "${examples[0]}".` : `Asking the other person to repeat solved most of it.`}`,
+      "",
+      `Result: ${sc.result}. At ${time}, ${person.name} reviewed the notes with a classmate. ${S} now believes that ${topic} becomes easy only when you use it somewhere real.`,
+    ],
+    [
+      `Interview: "I Was Nervous About ${lesson.title}"`, "",
+      `We asked ${person.name}, ${person.age}, from ${person.city}, about last ${day}.`,
+      "",
+      `"I went to ${sc.place}," ${person.she} says. "I needed to ${sc.action}. I remember ${sc.object} very clearly, and also ${sc.detail}. My heart was beating fast."`,
+      "",
+      `"The difficult part was ${sc.challenge}. I used the words I had studied — ${wordList} — and I spoke slowly. ${examples[0] ? `I said, '${examples[0]}'.` : `When I did not understand, I asked again.`} Nobody laughed at me."`,
+      "",
+      `"Then ${sc.result}," ${person.she} adds. "At ${time} I went home and wrote everything down. Now I know that ${topic} is not a test; it is something you simply do."`,
+    ],
   ];
 
-  const text = (level === "a1" ? a1 : a2).join("\n");
+  const text = (level === "a1" ? a1Shapes[shape] : a2Shapes[shape]).join("\n");
   const opts = (correct: string, decoys: string[]) => {
     const options = shuffleDeterministic([correct, ...decoys], seed + 71);
     return { options, correct: options.indexOf(correct) };
@@ -538,12 +605,17 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   const questions: MCQItem[] = [];
   questions.push({ question: "What is the name of the student in the passage?", ...opts(person.name, STORY_PEOPLE.filter((p) => p.name !== person.name).slice(0, 3).map((p) => p.name)) });
   questions.push({ question: `Where does ${person.name} live?`, ...opts(person.city, ["Cairo", "Aswan", "Luxor", "Tanta", "Alexandria"].filter((c) => c !== person.city).slice(0, 3)) });
-  questions.push({ question: `Where does ${person.name} go on ${day}?`, ...opts(scenario.place, ["the cinema", "the library", "the airport"].filter((p) => p !== scenario.place)) });
-  questions.push({ question: `What does ${person.name} see there?`, ...opts(scenario.object, ["a red bicycle", "a big window", "an old book"]) });
-  questions.push({ question: "When does the student study English?", ...opts(day, STORY_DAYS.filter((d) => d !== day).slice(0, 3)) });
+  questions.push({ question: `Where does ${person.name} go on ${day}?`, ...opts(sc.place, ["the cinema", "the police station", "the airport"].filter((p) => p !== sc.place).slice(0, 3)) });
+  questions.push({ question: `What does ${person.name} see there?`, ...opts(sc.object, ["a red bicycle", "a broken window", "an empty box"]) });
+  questions.push({ question: "What else is mentioned in the passage?", ...opts(sc.detail, ["a football match on television", "a letter from the bank", "a taxi outside the door"]) });
+  questions.push({ question: `Why does ${person.name} go there?`, ...opts(`To ${sc.action}`, ["To sleep for an hour", "To sell an old phone", "To wait for a doctor"]) });
+  questions.push({ question: "What is difficult for the student?", ...opts(cap(sc.challenge), ["Reading the alphabet", "Counting to five", "Writing the date"]) });
+  questions.push({ question: "What happens at the end of the passage?", ...opts(cap(sc.result), ["The student goes home angry", "Nobody understands the student", "The lesson is cancelled"]) });
+  questions.push({ question: "When does the story happen?", ...opts(day, STORY_DAYS.filter((d) => d !== day).slice(0, 3)) });
   questions.push({ question: level === "a1" ? "What time does the student go home?" : "What time does the student review the lesson?", ...opts(time, STORY_TIMES.filter((t) => t !== time).slice(0, 3)) });
   questions.push({ question: "What is the passage mainly about?", ...opts(lesson.title, ["Sports and hobbies", "Money and banking", "Animals in the zoo"]) });
-  questions.push({ question: `True or false? ${person.name} writes the new words in a notebook.`, options: ["True", "False"], correct: 0 });
+  questions.push({ question: `True or false? ${person.name} uses the new words from the lesson.`, options: ["True", "False"], correct: 0 });
+  questions.push({ question: `True or false? Everything was easy for ${person.name} from the first minute.`, options: ["True", "False"], correct: 1 });
   questions.push({ question: `True or false? ${person.name} gives up and stops studying English.`, options: ["True", "False"], correct: 1 });
 
   const meaningWord = vocab[seed % vocab.length];
@@ -552,9 +624,14 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
     if (decoys.length >= 2) questions.push({ question: `In the passage, what does "${meaningWord.word}" mean?`, ...opts(meaningWord.meaning, decoys) });
   }
 
+  const task =
+    level === "a1"
+      ? `YOUR TASK\n1. Read the passage two times.\n2. Underline the new words: ${wordList}.\n3. Say three sentences about your own ${topic}.`
+      : `YOUR TASK\n1. Read once for the story, then again for the details.\n2. Write the problem and the solution in one sentence each.\n3. Retell the story in 5 sentences using: ${wordList}.`;
+
   return {
     title: `Reading (${level.toUpperCase()}): ${lesson.title}`,
-    text: `${text}\n\nYOUR TASK\nRead the passage twice. Underline the new words, then answer the questions below.`,
+    text: `${text}\n\n${task}`,
     questions,
   };
 }
@@ -614,21 +691,41 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
   const wordList = words.join(", ");
   const quoted = vocab.map((v) => v.example?.trim()).filter((e): e is string => Boolean(e))[0];
 
+  const b1Paragraphs = [
+    `${lesson.title.toUpperCase()}: WHAT REALLY HAPPENS`,
+    "",
+    `It is ${STORY_DAYS[seed % STORY_DAYS.length]} afternoon at ${scenario.place} in ${city}, and the queue is not moving. A young woman has come to ${scenario.action}, but she is stuck on one sentence. In front of her is ${scenario.object}; beside it, ${scenario.detail}. Nothing about the situation is unusual — and that is exactly why it is worth looking at.`,
+    "",
+    `Her difficulty is a familiar one: ${scenario.challenge}. Teachers hear about it constantly. A survey carried out in ${city} in ${year} found that ${stat} of learners at this level said they understood far more than they were able to say, especially in situations like this one. The words themselves were not the problem. Terms such as ${wordList} were already familiar; producing them at the right moment was not.`,
+    "",
+    `There is a practical reason for that. ${cap(scenario.fact)}. ${expert.name}, ${expert.role}, puts it simply: "${cap(scenario.challenge)} is not a vocabulary gap. It is a practice gap." ${expert.name.split(" ").pop()} recommends rehearsing two or three fixed sentences before entering the situation, rather than trying to translate on the spot.${quoted ? ` One sentence is often enough to begin: "${quoted}".` : ""}`,
+    "",
+    `Back at ${scenario.place}, the young woman tries again, slower and shorter. After a second attempt, ${scenario.result}. She leaves with the phrase written on her hand.`,
+    "",
+    `${cap(scenario.benefit)}. That is why this lesson treats ${topic} as something to be used, not only understood: ${cfg.closing(topic)}`,
+  ];
+
+  const b2Paragraphs = [
+    `${lesson.title.toUpperCase()}: A CLOSER LOOK`,
+    "",
+    `Ask a group of learners what makes ${topic} difficult and most will mention vocabulary. Watch them at ${scenario.place} in ${city}, however, and a different picture appears. People who go there to ${scenario.action} rarely lack words; what they lack is a routine for using them while something else is happening. They glance at ${scenario.object}, hesitate over ${scenario.detail}, and abandon the sentence halfway through.`,
+    "",
+    `The recurring obstacle is specific rather than general: ${scenario.challenge}. Data from ${year} lend some support to this reading. Of the adults surveyed in ${city}, ${stat} reported that their most useful English in exactly these circumstances had been acquired outside formal instruction. Vocabulary of the kind covered here — ${wordList} — appears in their accounts not as isolated items but as fragments of remembered situations, which is arguably why it survives at all.`,
+    "",
+    `The underlying mechanism is not mysterious. ${cap(scenario.fact)}. ${expert.name}, ${expert.role}, is careful not to overstate the case. "Exposure alone explains very little," ${expert.name.split(" ").pop()} argues. "What matters is whether the speaker is held responsible for being understood." That condition, rather than any particular method, appears to separate learners who stall from those who progress.${quoted ? ` The point is visible even in a sentence as unremarkable as "${quoted}".` : ""}`,
+    "",
+    `There is a counter-argument, and it deserves a hearing: unstructured practice can leave errors firmly in place, and fluency is not the same thing as accuracy. A learner who improvises successfully may never notice a mistake that a listener politely ignores. Yet in the situations described above, ${scenario.result}, and the errors that remained did not prevent it.`,
+    "",
+    `The practical value is easy to state. ${cap(scenario.benefit)}. ${cfg.closing(topic)}`,
+  ];
+
   const paragraphs =
     level === "b1"
-      ? [
-          `WHY ${lesson.title.toUpperCase()} MATTERS`,
-          "",
-          `Every week, hundreds of people arrive at ${scenario.place} in ${city} and discover that they need English for something ordinary. Some come to ${scenario.action}; others simply want to understand what is written on ${scenario.object}. Whatever the reason, ${topic} stops being a school subject and becomes a practical tool.`,
-          "",
-          `A study published in ${year} found that ${stat} of adult learners in ${city} use English at least once a day outside the classroom. The same study reported that learners who practise in real situations remember new words far longer than learners who only complete written exercises. Words such as ${wordList} are a clear example: they are easy to recognise on a page, but harder to produce under pressure.`,
-          "",
-          `${expert.name}, ${expert.role}, explains the difference. "Learners do not fail because they lack vocabulary," ${expert.name.split(" ").pop()} says. "They hesitate because they have never used the words when something real depended on them."${quoted ? ` A sentence as simple as "${quoted}" can be enough to start the conversation.` : ""} In most cases, ${scenario.result}.`,
-          "",
-          cfg.closing(topic),
-        ]
+      ? b1Paragraphs
+      : level === "b2"
+      ? b2Paragraphs
       : [
-          `${lesson.title.toUpperCase()}: ${level === "b2" ? "A CLOSER LOOK" : level === "c1" ? "AN ARGUMENT" : "A CRITICAL READING"}`,
+          `${lesson.title.toUpperCase()}: ${level === "c1" ? "AN ARGUMENT" : "A CRITICAL READING"}`,
           "",
           `The conventional account of ${topic} treats it as a set of items to be memorised and later retrieved. Observation at ${scenario.place} in ${city} suggests something less tidy. People who go there to ${scenario.action} rarely produce complete, well-formed language; they improvise, borrow phrases, point at ${scenario.object}, and repair their own sentences halfway through. The result is imperfect but effective.`,
           "",
@@ -649,12 +746,15 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
 
   const questions: MCQItem[] = [
     { question: `According to the passage, what percentage of adults in ${city} is reported in the study?`, ...opts(stat, ARTICLE_STATS.filter((s) => s !== stat).slice(0, 3)) },
-    { question: "In which year was the study published?", ...opts(year, ARTICLE_YEARS.filter((y) => y !== year).slice(0, 3)) },
+    { question: "In which year was the study carried out?", ...opts(year, ARTICLE_YEARS.filter((y) => y !== year).slice(0, 3)) },
     { question: "Which city does the passage refer to?", ...opts(city, ARTICLE_CITIES.filter((c) => c !== city).slice(0, 3)) },
     { question: "Who is quoted in the passage?", ...opts(expert.name, ARTICLE_EXPERTS.filter((e) => e.name !== expert.name).slice(0, 3).map((e) => e.name)) },
     { question: `What is ${expert.name}'s profession?`, ...opts(expert.role, ["a hospital manager", "a travel journalist", "a software engineer"]) },
     { question: "Where do the situations in the passage take place?", ...opts(scenario.place, ["a football stadium", "an airport lounge", "a television studio"]) },
-    { question: "What is the writer's main point?", ...opts(`Real situations make ${topic} stick`, ["Grammar rules should be memorised first", "Only young learners can improve", "Written exams are the best measure of skill"]) },
+    { question: "Which difficulty does the passage describe?", ...opts(cap(scenario.challenge), ["Reading printed text aloud", "Learning the alphabet", "Writing long essays at home"]) },
+    { question: "Why does the passage say this language is worth learning?", ...opts(cap(scenario.benefit), ["Because it appears in every written exam", "Because it is easier than grammar", "Because employers test it once a year"]) },
+    { question: "What happens in the situation described in the passage?", ...opts(cap(scenario.result), ["The conversation ends without a solution", "The speaker leaves without trying", "Nobody understands the request"]) },
+    { question: "What is the writer's main point?", ...opts(`${cap(topic)} improves when it is used in real situations`, ["Grammar rules should be memorised first", "Only young learners can improve", "Written exams are the best measure of skill"]) },
     { question: `True or false? The passage claims that learners mainly fail because they know too few words.`, options: ["True", "False"], correct: 1 },
     { question: "True or false? The writer accepts that unstructured practice has a disadvantage.", options: ["True", "False"], correct: level === "b1" ? 1 : 0 },
   ];
