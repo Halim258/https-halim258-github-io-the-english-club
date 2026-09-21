@@ -41,6 +41,20 @@ interface Signup {
   role: string | null;
 }
 
+interface AccessStats {
+  waiting_count: number;
+  new_today_count: number;
+  new_week_count: number;
+  with_access_count: number;
+}
+
+const emptyAccessStats: AccessStats = {
+  waiting_count: 0,
+  new_today_count: 0,
+  new_week_count: 0,
+  with_access_count: 0,
+};
+
 export default function AdminGrantAccess() {
   const { toast } = useToast();
   const [name, setName] = useState("");
@@ -67,6 +81,18 @@ export default function AdminGrantAccess() {
   const [grantingId, setGrantingId] = useState<string | null>(null);
   const [grantingAll, setGrantingAll] = useState(false);
   const [signupFilter, setSignupFilter] = useState<"all" | "today" | "week">("all");
+  const [accessStats, setAccessStats] = useState<AccessStats>(emptyAccessStats);
+
+  const loadAccessStats = async () => {
+    const { data, error } = await supabase.rpc("get_admin_access_stats");
+    if (error) {
+      toast({ title: "Failed to load access numbers", description: error.message, variant: "destructive" });
+      return;
+    }
+
+    const row = Array.isArray(data) ? data[0] : null;
+    setAccessStats(row || emptyAccessStats);
+  };
 
   const loadSignups = async () => {
     setLoadingSignups(true);
@@ -77,20 +103,37 @@ export default function AdminGrantAccess() {
 
   const loadMembers = async () => {
     setLoadingMembers(true);
-    const { data, error } = await supabase
-      .from("school_students")
-      .select("id, name, email, user_id, created_at, status, access_expires_at")
-      .order("created_at", { ascending: false })
-      .limit(500);
-    if (error) {
-      toast({ title: "Failed to load members", description: error.message, variant: "destructive" });
-    } else {
-      setMembers((data as Member[]) || []);
+    const collected: Member[] = [];
+    const pageSize = 1000;
+    let from = 0;
+
+    while (true) {
+      const { data, error } = await supabase
+        .from("school_students")
+        .select("id, name, email, user_id, created_at, status, access_expires_at")
+        .order("created_at", { ascending: false })
+        .range(from, from + pageSize - 1);
+
+      if (error) {
+        toast({ title: "Failed to load members", description: error.message, variant: "destructive" });
+        break;
+      }
+
+      const page = (data as Member[]) || [];
+      collected.push(...page);
+      if (page.length < pageSize) break;
+      from += pageSize;
     }
+
+    setMembers(collected);
     setLoadingMembers(false);
   };
 
-  useEffect(() => { loadMembers(); loadSignups(); }, []);
+  const refreshAll = async () => {
+    await Promise.all([loadAccessStats(), loadMembers(), loadSignups()]);
+  };
+
+  useEffect(() => { refreshAll(); }, []);
 
   const pendingSignups = useMemo(() => {
     let list = signups.filter((s) => !s.is_student);
@@ -108,13 +151,13 @@ export default function AdminGrantAccess() {
   }, [signups, signupSearch, signupFilter]);
 
   const stats = useMemo(() => {
-    const dayAgo = Date.now() - 86400000;
-    const weekAgo = Date.now() - 7 * 86400000;
-    const pending = signups.filter((s) => !s.is_student).length;
-    const newToday = signups.filter((s) => new Date(s.created_at).getTime() >= dayAgo).length;
-    const newWeek = signups.filter((s) => new Date(s.created_at).getTime() >= weekAgo).length;
-    return { pending, newToday, newWeek, total: members.length };
-  }, [signups, members]);
+    return {
+      pending: accessStats.waiting_count,
+      newToday: accessStats.new_today_count,
+      newWeek: accessStats.new_week_count,
+      total: accessStats.with_access_count,
+    };
+  }, [accessStats]);
 
   const timeAgo = (iso: string) => {
     const diff = Date.now() - new Date(iso).getTime();
@@ -158,6 +201,7 @@ export default function AdminGrantAccess() {
     toast({ title: "Access granted ✅", description: `${cleanName} can now access the platform.` });
     setSignups((prev) => prev.map((x) => (x.id === s.id ? { ...x, is_student: true } : x)));
     setGrantingId(null);
+    loadAccessStats();
     loadMembers();
   };
 
@@ -195,6 +239,7 @@ export default function AdminGrantAccess() {
     setGrantingAll(false);
     toast({ title: `Granted access to ${ok}/${pendingSignups.length}` });
     loadSignups();
+    loadAccessStats();
     loadMembers();
   };
 
@@ -233,6 +278,7 @@ export default function AdminGrantAccess() {
       description: `${revokeTarget.name || revokeTarget.email || "Member"} can no longer access the platform.`,
     });
     setMembers((prev) => prev.filter((m) => m.id !== revokeTarget.id));
+    loadAccessStats();
     setRevokeTarget(null);
     setRevoking(false);
   };
@@ -362,6 +408,7 @@ export default function AdminGrantAccess() {
       toast({ title: "Access granted ✅", description: `${r.identifier} can now access the platform.` });
       setName("");
       setEmail("");
+      loadAccessStats();
       loadMembers();
     } else if (r.status === "already") {
       toast({ title: "Already a member", description: r.identifier });
@@ -403,7 +450,10 @@ export default function AdminGrantAccess() {
     const ok = collected.filter((r) => r.status === "granted").length;
     toast({ title: `Granted access to ${ok}/${collected.length}` });
     setBulk("");
-    if (ok > 0) loadMembers();
+    if (ok > 0) {
+      loadAccessStats();
+      loadMembers();
+    }
   };
 
   return (
@@ -454,7 +504,7 @@ export default function AdminGrantAccess() {
                 className="pl-9 w-44 sm:w-56"
               />
             </div>
-            <Button variant="outline" size="sm" onClick={loadSignups} disabled={loadingSignups}>
+            <Button variant="outline" size="sm" onClick={refreshAll} disabled={loadingSignups || loadingMembers}>
               <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loadingSignups ? "animate-spin" : ""}`} /> Refresh
             </Button>
           </div>
@@ -596,7 +646,7 @@ export default function AdminGrantAccess() {
         <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
           <h2 className="font-semibold flex items-center gap-2">
             <ShieldOff className="h-4 w-4 text-primary" /> People with access
-            <span className="text-xs bg-primary/10 text-primary rounded-full px-2 py-0.5">{members.length}</span>
+            <span className="text-xs bg-primary/10 text-primary rounded-full px-2 py-0.5">{stats.total}</span>
           </h2>
           <div className="flex items-center gap-2">
             <div className="relative">
@@ -608,7 +658,7 @@ export default function AdminGrantAccess() {
                 className="pl-9 w-56"
               />
             </div>
-            <Button variant="outline" size="sm" onClick={loadMembers} disabled={loadingMembers}>
+            <Button variant="outline" size="sm" onClick={refreshAll} disabled={loadingMembers || loadingSignups}>
               <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loadingMembers ? "animate-spin" : ""}`} /> Refresh
             </Button>
           </div>
