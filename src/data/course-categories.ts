@@ -290,9 +290,9 @@ export const categories: Category[] = [
     color: "from-cyan-500/10 to-cyan-500/5",
     iconBg: "bg-cyan-500/15",
     image: conversationImg,
-    description: "Practice real conversations for everyday situations — coffee shops, doctors, interviews, and more.",
+    description: "Practice real conversations for everyday situations, including a new self-control discussion lesson from your PDF.",
     courses: [
-      { name: "Conversation Practice", description: "10 real-life conversation scenarios with vocabulary, grammar, and exercises.", topics: ["Small Talk", "Shopping", "Hotels", "Interviews", "Opinions"] },
+      { name: "Conversation Practice", description: "26 real-life conversation lessons with vocabulary, readings, discussion questions, grammar, and exercises.", topics: ["Self-control", "Small Talk", "Shopping", "Interviews", "Opinions"] },
     ],
   },
   {
