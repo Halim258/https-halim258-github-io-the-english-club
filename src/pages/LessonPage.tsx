@@ -1557,14 +1557,19 @@ export default function LessonPage() {
           cards.push(<HeroImageCard key="hero" src={lesson.heroImage} title={lesson.title} />);
         }
         if (lesson.reading) {
+          const readingParts = splitReadingText(lesson.reading.text);
           cards.push(
-            <ReadingPassageCard
-              key="reading"
-              title={lesson.reading.title}
-              text={lesson.reading.text}
-              speak={speak}
-              speaking={speaking}
-            />
+            ...readingParts.map((readingPart, index) => (
+              <ReadingPassageCard
+                key={`reading-${index}`}
+                title={lesson.reading.title}
+                text={readingPart}
+                part={index + 1}
+                totalParts={readingParts.length}
+                speak={speak}
+                speaking={speaking}
+              />
+            ))
           );
           lesson.reading.questions.forEach((q, i) =>
             cards.push(
