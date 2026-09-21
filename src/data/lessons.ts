@@ -165,6 +165,7 @@ import { slangCompletion } from "./slang-completion";
 import { teensCompletion } from "./teens-completion";
 import { travelCompletion } from "./travel-completion";
 import { conversationExpansion } from "./conversation-expansion";
+import { conversationPdfLessons } from "./conversation-pdf-lessons";
 import { esA1Lessons } from "./es-a1-lessons";
 import { esA1Lessons6to20 } from "./es-a1-lessons-6-20";
 import { esA2Lessons } from "./es-a2-lessons";
@@ -881,6 +882,7 @@ export const lessons: Record<string, LessonData> = {
   ...teensCompletion,
   ...travelCompletion,
   ...conversationExpansion,
+  ...conversationPdfLessons,
   ...businessEnglishLessons,
   ...businessEnglishLessons2,
   ...businessEnglishLessons3,
