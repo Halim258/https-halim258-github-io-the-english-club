@@ -1713,6 +1713,15 @@ export type Database = {
               student_record_id: string
             }[]
           }
+      get_admin_access_stats: {
+        Args: never
+        Returns: {
+          new_today_count: number
+          new_week_count: number
+          waiting_count: number
+          with_access_count: number
+        }[]
+      }
       get_cohort_analytics: {
         Args: never
         Returns: {
