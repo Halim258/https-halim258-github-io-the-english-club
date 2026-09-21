@@ -1019,25 +1019,68 @@ function HeroImageCard({ src, title }: { src: string; title: string }) {
 function ReadingPassageCard({
   title,
   text,
+  part,
+  totalParts,
   speak,
   speaking,
 }: {
   title: string;
   text: string;
+  part?: number;
+  totalParts?: number;
   speak: (t: string) => void;
   speaking: boolean;
 }) {
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-3">
-      <div className="w-full max-w-md rounded-2xl border-2 border-primary/20 bg-card p-5 shadow-lg overflow-y-auto max-h-full">
-        <div className="flex items-start justify-between gap-3 mb-3">
-          <h3 className="text-lg font-bold text-foreground">{title}</h3>
+      <div className="w-full max-w-2xl rounded-2xl border-2 border-primary/20 bg-card p-5 sm:p-7 shadow-lg overflow-y-auto max-h-full">
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <div className="min-w-0">
+            {totalParts && totalParts > 1 && part ? (
+              <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary font-sans">
+                Reading {part} / {totalParts}
+              </p>
+            ) : null}
+            <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">{title}</h3>
+          </div>
           <AudioButton text={text} speak={speak} speaking={speaking} />
         </div>
-        <p className="text-sm text-foreground leading-relaxed font-sans whitespace-pre-line">{text}</p>
+        <p className="text-lg sm:text-xl text-foreground leading-8 sm:leading-9 font-sans whitespace-pre-line">{text}</p>
       </div>
     </div>
   );
+}
+
+function splitReadingText(text: string) {
+  const paragraphs = text
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
+  if (text.length < 650 || paragraphs.length < 3) return [text];
+
+  const midpoint = text.length / 2;
+  const firstHalf: string[] = [];
+  const secondHalf: string[] = [];
+  let currentLength = 0;
+
+  paragraphs.forEach((paragraph, index) => {
+    const shouldStayFirst =
+      firstHalf.length === 0 ||
+      (currentLength + paragraph.length <= midpoint && index < paragraphs.length - 1);
+
+    if (shouldStayFirst) {
+      firstHalf.push(paragraph);
+      currentLength += paragraph.length;
+      return;
+    }
+
+    secondHalf.push(paragraph);
+  });
+
+  if (secondHalf.length === 0) return [text];
+
+  return [firstHalf.join("\n\n"), secondHalf.join("\n\n")];
 }
 
 /* ───── Picture-point card ───── */
