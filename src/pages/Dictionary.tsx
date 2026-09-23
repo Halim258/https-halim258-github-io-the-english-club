@@ -1,250 +1,387 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, Volume2, ChevronLeft, BookOpen, Loader2, ExternalLink, Languages, ListChecks } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  Search,
+  Volume2,
+  ChevronLeft,
+  BookOpen,
+  Loader2,
+  Languages,
+  Sparkles,
+  History,
+} from "lucide-react";
+import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { lessons } from "@/data/lessons";
+import { supabase } from "@/integrations/supabase/client";
 import { useTTS } from "@/hooks/useTTS";
-import type { VocabWord } from "@/data/lessons";
+import { toast } from "sonner";
 
-interface DictionaryWord extends VocabWord {
-  level: string;
-  lessonTitle: string;
+type Mode = "mono" | "dual";
+
+interface Example {
+  en: string;
+  ar?: string;
 }
 
-interface ApiMeaning {
+interface Sense {
   partOfSpeech: string;
-  definitions: { definition: string; example?: string; synonyms?: string[] }[];
+  level?: string;
+  definition: string;
+  definitionArabic?: string;
+  examples?: Example[];
   synonyms?: string[];
+  antonyms?: string[];
 }
 
-interface ApiDictionaryEntry {
+interface DictionaryEntry {
   word: string;
-  phonetic?: string;
-  phonetics?: { text?: string; audio?: string }[];
-  meanings?: ApiMeaning[];
-  sourceUrls?: string[];
+  ipa?: string;
+  arabic?: string;
+  senses?: Sense[];
+  forms?: string[];
+  collocations?: string[];
+  notes?: string;
+  audio?: string;
 }
+
+const HISTORY_KEY = "dictionary-history";
+const SUGGESTIONS = ["resilience", "commit", "handle", "improve", "opportunity", "reliable"];
 
 export default function Dictionary() {
   const [query, setQuery] = useState("");
-  const [selectedWord, setSelectedWord] = useState("");
-  const [apiEntry, setApiEntry] = useState<ApiDictionaryEntry | null>(null);
-  const [apiLoading, setApiLoading] = useState(false);
-  const [apiError, setApiError] = useState("");
+  const [mode, setMode] = useState<Mode>("dual");
+  const [entry, setEntry] = useState<DictionaryEntry | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
   const { speak } = useTTS();
 
-  const allWords = useMemo(() => {
-    const words: DictionaryWord[] = [];
-    const seen = new Set<string>();
-    Object.values(lessons).forEach((lesson) => {
-      lesson.vocabulary.forEach((w) => {
-        const key = w.word.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          words.push({ ...w, level: lesson.levelLabel, lessonTitle: lesson.title });
-        }
-      });
-    });
-    return words.sort((a, b) => a.word.localeCompare(b.word));
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      if (raw) setHistory(JSON.parse(raw));
+    } catch {
+      /* ignore */
+    }
   }, []);
 
-  const filtered = useMemo(() => {
-    if (!query.trim()) return allWords.slice(0, 50);
-    const q = query.toLowerCase();
-    return allWords.filter(
-      (w) =>
-        w.word.toLowerCase().includes(q) ||
-        w.meaning.toLowerCase().includes(q) ||
-        w.arabic.toLowerCase().includes(q)
-    );
-  }, [query, allWords]);
+  const dual = mode === "dual";
 
-  const selectedLocalWord = useMemo(
-    () => allWords.find((w) => w.word.toLowerCase() === selectedWord.toLowerCase()),
-    [allWords, selectedWord]
-  );
-
-  const audioUrl = useMemo(
-    () => apiEntry?.phonetics?.find((p) => p.audio)?.audio || "",
-    [apiEntry]
-  );
-
-  useEffect(() => {
-    const word = query.trim().split(/\s+/)[0];
-    if (!word || /[^a-zA-Z'-]/.test(word)) {
-      setSelectedWord("");
-      setApiEntry(null);
-      setApiError("");
-      return;
-    }
-
-    const controller = new AbortController();
-    const timer = window.setTimeout(async () => {
-      setSelectedWord(word);
-      setApiLoading(true);
-      setApiError("");
-      try {
-        const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error("No enhanced entry found");
-        const data = (await response.json()) as ApiDictionaryEntry[];
-        setApiEntry(data[0] ?? null);
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          setApiEntry(null);
-          setApiError(error instanceof Error ? error.message : "No enhanced entry found");
-        }
-      } finally {
-        if (!controller.signal.aborted) setApiLoading(false);
+  const lookup = async (raw: string, nextMode: Mode = mode) => {
+    const word = raw.trim();
+    if (!word) return;
+    setLoading(true);
+    setError("");
+    try {
+      const { data, error: fnError } = await supabase.functions.invoke("dictionary-lookup", {
+        body: { word, mode: nextMode },
+      });
+      if (fnError) throw fnError;
+      if (!data || (data as { error?: string }).error) {
+        throw new Error((data as { error?: string })?.error || "Lookup failed");
       }
-    }, 450);
+      setEntry(data as DictionaryEntry);
+      setHistory((prev) => {
+        const next = [word, ...prev.filter((w) => w.toLowerCase() !== word.toLowerCase())].slice(0, 12);
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+        } catch {
+          /* ignore */
+        }
+        return next;
+      });
+    } catch (e) {
+      setEntry(null);
+      const message = e instanceof Error ? e.message : "Lookup failed";
+      setError(message);
+      toast.error("Could not look up that word", { description: message });
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    return () => {
-      controller.abort();
-      window.clearTimeout(timer);
-    };
-  }, [query]);
+  const switchMode = (next: Mode) => {
+    setMode(next);
+    if (entry?.word) void lookup(entry.word, next);
+  };
+
+  const senses = useMemo(() => entry?.senses ?? [], [entry]);
 
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-950/20 dark:via-background dark:to-purple-950/20 py-12">
+      <section className="border-b bg-muted/30 py-10">
         <div className="container mx-auto px-4">
-          <Link to="/courses" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+          <Link
+            to="/courses"
+            className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          >
             <ChevronLeft className="h-4 w-4" /> Back to Courses
           </Link>
-          <div className="flex items-center gap-4 mb-6">
-            <span className="text-5xl">📖</span>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold font-display">Dictionary</h1>
-              <p className="text-muted-foreground mt-1">Search {allWords.length} words across all courses</p>
+          <h1 className="font-display text-3xl font-bold md:text-4xl">Dictionary</h1>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Type any English word to get its meaning, pronunciation, examples and word family — in
+            English only, or with Arabic beside it.
+          </p>
+
+          <form
+            className="mt-6 flex max-w-2xl flex-col gap-3 sm:flex-row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void lookup(query);
+            }}
+          >
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Write a word, e.g. resilience"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="h-12 rounded-none pl-10 text-base"
+                autoFocus
+              />
             </div>
+            <Button type="submit" size="lg" className="h-12 rounded-none" disabled={loading}>
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Look up"}
+            </Button>
+          </form>
+
+          <div className="mt-4 inline-flex border">
+            <button
+              type="button"
+              onClick={() => switchMode("mono")}
+              className={`px-4 py-2 text-sm font-medium transition-colors ${
+                !dual ? "bg-primary text-primary-foreground" : "hover:bg-muted"
+              }`}
+            >
+              English only
+            </button>
+            <button
+              type="button"
+              onClick={() => switchMode("dual")}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-colors ${
+                dual ? "bg-primary text-primary-foreground" : "hover:bg-muted"
+              }`}
+            >
+              <Languages className="h-4 w-4" /> English + Arabic
+            </button>
           </div>
-          <div className="relative max-w-xl">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input
-              placeholder="Search by English, meaning, or Arabic..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="pl-10 h-12 text-base rounded-xl"
-            />
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs uppercase tracking-wide text-muted-foreground">Try</span>
+            {SUGGESTIONS.map((word) => (
+              <button
+                key={word}
+                type="button"
+                onClick={() => {
+                  setQuery(word);
+                  void lookup(word);
+                }}
+                className="border px-2.5 py-1 text-xs hover:bg-muted"
+              >
+                {word}
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="py-8">
-        <div className="container mx-auto px-4 max-w-6xl">
-          {(selectedWord || apiLoading) && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-6 rounded-2xl border bg-card p-5 shadow-soft"
-            >
-              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <Badge variant="secondary" className="gap-1"><Languages className="h-3 w-3" /> Free Dictionary API</Badge>
-                    {selectedLocalWord && <Badge variant="outline">{selectedLocalWord.level}</Badge>}
-                    {apiEntry?.phonetic && <span className="text-sm text-muted-foreground">{apiEntry.phonetic}</span>}
+        <div className="container mx-auto max-w-4xl px-4">
+          {loading && (
+            <div className="flex items-center gap-2 border bg-card p-6 text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" /> Looking up “{query}”…
+            </div>
+          )}
+
+          {!loading && !entry && !error && (
+            <div className="border bg-card p-10 text-center text-muted-foreground">
+              <BookOpen className="mx-auto mb-3 h-10 w-10 opacity-30" />
+              <p>Write a word above and press Look up.</p>
+            </div>
+          )}
+
+          {!loading && error && (
+            <div className="border bg-card p-6">
+              <p className="font-medium">We could not find that word right now.</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Please check the spelling and try again in a moment.
+              </p>
+            </div>
+          )}
+
+          {!loading && entry && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
+              <div className="border bg-card p-6">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 className="font-display text-3xl font-bold capitalize">{entry.word}</h2>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                      {entry.ipa && <span>{entry.ipa}</span>}
+                      {dual && entry.arabic && (
+                        <span dir="rtl" className="text-base font-semibold text-foreground">
+                          {entry.arabic}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <h2 className="mt-2 text-2xl font-bold font-display capitalize">{selectedWord}</h2>
-                  {selectedLocalWord && <p className="text-sm text-muted-foreground">{selectedLocalWord.arabic} · {selectedLocalWord.meaning}</p>}
-                </div>
-                <div className="flex gap-2">
-                  {audioUrl && (
-                    <Button variant="secondary" size="sm" className="gap-2" onClick={() => new Audio(audioUrl).play()}>
-                      <Volume2 className="h-4 w-4" /> Native audio
+                  <div className="flex gap-2">
+                    {entry.audio && (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        className="gap-2 rounded-none"
+                        onClick={() => new Audio(entry.audio).play()}
+                      >
+                        <Volume2 className="h-4 w-4" /> Native audio
+                      </Button>
+                    )}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="gap-2 rounded-none"
+                      onClick={() => speak(entry.word)}
+                    >
+                      <Volume2 className="h-4 w-4" /> Listen
                     </Button>
-                  )}
-                  <Button variant="outline" size="sm" className="gap-2" onClick={() => speak(selectedWord)}>
-                    <Volume2 className="h-4 w-4" /> TTS
-                  </Button>
+                  </div>
                 </div>
+
+                {entry.forms?.length ? (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {entry.forms.map((form) => (
+                      <Badge key={form} variant="outline" className="rounded-none">
+                        {form}
+                      </Badge>
+                    ))}
+                  </div>
+                ) : null}
               </div>
 
-              {apiLoading ? (
-                <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin" /> Loading enhanced word data...
-                </div>
-              ) : apiEntry?.meanings?.length ? (
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  {apiEntry.meanings.slice(0, 4).map((meaning, index) => (
-                    <div key={`${meaning.partOfSpeech}-${index}`} className="rounded-xl border bg-background p-4">
-                      <div className="mb-2 flex items-center gap-2">
-                        <ListChecks className="h-4 w-4 text-primary" />
-                        <span className="text-sm font-semibold capitalize">{meaning.partOfSpeech}</span>
-                      </div>
-                      <div className="space-y-3">
-                        {meaning.definitions.slice(0, 2).map((definition, defIndex) => (
-                          <div key={defIndex}>
-                            <p className="text-sm text-foreground">{definition.definition}</p>
-                            {definition.example && <p className="mt-1 text-xs italic text-primary/80">“{definition.example}”</p>}
+              {senses.map((sense, index) => (
+                <div key={`${sense.partOfSpeech}-${index}`} className="border bg-card p-6">
+                  <div className="mb-3 flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-semibold uppercase tracking-wide text-primary">
+                      {sense.partOfSpeech}
+                    </span>
+                    {sense.level && (
+                      <Badge variant="secondary" className="rounded-none text-[10px]">
+                        {sense.level}
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="text-lg leading-relaxed">{sense.definition}</p>
+                  {dual && sense.definitionArabic && (
+                    <p dir="rtl" className="mt-2 text-lg leading-relaxed text-muted-foreground">
+                      {sense.definitionArabic}
+                    </p>
+                  )}
+
+                  {sense.examples?.length ? (
+                    <div className="mt-4 space-y-3 border-l-2 border-primary/40 pl-4">
+                      {sense.examples.map((example, i) => (
+                        <div key={i}>
+                          <p className="italic">“{example.en}”</p>
+                          {dual && example.ar && (
+                            <p dir="rtl" className="text-sm text-muted-foreground">
+                              {example.ar}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {(sense.synonyms?.length || sense.antonyms?.length) ? (
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      {sense.synonyms?.length ? (
+                        <div>
+                          <p className="mb-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+                            Similar words
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {sense.synonyms.slice(0, 8).map((word) => (
+                              <button
+                                key={word}
+                                type="button"
+                                onClick={() => {
+                                  setQuery(word);
+                                  void lookup(word);
+                                }}
+                                className="border px-2 py-0.5 text-xs hover:bg-muted"
+                              >
+                                {word}
+                              </button>
+                            ))}
                           </div>
-                        ))}
-                      </div>
-                      {(meaning.synonyms?.length || meaning.definitions.flatMap((d) => d.synonyms ?? []).length) ? (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {[...(meaning.synonyms ?? []), ...meaning.definitions.flatMap((d) => d.synonyms ?? [])].slice(0, 8).map((synonym) => (
-                            <Badge key={synonym} variant="outline" className="text-[10px]">{synonym}</Badge>
-                          ))}
+                        </div>
+                      ) : null}
+                      {sense.antonyms?.length ? (
+                        <div>
+                          <p className="mb-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+                            Opposites
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {sense.antonyms.slice(0, 8).map((word) => (
+                              <Badge key={word} variant="outline" className="rounded-none text-[10px]">
+                                {word}
+                              </Badge>
+                            ))}
+                          </div>
                         </div>
                       ) : null}
                     </div>
-                  ))}
+                  ) : null}
                 </div>
-              ) : apiError ? (
-                <p className="mt-5 text-sm text-muted-foreground">Enhanced API data is not available for this word yet. Local course results are still shown below.</p>
+              ))}
+
+              {entry.collocations?.length ? (
+                <div className="border bg-card p-6">
+                  <p className="mb-2 flex items-center gap-2 text-sm font-semibold">
+                    <Sparkles className="h-4 w-4 text-primary" /> Common phrases
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {entry.collocations.map((phrase) => (
+                      <Badge key={phrase} variant="secondary" className="rounded-none">
+                        {phrase}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
               ) : null}
 
-              {apiEntry?.sourceUrls?.[0] && (
-                <a href={apiEntry.sourceUrls[0]} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary">
-                  Source <ExternalLink className="h-3 w-3" />
-                </a>
+              {entry.notes && (
+                <div className="border bg-muted/40 p-6">
+                  <p className="text-sm font-semibold">Usage note</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{entry.notes}</p>
+                </div>
               )}
             </motion.div>
           )}
-          <p className="text-sm text-muted-foreground mb-4">
-            {query ? `${filtered.length} results` : `Showing first 50 of ${allWords.length} words`}
-          </p>
-          <ScrollArea className="h-[60vh]">
-            <div className="grid gap-2">
-              <AnimatePresence mode="popLayout">
-                {filtered.map((w, i) => (
-                  <motion.div
-                    key={w.word}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ delay: Math.min(i * 0.02, 0.5) }}
-                    className="flex items-start gap-3 p-3 rounded-xl border bg-card hover:bg-muted/50 transition-colors cursor-pointer group"
-                    onClick={() => speak(`${w.word}. ${w.meaning}`)}
+
+          {history.length > 0 && (
+            <div className="mt-8 border bg-card p-5">
+              <p className="mb-3 flex items-center gap-2 text-sm font-semibold">
+                <History className="h-4 w-4" /> Recent searches
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {history.map((word) => (
+                  <button
+                    key={word}
+                    type="button"
+                    onClick={() => {
+                      setQuery(word);
+                      void lookup(word);
+                    }}
+                    className="border px-2.5 py-1 text-xs hover:bg-muted"
                   >
-                    <span className="text-2xl">{w.emoji}</span>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold">{w.word}</span>
-                        <span className="text-xs text-muted-foreground">({w.arabic})</span>
-                        <Badge variant="outline" className="text-[10px] px-1.5 py-0">{w.level}</Badge>
-                      </div>
-                      <p className="text-sm text-muted-foreground mt-0.5">{w.meaning}</p>
-                      <p className="text-xs text-primary/70 mt-1 italic">"{w.example}"</p>
-                    </div>
-                    <Volume2 className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-1" />
-                  </motion.div>
+                    {word}
+                  </button>
                 ))}
-              </AnimatePresence>
-              {filtered.length === 0 && (
-                <div className="text-center py-12 text-muted-foreground">
-                  <BookOpen className="h-12 w-12 mx-auto mb-3 opacity-30" />
-                  <p>No words found for "{query}"</p>
-                </div>
-              )}
+              </div>
             </div>
-          </ScrollArea>
+          )}
         </div>
       </section>
     </div>
