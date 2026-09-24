@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { UserMinus, UserPlus, Users2, Receipt, Loader2, Search } from "lucide-react";
 import { groupLabel } from "@/lib/group-label";
+import { buildStudentMoney, groupStage, STAGE_LABEL, type ReceiptLike } from "@/lib/receipt-stage";
 
 export interface GroupRow {
   id: string;
@@ -39,7 +40,7 @@ interface Props {
   group: GroupRow | null;
   employees: { id: string; legacy_id: number | null; name: string; position: string }[];
   students: StudentRow[];
-  receipts?: { id: string; student_name: string | null; paid_fees: number | null; reservation_date: string | null; period_month?: string | null }[];
+  receipts?: (ReceiptLike & { student_name: string | null; paid_fees: number | null; reservation_date: string | null; period_month?: string | null })[];
   onOpenChange: (open: boolean) => void;
   onRefresh: () => void;
 }
@@ -56,6 +57,15 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
     [students, group]
   );
 
+  const money = useMemo(() => buildStudentMoney(students, receipts), [students, receipts]);
+  const stage = groupStage(group?.level);
+  const suggested = useMemo(() => {
+    if (!group || !stage) return [];
+    return students
+      .filter(s => s.school_group_id !== group.id && money.get(s.id)?.stages.includes(stage))
+      .sort((a, b) => Number(!!a.school_group_id) - Number(!!b.school_group_id) || a.name.localeCompare(b.name));
+  }, [students, group, stage, money]);
+
   const candidates = useMemo(() => {
     if (!group) return [];
     const q = addSearch.trim().toLowerCase();
@@ -66,10 +76,9 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
       .slice(0, 8);
   }, [students, group, addSearch]);
 
-  const memberNames = new Set(members.map(m => m.name.trim().toLowerCase()));
-  const groupReceipts = receipts.filter(r => r.student_name && memberNames.has(r.student_name.trim().toLowerCase()));
-  const collected = groupReceipts.reduce((sum, r) => sum + Number(r.paid_fees || 0), 0);
-  const outstanding = members.reduce((sum, m) => sum + Number(m.remaining_fees || 0), 0);
+  const collected = members.reduce((sum, m) => sum + (money.get(m.id)?.paid || 0), 0);
+  const groupReceipts = { length: members.reduce((sum, m) => sum + (money.get(m.id)?.count || 0), 0) };
+  const outstanding = members.reduce((sum, m) => sum + (money.has(m.id) ? money.get(m.id)!.owed : Number(m.remaining_fees || 0)), 0);
 
   const setTeacher = async (employeeId: string) => {
     if (!group) return;
@@ -169,6 +178,33 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
           {addSearch && candidates.length === 0 && (
             <p className="text-xs text-muted-foreground mt-2">No matching student found.</p>
           )}
+          {!addSearch && stage && (
+            <div className="mt-3">
+              <p className="text-xs font-semibold text-muted-foreground mb-1.5">
+                Paid for {STAGE_LABEL[stage]} ({suggested.length}) — not in this group
+              </p>
+              {suggested.length === 0 ? (
+                <p className="text-xs text-muted-foreground rounded-xl border p-3">No students with a {STAGE_LABEL[stage]} receipt are waiting. Use search to add anyone.</p>
+              ) : (
+                <div className="rounded-xl border divide-y overflow-hidden max-h-72 overflow-y-auto">
+                  {suggested.map(c => (
+                    <button key={c.id} disabled={busy} onClick={() => addStudent(c)}
+                      className="w-full flex items-center justify-between gap-2 px-3 py-2 text-left text-sm hover:bg-muted/40 disabled:opacity-50 min-h-11">
+                      <span className="min-w-0">
+                        <span className="block truncate">{c.name}</span>
+                        <span className="block text-[11px] text-muted-foreground">
+                          {c.phone_number || "—"}
+                          {c.school_group_id ? " · already in another group" : " · no group yet"}
+                          {money.get(c.id)!.owed > 0 && <span className="text-destructive"> · owes {money.get(c.id)!.owed.toLocaleString()} ج.م</span>}
+                        </span>
+                      </span>
+                      <UserPlus className="h-4 w-4 text-primary shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Roster */}
@@ -186,7 +222,7 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
                   <div className="min-w-0">
                     <p className="text-sm font-medium truncate">{m.name}</p>
                     <p className="text-[11px] text-muted-foreground">
-                      {m.placement_test_result || "no level"} · {m.status || "active"}
+                      {money.get(m.id)?.latestStage ? STAGE_LABEL[money.get(m.id)!.latestStage!] : (m.placement_test_result || "no level")} · {m.status || "active"}
                       {Number(m.remaining_fees || 0) > 0 && <span className="text-destructive"> · owes {Number(m.remaining_fees).toLocaleString()} ج.م</span>}
                     </p>
                   </div>

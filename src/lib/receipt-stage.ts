@@ -16,6 +16,7 @@ export interface ReceiptLike {
   paid_fees?: number | null;
   fees?: number | null;
   remaining_fees?: number | null;
+  settles_receipt_id?: string | null;
   status?: string | null;
   receipt_number?: number | null;
   reservation_date?: string | null;
@@ -62,18 +63,19 @@ export function buildStudentMoney(
     if (p) byPhone.set(p, s.id);
     byName.set(norm(s.name), s.id);
   });
+  const settled = new Set(receipts.map(r => r.settles_receipt_id).filter(Boolean) as string[]);
   const out = new Map<string, StudentMoney>();
   const sorted = [...receipts].sort((a, b) =>
     (a.reservation_date || a.created_at || "").localeCompare(b.reservation_date || b.created_at || ""));
   for (const r of sorted) {
-    if (r.status === "faulty" || r.status === "skipped") continue;
+    if (r.status === "faulty") continue;
     const sid = r.student_record_id || byPhone.get(phone(r.phone_number)) || byName.get(norm(r.student_name));
     if (!sid) continue;
     const m = out.get(sid) || { stages: [], latestStage: null, paid: 0, owed: 0, count: 0, lastDate: null };
     const st = receiptStage(r);
     if (st) { if (!m.stages.includes(st)) m.stages.push(st); m.latestStage = st; }
     m.paid += Number(r.paid_fees || 0);
-    if (r.status !== "settled" && r.status !== "paid") m.owed += Math.max(0, Number(r.remaining_fees || 0));
+    if (!settled.has(r.id)) m.owed += Math.max(0, Number(r.remaining_fees || 0));
     m.count += 1;
     m.lastDate = r.reservation_date || r.created_at || m.lastDate;
     out.set(sid, m);
