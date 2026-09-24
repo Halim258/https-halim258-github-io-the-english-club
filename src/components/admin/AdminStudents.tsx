@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import DetailSheet from "./DetailSheet";
 import { groupLabel, groupShortLabel } from "@/lib/group-label";
+import { buildStudentMoney, STAGE_LABEL, type Stage, type ReceiptLike } from "@/lib/receipt-stage";
 
 interface Student {
   id: string;
@@ -51,6 +52,7 @@ interface GroupOption {
 interface Props {
   students: Student[];
   groups?: GroupOption[];
+  receipts?: ReceiptLike[];
   onRefresh: () => void;
 }
 
@@ -59,7 +61,9 @@ type SortField = "name" | "fees" | "remaining_fees" | "created_at";
 const emptyForm = { name: "", phone_number: "", whatsapp: "", email: "", status: "active", fees: "", paid_fees: "", school_group_id: "", membership: "", placement_test_result: "", address: "", birth_date: "", preferred_time: "", preferred_activity: "", other_interests: "", access_method: "", notes: "" };
 
 
-export default function AdminStudents({ students, groups = [], onRefresh }: Props) {
+export default function AdminStudents({ students, groups = [], receipts = [], onRefresh }: Props) {
+  const money = useMemo(() => buildStudentMoney(students, receipts), [students, receipts]);
+  const [stageFilter, setStageFilter] = useState<"all" | Stage | "none">("all");
   const [search, setSearch] = useState("");
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -88,6 +92,7 @@ export default function AdminStudents({ students, groups = [], onRefresh }: Prop
   const filtered = useMemo(() => {
     let list = students;
     if (statusFilter !== "all") list = list.filter(s => s.status === statusFilter);
+    if (stageFilter !== "all") list = list.filter(s => { const st = money.get(s.id)?.latestStage || null; return stageFilter === "none" ? !st : st === stageFilter; });
     if (search) {
       const q = search.toLowerCase();
       list = list.filter(s => s.name.toLowerCase().includes(q) || (s.phone_number || "").includes(q) || (s.email || "").toLowerCase().includes(q));
@@ -101,7 +106,7 @@ export default function AdminStudents({ students, groups = [], onRefresh }: Prop
       return sortDir === "desc" ? -cmp : cmp;
     });
     return list;
-  }, [students, search, statusFilter, sortField, sortDir]);
+  }, [students, search, statusFilter, stageFilter, money, sortField, sortDir]);
 
   const totalPages = Math.ceil(filtered.length / perPage);
   const paged = filtered.slice(page * perPage, (page + 1) * perPage);
@@ -362,6 +367,14 @@ export default function AdminStudents({ students, groups = [], onRefresh }: Prop
             </button>
           ))}
         </div>
+        <select value={stageFilter} onChange={e => { setStageFilter(e.target.value as any); setPage(0); }}
+          aria-label="Filter by stage" className="h-10 rounded-md border border-input bg-background px-3 text-sm">
+          <option value="all">All stages</option>
+          <option value="general">General</option>
+          <option value="conversation">Conversation</option>
+          <option value="advanced">Advanced</option>
+          <option value="none">No membership receipt</option>
+        </select>
         <div className="flex gap-2">
           <CsvImport
             table="school_students"
@@ -480,6 +493,7 @@ export default function AdminStudents({ students, groups = [], onRefresh }: Prop
               <th className="p-3">#</th>
               <SortHeader field="name">Name</SortHeader>
               <th className="p-3">Phone</th>
+              <th className="p-3">Stage</th>
               <th className="p-3">Group</th>
               <SortHeader field="fees">Fees</SortHeader>
               <th className="p-3">Paid</th>
@@ -499,10 +513,16 @@ export default function AdminStudents({ students, groups = [], onRefresh }: Prop
                 <td className="p-3 text-muted-foreground">{page * perPage + i + 1}</td>
                 <td className="p-3 font-medium text-primary hover:underline">{s.name}</td>
                 <td className="p-3 text-muted-foreground font-mono text-xs">{s.phone_number || "—"}</td>
+                <td className="p-3 text-xs">
+                  {(() => { const m = money.get(s.id); return m?.latestStage
+                    ? <span className="rounded-full bg-primary/10 text-primary px-2 py-0.5 font-semibold whitespace-nowrap">{STAGE_LABEL[m.latestStage]}</span>
+                    : <span className="text-muted-foreground">—</span>; })()}
+                  {money.get(s.id) && <span className="block text-[10px] text-muted-foreground mt-0.5">{money.get(s.id)!.count} receipt{money.get(s.id)!.count === 1 ? "" : "s"}</span>}
+                </td>
                 <td className="p-3 text-xs">{groupShortLabel(groups.find(g => g.id === s.school_group_id)) }</td>
                 <td className="p-3 font-mono">{s.fees?.toLocaleString() || 0}</td>
-                <td className="p-3 font-mono text-emerald-600">{s.paid_fees?.toLocaleString() || 0}</td>
-                <td className="p-3 font-mono text-destructive">{s.remaining_fees?.toLocaleString() || 0}</td>
+                <td className="p-3 font-mono text-emerald-600">{(money.get(s.id)?.paid ?? s.paid_fees ?? 0).toLocaleString()}</td>
+                <td className="p-3 font-mono text-destructive">{(money.has(s.id) ? money.get(s.id)!.owed : s.remaining_fees ?? 0).toLocaleString()}</td>
                 <td className="p-3">
                   <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 ${statusColors[s.status || "active"] || "bg-muted"}`}>
                     {s.status || "active"}
