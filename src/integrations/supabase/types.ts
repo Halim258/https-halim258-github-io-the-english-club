@@ -1937,6 +1937,7 @@ export type Database = {
         }
         Returns: number
       }
+      placement_answer_key: { Args: { _question_id: number }; Returns: number }
       record_payment: {
         Args: {
           _fees: number
