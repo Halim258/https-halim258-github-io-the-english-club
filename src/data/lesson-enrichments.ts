@@ -268,8 +268,7 @@ function buildReading(lesson: LessonData, lang: Lang) {
       const clean = sentence.replace(/\s+/g, " ");
       if (idx === 0) return clean;
       const c = connectors[Math.min(idx - 1, connectors.length - 1)];
-      const lowered = clean.charAt(0).toLowerCase() + clean.slice(1);
-      return `${c} ${lowered}`;
+      return `${c} ${clean}`;
     })
     .join(" ");
 
@@ -519,8 +518,7 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   const seed = seedFor(lesson);
   const person = STORY_PEOPLE[seed % STORY_PEOPLE.length];
   const day = STORY_DAYS[seed % STORY_DAYS.length];
-  const sc = storyScenario(lesson.title);
-  const subject = lesson.title.toLowerCase();
+  const sc = storyScenario(`${lesson.title} ${lesson.description}`);
   const pronoun = person.she;
   const his = person.her;
   const isA1 = level === "a1";
@@ -554,54 +552,16 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   return { title: `Reading (${level.toUpperCase()}): ${lesson.title}`, text, questions };
 }
 
-/* ── Real article-style passages for B1 / B2 / C1 / C2 ──────────────── */
+/* ── Scenario-based readings for B1 / B2 / C1 / C2 ──────────────── */
 
 const ARTICLE_CITIES = ["Alexandria", "Cairo", "Manchester", "Toronto", "Lisbon", "Nairobi"];
-const ARTICLE_EXPERTS = [
-  { name: "Dr Hana Fahmy", role: "a language researcher" },
-  { name: "Professor Adel Rashad", role: "a lecturer in applied linguistics" },
-  { name: "Dr Laura Weiss", role: "an education consultant" },
-  { name: "Mr Tarek Aziz", role: "a workplace trainer" },
-  { name: "Dr Noha Selim", role: "a social researcher" },
-];
-const ARTICLE_STATS = ["38%", "52%", "61%", "74%", "83%"];
-const ARTICLE_YEARS = ["2019", "2021", "2022", "2024"];
-
-const ARTICLE_REGISTER: Record<"b1" | "b2" | "c1" | "c2", { kind: string; task: string; closing: (t: string) => string }> = {
-  b1: {
-    kind: "a magazine article",
-    task: "Read the article twice. Write the main idea of each paragraph in one short sentence, then answer the questions.",
-    closing: (t) => `For most learners, the lesson is simple: ${t} improves fastest when it is practised in real situations, not only studied on paper.`,
-  },
-  b2: {
-    kind: "a feature article",
-    task: "Identify the writer's main claim and the evidence used to support it. Mark every linking phrase and say what it signals.",
-    closing: (t) => `The debate around ${t} is therefore less about ability than about opportunity: people improve when the situation demands it and when mistakes cost them nothing.`,
-  },
-  c1: {
-    kind: "an opinion essay",
-    task: "Summarise the writer's argument in 40 words, then rewrite the final paragraph so that it takes the opposite position.",
-    closing: (t) => `Seen this way, ${t} is not a neutral skill but a form of access: it decides who is heard in a meeting, a clinic, or a classroom, and who is quietly overlooked.`,
-  },
-  c2: {
-    kind: "an analytical commentary",
-    task: "Identify the writer's stance and the hedging devices that soften it. Then rewrite one paragraph in a markedly more informal register without losing the argument.",
-    closing: (t) => `What the evidence on ${t} ultimately exposes is a mismatch between how institutions measure competence and how competence is actually produced — incrementally, socially, and under pressure.`,
-  },
-};
-
-/**
- * B1–C2 readings are genuine multi-paragraph texts on the lesson's own topic:
- * a situation, data, an expert voice and a conclusion. Every comprehension
- * question can be answered from the passage itself.
- */
+/** B1–C2 readings use observed events, not invented studies or attributed experts. */
 function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c2") {
   const seed = seedFor(lesson);
-  const sc = storyScenario(lesson.title);
+  const sc = storyScenario(`${lesson.title} ${lesson.description}`);
   const city = ARTICLE_CITIES[seed % ARTICLE_CITIES.length];
   const person = STORY_PEOPLE[seed % STORY_PEOPLE.length];
   const isB1 = level === "b1";
-  const subject = lesson.title.toLowerCase();
   const text = isB1
     ? [
         `A Practical Lesson in ${lesson.title}`,
@@ -781,65 +741,6 @@ function topUpExercises(lesson: LessonData) {
       lesson.conversationExercises,
       conversationExtra.slice(0, tuning.maxConversationExercises),
     ),
-  };
-}
-
-/** Reading gets extra comprehension + true/false questions. */
-function augmentReading(lesson: LessonData, reading?: LessonData["reading"]) {
-  if (!reading) return reading;
-  const seed = seedFor(lesson);
-  const tuning = tuningFor(lesson);
-  const sentences = reading.text
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map((s2) => s2.trim())
-    .filter((s2) => {
-      const words = s2.split(/\s+/).length;
-      // Skip run-on / instruction-style blocks: questions must stay short and readable.
-      return (
-        words >= 4 &&
-        words <= Math.min(tuning.maxSentenceWords, 14) &&
-        s2.length <= 110 &&
-        !s2.includes("→") &&
-        !s2.includes("/")
-      );
-    })
-    .slice(0, 6);
-
-  const vocab = lesson.vocabulary ?? [];
-
-  const extra: MCQItem[] = [];
-  sentences.slice(0, 3).forEach((sentence, idx) => {
-    const isTrue = (seed + idx) % 2 === 0;
-    const swap = vocab[(idx + 1) % Math.max(vocab.length, 1)]?.word;
-    const target = longestWord(sentence);
-    const shown = isTrue || !swap || !target ? sentence : sentence.replace(new RegExp(target, "i"), swap);
-    extra.push({
-      question: `According to the text — true or false? "${shown}"`,
-      options: ["True", "False"],
-      correct: shown === sentence ? 0 : 1,
-    });
-  });
-  sentences.slice(3, 5).forEach((sentence, idx) => {
-    const target = longestWord(sentence);
-    if (!target) return;
-    const pool = Array.from(new Set(vocab.map((v) => v.word).filter((w) => w.toLowerCase() !== target.toLowerCase())));
-    if (pool.length < 3) return;
-    const distractors = shuffleDeterministic(pool, seed + idx + 47).slice(0, 3);
-    const options = shuffleDeterministic([target, ...distractors], seed + idx + 53);
-    extra.push({
-      question: `Choose the correct word: ${sentence.replace(new RegExp(target, "i"), "______")}`,
-      options,
-      correct: options.indexOf(target),
-    });
-  });
-
-  const seen = new Set((reading.questions ?? []).map((q) => q.question.trim().toLowerCase()));
-  return {
-    ...reading,
-    questions: [
-      ...(reading.questions ?? []),
-      ...extra.filter((q) => !seen.has(q.question.trim().toLowerCase())).slice(0, tuning.maxReadingExtras),
-    ],
   };
 }
 
