@@ -268,8 +268,7 @@ function buildReading(lesson: LessonData, lang: Lang) {
       const clean = sentence.replace(/\s+/g, " ");
       if (idx === 0) return clean;
       const c = connectors[Math.min(idx - 1, connectors.length - 1)];
-      const lowered = clean.charAt(0).toLowerCase() + clean.slice(1);
-      return `${c} ${lowered}`;
+      return `${c} ${clean}`;
     })
     .join(" ");
 
@@ -474,7 +473,7 @@ const STORY_SCENARIOS: { keys: string[]; scenario: StoryScenario }[] = [
   { keys: ["color", "clothes", "fashion", "wear"], scenario: { place: "a small clothes shop", action: "choose an outfit for a school event", object: "a blue shirt and comfortable shoes", result: "the shop assistant finds the right size", detail: "a price label showing a discount", challenge: "asking for a different size politely", fact: "shoppers who can describe size, colour and material get served faster in every country", benefit: "a few precise words replace a long, frustrating explanation" } },
   { keys: ["food", "drink", "restaurant", "meal", "cook"], scenario: { place: "a quiet café", action: "order breakfast for the first time", object: "a sandwich and a glass of juice", result: "the waiter smiles and brings the food", detail: "a menu with pictures next to each dish", challenge: "asking what is inside one of the dishes", fact: "menus use short noun phrases, which is why learners understand them faster than spoken orders", benefit: "ordering confidently turns a stressful moment into an ordinary one" } },
   { keys: ["weather", "season", "climate"], scenario: { place: "the park near home", action: "plan an afternoon outside", object: "a small umbrella in a school bag", result: "the rain stops and a short walk becomes possible", detail: "a weather app showing clouds all afternoon", challenge: "deciding what to take before leaving", fact: "weather talk opens most conversations in English because it is safe and shared", benefit: "a short weather sentence gives anyone an easy way to start talking" } },
-  { keys: ["time", "routine", "daily", "calendar", "schedule"], scenario: { place: "the family kitchen", action: "check the clock before leaving", object: "a timetable beside the door", result: "the whole class starts on time", detail: "a note with two appointments on the same morning", challenge: "explaining a change of time to a friend", fact: "times and dates are the details most often written down wrongly in messages", benefit: "clear times prevent missed classes, missed buses and missed appointments" } },
+  { keys: ["time", "routine", "daily", "calendar", "schedule"], scenario: { place: "the family kitchen", action: "check the clock before leaving", object: "a timetable beside the door", result: "everyone leaves on time", detail: "a note with two appointments on the same morning", challenge: "explaining a change of time to a friend", fact: "times and dates are the details most often written down wrongly in messages", benefit: "clear times prevent missed classes, missed buses and missed appointments" } },
   { keys: ["home", "house", "room", "furniture"], scenario: { place: "a newly rented apartment", action: "put things in the correct rooms", object: "a lamp beside the sofa", result: "the living room feels warm and tidy", detail: "an empty shelf under the window", challenge: "describing where each thing should go", fact: "prepositions of place cause more misunderstandings than vocabulary does", benefit: "describing a space well is needed for moving, renting and giving directions" } },
   { keys: ["school", "class", "student", "lesson"], scenario: { place: "the English Club classroom", action: "prepare a short class presentation", object: "three new words on the board", result: "the teacher gives a warm congratulation", detail: "a checklist of the lesson goals", challenge: "speaking without reading from the paper", fact: "learners remember words they had to use in front of other people far longer", benefit: "classroom practice is the safest place to make the mistakes that teach the most" } },
   { keys: ["health", "body", "doctor", "medical"], scenario: { place: "the local clinic", action: "describe a small problem to the doctor", object: "a glass of water and a health card", result: "the doctor gives helpful advice", detail: "a form asking about pain and sleep", challenge: "naming the right part of the body", fact: "patients who describe symptoms precisely are diagnosed faster and more safely", benefit: "health vocabulary is rarely needed, but when it is needed it matters most" } },
@@ -493,15 +492,19 @@ const STORY_SCENARIOS: { keys: string[]; scenario: StoryScenario }[] = [
   { keys: ["experience", "present perfect", "ever", "already", "yet"], scenario: { place: "a travel club meeting", action: "share a memorable experience", object: "a postcard from a different city", result: "the group asks many more questions", detail: "a map with four visited cities marked", challenge: "answering questions about the details", fact: "talking about experience separates what happened from when it happened", benefit: "this is the language of interviews, introductions and personal stories" } },
 ];
 
-function storyScenario(title: string): StoryScenario {
+function storyScenario(lesson: LessonData): StoryScenario {
+  const title = lesson.title;
   const normalized = stripDiacritics(title).toLowerCase();
-  return STORY_SCENARIOS.find(({ keys }) => keys.some((key) => normalized.includes(stripDiacritics(key))))?.scenario ?? {
-    place: "a new place in the city",
-    action: "use English to solve a small problem",
-    object: "a lesson notebook",
-    result: "the whole conversation goes well",
-    detail: "a list of new words on the first page",
-    challenge: "finding the right words quickly",
+  return STORY_SCENARIOS.find(({ keys }) => keys.some((key) => {
+    const term = stripDiacritics(key);
+    return term.length <= 3 ? new RegExp(`\\b${term}\\b`).test(normalized) : normalized.includes(term);
+  }))?.scenario ?? {
+    place: "an English class",
+    action: `practise ${title.toLowerCase()} with a partner`,
+    object: `an example of ${title.toLowerCase()} on the board`,
+    result: "both partners finish the exercise together",
+    detail: "two different answers on a worksheet",
+    challenge: "explaining why the two answers are different",
     fact: "language learned in a real situation is remembered much longer than language learned from a list",
     benefit: "practice in real situations turns knowledge into confidence",
   };
@@ -516,275 +519,92 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  * letter / report) keep the format from feeling repetitive across a course.
  */
 function buildStoryReading(lesson: LessonData, level: Cefr) {
-  const vocab = lesson.vocabulary ?? [];
-  if (vocab.length < 3) return undefined;
   const seed = seedFor(lesson);
   const person = STORY_PEOPLE[seed % STORY_PEOPLE.length];
-  const time = STORY_TIMES[seed % STORY_TIMES.length];
   const day = STORY_DAYS[seed % STORY_DAYS.length];
-  const topic = lesson.title.toLowerCase();
-  const sc = storyScenario(lesson.title);
-  const words = vocab.slice(0, level === "a1" ? 3 : 5).map((v) => v.word);
-  const wordList = words.join(", ");
-  const examples = vocab.map((v) => v.example?.trim()).filter((e): e is string => Boolean(e)).slice(0, 2);
-  const she = person.she === "she";
-  const S = she ? "She" : "He";
-  const shape = seed % 3;
-
-  const a1Shapes: string[][] = [
-    [
-      `${person.name}'s Day: ${lesson.title}`, "",
-      `My name is ${person.name}. I am ${person.age} years old. I live in ${person.city}.`,
-      "",
-      `On ${day} I go to ${sc.place}. I want to ${sc.action}. I see ${sc.object}. I also see ${sc.detail}.`,
-      "",
-      `First it is difficult. My problem is ${sc.challenge}. So I speak slowly. I use my lesson words: ${wordList}. ${examples[0] ?? `I ask my teacher for help.`}`,
-      "",
-      `Then ${sc.result}. I am happy. At ${time} I go home and I tell my family about ${topic}.`,
-    ],
-    [
-      `At ${cap(sc.place)}`, "",
-      `It is ${day} morning in ${person.city}. ${person.name} is ${person.age} years old. ${S} walks to ${sc.place}.`,
-      "",
-      `There is ${sc.object} on the table. Next to it there is ${sc.detail}. ${person.name} looks and waits.`,
-      "",
-      `"Can you help me?" ${she ? "she" : "he"} asks. ${S} wants to ${sc.action}. It is not easy: ${sc.challenge} is a problem. ${S} tries again with three words: ${wordList}.`,
-      "",
-      `${cap(sc.result)}. At ${time} ${person.name} goes home. Now ${she ? "she" : "he"} can talk about ${topic}.`,
-    ],
-    [
-      `A Message from ${person.name}`, "",
-      `Hello! I am ${person.name} from ${person.city}. I am ${person.age} years old. I study English at The English Club.`,
-      "",
-      `I have good news about ${day}. I go to ${sc.place}. I ${sc.action}. I see ${sc.object} and ${sc.detail}.`,
-      "",
-      `My English is not perfect. ${cap(sc.challenge)} is difficult for me. But I use my new words: ${wordList}. ${examples[0] ?? `I say every word slowly.`}`,
-      "",
-      `Good news: ${sc.result}! At ${time} I am at home. Please write to me about your ${topic} too. Goodbye, ${person.name}.`,
-    ],
-  ];
-
-  const a2Shapes: string[][] = [
-    [
-      `${person.name} and the ${lesson.title} Problem`, "",
-      `${person.name} is ${person.age} and lives in ${person.city}. Last ${day}, ${person.she} went to ${sc.place}, because ${person.she} had to ${sc.action} for the first time.`,
-      "",
-      `When ${person.she} arrived, ${person.she} saw ${sc.object} and, a moment later, ${sc.detail}. Everything looked simple — until ${person.she} had to speak. ${cap(sc.challenge)} was the real problem, and ${person.she} stopped in the middle of the sentence.`,
-      "",
-      `So ${person.she} tried a different way. ${S} used the words from the lesson (${wordList}) and kept the sentences short. ${examples[0] ? `"${examples[0]}", ${person.she} said.` : `${S} asked the other person to repeat slowly.`} It worked better than a long, perfect sentence.`,
-      "",
-      `In the end, ${sc.result}. At ${time}, ${person.name} wrote the useful phrases in a notebook, because ${person.she} knew ${person.she} would need them again soon.`,
-    ],
-    [
-      `Report: One Afternoon at ${cap(sc.place)}`, "",
-      `Place: ${sc.place}, ${person.city}. Day: ${day}. Person: ${person.name}, ${person.age} years old, a student at The English Club.`,
-      "",
-      `${person.name} went there to ${sc.action}. ${S} first looked at ${sc.object}, then read ${sc.detail} carefully. ${S} had prepared five words before leaving home: ${wordList}.`,
-      "",
-      `One thing went wrong. ${cap(sc.challenge)} slowed the conversation, and ${person.she} had to ask twice. ${examples[0] ? `The sentence that helped most was simple: "${examples[0]}".` : `Asking the other person to repeat solved most of it.`}`,
-      "",
-      `Result: ${sc.result}. At ${time}, ${person.name} reviewed the notes with a classmate. ${S} now believes that ${topic} becomes easy only when you use it somewhere real.`,
-    ],
-    [
-      `Interview: "I Was Nervous About ${lesson.title}"`, "",
-      `We asked ${person.name}, ${person.age}, from ${person.city}, about last ${day}.`,
-      "",
-      `"I went to ${sc.place}," ${person.she} says. "I needed to ${sc.action}. I remember ${sc.object} very clearly, and also ${sc.detail}. My heart was beating fast."`,
-      "",
-      `"The difficult part was ${sc.challenge}. I used the words I had studied — ${wordList} — and I spoke slowly. ${examples[0] ? `I said, '${examples[0]}'.` : `When I did not understand, I asked again.`} Nobody laughed at me."`,
-      "",
-      `"Then ${sc.result}," ${person.she} adds. "At ${time} I went home and wrote everything down. Now I know that ${topic} is not a test; it is something you simply do."`,
-    ],
-  ];
-
-  const text = (level === "a1" ? a1Shapes[shape] : a2Shapes[shape]).join("\n");
-  const opts = (correct: string, decoys: string[]) => {
-    const options = shuffleDeterministic([correct, ...decoys], seed + 71);
+  const sc = storyScenario(lesson);
+  const pronoun = person.she;
+  const his = person.her;
+  const objectPronoun = pronoun === "he" ? "him" : "her";
+  const isA1 = level === "a1";
+  const text = isA1
+    ? [
+        `${person.name}'s ${lesson.title} Day`,
+        `${person.name} lives in ${person.city}. On ${day}, ${pronoun} goes to ${sc.place}. ${cap(pronoun)} wants to ${sc.action}.`,
+        `${cap(pronoun)} sees ${sc.object}. There is also ${sc.detail}. ${cap(sc.challenge)} is hard for ${person.name}, so ${pronoun} asks for help.`,
+        `${cap(pronoun)} tries again. In the end, ${sc.result}. ${person.name} goes home and tells ${his} family about the day.`,
+      ].join("\n\n")
+    : [
+        `${lesson.title}: A Small Problem Solved`,
+        `Last ${day}, ${person.name} was at ${sc.place} in ${person.city}. ${cap(pronoun)} wanted to ${sc.action}. While getting started, ${pronoun} noticed ${sc.object} and ${sc.detail}.`,
+        `At first, ${sc.challenge} made ${person.name} hesitate. Instead of guessing, ${pronoun} stopped and asked someone for help. After listening to the answer, ${person.name} tried again.`,
+        `Later, ${person.name} tells a friend that ${sc.result}. ${cap(pronoun)} writes down what helped and plans to ask sooner next time.`,
+      ].join("\n\n");
+  const opts = (correct: string, decoys: string[], offset: number) => {
+    const options = shuffleDeterministic([correct, ...decoys.filter((x) => x !== correct).slice(0, 3)], seed + offset);
     return { options, correct: options.indexOf(correct) };
   };
-  const questions: MCQItem[] = [];
-  questions.push({ question: "What is the name of the student in the passage?", ...opts(person.name, STORY_PEOPLE.filter((p) => p.name !== person.name).slice(0, 3).map((p) => p.name)) });
-  questions.push({ question: `Where does ${person.name} live?`, ...opts(person.city, ["Cairo", "Aswan", "Luxor", "Tanta", "Alexandria"].filter((c) => c !== person.city).slice(0, 3)) });
-  questions.push({ question: `Where does ${person.name} go on ${day}?`, ...opts(sc.place, ["the cinema", "the police station", "the airport"].filter((p) => p !== sc.place).slice(0, 3)) });
-  questions.push({ question: `What does ${person.name} see there?`, ...opts(sc.object, ["a red bicycle", "a broken window", "an empty box"]) });
-  questions.push({ question: "What else is mentioned in the passage?", ...opts(sc.detail, ["a football match on television", "a letter from the bank", "a taxi outside the door"]) });
-  questions.push({ question: `Why does ${person.name} go there?`, ...opts(`To ${sc.action}`, ["To sleep for an hour", "To sell an old phone", "To wait for a doctor"]) });
-  questions.push({ question: "What is difficult for the student?", ...opts(cap(sc.challenge), ["Reading the alphabet", "Counting to five", "Writing the date"]) });
-  questions.push({ question: "What happens at the end of the passage?", ...opts(cap(sc.result), ["The student goes home angry", "Nobody understands the student", "The lesson is cancelled"]) });
-  questions.push({ question: "When does the story happen?", ...opts(day, STORY_DAYS.filter((d) => d !== day).slice(0, 3)) });
-  questions.push({ question: level === "a1" ? "What time does the student go home?" : "What time does the student review the lesson?", ...opts(time, STORY_TIMES.filter((t) => t !== time).slice(0, 3)) });
-  questions.push({ question: "What is the passage mainly about?", ...opts(lesson.title, ["Sports and hobbies", "Money and banking", "Animals in the zoo"]) });
-  questions.push({ question: `True or false? ${person.name} uses the new words from the lesson.`, options: ["True", "False"], correct: 0 });
-  questions.push({ question: `True or false? Everything was easy for ${person.name} from the first minute.`, options: ["True", "False"], correct: 1 });
-  questions.push({ question: `True or false? ${person.name} gives up and stops studying English.`, options: ["True", "False"], correct: 1 });
-
-  const meaningWord = vocab[seed % vocab.length];
-  if (meaningWord?.meaning) {
-    const decoys = shuffleDeterministic(vocab.filter((v) => v.word !== meaningWord.word && v.meaning).map((v) => v.meaning), seed + 83).slice(0, 3);
-    if (decoys.length >= 2) questions.push({ question: `In the passage, what does "${meaningWord.word}" mean?`, ...opts(meaningWord.meaning, decoys) });
-  }
-
-  const task =
-    level === "a1"
-      ? `YOUR TASK\n1. Read the passage two times.\n2. Underline the new words: ${wordList}.\n3. Say three sentences about your own ${topic}.`
-      : `YOUR TASK\n1. Read once for the story, then again for the details.\n2. Write the problem and the solution in one sentence each.\n3. Retell the story in 5 sentences using: ${wordList}.`;
-
-  return {
-    title: `Reading (${level.toUpperCase()}): ${lesson.title}`,
-    text: `${text}\n\n${task}`,
-    questions,
-  };
+  const questions: MCQItem[] = [
+    { question: `Where does ${person.name} go?`, ...opts(sc.place, ["a cinema", "a bank", "a stadium"], 71) },
+    { question: `Why does ${person.name} go there?`, ...opts(`To ${sc.action}`, ["To buy a new car", "To catch a flight", "To sleep"], 73) },
+    { question: `What does ${person.name} notice?`, ...opts(sc.object, ["a bicycle", "a suitcase", "a football"], 79) },
+    { question: `What is difficult for ${person.name}?`, ...opts(cap(sc.challenge), ["Finding a place to sleep", "Buying a ticket", "Remembering a password"], 83) },
+    { question: `What happens in the end?`, ...opts(cap(sc.result), ["The visit is cancelled", "Everyone leaves early", "The problem gets worse"], 89) },
+    { question: "When does the story take place?", ...opts(day, STORY_DAYS.filter((d) => d !== day), 97) },
+    { question: `How does ${person.name} respond to the difficulty?`, ...opts(isA1 ? "Asks for help and tries again" : "Asks a question and tries again", ["Gives up and goes home", "Pretends nothing is wrong", "Waits without speaking"], 101) },
+  ];
+  if (!isA1) questions.push({ question: "What does the student plan to do differently next time?", ...opts("Ask sooner", ["Avoid the place", "Take a different bus", "Stay silent"], 103) });
+  return { title: `Reading (${level.toUpperCase()}): ${lesson.title}`, text, questions };
 }
 
-/* ── Real article-style passages for B1 / B2 / C1 / C2 ──────────────── */
+/* ── Scenario-based readings for B1 / B2 / C1 / C2 ──────────────── */
 
 const ARTICLE_CITIES = ["Alexandria", "Cairo", "Manchester", "Toronto", "Lisbon", "Nairobi"];
-const ARTICLE_EXPERTS = [
-  { name: "Dr Hana Fahmy", role: "a language researcher" },
-  { name: "Professor Adel Rashad", role: "a lecturer in applied linguistics" },
-  { name: "Dr Laura Weiss", role: "an education consultant" },
-  { name: "Mr Tarek Aziz", role: "a workplace trainer" },
-  { name: "Dr Noha Selim", role: "a social researcher" },
-];
-const ARTICLE_STATS = ["38%", "52%", "61%", "74%", "83%"];
-const ARTICLE_YEARS = ["2019", "2021", "2022", "2024"];
-
-const ARTICLE_REGISTER: Record<"b1" | "b2" | "c1" | "c2", { kind: string; task: string; closing: (t: string) => string }> = {
-  b1: {
-    kind: "a magazine article",
-    task: "Read the article twice. Write the main idea of each paragraph in one short sentence, then answer the questions.",
-    closing: (t) => `For most learners, the lesson is simple: ${t} improves fastest when it is practised in real situations, not only studied on paper.`,
-  },
-  b2: {
-    kind: "a feature article",
-    task: "Identify the writer's main claim and the evidence used to support it. Mark every linking phrase and say what it signals.",
-    closing: (t) => `The debate around ${t} is therefore less about ability than about opportunity: people improve when the situation demands it and when mistakes cost them nothing.`,
-  },
-  c1: {
-    kind: "an opinion essay",
-    task: "Summarise the writer's argument in 40 words, then rewrite the final paragraph so that it takes the opposite position.",
-    closing: (t) => `Seen this way, ${t} is not a neutral skill but a form of access: it decides who is heard in a meeting, a clinic, or a classroom, and who is quietly overlooked.`,
-  },
-  c2: {
-    kind: "an analytical commentary",
-    task: "Identify the writer's stance and the hedging devices that soften it. Then rewrite one paragraph in a markedly more informal register without losing the argument.",
-    closing: (t) => `What the evidence on ${t} ultimately exposes is a mismatch between how institutions measure competence and how competence is actually produced — incrementally, socially, and under pressure.`,
-  },
-};
-
-/**
- * B1–C2 readings are genuine multi-paragraph texts on the lesson's own topic:
- * a situation, data, an expert voice and a conclusion. Every comprehension
- * question can be answered from the passage itself.
- */
+/** B1–C2 readings use observed events, not invented studies or attributed experts. */
 function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c2") {
-  const vocab = lesson.vocabulary ?? [];
   const seed = seedFor(lesson);
-  const scenario = storyScenario(lesson.title);
-  const cfg = ARTICLE_REGISTER[level];
+  const sc = storyScenario(lesson);
   const city = ARTICLE_CITIES[seed % ARTICLE_CITIES.length];
-  const expert = ARTICLE_EXPERTS[seed % ARTICLE_EXPERTS.length];
-  const stat = ARTICLE_STATS[seed % ARTICLE_STATS.length];
-  const year = ARTICLE_YEARS[seed % ARTICLE_YEARS.length];
-  const topic = lesson.title.toLowerCase();
-  const words = vocab.slice(0, level === "b1" ? 4 : 6).map((v) => v.word);
-  const wordList = words.join(", ");
-  const quoted = vocab.map((v) => v.example?.trim()).filter((e): e is string => Boolean(e))[0];
-
-  const b1Paragraphs = [
-    `${lesson.title.toUpperCase()}: WHAT REALLY HAPPENS`,
-    "",
-    `It is ${STORY_DAYS[seed % STORY_DAYS.length]} afternoon at ${scenario.place} in ${city}, and the queue is not moving. A young woman has come to ${scenario.action}, but she is stuck on one sentence. In front of her is ${scenario.object}; beside it, ${scenario.detail}. Nothing about the situation is unusual — and that is exactly why it is worth looking at.`,
-    "",
-    `Her difficulty is a familiar one: ${scenario.challenge}. Teachers hear about it constantly. A survey carried out in ${city} in ${year} found that ${stat} of learners at this level said they understood far more than they were able to say, especially in situations like this one. The words themselves were not the problem. Terms such as ${wordList} were already familiar; producing them at the right moment was not.`,
-    "",
-    `There is a practical reason for that. ${cap(scenario.fact)}. ${expert.name}, ${expert.role}, puts it simply: "${cap(scenario.challenge)} is not a vocabulary gap. It is a practice gap." ${expert.name.split(" ").pop()} recommends rehearsing two or three fixed sentences before entering the situation, rather than trying to translate on the spot.${quoted ? ` One sentence is often enough to begin: "${quoted}".` : ""}`,
-    "",
-    `Back at ${scenario.place}, the young woman tries again, slower and shorter. After a second attempt, ${scenario.result}. She leaves with the phrase written on her hand.`,
-    "",
-    `${cap(scenario.benefit)}. That is why this lesson treats ${topic} as something to be used, not only understood: ${cfg.closing(topic)}`,
-  ];
-
-  const b2Paragraphs = [
-    `${lesson.title.toUpperCase()}: A CLOSER LOOK`,
-    "",
-    `Ask a group of learners what makes ${topic} difficult and most will mention vocabulary. Watch them at ${scenario.place} in ${city}, however, and a different picture appears. People who go there to ${scenario.action} rarely lack words; what they lack is a routine for using them while something else is happening. They glance at ${scenario.object}, hesitate over ${scenario.detail}, and abandon the sentence halfway through.`,
-    "",
-    `The recurring obstacle is specific rather than general: ${scenario.challenge}. Data from ${year} lend some support to this reading. Of the adults surveyed in ${city}, ${stat} reported that their most useful English in exactly these circumstances had been acquired outside formal instruction. Vocabulary of the kind covered here — ${wordList} — appears in their accounts not as isolated items but as fragments of remembered situations, which is arguably why it survives at all.`,
-    "",
-    `The underlying mechanism is not mysterious. ${cap(scenario.fact)}. ${expert.name}, ${expert.role}, is careful not to overstate the case. "Exposure alone explains very little," ${expert.name.split(" ").pop()} argues. "What matters is whether the speaker is held responsible for being understood." That condition, rather than any particular method, appears to separate learners who stall from those who progress.${quoted ? ` The point is visible even in a sentence as unremarkable as "${quoted}".` : ""}`,
-    "",
-    `There is a counter-argument, and it deserves a hearing: unstructured practice can leave errors firmly in place, and fluency is not the same thing as accuracy. A learner who improvises successfully may never notice a mistake that a listener politely ignores. Yet in the situations described above, ${scenario.result}, and the errors that remained did not prevent it.`,
-    "",
-    `The practical value is easy to state. ${cap(scenario.benefit)}. ${cfg.closing(topic)}`,
-  ];
-
-  const paragraphs =
-    level === "b1"
-      ? b1Paragraphs
-      : level === "b2"
-      ? b2Paragraphs
-      : [
-          `${lesson.title.toUpperCase()}: ${level === "c1" ? "AN ARGUMENT" : "A CRITICAL READING"}`,
-          "",
-          `The conventional account of ${topic} treats it as a set of items to be memorised and later retrieved. Observation at ${scenario.place} in ${city} suggests something less tidy. People who go there to ${scenario.action} rarely produce complete, well-formed language; they improvise, borrow phrases, point at ${scenario.object}, and repair their own sentences halfway through. The result is imperfect but effective.`,
-          "",
-          `Figures from ${year} support this reading. Of the adults surveyed in ${city}, ${stat} reported that their most useful English had been learned outside formal instruction, in precisely such unplanned exchanges. Vocabulary of the kind covered here — ${wordList} — appears in their accounts not as isolated words but as fragments of remembered situations, which is arguably why it survives.`,
-          "",
-          `${expert.name}, ${expert.role}, is careful not to overstate the case. "Exposure alone explains very little," ${expert.name.split(" ").pop()} argues. "What matters is whether the speaker is held responsible for being understood." That condition, rather than any particular method, appears to separate learners who stall from those who progress.${quoted ? ` The point is visible even in a sentence as unremarkable as "${quoted}".` : ""}`,
-          "",
-          `There is a counter-argument, and it deserves a hearing: unstructured practice can leave errors in place, and confidence is not the same as accuracy. Yet in the situations described above, ${scenario.result}, and the errors that remained did not prevent it.`,
-          "",
-          cfg.closing(topic),
-        ];
-
-  const text = paragraphs.join("\n");
-  const opts = (correct: string, decoys: string[]) => {
-    const options = shuffleDeterministic([correct, ...decoys], seed + 97);
+  const person = STORY_PEOPLE[seed % STORY_PEOPLE.length];
+  const isB1 = level === "b1";
+  const objectPronoun = person.she === "he" ? "him" : "her";
+  const text = isB1
+    ? [
+        `A Practical Lesson in ${lesson.title}`,
+        `${person.name} arrived at ${sc.place} in ${city} hoping to ${sc.action}. ${cap(person.she)} had prepared what to say, but once there, ${sc.detail} caught ${person.her} attention. Suddenly, the words did not come easily.`,
+        `The difficulty was ${sc.challenge}. ${person.name} noticed ${sc.object} and paused to think. Rather than leave, ${person.she} asked someone nearby to explain the next step. The person answered slowly, and ${person.name} repeated the important detail to check that ${person.she} had understood.`,
+        `After that, ${person.name} tried again. Later, ${person.she} told a friend that ${sc.result}. ${cap(person.she)} wrote down the question that had helped most. The experience showed ${objectPronoun} that asking for clarification can be more useful than pretending to understand.`,
+      ].join("\n\n")
+    : [
+        `When a Small Question Changes the Outcome`,
+        `At ${sc.place} in ${city}, ${person.name} wanted to ${sc.action}. The task appeared straightforward: ${sc.object} was in sight, and ${sc.detail} seemed to provide the information needed. Yet ${sc.challenge} made the next step less obvious than it looked.`,
+        `For a moment, ${person.name} considered carrying on without checking. That would have been quicker, but a mistake could have delayed the task. Instead, ${person.she} described the problem to someone nearby and asked a specific question. After listening to the explanation, ${person.she} repeated it in ${person.her} own words to make sure nothing had been missed.`,
+        `The result was modest but important. ${person.name} later told a friend that ${sc.result}. It would be easy to credit the outcome entirely to confidence. In fact, the turning point was a willingness to slow down and check an assumption. Being understood did not require a perfect first attempt.`,
+        `There is a limit to this approach. Asking questions helps only if the answer is considered carefully; repeating a phrase without understanding it can create a new mistake. In ${person.name}'s case, however, the clarification gave ${person.her} enough information to finish the task and a useful strategy for next time.`,
+        ...(level === "c1" || level === "c2" ? [`The episode also raises a wider question about what counts as competence. Quick answers can sound convincing even when they rest on an untested assumption. Taking time to verify an answer is sometimes treated as a weakness, although it may prevent the larger error. Here, the value of the question lay not in sounding certain but in making the decision more reliable.`] : []),
+      ].join("\n\n");
+  const opts = (correct: string, decoys: string[], offset: number) => {
+    const options = shuffleDeterministic([correct, ...decoys.filter((x) => x !== correct).slice(0, 3)], seed + offset);
     return { options, correct: options.indexOf(correct) };
   };
-
   const questions: MCQItem[] = [
-    { question: `According to the passage, what percentage of adults in ${city} is reported in the study?`, ...opts(stat, ARTICLE_STATS.filter((s) => s !== stat).slice(0, 3)) },
-    { question: "In which year was the study carried out?", ...opts(year, ARTICLE_YEARS.filter((y) => y !== year).slice(0, 3)) },
-    { question: "Which city does the passage refer to?", ...opts(city, ARTICLE_CITIES.filter((c) => c !== city).slice(0, 3)) },
-    { question: "Who is quoted in the passage?", ...opts(expert.name, ARTICLE_EXPERTS.filter((e) => e.name !== expert.name).slice(0, 3).map((e) => e.name)) },
-    { question: `What is ${expert.name}'s profession?`, ...opts(expert.role, ["a hospital manager", "a travel journalist", "a software engineer"]) },
-    { question: "Where do the situations in the passage take place?", ...opts(scenario.place, ["a football stadium", "an airport lounge", "a television studio"]) },
-    { question: "Which difficulty does the passage describe?", ...opts(cap(scenario.challenge), ["Reading printed text aloud", "Learning the alphabet", "Writing long essays at home"]) },
-    { question: "Why does the passage say this language is worth learning?", ...opts(cap(scenario.benefit), ["Because it appears in every written exam", "Because it is easier than grammar", "Because employers test it once a year"]) },
-    { question: "What happens in the situation described in the passage?", ...opts(cap(scenario.result), ["The conversation ends without a solution", "The speaker leaves without trying", "Nobody understands the request"]) },
-    { question: "What is the writer's main point?", ...opts(`${cap(topic)} improves when it is used in real situations`, ["Grammar rules should be memorised first", "Only young learners can improve", "Written exams are the best measure of skill"]) },
-    { question: `True or false? The passage claims that learners mainly fail because they know too few words.`, options: ["True", "False"], correct: 1 },
-    { question: "True or false? The writer accepts that unstructured practice has a disadvantage.", options: ["True", "False"], correct: level === "b1" ? 1 : 0 },
+    { question: `What was ${person.name} trying to do?`, ...opts(cap(sc.action), ["Leave the city", "Find a new job", "Meet an old friend"], 107) },
+    { question: "Where does the event take place?", ...opts(sc.place, ["a train platform", "a library", "a sports field"], 109) },
+    { question: "What made the task difficult?", ...opts(cap(sc.challenge), ["A missing ticket", "Bad weather", "A broken phone"], 113) },
+    { question: `What did ${person.name} do instead of giving up?`, ...opts("Asked for clarification", ["Waited for someone else to decide", "Left without trying", "Guessed without checking"], 127) },
+    { question: "What happened after the question was answered?", ...opts(cap(sc.result), ["The task was cancelled", "The situation stayed the same", "The speaker was sent away"], 131) },
+    { question: "What is the main idea of the passage?", ...opts("Checking understanding can help solve a problem", ["It is better to avoid difficult situations", "The first attempt must always be perfect", "Asking questions wastes time"], 137) },
   ];
-
-  if (level !== "b1") {
-    questions.push({
-      question: "Which best describes the writer's tone?",
-      ...opts("Measured and analytical", ["Angry and dismissive", "Playful and informal", "Neutral and purely factual"]),
-    });
+  if (isB1) {
+    questions.push({ question: "What did the student write down afterwards?", ...opts("Wrote down the helpful question", ["Bought a notebook", "Called the teacher", "Returned to the same place"], 139) });
+  } else {
+    questions.push(
+      { question: "Why did the writer say the result was not simply about confidence?", ...opts("The student slowed down and checked an assumption", ["The task was easy from the beginning", "Someone else completed the task", "Confidence was never mentioned"], 149) },
+      { question: "What limitation does the writer acknowledge?", ...opts("A question helps only if its answer is understood", ["No one should ask more than one question", "Checking always takes too much time", "Only experts can explain a problem"], 151) },
+    );
   }
-
-  const meaningWord = vocab[seed % Math.max(vocab.length, 1)];
-  if (meaningWord?.meaning) {
-    const decoys = shuffleDeterministic(vocab.filter((v) => v.word !== meaningWord.word && v.meaning).map((v) => v.meaning), seed + 101).slice(0, 3);
-    if (decoys.length >= 2) {
-      questions.push({ question: `In this context, what does "${meaningWord.word}" mean?`, ...opts(meaningWord.meaning, decoys) });
-    }
-  }
-
-  const grammarNote = lesson.grammar?.title
-    ? `LANGUAGE FOCUS — ${lesson.grammar.title}\n${lesson.grammar.explanation ?? ""}`.trim()
-    : "";
-
-  return {
-    title: `Reading (${level.toUpperCase()}): ${lesson.title}`,
-    text: [`This is ${cfg.kind} about ${topic}.`, text, grammarNote, `YOUR TASK\n${cfg.task}`].filter(Boolean).join("\n\n"),
-    questions,
-  };
+  return { title: `Reading (${level.toUpperCase()}): ${lesson.title}`, text, questions };
 }
-
 
 /** Grammar must always show example sentences — top up to at least 4. */
 const MIN_GRAMMAR_EXAMPLES = 4;
@@ -931,65 +751,6 @@ function topUpExercises(lesson: LessonData) {
   };
 }
 
-/** Reading gets extra comprehension + true/false questions. */
-function augmentReading(lesson: LessonData, reading?: LessonData["reading"]) {
-  if (!reading) return reading;
-  const seed = seedFor(lesson);
-  const tuning = tuningFor(lesson);
-  const sentences = reading.text
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map((s2) => s2.trim())
-    .filter((s2) => {
-      const words = s2.split(/\s+/).length;
-      // Skip run-on / instruction-style blocks: questions must stay short and readable.
-      return (
-        words >= 4 &&
-        words <= Math.min(tuning.maxSentenceWords, 14) &&
-        s2.length <= 110 &&
-        !s2.includes("→") &&
-        !s2.includes("/")
-      );
-    })
-    .slice(0, 6);
-
-  const vocab = lesson.vocabulary ?? [];
-
-  const extra: MCQItem[] = [];
-  sentences.slice(0, 3).forEach((sentence, idx) => {
-    const isTrue = (seed + idx) % 2 === 0;
-    const swap = vocab[(idx + 1) % Math.max(vocab.length, 1)]?.word;
-    const target = longestWord(sentence);
-    const shown = isTrue || !swap || !target ? sentence : sentence.replace(new RegExp(target, "i"), swap);
-    extra.push({
-      question: `According to the text — true or false? "${shown}"`,
-      options: ["True", "False"],
-      correct: shown === sentence ? 0 : 1,
-    });
-  });
-  sentences.slice(3, 5).forEach((sentence, idx) => {
-    const target = longestWord(sentence);
-    if (!target) return;
-    const pool = Array.from(new Set(vocab.map((v) => v.word).filter((w) => w.toLowerCase() !== target.toLowerCase())));
-    if (pool.length < 3) return;
-    const distractors = shuffleDeterministic(pool, seed + idx + 47).slice(0, 3);
-    const options = shuffleDeterministic([target, ...distractors], seed + idx + 53);
-    extra.push({
-      question: `Choose the correct word: ${sentence.replace(new RegExp(target, "i"), "______")}`,
-      options,
-      correct: options.indexOf(target),
-    });
-  });
-
-  const seen = new Set((reading.questions ?? []).map((q) => q.question.trim().toLowerCase()));
-  return {
-    ...reading,
-    questions: [
-      ...(reading.questions ?? []),
-      ...extra.filter((q) => !seen.has(q.question.trim().toLowerCase())).slice(0, tuning.maxReadingExtras),
-    ],
-  };
-}
-
 export function enrichLesson(lesson: LessonData): LessonData {
   const lang = detectLang(lesson.levelId);
   const s = L[lang];
@@ -1002,7 +763,7 @@ export function enrichLesson(lesson: LessonData): LessonData {
       : undefined;
   const baseReading =
     lesson.reading ?? beginnerStory ?? advancedArticle ?? enrichEnglishReading(lesson, buildReading(lesson, lang));
-  const reading = augmentReading(lesson, baseReading);
+  const reading = baseReading;
   const grammar = ensureGrammarExamples(lesson) ?? lesson.grammar;
   const { vocabExercises, grammarExercises, conversationExercises } = topUpExercises({ ...lesson, grammar });
   return {
