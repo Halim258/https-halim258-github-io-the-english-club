@@ -66,7 +66,13 @@ export default function AdminStudentReports() {
   function exportCSV() {
     const headers = ["Name", "Lessons", "XP", "Streak", "Longest Streak", "Badges", "Last Active"];
     const rows = filtered.map(r => [r.name, r.totalLessons, r.totalXp, r.currentStreak, r.longestStreak, r.badges, r.lastActive || "N/A"]);
-    const csv = [headers, ...rows].map(r => r.join(",")).join("\n");
+    // Quote every cell and neutralize formula prefixes, including after whitespace.
+    const csvCell = (value: string | number) => {
+      const text = String(value);
+      const safe = /^[\s\u0000-\u001f]*[=+\-@]/.test(text) ? `'${text}` : text;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
+    const csv = [headers, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

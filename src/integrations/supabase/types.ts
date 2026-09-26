@@ -1937,6 +1937,7 @@ export type Database = {
         }
         Returns: number
       }
+      placement_answer_key: { Args: { _question_id: number }; Returns: number }
       record_payment: {
         Args: {
           _fees: number
@@ -1967,6 +1968,15 @@ export type Database = {
           _total_questions: number
         }
         Returns: string
+      }
+      submit_placement_test: {
+        Args: { _answers: Json; _time_taken_seconds?: number }
+        Returns: {
+          cefr_level: string
+          id: string
+          score: number
+          total_questions: number
+        }[]
       }
       sync_my_achievements: { Args: never; Returns: undefined }
       sync_user_achievements: { Args: { _user_id: string }; Returns: undefined }

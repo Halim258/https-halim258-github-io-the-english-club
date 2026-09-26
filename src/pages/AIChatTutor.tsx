@@ -15,13 +15,13 @@ interface Message {
 }
 
 const scenarios = [
-  { label: "🛒 At the Shop", prompt: "Let's practice a conversation at a grocery store. You are the shopkeeper." },
-  { label: "✈️ At the Airport", prompt: "Let's practice a conversation at an airport check-in counter. You are the airline agent." },
-  { label: "🍽️ At a Restaurant", prompt: "Let's practice ordering food at a restaurant. You are the waiter." },
-  { label: "🏨 Hotel Check-in", prompt: "Let's practice checking into a hotel. You are the receptionist." },
-  { label: "💼 Job Interview", prompt: "Let's practice a job interview. You are the interviewer." },
-  { label: "🏥 At the Doctor", prompt: "Let's practice visiting a doctor. You are the doctor." },
-  { label: "💬 Free Chat", prompt: "Let's have a free conversation in English. Help me practice." },
+  { id: "shop", label: "🛒 At the Shop", prompt: "Let's practice a conversation at a grocery store. You are the shopkeeper." },
+  { id: "airport", label: "✈️ At the Airport", prompt: "Let's practice a conversation at an airport check-in counter. You are the airline agent." },
+  { id: "restaurant", label: "🍽️ At a Restaurant", prompt: "Let's practice ordering food at a restaurant. You are the waiter." },
+  { id: "hotel", label: "🏨 Hotel Check-in", prompt: "Let's practice checking into a hotel. You are the receptionist." },
+  { id: "interview", label: "💼 Job Interview", prompt: "Let's practice a job interview. You are the interviewer." },
+  { id: "doctor", label: "🏥 At the Doctor", prompt: "Let's practice visiting a doctor. You are the doctor." },
+  { id: "free", label: "💬 Free Chat", prompt: "Let's have a free conversation in English. Help me practice." },
 ];
 
 export default function AIChatTutor() {
@@ -66,7 +66,7 @@ export default function AIChatTutor() {
 
   const sendMessage = async (text?: string) => {
     const msg = text || input.trim();
-    if (!msg || loading) return;
+    if (!msg || loading || msg.length > 4000) return;
     setInput("");
 
     const newMessages: Message[] = [...messages, { role: "user", content: msg }];
@@ -74,18 +74,11 @@ export default function AIChatTutor() {
     setLoading(true);
 
     try {
-      const systemPrompt = `You are a friendly English tutor helping Arabic-speaking students practice English. 
-Keep responses short (2-4 sentences). After each response:
-1. Correct any grammar/spelling mistakes the student made (if any)
-2. Suggest a better way to say it (if applicable)  
-3. Continue the conversation naturally
-Use simple English appropriate for the student's level. Add emoji to make it fun. 
-If starting a scenario, set the scene briefly then begin the roleplay.`;
-
       const { data, error } = await supabase.functions.invoke("ai-chat", {
         body: {
-          messages: newMessages.map((m) => ({ role: m.role, content: m.content })),
-          systemPrompt,
+          mode: "conversation",
+          scenario: scenario ?? "free",
+          messages: newMessages.slice(-20).map((m) => ({ role: m.role, content: m.content })),
         },
       });
 
@@ -102,7 +95,7 @@ If starting a scenario, set the scene briefly then begin the roleplay.`;
   };
 
   const startScenario = (s: typeof scenarios[0]) => {
-    setScenario(s.label);
+    setScenario(s.id);
     setMessages([]);
     sendMessage(s.prompt);
   };

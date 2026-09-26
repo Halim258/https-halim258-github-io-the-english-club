@@ -44,6 +44,7 @@ export default function PlacementTest() {
   const [elapsed, setElapsed] = useState(0);
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
+  const [saveError, setSaveError] = useState(false);
   const [showKeyboardHint, setShowKeyboardHint] = useState(true);
   const timerRef = useRef<ReturnType<typeof setInterval>>();
 
@@ -77,6 +78,7 @@ export default function PlacementTest() {
     setConfirmed(false);
     setStreak(0);
     setBestStreak(0);
+    setSaveError(false);
     setShowKeyboardHint(true);
     pickQuestion(ADAPTIVE_CONFIG.startLevelIndex, used);
   };
@@ -132,27 +134,17 @@ export default function PlacementTest() {
   const finishTest = useCallback(async (finalAnswered: AnsweredQuestion[]) => {
     clearInterval(timerRef.current);
     const timeTaken = Math.floor((Date.now() - startTime) / 1000);
-    const cefrLevel = adaptiveScoreToCEFR(finalAnswered);
-    const score = finalAnswered.filter((a) => a.selectedIndex === a.question.correctIndex).length;
-
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      await supabase.from("placement_test_results").insert({
-        user_id: user?.id ?? null,
-        score,
-        total_questions: finalAnswered.length,
-        cefr_level: cefrLevel,
-        answers: finalAnswered.map((a) => ({
-          questionId: a.question.id,
-          level: a.question.level,
-          selected: a.selectedIndex,
-          correct: a.question.correctIndex,
-          isCorrect: a.selectedIndex === a.question.correctIndex,
-        })),
-        time_taken_seconds: timeTaken,
-      } as any);
+      if (user) {
+        const { error } = await supabase.rpc("submit_placement_test", {
+          _answers: finalAnswered.map((a) => ({ questionId: a.question.id, selected: a.selectedIndex })),
+          _time_taken_seconds: timeTaken,
+        });
+        if (error) throw error;
+      }
     } catch {
-      // Silently fail
+      setSaveError(true);
     }
 
     setState("results");
@@ -558,6 +550,7 @@ export default function PlacementTest() {
                 <p className="mt-4 text-muted-foreground text-lg max-w-lg mx-auto">
                   {cefrInfo.desc}
                 </p>
+                {saveError && <p role="alert" className="mt-4 text-destructive">Your result could not be saved. Please sign in and retake the test to unlock level-restricted courses.</p>}
               </FadeInUp>
 
               {/* Score summary */}
