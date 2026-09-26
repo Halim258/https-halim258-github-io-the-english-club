@@ -495,7 +495,10 @@ const STORY_SCENARIOS: { keys: string[]; scenario: StoryScenario }[] = [
 function storyScenario(lesson: LessonData): StoryScenario {
   const title = lesson.title;
   const normalized = stripDiacritics(title).toLowerCase();
-  return STORY_SCENARIOS.find(({ keys }) => keys.some((key) => normalized.includes(stripDiacritics(key))))?.scenario ?? {
+  return STORY_SCENARIOS.find(({ keys }) => keys.some((key) => {
+    const term = stripDiacritics(key);
+    return term.length <= 3 ? new RegExp(`\\b${term}\\b`).test(normalized) : normalized.includes(term);
+  }))?.scenario ?? {
     place: "an English class",
     action: `practise ${title.toLowerCase()} with a partner`,
     object: `an example of ${title.toLowerCase()} on the board`,
@@ -532,7 +535,7 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
         `${cap(pronoun)} tries again. In the end, ${sc.result}. ${person.name} goes home and tells ${his} family about the day.`,
       ].join("\n\n")
     : [
-        `A Day of ${lesson.title}`,
+        `${lesson.title}: A Small Problem Solved`,
         `Last ${day}, ${person.name} was at ${sc.place} in ${person.city}. ${cap(pronoun)} wanted to ${sc.action}. While getting started, ${pronoun} noticed ${sc.object} and ${sc.detail}.`,
         `At first, ${sc.challenge} made ${person.name} hesitate. Instead of guessing, ${pronoun} stopped and asked someone for help. After listening to the answer, ${person.name} tried again.`,
         `Later, ${person.name} tells a friend what happened: ${sc.result}. ${cap(pronoun)} writes down what helped and plans to ask sooner next time.`,
@@ -576,7 +579,7 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
         `When a Small Question Changes the Outcome`,
         `At ${sc.place} in ${city}, ${person.name} wanted to ${sc.action}. The task appeared straightforward: ${sc.object} was in sight, and ${sc.detail} seemed to provide the information needed. Yet ${sc.challenge} made the next step less obvious than it looked.`,
         `For a moment, ${person.name} considered carrying on without checking. That would have been quicker, but a mistake could have delayed the task. Instead, ${person.she} described the problem to someone nearby and asked a specific question. After listening to the explanation, ${person.she} repeated it in ${person.her} own words to make sure nothing had been missed.`,
-        `The result was modest but important. ${person.name} later described it this way: ${cap(sc.result)}. It would be easy to credit the outcome entirely to confidence. In fact, the turning point was a willingness to slow down and check an assumption. Being understood did not require a perfect first attempt.`,
+        `The result was modest but important. ${person.name} later described it this way: ${sc.result}. It would be easy to credit the outcome entirely to confidence. In fact, the turning point was a willingness to slow down and check an assumption. Being understood did not require a perfect first attempt.`,
         `There is a limit to this approach. Asking questions helps only if the answer is considered carefully; repeating a phrase without understanding it can create a new mistake. In ${person.name}'s case, however, the clarification gave ${person.her} enough information to finish the task and a useful strategy for next time.`,
       ].join("\n\n");
   const opts = (correct: string, decoys: string[], offset: number) => {
