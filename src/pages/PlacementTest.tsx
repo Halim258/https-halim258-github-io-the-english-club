@@ -137,20 +137,13 @@ export default function PlacementTest() {
 
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      await supabase.from("placement_test_results").insert({
-        user_id: user?.id ?? null,
-        score,
-        total_questions: finalAnswered.length,
-        cefr_level: cefrLevel,
-        answers: finalAnswered.map((a) => ({
-          questionId: a.question.id,
-          level: a.question.level,
-          selected: a.selectedIndex,
-          correct: a.question.correctIndex,
-          isCorrect: a.selectedIndex === a.question.correctIndex,
-        })),
-        time_taken_seconds: timeTaken,
-      } as any);
+      if (user) {
+        const { error } = await supabase.rpc("submit_placement_test", {
+          _answers: finalAnswered.map((a) => ({ questionId: a.question.id, selected: a.selectedIndex })),
+          _time_taken_seconds: timeTaken,
+        });
+        if (error) throw error;
+      }
     } catch {
       // Silently fail
     }
