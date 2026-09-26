@@ -492,15 +492,16 @@ const STORY_SCENARIOS: { keys: string[]; scenario: StoryScenario }[] = [
   { keys: ["experience", "present perfect", "ever", "already", "yet"], scenario: { place: "a travel club meeting", action: "share a memorable experience", object: "a postcard from a different city", result: "the group asks many more questions", detail: "a map with four visited cities marked", challenge: "answering questions about the details", fact: "talking about experience separates what happened from when it happened", benefit: "this is the language of interviews, introductions and personal stories" } },
 ];
 
-function storyScenario(title: string): StoryScenario {
+function storyScenario(lesson: LessonData): StoryScenario {
+  const title = lesson.title;
   const normalized = stripDiacritics(title).toLowerCase();
   return STORY_SCENARIOS.find(({ keys }) => keys.some((key) => normalized.includes(stripDiacritics(key))))?.scenario ?? {
-    place: "a new place in the city",
-    action: "use English to solve a small problem",
-    object: "a lesson notebook",
-    result: "the whole conversation goes well",
-    detail: "a list of new words on the first page",
-    challenge: "finding the right words quickly",
+    place: "an English class",
+    action: `practise ${title.toLowerCase()} with a partner`,
+    object: `an example of ${title.toLowerCase()} on the board`,
+    result: "the partners finish their practice together",
+    detail: "two different answers on a worksheet",
+    challenge: "explaining why the two answers are different",
     fact: "language learned in a real situation is remembered much longer than language learned from a list",
     benefit: "practice in real situations turns knowledge into confidence",
   };
@@ -518,9 +519,10 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
   const seed = seedFor(lesson);
   const person = STORY_PEOPLE[seed % STORY_PEOPLE.length];
   const day = STORY_DAYS[seed % STORY_DAYS.length];
-  const sc = storyScenario(`${lesson.title} ${lesson.description}`);
+  const sc = storyScenario(lesson);
   const pronoun = person.she;
   const his = person.her;
+  const objectPronoun = pronoun === "he" ? "him" : "her";
   const isA1 = level === "a1";
   const text = isA1
     ? [
@@ -530,10 +532,10 @@ function buildStoryReading(lesson: LessonData, level: Cefr) {
         `${cap(pronoun)} tries again. In the end, ${sc.result}. ${person.name} goes home and tells ${his} family about the day.`,
       ].join("\n\n")
     : [
-        `A Day at ${cap(sc.place)}`,
-        `Last ${day}, ${person.name} went to ${sc.place} in ${person.city}. ${cap(pronoun)} hoped to ${sc.action}, but had never done it before. Near the entrance, ${pronoun} noticed ${sc.object} and ${sc.detail}.`,
-        `At first, ${sc.challenge} made ${person.name} hesitate. Instead of walking away, ${pronoun} stopped, asked a question and listened to the answer. The other person explained the next step, so ${person.name} tried again.`,
-        `By the end of the visit, ${sc.result}. On the way home, ${person.name} wrote down what had helped. Next time, ${pronoun} plans to ask sooner rather than worry about making a mistake.`,
+        `A Day of ${lesson.title}`,
+        `Last ${day}, ${person.name} was at ${sc.place} in ${person.city}. ${cap(pronoun)} wanted to ${sc.action}. While getting started, ${pronoun} noticed ${sc.object} and ${sc.detail}.`,
+        `At first, ${sc.challenge} made ${person.name} hesitate. Instead of guessing, ${pronoun} stopped and asked someone for help. After listening to the answer, ${person.name} tried again.`,
+        `Later, ${person.name} tells a friend what happened: ${sc.result}. ${cap(pronoun)} writes down what helped and plans to ask sooner next time.`,
       ].join("\n\n");
   const opts = (correct: string, decoys: string[], offset: number) => {
     const options = shuffleDeterministic([correct, ...decoys.filter((x) => x !== correct).slice(0, 3)], seed + offset);
@@ -558,22 +560,23 @@ const ARTICLE_CITIES = ["Alexandria", "Cairo", "Manchester", "Toronto", "Lisbon"
 /** B1–C2 readings use observed events, not invented studies or attributed experts. */
 function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c2") {
   const seed = seedFor(lesson);
-  const sc = storyScenario(`${lesson.title} ${lesson.description}`);
+  const sc = storyScenario(lesson);
   const city = ARTICLE_CITIES[seed % ARTICLE_CITIES.length];
   const person = STORY_PEOPLE[seed % STORY_PEOPLE.length];
   const isB1 = level === "b1";
+  const objectPronoun = person.she === "he" ? "him" : "her";
   const text = isB1
     ? [
         `A Practical Lesson in ${lesson.title}`,
         `${person.name} arrived at ${sc.place} in ${city} hoping to ${sc.action}. ${cap(person.she)} had prepared what to say, but once there, ${sc.detail} caught ${person.her} attention. Suddenly, the words did not come easily.`,
         `The difficulty was ${sc.challenge}. ${person.name} noticed ${sc.object} and paused to think. Rather than leave, ${person.she} asked someone nearby to explain the next step. The person answered slowly, and ${person.name} repeated the important detail to check that ${person.she} had understood.`,
-        `After that, ${person.name} tried again. This time ${sc.result}. On the way home, ${person.she} wrote down the question that had helped most. The experience showed ${person.her} that asking for clarification can be more useful than pretending to understand.`,
+        `After that, ${person.name} tried again. Later, ${person.she} described the outcome this way: ${sc.result}. ${cap(person.she)} wrote down the question that had helped most. The experience showed ${objectPronoun} that asking for clarification can be more useful than pretending to understand.`,
       ].join("\n\n")
     : [
         `When a Small Question Changes the Outcome`,
         `At ${sc.place} in ${city}, ${person.name} wanted to ${sc.action}. The task appeared straightforward: ${sc.object} was in sight, and ${sc.detail} seemed to provide the information needed. Yet ${sc.challenge} made the next step less obvious than it looked.`,
         `For a moment, ${person.name} considered carrying on without checking. That would have been quicker, but a mistake could have delayed the task. Instead, ${person.she} described the problem to someone nearby and asked a specific question. After listening to the explanation, ${person.she} repeated it in ${person.her} own words to make sure nothing had been missed.`,
-        `The result was modest but important: ${sc.result}. It would be easy to credit the outcome entirely to confidence. In fact, the turning point was a willingness to slow down and check an assumption. Being understood did not require a perfect first attempt.`,
+        `The result was modest but important. ${person.name} later described it this way: ${cap(sc.result)}. It would be easy to credit the outcome entirely to confidence. In fact, the turning point was a willingness to slow down and check an assumption. Being understood did not require a perfect first attempt.`,
         `There is a limit to this approach. Asking questions helps only if the answer is considered carefully; repeating a phrase without understanding it can create a new mistake. In ${person.name}'s case, however, the clarification gave ${person.her} enough information to finish the task and a useful strategy for next time.`,
       ].join("\n\n");
   const opts = (correct: string, decoys: string[], offset: number) => {
