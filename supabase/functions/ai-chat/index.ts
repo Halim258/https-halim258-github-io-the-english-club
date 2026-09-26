@@ -1,16 +1,31 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { corsHeaders } from "npm:@supabase/supabase-js/cors";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "npm:zod@3";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
 
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-const ChatBody = z.object({
-  mode: z.enum(["conversation", "writing"]),
-  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000) }).strict()).min(1).max(20),
-  scenario: z.enum(["shop", "airport", "restaurant", "hotel", "interview", "doctor", "free"]).optional(),
-  level: z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]).optional(),
-  topic: z.string().max(160).optional(),
-}).strict();
+type Message = { role: "user" | "assistant"; content: string };
+type ChatBody = { mode: "conversation" | "writing"; messages: Message[]; scenario?: string; level?: string; topic?: string };
+function parseChatBody(input: unknown): ChatBody | null {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return null;
+  const body = input as Record<string, unknown>;
+  if (Object.keys(body).some(key => !["mode", "messages", "scenario", "level", "topic"].includes(key))) return null;
+  if (body.mode !== "conversation" && body.mode !== "writing") return null;
+  if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 20 ||
+      !body.messages.every((m: unknown) => {
+        if (!m || typeof m !== "object" || Array.isArray(m)) return false;
+        const msg = m as Record<string, unknown>;
+        return Object.keys(msg).length === 2 && (msg.role === "user" || msg.role === "assistant") &&
+          typeof msg.content === "string" && msg.content.length > 0 && msg.content.length <= 4000;
+      })) return null;
+  if (body.scenario !== undefined && (typeof body.scenario !== "string" || !Object.hasOwn(scenarios, body.scenario))) return null;
+  if (body.level !== undefined && (typeof body.level !== "string" || !["A1", "A2", "B1", "B2", "C1", "C2"].includes(body.level))) return null;
+  if (body.topic !== undefined && (typeof body.topic !== "string" || body.topic.length > 160)) return null;
+  return body as ChatBody;
+}
 
 const scenarios: Record<string, string> = {
   shop: "You are a shopkeeper at a grocery store.",
@@ -59,9 +74,9 @@ serve(async (req) => {
 
     let body: unknown;
     try { body = await req.json(); } catch { return json({ error: "Invalid request" }, 400); }
-    const parsed = ChatBody.safeParse(body);
-    if (!parsed.success) return json({ error: "Invalid chat request" }, 400);
-    const { mode, messages, scenario, level, topic } = parsed.data;
+    const parsed = parseChatBody(body);
+    if (!parsed) return json({ error: "Invalid chat request" }, 400);
+    const { mode, messages, scenario, level, topic } = parsed;
     if (mode === "conversation" && !scenario) return json({ error: "Choose a conversation" }, 400);
     if (mode === "writing" && (messages.length !== 1 || messages[0].role !== "user")) return json({ error: "Submit your writing" }, 400);
     const instructions = mode === "writing"
@@ -88,7 +103,8 @@ serve(async (req) => {
       const text = await response.text();
       let upstream: { message?: string; error?: { message?: string } } = {};
       try { upstream = JSON.parse(text); } catch { /* no JSON message */ }
-      return json({ error: upstream.error?.message || upstream.message || "Tutor unavailable" }, response.status);
+      console.error("Tutor upstream failure:", response.status, upstream.error?.message || upstream.message);
+      return json({ error: "Tutor unavailable" }, 502);
     }
 
     const data = await response.json();

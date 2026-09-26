@@ -79,9 +79,9 @@ export default function WritingPractice() {
       const { data, error } = await supabase.functions.invoke("ai-chat", {
         body: {
           mode: "writing",
-          level: selectedPrompt?.level || "B1",
+          level: (selectedPrompt?.level || "B1").split("-")[0],
           topic: selectedPrompt?.topic || "Free writing",
-          messages: [{ role: "user", content: `Topic: "${selectedPrompt?.topic}"\n\nMy writing:\n${text}` }],
+          messages: [{ role: "user", content: text.slice(0, 4000) }],
         },
       });
 
