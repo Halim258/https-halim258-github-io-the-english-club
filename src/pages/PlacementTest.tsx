@@ -44,6 +44,7 @@ export default function PlacementTest() {
   const [elapsed, setElapsed] = useState(0);
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
+  const [saveError, setSaveError] = useState(false);
   const [showKeyboardHint, setShowKeyboardHint] = useState(true);
   const timerRef = useRef<ReturnType<typeof setInterval>>();
 
@@ -77,6 +78,7 @@ export default function PlacementTest() {
     setConfirmed(false);
     setStreak(0);
     setBestStreak(0);
+    setSaveError(false);
     setShowKeyboardHint(true);
     pickQuestion(ADAPTIVE_CONFIG.startLevelIndex, used);
   };
@@ -132,9 +134,6 @@ export default function PlacementTest() {
   const finishTest = useCallback(async (finalAnswered: AnsweredQuestion[]) => {
     clearInterval(timerRef.current);
     const timeTaken = Math.floor((Date.now() - startTime) / 1000);
-    const cefrLevel = adaptiveScoreToCEFR(finalAnswered);
-    const score = finalAnswered.filter((a) => a.selectedIndex === a.question.correctIndex).length;
-
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
@@ -145,7 +144,7 @@ export default function PlacementTest() {
         if (error) throw error;
       }
     } catch {
-      // Silently fail
+      setSaveError(true);
     }
 
     setState("results");
