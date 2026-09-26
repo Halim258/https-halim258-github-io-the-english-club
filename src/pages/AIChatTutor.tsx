@@ -74,18 +74,11 @@ export default function AIChatTutor() {
     setLoading(true);
 
     try {
-      const systemPrompt = `You are a friendly English tutor helping Arabic-speaking students practice English. 
-Keep responses short (2-4 sentences). After each response:
-1. Correct any grammar/spelling mistakes the student made (if any)
-2. Suggest a better way to say it (if applicable)  
-3. Continue the conversation naturally
-Use simple English appropriate for the student's level. Add emoji to make it fun. 
-If starting a scenario, set the scene briefly then begin the roleplay.`;
-
       const { data, error } = await supabase.functions.invoke("ai-chat", {
         body: {
+          mode: "conversation",
+          scenario: scenario ?? "free",
           messages: newMessages.map((m) => ({ role: m.role, content: m.content })),
-          systemPrompt,
         },
       });
 

@@ -76,20 +76,12 @@ export default function WritingPractice() {
     setFeedback(null);
 
     try {
-      const systemPrompt = `You are a professional English writing tutor. The student is practicing at level ${selectedPrompt?.level || "B1"}.
-Analyze their writing and provide feedback in this format:
-📊 **Overall Score**: X/10
-✅ **Strengths**: (2-3 things done well)
-⚠️ **Areas to Improve**: (2-3 specific corrections with examples)
-💡 **Tip**: (one actionable tip for improvement)
-📝 **Corrected Version**: (rewrite their text with corrections)
-
-Be encouraging but honest. Keep feedback concise.`;
-
       const { data, error } = await supabase.functions.invoke("ai-chat", {
         body: {
+          mode: "writing",
+          level: selectedPrompt?.level || "B1",
+          topic: selectedPrompt?.topic || "Free writing",
           messages: [{ role: "user", content: `Topic: "${selectedPrompt?.topic}"\n\nMy writing:\n${text}` }],
-          systemPrompt,
         },
       });
 
