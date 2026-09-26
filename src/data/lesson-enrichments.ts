@@ -577,7 +577,7 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
       ].join("\n\n")
     : [
         `When a Small Question Changes the Outcome`,
-        `At ${sc.place} in ${city}, ${person.name} wanted to ${sc.action}. The task appeared straightforward: ${sc.object} was in sight, and ${sc.detail} seemed to provide the information needed. Yet ${sc.challenge} made the next step less obvious than it looked.`,
+        `At ${sc.place} in ${city}, ${person.name} wanted to ${sc.action}. The task appeared straightforward: ${person.name} could see ${sc.object}, and ${sc.detail} seemed to provide the information needed. Yet ${sc.challenge} made the next step less obvious than it looked.`,
         `For a moment, ${person.name} considered carrying on without checking. That would have been quicker, but a mistake could have delayed the task. Instead, ${person.she} described the problem to someone nearby and asked a specific question. After listening to the explanation, ${person.she} repeated it in ${person.her} own words to make sure nothing had been missed.`,
         `The result was modest but important. ${person.name} later told a friend that ${sc.result}. It would be easy to credit the outcome entirely to confidence. In fact, the turning point was a willingness to slow down and check an assumption. Being understood did not require a perfect first attempt.`,
         `There is a limit to this approach. Asking questions helps only if the answer is considered carefully; repeating a phrase without understanding it can create a new mistake. In ${person.name}'s case, however, the clarification gave ${person.her} enough information to finish the task and a useful strategy for next time.`,
