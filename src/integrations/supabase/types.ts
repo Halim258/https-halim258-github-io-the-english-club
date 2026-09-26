@@ -1968,6 +1968,15 @@ export type Database = {
         }
         Returns: string
       }
+      submit_placement_test: {
+        Args: { _answers: Json; _time_taken_seconds?: number }
+        Returns: {
+          cefr_level: string
+          id: string
+          score: number
+          total_questions: number
+        }[]
+      }
       sync_my_achievements: { Args: never; Returns: undefined }
       sync_user_achievements: { Args: { _user_id: string }; Returns: undefined }
       update_group_enrollment_status: {
