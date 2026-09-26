@@ -23,8 +23,9 @@ serve(async (req) => {
     const { data: { user }, error: authError } = await supabase.auth.getUser(authorization.slice(7));
     if (authError || !user) return json({ error: "Sign in to use the dictionary" }, 401);
     const { word, mode } = await req.json();
-    const term = String(word || "").trim().slice(0, 60);
-    if (!term) return json({ error: "word required" }, 400);
+    if (typeof word !== "string" || !/^[\p{L}][\p{L}' -]{0,59}$/u.test(word.trim())) return json({ error: "Enter a valid word" }, 400);
+    if (mode !== "mono" && mode !== "dual") return json({ error: "Invalid dictionary mode" }, 400);
+    const term = word.trim();
 
     const bilingual = mode !== "mono";
 
@@ -73,9 +74,8 @@ Mode: ${bilingual ? "bilingual (fill Arabic fields)" : "mono (leave Arabic field
     ]);
 
     if (!aiRes.ok) {
-      const text = await aiRes.text();
       const status = aiRes.status === 429 || aiRes.status === 402 ? aiRes.status : 500;
-      return json({ error: "lookup_failed", detail: text.slice(0, 300) }, status);
+      return json({ error: "lookup_failed" }, status);
     }
 
     const aiData = await aiRes.json();
@@ -105,6 +105,7 @@ Mode: ${bilingual ? "bilingual (fill Arabic fields)" : "mono (leave Arabic field
 
     return json({ ...entry, audio });
   } catch (error) {
-    return json({ error: error instanceof Error ? error.message : "unknown" }, 500);
+    console.error("Dictionary lookup failed:", error);
+    return json({ error: "lookup_failed" }, 500);
   }
 });

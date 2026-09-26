@@ -550,6 +550,7 @@ export default function PlacementTest() {
                 <p className="mt-4 text-muted-foreground text-lg max-w-lg mx-auto">
                   {cefrInfo.desc}
                 </p>
+                {saveError && <p role="alert" className="mt-4 text-destructive">Your result could not be saved. Please sign in and retake the test to unlock level-restricted courses.</p>}
               </FadeInUp>
 
               {/* Score summary */}
