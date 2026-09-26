@@ -581,6 +581,7 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
         `For a moment, ${person.name} considered carrying on without checking. That would have been quicker, but a mistake could have delayed the task. Instead, ${person.she} described the problem to someone nearby and asked a specific question. After listening to the explanation, ${person.she} repeated it in ${person.her} own words to make sure nothing had been missed.`,
         `The result was modest but important. ${person.name} later told a friend that ${sc.result}. It would be easy to credit the outcome entirely to confidence. In fact, the turning point was a willingness to slow down and check an assumption. Being understood did not require a perfect first attempt.`,
         `There is a limit to this approach. Asking questions helps only if the answer is considered carefully; repeating a phrase without understanding it can create a new mistake. In ${person.name}'s case, however, the clarification gave ${person.her} enough information to finish the task and a useful strategy for next time.`,
+        ...(level === "c1" || level === "c2" ? [`The episode also raises a wider question about what counts as competence. Quick answers can sound convincing even when they rest on an untested assumption. Taking time to verify an answer is sometimes treated as a weakness, although it may prevent the larger error. Here, the value of the question lay not in sounding certain but in making the decision more reliable.`] : []),
       ].join("\n\n");
   const opts = (correct: string, decoys: string[], offset: number) => {
     const options = shuffleDeterministic([correct, ...decoys.filter((x) => x !== correct).slice(0, 3)], seed + offset);
@@ -595,7 +596,7 @@ function buildAdvancedReading(lesson: LessonData, level: "b1" | "b2" | "c1" | "c
     { question: "What is the main idea of the passage?", ...opts("Checking understanding can help solve a problem", ["It is better to avoid difficult situations", "The first attempt must always be perfect", "Asking questions wastes time"], 137) },
   ];
   if (isB1) {
-    questions.push({ question: "What did the student do on the way home?", ...opts("Wrote down the helpful question", ["Bought a notebook", "Called the teacher", "Returned to the same place"], 139) });
+    questions.push({ question: "What did the student write down afterwards?", ...opts("Wrote down the helpful question", ["Bought a notebook", "Called the teacher", "Returned to the same place"], 139) });
   } else {
     questions.push(
       { question: "Why did the writer say the result was not simply about confidence?", ...opts("The student slowed down and checked an assumption", ["The task was easy from the beginning", "Someone else completed the task", "Confidence was never mentioned"], 149) },
