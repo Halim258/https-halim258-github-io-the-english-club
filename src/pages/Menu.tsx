@@ -21,7 +21,7 @@ const empty = { section: "Drinks", name: "", description: "", price: "", sort_or
 
 export default function Menu() {
   const { role } = useAuth();
-  const isStaff = role === "admin" || role === "secretary";
+  const isAdmin = role === "admin";
   const { toast } = useToast();
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
@@ -72,7 +72,7 @@ export default function Menu() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">The English Club</p>
           <h1 className="mt-2 font-display text-4xl font-bold text-foreground">Menu</h1>
           <p className="mt-2 text-sm text-muted-foreground">All prices in Egyptian pounds (EGP)</p>
-          {isStaff && (
+          {isAdmin && (
             <Button variant={editing ? "default" : "outline"} size="sm" className="mt-4" onClick={() => { setEditing(!editing); setEditId(null); setForm(empty); }}>
               {editing ? <><Check className="mr-1 h-4 w-4" /> Done editing</> : <><Pencil className="mr-1 h-4 w-4" /> Edit menu</>}
             </Button>
