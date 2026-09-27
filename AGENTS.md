@@ -1,0 +1,1 @@
+- Serve `/menu` through its dedicated static HTML shell so social crawlers receive menu-specific preview metadata while the React menu remains interactive.
