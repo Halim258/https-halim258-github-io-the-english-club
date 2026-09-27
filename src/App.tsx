@@ -18,6 +18,7 @@ const Courses = lazyWithRetry(() => import("./pages/Courses"));
 const LessonPage = lazyWithRetry(() => import("./pages/LessonPage"));
 const CategoryDetail = lazyWithRetry(() => import("./pages/CategoryDetail"));
 const FMRadio = lazyWithRetry(() => import("./pages/FMRadio"));
+const Menu = lazyWithRetry(() => import("./pages/Menu"));
 const SlideLesson = lazyWithRetry(() => import("./pages/SlideLesson"));
 const PracticeSpeaking = lazyWithRetry(() => import("./pages/PracticeSpeaking"));
 const Teachers = lazyWithRetry(() => import("./pages/Teachers"));
@@ -139,6 +140,7 @@ const App = () => (
               <Route path="/pending-approval" element={<ProtectedRoute><PendingApproval /></ProtectedRoute>} />
               <Route path="/r/:token" element={<ReceiptView />} />
               <Route path="/fm" element={<FMRadio />} />
+              <Route path="/menu" element={<Menu />} />
               <Route path="/practice" element={<ProtectedRoute><PracticeSpeaking /></ProtectedRoute>} />
               <Route path="/teachers" element={<Teachers />} />
               <Route path="/groups" element={<Groups />} />
