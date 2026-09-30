@@ -34,6 +34,8 @@ function mapSignupError(msg: string): string {
   const m = msg.toLowerCase();
   if (m.includes("already registered") || m.includes("already been registered") || m.includes("user already"))
     return "An account with this email already exists. Try logging in instead.";
+  if (m.includes("pwned") || m.includes("leak") || m.includes("weak") || m.includes("known"))
+    return "This password has appeared in a data leak. Please choose a different one.";
   if (m.includes("password")) return "That password could not be used. Please try again.";
   if (m.includes("rate") || m.includes("too many")) return "Too many attempts. Please wait a minute and try again.";
   return msg;
