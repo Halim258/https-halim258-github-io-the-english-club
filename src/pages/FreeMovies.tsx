@@ -4,11 +4,6 @@ import { Play, X } from "lucide-react";
 type Movie = { id: string; title: string; year: number; director: string; about: string };
 
 const MOVIES: Movie[] = [
-  { id: "GwIxcEvRq0g", title: "12 Angry Men", year: 1957, director: "Sidney Lumet", about: "Twelve jurors argue over a murder case in one room — perfect for learning how to disagree and persuade." },
-  { id: "laMbgNh3uns", title: "Dreams", year: 1990, director: "Akira Kurosawa", about: "Eight beautiful short dreams about nature, war and life. Calm, slow and easy to follow." },
-  { id: "4X4wWC21Ck8", title: "Charade", year: 1963, director: "Stanley Donen", about: "Audrey Hepburn and Cary Grant in a funny, stylish mystery set in Paris." },
-  { id: "_Q-gE-_XTis", title: "The General", year: 1926, director: "Buster Keaton", about: "A silent comedy classic with train chases — great for reading short captions." },
-  { id: "H2Nm_zb3e7Q", title: "Night of the Living Dead", year: 1968, director: "George A. Romero", about: "The classic black-and-white horror film that started the zombie genre." },
   { id: "E21hRISkLBA", title: "His Girl Friday", year: 1940, director: "Howard Hawks", about: "A fast-talking newspaper editor tries to win back his reporter ex-wife — wonderful rapid-fire dialogue for listening practice." },
   { id: "FC6jFoYm3xs", title: "Nosferatu", year: 1922, director: "F.W. Murnau", about: "The original vampire film. A silent classic you can follow without much English." },
   { id: "Q9hFQDNyTCU", title: "Metropolis", year: 1927, director: "Fritz Lang", about: "A famous silent science-fiction film about a futuristic city, told through striking images." },
