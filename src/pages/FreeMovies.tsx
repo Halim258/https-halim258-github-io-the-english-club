@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Play, X } from "lucide-react";
+import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown } from "lucide-react";
+import { MOVIE_STUDY } from "@/data/movie-study";
 
 type Movie = { id: string; title: string; year: number; director: string; about: string };
 
@@ -22,8 +23,34 @@ const MOVIES: Movie[] = [
   { id: "mDOyPxSmIL0", title: "Little Shop of Horrors", year: 1960, director: "Roger Corman", about: "A quirky dark comedy about a florist and his hungry plant, with fun conversational dialogue." },
 ];
 
+function speak(text: string) {
+  try {
+    window.speechSynthesis?.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  } catch {
+    // TTS not available — silently ignore
+  }
+}
+
 export default function FreeMovies() {
-  const [playing, setPlaying] = useState<Movie | null>(null);
+  const [selected, setSelected] = useState<Movie | null>(null);
+  const [watching, setWatching] = useState(false);
+
+  const openMovie = (m: Movie) => {
+    setSelected(m);
+    setWatching(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeMovie = () => {
+    setSelected(null);
+    setWatching(false);
+  };
+
+  const study = selected ? MOVIE_STUDY[selected.id] : null;
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
@@ -31,31 +58,105 @@ export default function FreeMovies() {
         <p className="text-xs uppercase tracking-widest text-primary font-semibold">Movies</p>
         <h1 className="font-display text-3xl md:text-4xl font-bold mt-1">Free classic films</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">
-          Full movies you can watch for free, right here. Turn on English subtitles (CC) in the player to practise listening and reading.
+          Before you watch each film, read about its idea and learn its key words. Turn on English subtitles (CC) in the player to practise listening and reading.
         </p>
       </header>
 
-      {playing && (
+      {selected && (
         <section className="mb-10 border border-border bg-card">
-          <div className="flex items-center justify-between gap-3 p-3 border-b border-border">
-            <h2 className="font-display font-bold text-lg">{playing.title} <span className="text-muted-foreground font-normal text-sm">({playing.year})</span></h2>
-            <button onClick={() => setPlaying(null)} aria-label="Close" className="h-11 w-11 inline-flex items-center justify-center hover:bg-muted">
+          <div className="flex items-start justify-between gap-3 p-4 border-b border-border">
+            <div>
+              <h2 className="font-display font-bold text-lg md:text-xl">{selected.title} <span className="text-muted-foreground font-normal text-sm">({selected.year})</span></h2>
+              <p className="text-xs text-muted-foreground mt-0.5">{selected.director}</p>
+            </div>
+            <button onClick={closeMovie} aria-label="Close" className="h-11 w-11 shrink-0 inline-flex items-center justify-center hover:bg-muted">
               <X className="h-5 w-5" />
             </button>
           </div>
-          <div className="aspect-video bg-muted">
-            <iframe
-              className="w-full h-full"
-              src={`https://www.youtube.com/embed/${playing.id}?autoplay=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en&rel=0&origin=${encodeURIComponent(window.location.origin)}`}
-              title={playing.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
-          <p className="p-3 text-xs text-muted-foreground">
-            Not playing? <a className="text-primary underline" href={`https://www.youtube.com/watch?v=${playing.id}`} target="_blank" rel="noreferrer">Watch on YouTube</a>
-          </p>
+
+          {study && !watching && (
+            <div>
+              {/* The idea of the film */}
+              <div className="p-4 md:p-6 border-b border-border">
+                <div className="flex items-center gap-2 mb-2">
+                  <BookOpen className="h-4 w-4 text-primary" />
+                  <h3 className="text-xs uppercase tracking-widest text-primary font-semibold">Before you watch · The idea of the film</h3>
+                </div>
+                <p className="font-display font-bold text-lg md:text-xl mb-3">{study.idea}</p>
+                {study.reading.map((para, i) => (
+                  <p key={i} className="text-base md:text-lg leading-relaxed mb-3 last:mb-0">{para}</p>
+                ))}
+              </div>
+
+              {/* Key words */}
+              <div className="p-4 md:p-6 border-b border-border">
+                <div className="flex items-center gap-2 mb-4">
+                  <KeyRound className="h-4 w-4 text-primary" />
+                  <h3 className="text-xs uppercase tracking-widest text-primary font-semibold">The most important words</h3>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {study.vocab.map((v) => (
+                    <div key={v.word} className="border border-border bg-background p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display font-bold text-base">{v.word}</span>
+                        <button
+                          onClick={() => speak(`${v.word}. ${v.meaning}. ${v.example}`)}
+                          aria-label={`Listen to ${v.word}`}
+                          className="h-9 w-9 inline-flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-muted"
+                        >
+                          <Volume2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-muted-foreground mt-1">{v.meaning}</p>
+                      <p className="text-sm italic mt-1.5">{v.example}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-4 md:p-6">
+                <button
+                  onClick={() => setWatching(true)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-8 bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+                >
+                  <Play className="h-5 w-5" />
+                  Now watch the movie
+                </button>
+                <p className="text-xs text-muted-foreground mt-3">
+                  Tip: while you watch, turn on the subtitles (CC) in the player. Listen for the words you just learned.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {(watching || !study) && (
+            <div>
+              <div className="aspect-video bg-muted">
+                <iframe
+                  className="w-full h-full"
+                  src={`https://www.youtube.com/embed/${selected.id}?autoplay=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en&rel=0&origin=${encodeURIComponent(window.location.origin)}`}
+                  title={selected.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3">
+                <p className="text-xs text-muted-foreground">
+                  Not playing? <a className="text-primary underline" href={`https://www.youtube.com/watch?v=${selected.id}`} target="_blank" rel="noreferrer">Watch on YouTube</a>
+                </p>
+                {study && (
+                  <button
+                    onClick={() => { setWatching(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                    className="h-9 px-3 text-xs border border-border inline-flex items-center gap-1.5 hover:bg-muted"
+                  >
+                    <ChevronDown className="h-3.5 w-3.5" />
+                    Back to the words &amp; reading
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -63,7 +164,7 @@ export default function FreeMovies() {
         {MOVIES.map((m) => (
           <button
             key={m.id}
-            onClick={() => { setPlaying(m); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+            onClick={() => openMovie(m)}
             className="group text-left border border-border bg-card hover:shadow-lg transition-shadow"
           >
             <div className="relative aspect-video overflow-hidden bg-muted">
