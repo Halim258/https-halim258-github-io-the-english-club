@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Download, FileSpreadsheet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { csvRow } from "@/lib/csv";
 
 interface Props {
   students: any[];
@@ -13,8 +14,7 @@ interface Props {
 }
 
 function toCSV(headers: string[], rows: string[][]): string {
-  const escape = (v: string) => `"${String(v || "").replace(/"/g, '""')}"`;
-  return [headers.map(escape).join(","), ...rows.map(r => r.map(escape).join(","))].join("\n");
+  return [csvRow(headers), ...rows.map(r => csvRow(r))].join("\n");
 }
 
 function downloadCSV(filename: string, csv: string) {
