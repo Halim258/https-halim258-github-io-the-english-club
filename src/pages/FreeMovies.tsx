@@ -116,7 +116,10 @@ export default function FreeMovies() {
 
               <div className="p-4 md:p-6">
                 <button
-                  onClick={() => setWatching(true)}
+                  onClick={() => {
+                    setWatching(true);
+                    setTimeout(() => document.getElementById("movie-player")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+                  }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-8 bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
                 >
                   <Play className="h-5 w-5" />
@@ -131,7 +134,7 @@ export default function FreeMovies() {
 
           {(watching || !study) && (
             <div>
-              <div className="aspect-video bg-muted">
+              <div id="movie-player" className="aspect-video bg-muted scroll-mt-24">
                 <iframe
                   className="w-full h-full"
                   src={`https://www.youtube.com/embed/${selected.id}?autoplay=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en&rel=0&origin=${encodeURIComponent(window.location.origin)}`}
