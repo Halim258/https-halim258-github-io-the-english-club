@@ -152,7 +152,7 @@ export default function FreeMovies() {
                 </div>
               </div>
 
-              <MoviePractice study={study} movieId={selected.id} />
+              <MoviePractice study={study} movieId={selected?.id ?? ""} />
 
               <div className="p-4 md:p-6">
                 <button
