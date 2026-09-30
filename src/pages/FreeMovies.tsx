@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft } from "lucide-react";
 import { MOVIE_STUDY } from "@/data/movie-study";
 
 type Movie = { id: string; title: string; year: number; director: string; about: string };
