@@ -52,7 +52,8 @@ export default function FreeMovies() {
               className="w-full h-full"
               src={`https://www.youtube.com/embed/${playing.id}?autoplay=1&cc_load_policy=1&cc_lang_pref=en&rel=0`}
               title={playing.title}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
           </div>
