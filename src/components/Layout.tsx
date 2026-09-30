@@ -8,6 +8,14 @@ import Breadcrumbs from "./Breadcrumbs";
 import GlobalSearch from "./GlobalSearch";
 import MobileBottomNav from "./MobileBottomNav";
 import PhonePrompt from "./PhonePrompt";
+import PageErrorBoundary from "./PageErrorBoundary";
+import { Suspense } from "react";
+
+const Loading = () => (
+  <div className="flex min-h-[60vh] items-center justify-center" role="status">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+  </div>
+);
 
 const lessonRoutePatterns = [
   /^\/courses\/[^/]+\/[^/]+/,
@@ -25,7 +33,11 @@ export default function Layout() {
     return (
       <>
         <ScrollToTopOnNavigate />
-        <Outlet />
+        <PageErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<Loading />}>
+            <Outlet />
+          </Suspense>
+        </PageErrorBoundary>
       </>
     );
   }
@@ -46,7 +58,11 @@ export default function Layout() {
         {/* Enter-only transition: an exit animation ("wait" mode) can stall and
             leave the old page on screen, so links looked like they did nothing. */}
         <PageTransition key={pathname}>
-          <Outlet />
+          <PageErrorBoundary resetKey={pathname}>
+            <Suspense fallback={<Loading />}>
+              <Outlet />
+            </Suspense>
+          </PageErrorBoundary>
         </PageTransition>
       </main>
       <ScrollToTop />
