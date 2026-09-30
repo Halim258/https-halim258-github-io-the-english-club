@@ -61,6 +61,14 @@ export default function Breadcrumbs() {
               <Link to={crumb.to} className="hover:text-foreground transition-colors capitalize">
                 {crumb.label}
               </Link>
+            ) : pathname === "/movies" ? (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("nav:same-page", { detail: "/movies" }))}
+                className="text-foreground font-medium capitalize underline-offset-2 hover:text-primary hover:underline"
+              >
+                {crumb.label}
+              </button>
             ) : (
               <span className="text-foreground font-medium capitalize">{crumb.label}</span>
             )}
