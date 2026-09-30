@@ -33,6 +33,7 @@ const moreLinks = [
   { to: "/progress", label: "My Progress" },
   { to: "/leaderboard", label: "Leaderboard" },
   { to: "/pronunciation", label: "Pronunciation" },
+  { to: "/movies", label: "Movies" },
   { to: "/fm", label: "FM Radio" },
   { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
