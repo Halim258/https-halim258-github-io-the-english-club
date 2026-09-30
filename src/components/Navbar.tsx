@@ -196,7 +196,12 @@ export default function Navbar() {
                     <Link
                       key={l.to}
                       to={l.to}
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => {
+                        setMoreOpen(false);
+                        if (location.pathname === l.to) {
+                          window.dispatchEvent(new CustomEvent("nav:same-page", { detail: l.to }));
+                        }
+                      }}
                       className={`block min-h-11 px-3 py-3 text-sm font-medium transition-colors ${
                         location.pathname === l.to ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                       }`}

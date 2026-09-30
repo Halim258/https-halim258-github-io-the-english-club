@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft, Film, GraduationCap } from "lucide-react";
+import { toast } from "sonner";
 import { MOVIE_STUDY } from "@/data/movie-study";
 import MoviePractice from "@/components/movies/MoviePractice";
 
@@ -41,6 +42,7 @@ export default function FreeMovies() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState<Movie | null>(null);
   const [watching, setWatching] = useState(false);
+  const [flash, setFlash] = useState(false);
 
   const goBack = () => {
     // If a film is open, Back first closes it and returns to the film list.
@@ -68,18 +70,30 @@ export default function FreeMovies() {
   };
 
   useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined;
     const onSame = (e: Event) => {
-      if ((e as CustomEvent).detail === "/movies") closeMovie();
+      if ((e as CustomEvent).detail !== "/movies") return;
+      closeMovie();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setFlash(true);
+      clearTimeout(t);
+      t = setTimeout(() => setFlash(false), 1500);
+      toast("You're on Movies — pick a film below", { id: "movies-same-page", duration: 2000 });
     };
     window.addEventListener("nav:same-page", onSame);
-    return () => window.removeEventListener("nav:same-page", onSame);
+    return () => {
+      window.removeEventListener("nav:same-page", onSame);
+      clearTimeout(t);
+    };
   }, []);
+
+  const refreshMovies = () => window.dispatchEvent(new CustomEvent("nav:same-page", { detail: "/movies" }));
 
   const study = selected ? MOVIE_STUDY[selected.id] : null;
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={goBack}
           className="inline-flex items-center gap-1.5 h-10 px-4 text-sm font-semibold border border-border bg-card hover:bg-muted transition-colors"
@@ -87,10 +101,36 @@ export default function FreeMovies() {
           <ChevronLeft className="h-4 w-4" />
           Back
         </button>
+        <div role="tablist" aria-label="Movies sections" className="inline-flex border border-border bg-card">
+          <button
+            role="tab"
+            aria-selected="true"
+            onClick={refreshMovies}
+            className="inline-flex items-center gap-1.5 h-10 px-4 text-sm font-semibold bg-primary text-primary-foreground"
+          >
+            <Film className="h-4 w-4" />
+            Free films
+          </button>
+          <Link
+            role="tab"
+            aria-selected="false"
+            to="/courses/movies"
+            className="inline-flex items-center gap-1.5 h-10 px-4 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+          >
+            <GraduationCap className="h-4 w-4" />
+            Movies course (lessons)
+          </Link>
+        </div>
       </div>
 
       <header className="mb-8">
-        <p className="text-xs uppercase tracking-widest text-primary font-semibold">Movies</p>
+        <button
+          type="button"
+          onClick={refreshMovies}
+          className="text-xs uppercase tracking-widest text-primary font-semibold hover:underline underline-offset-2"
+        >
+          Movies
+        </button>
         <h1 className="font-display text-3xl md:text-4xl font-bold mt-1">Free classic films</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">
           Before you watch each film, read about its idea and learn its key words. Turn on English subtitles (CC) in the player to practise listening and reading.
@@ -217,7 +257,7 @@ export default function FreeMovies() {
         </section>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 transition-shadow duration-500 ${flash ? "ring-2 ring-primary ring-offset-4 ring-offset-background" : ""}`}>
         {MOVIES.map((m) => (
           <button
             key={m.id}
