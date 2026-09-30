@@ -9,6 +9,21 @@ const MOVIES: Movie[] = [
   { id: "4X4wWC21Ck8", title: "Charade", year: 1963, director: "Stanley Donen", about: "Audrey Hepburn and Cary Grant in a funny, stylish mystery set in Paris." },
   { id: "_Q-gE-_XTis", title: "The General", year: 1926, director: "Buster Keaton", about: "A silent comedy classic with train chases — great for reading short captions." },
   { id: "H2Nm_zb3e7Q", title: "Night of the Living Dead", year: 1968, director: "George A. Romero", about: "The classic black-and-white horror film that started the zombie genre." },
+  { id: "E21hRISkLBA", title: "His Girl Friday", year: 1940, director: "Howard Hawks", about: "A fast-talking newspaper editor tries to win back his reporter ex-wife — wonderful rapid-fire dialogue for listening practice." },
+  { id: "FC6jFoYm3xs", title: "Nosferatu", year: 1922, director: "F.W. Murnau", about: "The original vampire film. A silent classic you can follow without much English." },
+  { id: "Q9hFQDNyTCU", title: "Metropolis", year: 1927, director: "Fritz Lang", about: "A famous silent science-fiction film about a futuristic city, told through striking images." },
+  { id: "_QmMHu1mhLE", title: "Sherlock Jr.", year: 1924, director: "Buster Keaton", about: "A cinema projectionist dreams of being a detective in this inventive silent comedy full of visual gags." },
+  { id: "IP0KB2XC29o", title: "The Cabinet of Dr. Caligari", year: 1920, director: "Robert Wiene", about: "A landmark silent mystery about a hypnotist and his sleepwalking assistant, with unforgettable visuals." },
+  { id: "aI0tWZc8gP4", title: "The Phantom of the Opera", year: 1925, director: "Rupert Julian", about: "Lon Chaney's iconic performance as the masked phantom haunting the Paris Opera House." },
+  { id: "tap67KjjPu8", title: "Detour", year: 1945, director: "Edgar G. Ulmer", about: "A tense little film noir about a hitchhiker's fateful trip — clearly spoken 1940s American English." },
+  { id: "BhbPMf7Jz10", title: "D.O.A.", year: 1949, director: "Rudolph Maté", about: "A poisoned man races against time to find his own killer, with crisp, easy-to-follow dialogue." },
+  { id: "Z6FSseGGG3Y", title: "The Stranger", year: 1946, director: "Orson Welles", about: "A war-crimes investigator hunts a fugitive hiding in a small American town. Clear, formal English." },
+  { id: "4MBLJcr-dt0", title: "Suddenly", year: 1954, director: "Lewis Allen", about: "Frank Sinatra plays a gunman plotting an assassination in this tense, dialogue-driven thriller." },
+  { id: "RmSdum4BMqI", title: "The 39 Steps", year: 1935, director: "Alfred Hitchcock", about: "An early Hitchcock thriller about a man wrongly accused of murder — classic British English." },
+  { id: "ZRzX4uxHU4k", title: "Safety Last!", year: 1923, director: "Fred C. Newmeyer & Sam Taylor", about: "Harold Lloyd's famous silent comedy with the iconic building-climb stunt." },
+  { id: "eu0MxIWwIjc", title: "Steamboat Bill, Jr.", year: 1928, director: "Buster Keaton", about: "Keaton's masterpiece with the legendary cyclone sequence — fun, visual and easy to follow." },
+  { id: "QJaXxY3citM", title: "The Lost World", year: 1925, director: "Harry O. Hoyt", about: "The first great dinosaur adventure, based on Arthur Conan Doyle's novel." },
+  { id: "mDOyPxSmIL0", title: "Little Shop of Horrors", year: 1960, director: "Roger Corman", about: "A quirky dark comedy about a florist and his hungry plant, with fun conversational dialogue." },
 ];
 
 export default function FreeMovies() {
