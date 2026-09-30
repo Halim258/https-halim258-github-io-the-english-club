@@ -110,27 +110,44 @@ export default function FreeMovies() {
 
               {/* Key words */}
               <div className="p-4 md:p-6 border-b border-border">
-                <div className="flex items-center gap-2 mb-4">
-                  <KeyRound className="h-4 w-4 text-primary" />
-                  <h3 className="text-xs uppercase tracking-widest text-primary font-semibold">The most important words</h3>
+                <div className="border-b border-border pb-3 mb-5">
+                  <div className="flex items-center gap-2">
+                    <KeyRound className="h-4 w-4 text-primary" />
+                    <h3 className="text-xs uppercase tracking-widest text-primary font-semibold">The most important words</h3>
+                  </div>
+                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground mt-1 font-medium ml-6">Vocabulary study</p>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {study.vocab.map((v) => (
-                    <div key={v.word} className="border border-border bg-background p-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display font-bold text-base">{v.word}</span>
-                        <button
-                          onClick={() => speak(`${v.word}. ${v.meaning}. ${v.example}`)}
-                          aria-label={`Listen to ${v.word}`}
-                          className="h-9 w-9 inline-flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-muted"
-                        >
-                          <Volume2 className="h-4 w-4" />
-                        </button>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {study.vocab.map((v, i) => {
+                    const parts = v.example.split(new RegExp(`(${v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "i"));
+                    return (
+                      <div key={v.word} className="group relative bg-card border border-border p-4 md:p-5 shadow-[3px_3px_0_0_hsl(var(--border)/0.4)] hover:shadow-[5px_5px_0_0_hsl(var(--primary)/0.15)] transition-shadow duration-300">
+                        <span className={`absolute top-0 left-0 w-1 h-full ${i % 2 === 0 ? "bg-primary" : "bg-foreground"}`} aria-hidden="true" />
+                        <div className="flex items-start justify-between gap-2 mb-2 pl-2">
+                          <h4 className="font-display font-bold text-lg md:text-xl leading-snug">{v.word}</h4>
+                          <button
+                            onClick={() => speak(`${v.word}. ${v.meaning}. ${v.example}`)}
+                            aria-label={`Listen to ${v.word}`}
+                            className="h-9 w-9 shrink-0 rounded-full inline-flex items-center justify-center bg-muted text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                          >
+                            <Volume2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                        <p className="text-primary italic text-sm font-medium mb-3 pl-2">{v.meaning}</p>
+                        <div className="pl-2.5 border-l-2 border-border ml-2">
+                          <p className="text-sm text-muted-foreground leading-relaxed">
+                            {parts.map((p, j) =>
+                              p.toLowerCase() === v.word.toLowerCase() ? (
+                                <span key={j} className="font-semibold text-foreground">{p}</span>
+                              ) : (
+                                <span key={j}>{p}</span>
+                              )
+                            )}
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-sm text-muted-foreground mt-1">{v.meaning}</p>
-                      <p className="text-sm italic mt-1.5">{v.example}</p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
