@@ -1,5 +1,4 @@
 import { Outlet, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageTransition from "./PageTransition";
@@ -44,11 +43,11 @@ export default function Layout() {
       <PhonePrompt />
       {showBreadcrumbs && <Breadcrumbs />}
       <main id="main-content" className="flex-1 pb-mobile-nav md:pb-0">
-        <AnimatePresence mode="wait" initial={false}>
-          <PageTransition key={pathname}>
-            <Outlet />
-          </PageTransition>
-        </AnimatePresence>
+        {/* Enter-only transition: an exit animation ("wait" mode) can stall and
+            leave the old page on screen, so links looked like they did nothing. */}
+        <PageTransition key={pathname}>
+          <Outlet />
+        </PageTransition>
       </main>
       <ScrollToTop />
       <Footer />
