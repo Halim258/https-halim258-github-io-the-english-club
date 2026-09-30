@@ -37,8 +37,17 @@ function speak(text: string) {
 }
 
 export default function FreeMovies() {
+  const navigate = useNavigate();
   const [selected, setSelected] = useState<Movie | null>(null);
   const [watching, setWatching] = useState(false);
+
+  const goBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/");
+    }
+  };
 
   const openMovie = (m: Movie) => {
     setSelected(m);
