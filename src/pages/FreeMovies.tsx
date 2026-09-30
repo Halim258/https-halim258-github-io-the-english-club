@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft, Film, GraduationCap } from "lucide-react";
+import { toast } from "sonner";
 import { MOVIE_STUDY } from "@/data/movie-study";
 import MoviePractice from "@/components/movies/MoviePractice";
 
@@ -41,6 +42,7 @@ export default function FreeMovies() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState<Movie | null>(null);
   const [watching, setWatching] = useState(false);
+  const [flash, setFlash] = useState(false);
 
   const goBack = () => {
     // If a film is open, Back first closes it and returns to the film list.
@@ -255,7 +257,7 @@ export default function FreeMovies() {
         </section>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 transition-shadow duration-500 ${flash ? "ring-2 ring-primary ring-offset-4 ring-offset-background" : ""}`}>
         {MOVIES.map((m) => (
           <button
             key={m.id}
