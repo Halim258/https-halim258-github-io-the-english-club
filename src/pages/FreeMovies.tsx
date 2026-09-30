@@ -43,11 +43,17 @@ export default function FreeMovies() {
   const [watching, setWatching] = useState(false);
 
   const goBack = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate("/");
+    // If a film is open, Back first closes it and returns to the film list.
+    if (selected) {
+      closeMovie();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
+    // Only go back inside the site. On a fresh open there is no earlier
+    // site page, so going "back" left the site or did nothing — go Home instead.
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate("/");
   };
 
   const openMovie = (m: Movie) => {
