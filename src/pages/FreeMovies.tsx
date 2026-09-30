@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft } from "lucide-react";
 import { MOVIE_STUDY } from "@/data/movie-study";
 
 type Movie = { id: string; title: string; year: number; director: string; about: string };
@@ -36,8 +37,17 @@ function speak(text: string) {
 }
 
 export default function FreeMovies() {
+  const navigate = useNavigate();
   const [selected, setSelected] = useState<Movie | null>(null);
   const [watching, setWatching] = useState(false);
+
+  const goBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/");
+    }
+  };
 
   const openMovie = (m: Movie) => {
     setSelected(m);
@@ -54,6 +64,16 @@ export default function FreeMovies() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
+      <div className="mb-4">
+        <button
+          onClick={goBack}
+          className="inline-flex items-center gap-1.5 h-10 px-4 text-sm font-semibold border border-border bg-card hover:bg-muted transition-colors"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          Back
+        </button>
+      </div>
+
       <header className="mb-8">
         <p className="text-xs uppercase tracking-widest text-primary font-semibold">Movies</p>
         <h1 className="font-display text-3xl md:text-4xl font-bold mt-1">Free classic films</h1>
