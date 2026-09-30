@@ -1,3 +1,4 @@
+import { csvRow } from "@/lib/csv";
 import { useState, useMemo } from "react";
 import { Search, Plus, ChevronLeft, ChevronRight, Pencil, Trash2, MessageCircle, Phone, Mail, CalendarClock, Download, AlertTriangle } from "lucide-react";
 import CsvImport from "./CsvImport";
