@@ -126,7 +126,7 @@ export default function Navbar() {
       )}
       <div dir="ltr" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group">
+        <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 flex-shrink-0 group">
           <motion.img 
             src={logo} 
             alt="The English Club Logo" 
@@ -331,7 +331,8 @@ export default function Navbar() {
             className="flex h-11 w-11 items-center justify-center text-foreground transition-colors hover:bg-muted/50"
             onClick={() => setOpen(!open)}
             whileTap={{ scale: 0.9 }}
-            aria-label="Open navigation menu"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -349,13 +350,12 @@ export default function Navbar() {
       </div>
 
       {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+      {open && (
+          <div
+            onClickCapture={(event) => {
+              const target = event.target as HTMLElement;
+              if (target.closest("a[href]")) setOpen(false);
+            }}
             className="overflow-hidden border-t bg-card/98 backdrop-blur-xl xl:hidden"
           >
              <div className="mx-auto flex max-h-[calc(100dvh-4.5rem)] max-w-2xl flex-col gap-1 overflow-y-auto overscroll-contain p-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:p-4">
@@ -448,9 +448,8 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </nav>
   );
 }
