@@ -4,6 +4,7 @@ import { Play, X } from "lucide-react";
 type Movie = { id: string; title: string; year: number; director: string; about: string };
 
 const MOVIES: Movie[] = [
+  { id: "4jx0qMG_0ss", title: "Dreams", year: 1990, director: "Akira Kurosawa", about: "Eight beautiful short dreams about nature, war and life. Calm, slow and easy to follow." },
   { id: "E21hRISkLBA", title: "His Girl Friday", year: 1940, director: "Howard Hawks", about: "A fast-talking newspaper editor tries to win back his reporter ex-wife — wonderful rapid-fire dialogue for listening practice." },
   { id: "FC6jFoYm3xs", title: "Nosferatu", year: 1922, director: "F.W. Murnau", about: "The original vampire film. A silent classic you can follow without much English." },
   { id: "Q9hFQDNyTCU", title: "Metropolis", year: 1927, director: "Fritz Lang", about: "A famous silent science-fiction film about a futuristic city, told through striking images." },
