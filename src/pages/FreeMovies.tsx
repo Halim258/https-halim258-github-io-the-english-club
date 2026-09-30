@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft } from "lucide-react";
 import { MOVIE_STUDY } from "@/data/movie-study";
+import MoviePractice from "@/components/movies/MoviePractice";
 
 type Movie = { id: string; title: string; year: number; director: string; about: string };
 
@@ -150,6 +151,8 @@ export default function FreeMovies() {
                   })}
                 </div>
               </div>
+
+              <MoviePractice study={study} movieId={selected.id} />
 
               <div className="p-4 md:p-6">
                 <button
