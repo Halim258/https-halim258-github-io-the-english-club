@@ -371,7 +371,10 @@ export default function Navbar() {
                     to={l.to}
                     onClick={() => {
                       setOpen(false);
-                      if (location.pathname === l.to) window.scrollTo({ top: 0, behavior: "smooth" });
+                      if (location.pathname === l.to) {
+                        window.dispatchEvent(new CustomEvent("nav:same-page", { detail: l.to }));
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
                     }}
                      className={`flex min-h-12 items-center justify-between px-4 py-3 text-sm font-medium transition-colors ${
                       location.pathname === l.to ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground hover:bg-muted/50 active:bg-muted"
