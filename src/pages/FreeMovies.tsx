@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Play, X, BookOpen, KeyRound, Volume2, ChevronDown, ChevronLeft } from "lucide-react";
 import { MOVIE_STUDY } from "@/data/movie-study";
@@ -60,6 +60,14 @@ export default function FreeMovies() {
     setSelected(null);
     setWatching(false);
   };
+
+  useEffect(() => {
+    const onSame = (e: Event) => {
+      if ((e as CustomEvent).detail === "/movies") closeMovie();
+    };
+    window.addEventListener("nav:same-page", onSame);
+    return () => window.removeEventListener("nav:same-page", onSame);
+  }, []);
 
   const study = selected ? MOVIE_STUDY[selected.id] : null;
 
