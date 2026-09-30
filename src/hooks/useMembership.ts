@@ -20,15 +20,21 @@ export function useMembership() {
     const cached = cache.get(user.id);
     if (cached !== undefined) { setIsMember(cached); setLoading(false); return; }
 
-    supabase.rpc("is_current_user_member").then(({ data }) => {
-      if (cancelled) return;
-      const ok = data === true;
-      cache.set(user.id, ok);
-      setIsMember(ok);
-      setLoading(false);
-    });
+    const fallback = setTimeout(() => {
+      if (!cancelled) setLoading(false);
+    }, 8000);
+    Promise.resolve(supabase.rpc("is_current_user_member"))
+      .then(({ data, error }) => {
+        if (cancelled || error) return;
+        const ok = data === true;
+        // Only cache approvals, so a newly accepted student gets in without reloading.
+        if (ok) cache.set(user.id, ok);
+        setIsMember(ok);
+      })
+      .catch(() => {})
+      .finally(() => { clearTimeout(fallback); if (!cancelled) setLoading(false); });
 
-    return () => { cancelled = true; };
+    return () => { cancelled = true; clearTimeout(fallback); };
   }, [user, role, authLoading]);
 
   return { isMember: isMember ?? false, loading: loading || authLoading };

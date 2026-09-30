@@ -27,18 +27,25 @@ export function useAuth(): AuthState {
         if (!cancelled) { setRole(cached); setLoading(false); }
         return;
       }
-      supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", userId)
-        .maybeSingle()
-        .then(({ data }) => {
+      // Never leave pages stuck on a spinner: fall back after 8s or on error.
+      const fallback = setTimeout(() => {
+        if (!cancelled) { setRole((r) => r ?? "student"); setLoading(false); }
+      }, 8000);
+      Promise.resolve(
+        supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", userId)
+          .maybeSingle()
+      )
+        .then(({ data, error }) => {
           if (cancelled) return;
           const r: AppRole = (data?.role as AppRole) || "student";
-          roleCache.set(userId, r);
+          if (!error) roleCache.set(userId, r);
           setRole(r);
-          setLoading(false);
-        });
+        })
+        .catch(() => { if (!cancelled) setRole("student"); })
+        .finally(() => { clearTimeout(fallback); if (!cancelled) setLoading(false); });
     }
 
     function handleSession(u: User | null) {
