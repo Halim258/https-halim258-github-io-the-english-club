@@ -150,14 +150,14 @@ export default function AdminStudentProgress() {
       new Date(l.created_at).toISOString(),
     ]);
     const csv = [
-      `Student progress report,${displayName}`,
-      `Generated,${new Date().toISOString()}`,
-      `Total XP,${xp?.total_xp ?? 0}`,
-      `Lessons completed,${stats.totalCompleted}`,
-      `Average accuracy,${stats.avgScore}%`,
+      csvRow(["Student progress report", displayName]),
+      csvRow(["Generated", new Date().toISOString()]),
+      csvRow(["Total XP", xp?.total_xp ?? 0]),
+      csvRow(["Lessons completed", stats.totalCompleted]),
+      csvRow(["Average accuracy", `${stats.avgScore}%`]),
       "",
-      headers.join(","),
-      ...rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")),
+      csvRow(headers),
+      ...rows.map(r => csvRow(r)),
     ].join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);

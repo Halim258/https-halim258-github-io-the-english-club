@@ -188,7 +188,7 @@ export default function AdminNewcomers({ newcomers, onRefresh }: Props) {
       n.client_name, n.client_number || "", n.client_email || "", n.access_method || "", n.interest || "",
       statusMeta(n.status, n.reserved).id, n.follow_up_at || "", n.the_date || "", (n.notes || "").replace(/\n/g, " "),
     ]);
-    const csv = [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const csv = [head, ...rows].map(r => csvRow(r)).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url; a.download = `leads-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
