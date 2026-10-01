@@ -9,11 +9,15 @@ export interface ReceiptItem {
 }
 
 export const RECEIPT_ITEMS: ReceiptItem[] = [
+  { key: "general_1m", label: "General", price: 1000, fixed: false, months: 1 },
   { key: "general", label: "General", price: 1500, fixed: false, months: 3 },
+  { key: "conversation_1m", label: "Conversation", price: 1000, fixed: false, months: 1 },
   { key: "conversation", label: "Conversation", price: 1500, fixed: false, months: 3 },
   { key: "advanced", label: "Advanced", price: 500, fixed: false, months: 1 },
   { key: "private", label: "Private", price: 1500, fixed: false },
   { key: "space", label: "Space", price: null, fixed: false },
+  { key: "exam", label: "Exam", price: 50, fixed: false },
+  { key: "certificate", label: "Certificate", price: 100, fixed: false },
   { key: "remaining", label: "Remaining (settle an older receipt)", price: null, fixed: false, settlement: true },
 ];
 

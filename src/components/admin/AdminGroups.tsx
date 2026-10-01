@@ -171,14 +171,14 @@ export default function AdminGroups({ groups, employees, students = [], receipts
     </div>
   );
 
-  const waiting = useMemo(() => students
-    .filter(s => !s.school_group_id && (s.student_number ?? 0) >= 2501 && s.status !== "revoked")
-    .sort((a, b) => (a.student_number ?? 0) - (b.student_number ?? 0)), [students]);
   const paidNow = useMemo(() => {
     const set = new Set<string>();
     receipts.forEach((r: any) => { if (r.student_record_id && receiptCoversMonth(r)) set.add(r.student_record_id); });
     return set;
   }, [receipts]);
+  const waiting = useMemo(() => students
+    .filter(s => !s.school_group_id && (s.student_number ?? 0) >= 2501 && s.status !== "revoked" && paidNow.has(s.id))
+    .sort((a, b) => (a.student_number ?? 0) - (b.student_number ?? 0)), [students, paidNow]);
 
   const assignWaiting = async (studentId: string, groupId: string) => {
     if (!groupId) return;

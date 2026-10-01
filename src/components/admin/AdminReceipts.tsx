@@ -259,6 +259,20 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
                           <QrCode className="h-3.5 w-3.5" />
                         </Button>
                       )}
+                      {r.item_key === "certificate" && r.status !== "faulty" && (
+                        <Button variant={r.certificate_authorized ? "default" : "outline"} size="sm" className="h-7 px-2 text-[11px]"
+                          title="Authorise the student to download this certificate on the website"
+                          onClick={async () => {
+                            const turnOn = !r.certificate_authorized;
+                            const title = turnOn ? window.prompt("Certificate title (course / level):", r.certificate_title || "English Course") : r.certificate_title;
+                            if (turnOn && title === null) return;
+                            const { error } = await supabase.rpc("authorize_certificate" as any, { _receipt_id: r.id, _title: title || "", _authorized: turnOn });
+                            if (error) toast({ title: "Could not update", description: error.message, variant: "destructive" });
+                            else { toast({ title: turnOn ? "Certificate authorised" : "Certificate authorisation removed" }); onRefresh(); }
+                          }}>
+                          {r.certificate_authorized ? "Authorised" : "Authorise"}
+                        </Button>
+                      )}
                       <Button variant="ghost" size="icon" className="h-7 w-7" title="Download PDF" onClick={() => downloadReceiptPdf(r)}>
                         <Download className="h-3.5 w-3.5" />
                       </Button>
