@@ -1040,6 +1040,36 @@ export type Database = {
         }
         Relationships: []
       }
+      schedule_group_feed: {
+        Row: {
+          days: string
+          end_time: string | null
+          group_id: string
+          level: string | null
+          name: string | null
+          start_time: string
+          updated_at: string
+        }
+        Insert: {
+          days: string
+          end_time?: string | null
+          group_id: string
+          level?: string | null
+          name?: string | null
+          start_time: string
+          updated_at?: string
+        }
+        Update: {
+          days?: string
+          end_time?: string | null
+          group_id?: string
+          level?: string | null
+          name?: string | null
+          start_time?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       school_attendance: {
         Row: {
           check_in: string | null
@@ -1919,17 +1949,6 @@ export type Database = {
           id: string
           is_student: boolean
           role: Database["public"]["Enums"]["app_role"]
-        }[]
-      }
-      get_schedule_groups: {
-        Args: never
-        Returns: {
-          days: string
-          end_time: string
-          id: string
-          level: string
-          name: string
-          start_time: string
         }[]
       }
       get_school_group_teacher_email: {
