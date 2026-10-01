@@ -498,6 +498,37 @@
     display: none;
   }
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: hsl(var(--card));
+  }
+
+  body > div > div > nav,
+  body > div > div > footer,
+  .schedule-toolbar,
+  .skip-link {
+    display: none !important;
+  }
+
+  .schedule-page {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .schedule-poster {
+    box-shadow: none !important;
+  }
+
+  .schedule-poster article {
+    break-inside: avoid;
+  }
+}
 /* Early-reader (phonics) type scale — larger, friendlier text inside lesson cards */
 @layer utilities {
   .kid-type {
