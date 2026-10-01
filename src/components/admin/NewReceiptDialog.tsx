@@ -32,9 +32,9 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 
 const emptyForm = {
   number: "",
-  itemKey: "membership_beginner",
-  price: "500",
-  paid: "500",
+  itemKey: "general",
+  price: "1500",
+  paid: "1500",
   method: "cash",
   date: todayKey(),
   month: currentMonthKey(),
@@ -330,7 +330,7 @@ export default function NewReceiptDialog({ open, onOpenChange, students, receipt
                     className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
                     {RECEIPT_ITEMS.map((i) => (
                       <option key={i.key} value={i.key}>
-                        {i.label}{i.price != null ? ` — ${i.price} EGP` : ""}
+                        {i.label}{i.months ? ` (${i.months} months)` : ""}
                       </option>
                     ))}
                   </select>
