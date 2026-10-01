@@ -143,6 +143,51 @@ export type Database = {
         }
         Relationships: []
       }
+      club_events: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description_ar: string | null
+          description_en: string | null
+          end_time: string | null
+          event_date: string
+          id: string
+          published: boolean
+          start_time: string | null
+          title_ar: string
+          title_en: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description_ar?: string | null
+          description_en?: string | null
+          end_time?: string | null
+          event_date: string
+          id?: string
+          published?: boolean
+          start_time?: string | null
+          title_ar: string
+          title_en: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description_ar?: string | null
+          description_en?: string | null
+          end_time?: string | null
+          event_date?: string
+          id?: string
+          published?: boolean
+          start_time?: string | null
+          title_ar?: string
+          title_en?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       community_comments: {
         Row: {
           content: string
@@ -992,6 +1037,36 @@ export type Database = {
           rating?: number
           text?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      schedule_group_feed: {
+        Row: {
+          days: string
+          end_time: string | null
+          group_id: string
+          level: string | null
+          name: string | null
+          start_time: string
+          updated_at: string
+        }
+        Insert: {
+          days: string
+          end_time?: string | null
+          group_id: string
+          level?: string | null
+          name?: string | null
+          start_time: string
+          updated_at?: string
+        }
+        Update: {
+          days?: string
+          end_time?: string | null
+          group_id?: string
+          level?: string | null
+          name?: string | null
+          start_time?: string
+          updated_at?: string
         }
         Relationships: []
       }
