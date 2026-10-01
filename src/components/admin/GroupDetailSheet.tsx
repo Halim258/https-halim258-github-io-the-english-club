@@ -6,12 +6,14 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { UserMinus, UserPlus, Users2, Receipt, Loader2, Search } from "lucide-react";
-import { groupLabel } from "@/lib/group-label";
+import { groupName } from "@/lib/group-label";
+import { receiptCoversMonth } from "@/data/receipt-items";
 import { buildStudentMoney, groupStage, STAGE_LABEL, type ReceiptLike } from "@/lib/receipt-stage";
 
 export interface GroupRow {
   id: string;
   legacy_id: number | null;
+  name?: string | null;
   level: string | null;
   days: string | null;
   start_time: string | null;
@@ -34,6 +36,7 @@ export interface StudentRow {
   paid_fees: number | null;
   remaining_fees: number | null;
   placement_test_result: string | null;
+  student_number?: number | null;
 }
 
 interface Props {
@@ -75,6 +78,13 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
       .filter(s => s.name.toLowerCase().includes(q) || (s.phone_number || "").includes(q) || (s.email || "").toLowerCase().includes(q))
       .slice(0, 8);
   }, [students, group, addSearch]);
+
+  const paidNow = useMemo(() => {
+    const set = new Set<string>();
+    receipts.forEach((r: any) => { if (r.student_record_id && receiptCoversMonth(r)) set.add(r.student_record_id); });
+    return set;
+  }, [receipts]);
+  const unpaidMembers = members.filter(m => !paidNow.has(m.id));
 
   const collected = members.reduce((sum, m) => sum + (money.get(m.id)?.paid || 0), 0);
   const groupReceipts = { length: members.reduce((sum, m) => sum + (money.get(m.id)?.count || 0), 0) };
@@ -119,7 +129,7 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
     <Sheet open={!!group} onOpenChange={onOpenChange}>
       <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
         <SheetHeader className="pb-4 border-b">
-          <SheetTitle className="text-lg">{groupLabel(group)}</SheetTitle>
+          <SheetTitle className="text-lg">{groupName(group)}</SheetTitle>
           <p className="text-sm text-muted-foreground">
             {group?.start_time || "—"} - {group?.end_time || "—"} · {members.length} student{members.length === 1 ? "" : "s"}
             {group?.max_students ? ` / ${group.max_students}` : ""}
@@ -153,6 +163,13 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
             <p className="text-[10px] text-muted-foreground mt-0.5">across group members</p>
           </div>
         </div>
+
+        {unpaidMembers.length > 0 && (
+          <div className="mt-4 rounded-xl border border-destructive/40 bg-destructive/5 p-3 text-sm">
+            <p className="font-semibold text-destructive">{unpaidMembers.length} student{unpaidMembers.length === 1 ? " has" : "s have"} not paid for this month</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Record a payment receipt for them in the Receipts tab, or remove them from the group. Until then they cannot use the website.</p>
+          </div>
+        )}
 
         {/* Add student */}
         <div className="mt-6">
@@ -223,7 +240,9 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
                     <p className="text-sm font-medium truncate">{m.name}</p>
                     <p className="text-[11px] text-muted-foreground">
                       {money.get(m.id)?.latestStage ? STAGE_LABEL[money.get(m.id)!.latestStage!] : (m.placement_test_result || "no level")} · {m.status || "active"}
-                      {Number(m.remaining_fees || 0) > 0 && <span className="text-destructive"> · owes {Number(m.remaining_fees).toLocaleString()} ج.م</span>}
+                      {paidNow.has(m.id)
+                        ? <span className="text-emerald-600"> · paid this month</span>
+                        : <span className="font-semibold text-destructive"> · not paid this month</span>}
                     </p>
                   </div>
                   <Button variant="ghost" size="sm" disabled={busy} className="h-7 text-xs text-destructive hover:text-destructive shrink-0"
