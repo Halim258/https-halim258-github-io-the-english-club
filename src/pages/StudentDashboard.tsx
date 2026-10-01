@@ -17,6 +17,7 @@ import OnboardingWelcome from "@/components/OnboardingWelcome";
 import StudyGoals from "@/components/StudyGoals";
 import LibraryProgressCard from "@/components/LibraryProgressCard";
 import StudyTimeCard from "@/components/StudyTimeCard";
+import MyCertificates from "@/components/MyCertificates";
 import StudyTargetCard from "@/components/StudyTargetCard";
 import LearningBadge from "@/components/LearningBadge";
 
@@ -321,6 +322,7 @@ export default function StudentDashboard() {
 
       <StudyTargetCard className="mb-6" />
       <StudyTimeCard />
+      <MyCertificates />
 
 
       {/* Quick Actions */}
