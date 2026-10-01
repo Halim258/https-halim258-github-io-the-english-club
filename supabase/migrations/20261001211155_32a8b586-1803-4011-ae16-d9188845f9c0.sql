@@ -1,0 +1,3 @@
+DROP POLICY IF EXISTS "Anyone can view published club events" ON public.club_events;
+CREATE POLICY "Public can view published club events" ON public.club_events FOR SELECT TO anon, authenticated USING (published = true);
+CREATE POLICY "Staff can view all club events" ON public.club_events FOR SELECT TO authenticated USING (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'secretary'));
