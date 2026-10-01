@@ -87,9 +87,12 @@ export function generateCourseCertificate(data: CourseCertificateData) {
   doc.setFont("helvetica", "normal");
   doc.setTextColor(100, 100, 100);
 
-  const cols = [
+  const cols = data.totalLessons > 0 ? [
     { label: "Lessons Completed", value: `${data.lessonsCompleted} / ${data.totalLessons}` },
     { label: "Completion Rate", value: "100%" },
+    { label: "Date", value: data.date },
+  ] : [
+    { label: "Issued by", value: "The English Club" },
     { label: "Date", value: data.date },
   ];
 
