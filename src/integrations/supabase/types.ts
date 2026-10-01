@@ -143,6 +143,51 @@ export type Database = {
         }
         Relationships: []
       }
+      club_events: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description_ar: string | null
+          description_en: string | null
+          end_time: string | null
+          event_date: string
+          id: string
+          published: boolean
+          start_time: string | null
+          title_ar: string
+          title_en: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description_ar?: string | null
+          description_en?: string | null
+          end_time?: string | null
+          event_date: string
+          id?: string
+          published?: boolean
+          start_time?: string | null
+          title_ar: string
+          title_en: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description_ar?: string | null
+          description_en?: string | null
+          end_time?: string | null
+          event_date?: string
+          id?: string
+          published?: boolean
+          start_time?: string | null
+          title_ar?: string
+          title_en?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       community_comments: {
         Row: {
           content: string
@@ -1874,6 +1919,17 @@ export type Database = {
           id: string
           is_student: boolean
           role: Database["public"]["Enums"]["app_role"]
+        }[]
+      }
+      get_schedule_groups: {
+        Args: never
+        Returns: {
+          days: string
+          end_time: string
+          id: string
+          level: string
+          name: string
+          start_time: string
         }[]
       }
       get_school_group_teacher_email: {
