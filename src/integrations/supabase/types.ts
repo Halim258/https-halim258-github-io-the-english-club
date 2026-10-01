@@ -1102,6 +1102,7 @@ export type Database = {
           legacy_id: number | null
           level: string | null
           max_students: number | null
+          name: string | null
           start_date: string | null
           start_time: string | null
           teacher_email: string | null
@@ -1120,6 +1121,7 @@ export type Database = {
           legacy_id?: number | null
           level?: string | null
           max_students?: number | null
+          name?: string | null
           start_date?: string | null
           start_time?: string | null
           teacher_email?: string | null
@@ -1138,6 +1140,7 @@ export type Database = {
           legacy_id?: number | null
           level?: string | null
           max_students?: number | null
+          name?: string | null
           start_date?: string | null
           start_time?: string | null
           teacher_email?: string | null
@@ -1308,6 +1311,7 @@ export type Database = {
           item_key: string | null
           item_label: string | null
           legacy_number: number | null
+          months_covered: number
           note: string | null
           paid_fees: number | null
           payment_method: string | null
@@ -1336,6 +1340,7 @@ export type Database = {
           item_key?: string | null
           item_label?: string | null
           legacy_number?: number | null
+          months_covered?: number
           note?: string | null
           paid_fees?: number | null
           payment_method?: string | null
@@ -1364,6 +1369,7 @@ export type Database = {
           item_key?: string | null
           item_label?: string | null
           legacy_number?: number | null
+          months_covered?: number
           note?: string | null
           paid_fees?: number | null
           payment_method?: string | null
@@ -1984,6 +1990,10 @@ export type Database = {
           _user_id: string
         }
         Returns: string
+      }
+      student_covers_month: {
+        Args: { _month: string; _student_id: string }
+        Returns: boolean
       }
       submit_daily_challenge: {
         Args: { _answer: string; _challenge_id: string }

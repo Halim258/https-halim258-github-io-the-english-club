@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import GroupDetailSheet, { GroupRow, StudentRow } from "./GroupDetailSheet";
+import { groupName } from "@/lib/group-label";
+import { receiptCoversMonth } from "@/data/receipt-items";
 
 interface Props {
   groups: GroupRow[];
@@ -17,7 +19,7 @@ interface Props {
   onRefresh: () => void;
 }
 
-const emptyForm = { level: "", days: "", start_time: "", end_time: "", teacher_employee_id: "" };
+const emptyForm = { name: "", level: "", days: "", start_time: "", end_time: "", teacher_employee_id: "" };
 
 const WEEK_DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"] as const;
 
@@ -53,12 +55,13 @@ export default function AdminGroups({ groups, employees, students = [], receipts
   const filtered = useMemo(() => {
     if (!search) return groups;
     const q = search.toLowerCase();
-    return groups.filter(g => (g.level || "").toLowerCase().includes(q) || teacherOf(g).toLowerCase().includes(q) || String(g.legacy_id || "").includes(q));
+    return groups.filter(g => (g.name || "").toLowerCase().includes(q) || (g.level || "").toLowerCase().includes(q) || teacherOf(g).toLowerCase().includes(q) || String(g.legacy_id || "").includes(q));
   }, [groups, search, employees, students]);
 
   const payload = () => {
     const emp = teachers.find(e => e.id === form.teacher_employee_id);
     return {
+      name: form.name.trim() || null,
       level: form.level || null, days: form.days || null,
       start_time: form.start_time || null, end_time: form.end_time || null,
       teacher_employee_id: emp?.id ?? null,
@@ -77,7 +80,7 @@ export default function AdminGroups({ groups, employees, students = [], receipts
   const openEdit = (g: GroupRow) => {
     setEditId(g.id);
     setForm({
-      level: g.level || "", days: g.days || "",
+      name: g.name || "", level: g.level || "", days: g.days || "",
       start_time: g.start_time || "", end_time: g.end_time || "",
       teacher_employee_id: g.teacher_employee_id || employees.find(e => e.legacy_id === g.teacher_id)?.id || "",
     });
@@ -124,6 +127,7 @@ export default function AdminGroups({ groups, employees, students = [], receipts
 
   const formFields = (
     <div className="space-y-3">
+      <div><Label>Group name</Label><Input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="e.g. Morning General" /></div>
       <div><Label>Level</Label><Input value={form.level} onChange={e => setForm({...form, level: e.target.value})} placeholder="A1, B2..." /></div>
       <div>
         <Label>Days</Label>
@@ -166,6 +170,24 @@ export default function AdminGroups({ groups, employees, students = [], receipts
       </div>
     </div>
   );
+
+  const waiting = useMemo(() => students
+    .filter(s => !s.school_group_id && (s.student_number ?? 0) >= 2501 && s.status !== "revoked")
+    .sort((a, b) => (a.student_number ?? 0) - (b.student_number ?? 0)), [students]);
+  const paidNow = useMemo(() => {
+    const set = new Set<string>();
+    receipts.forEach((r: any) => { if (r.student_record_id && receiptCoversMonth(r)) set.add(r.student_record_id); });
+    return set;
+  }, [receipts]);
+
+  const assignWaiting = async (studentId: string, groupId: string) => {
+    if (!groupId) return;
+    const g = groups.find(x => x.id === groupId);
+    const { error } = await supabase.from("school_students")
+      .update({ school_group_id: groupId, group_id: g?.legacy_id ?? null }).eq("id", studentId);
+    if (error) toast({ title: "Could not assign", description: error.message, variant: "destructive" });
+    else { toast({ title: `Added to ${groupName(g)}` }); onRefresh(); }
+  };
 
   const openGroup = groups.find(g => g.id === openGroupId) || null;
 
@@ -248,10 +270,11 @@ export default function AdminGroups({ groups, employees, students = [], receipts
               <span className="flex items-center gap-2 text-xs font-bold uppercase text-primary">
                 <input type="checkbox" className="h-4 w-4 accent-primary" checked={selectedIds.includes(g.id)}
                   onClick={e => e.stopPropagation()} onChange={() => toggleOne(g.id)} aria-label="Select group" />
-                Group #{g.legacy_id ?? "—"}
+                {g.level || "Group"}
               </span>
-              {g.level && <span className="text-[10px] font-bold rounded-full px-2 py-0.5 bg-primary/10 text-primary">{g.level}</span>}
+              <span className="text-[10px] text-muted-foreground">#{g.legacy_id ?? "—"}</span>
             </div>
+            <p className="font-display text-lg font-bold leading-tight mb-1">{groupName(g)}</p>
             <p className="text-sm flex items-center gap-1.5"><GraduationCap className="h-3.5 w-3.5 text-muted-foreground" /> {teacherOf(g)}</p>
             <p className="text-sm flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-muted-foreground" /> {countOf(g)} students</p>
             <p className="text-sm"><span className="text-muted-foreground">Days:</span> {g.days || "—"}</p>
@@ -266,13 +289,43 @@ export default function AdminGroups({ groups, employees, students = [], receipts
                   <Button variant="ghost" size="sm" className="h-7 text-xs text-destructive hover:text-destructive"><Trash2 className="h-3 w-3 mr-1" /> Delete</Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
-                  <AlertDialogHeader><AlertDialogTitle>Delete Group</AlertDialogTitle><AlertDialogDescription>Delete Group #{g.legacy_id}? Students stay in the system but lose this group.</AlertDialogDescription></AlertDialogHeader>
+                  <AlertDialogHeader><AlertDialogTitle>Delete Group</AlertDialogTitle><AlertDialogDescription>Delete {groupName(g)}? Students stay in the system but lose this group.</AlertDialogDescription></AlertDialogHeader>
                   <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => handleDelete(g.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Delete</AlertDialogAction></AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="mt-8">
+        <p className="font-semibold flex items-center gap-2 mb-2">
+          <Users className="h-4 w-4 text-primary" /> Waiting list ({waiting.length})
+          <span className="text-xs font-normal text-muted-foreground">students from receipt 2501 with no group</span>
+        </p>
+        {waiting.length === 0 ? (
+          <p className="text-sm text-muted-foreground rounded-xl border p-4">Everyone is in a group.</p>
+        ) : (
+          <div className="rounded-xl border divide-y overflow-hidden">
+            {waiting.map(s => (
+              <div key={s.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium truncate">#{s.student_number} · {s.name}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {s.phone_number || "—"} · {paidNow.has(s.id)
+                      ? <span className="text-emerald-600">paid this month</span>
+                      : <span className="text-destructive">not paid this month</span>}
+                  </p>
+                </div>
+                <select defaultValue="" onChange={e => assignWaiting(s.id, e.target.value)}
+                  className="h-9 rounded-md border border-input bg-background px-2 text-xs sm:w-56">
+                  <option value="">Assign to group…</option>
+                  {groups.map(g => <option key={g.id} value={g.id}>{groupName(g)}</option>)}
+                </select>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <GroupDetailSheet
