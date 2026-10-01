@@ -1,1 +1,2 @@
 - Serve `/menu` through its dedicated static HTML shell so social crawlers receive menu-specific preview metadata while the React menu remains interactive.
+- Build the public monthly schedule by combining staff-managed one-off events with a read-only feed automatically synchronized from school groups, avoiding duplicate class data.
