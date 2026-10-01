@@ -1301,6 +1301,8 @@ export type Database = {
       }
       school_receipts: {
         Row: {
+          certificate_authorized: boolean
+          certificate_title: string | null
           created_at: string | null
           created_by: string | null
           fees: number | null
@@ -1330,6 +1332,8 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          certificate_authorized?: boolean
+          certificate_title?: string | null
           created_at?: string | null
           created_by?: string | null
           fees?: number | null
@@ -1359,6 +1363,8 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          certificate_authorized?: boolean
+          certificate_title?: string | null
           created_at?: string | null
           created_by?: string | null
           fees?: number | null
@@ -1677,6 +1683,10 @@ export type Database = {
           xp_earned: number
         }[]
       }
+      authorize_certificate: {
+        Args: { _authorized: boolean; _receipt_id: string; _title: string }
+        Returns: boolean
+      }
       award_learning_activity_xp: {
         Args: { _activity: string; _score?: number }
         Returns: {
@@ -1787,6 +1797,16 @@ export type Database = {
           longest_streak: number
           total_xp: number
           user_id: string
+        }[]
+      }
+      get_my_certificates: {
+        Args: never
+        Returns: {
+          id: string
+          issued_at: string
+          receipt_number: number
+          student_name: string
+          title: string
         }[]
       }
       get_or_create_direct_conversation: {
