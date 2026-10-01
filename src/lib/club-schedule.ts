@@ -53,8 +53,16 @@ export const buildGroupEntries = (groups: ScheduleGroup[], year: number, month: 
       .split(",")
       .map((day) => DAY_INDEX[day.trim().toLowerCase()])
       .filter((day): day is number => day !== undefined);
-    const displayName = group.name?.trim() || "General Group";
+    const displayName = group.name?.trim() || group.level?.trim() || "Group";
     const level = group.level?.trim();
+    const titleEn = group.name?.trim() && level && group.name.trim() !== level
+      ? `${displayName} · ${level}`
+      : displayName;
+    const arabicName = displayName.toLowerCase() === "general group" ? "المجموعة العامة" : displayName;
+    const arabicLevel = level?.toLowerCase() === "level 2" ? "المستوى الثاني" : level;
+    const titleAr = group.name?.trim() && arabicLevel && group.name.trim() !== level
+      ? `${arabicName} — ${arabicLevel}`
+      : `مجموعة ${arabicName}`;
 
     for (let day = 1; day <= lastDay; day += 1) {
       const date = new Date(year, month, day);
@@ -63,8 +71,8 @@ export const buildGroupEntries = (groups: ScheduleGroup[], year: number, month: 
       entries.push({
         id: `group-${group.group_id}-${dateString}`,
         date: dateString,
-        titleEn: [displayName, level].filter(Boolean).join(" · "),
-        titleAr: ["مجموعة", displayName, level ? `— ${level}` : ""].filter(Boolean).join(" "),
+        titleEn,
+        titleAr,
         descriptionEn: "Regular English group session",
         descriptionAr: "موعد المجموعة الأسبوعي لتعلّم اللغة الإنجليزية",
         startTime: group.start_time,
