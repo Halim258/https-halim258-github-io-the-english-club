@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.student_covers_month(uuid, date) FROM PUBLIC, anon, authenticated;
