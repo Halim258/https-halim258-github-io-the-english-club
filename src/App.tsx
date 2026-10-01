@@ -69,6 +69,7 @@ const Messages = lazyWithRetry(() => import("./pages/Messages"));
 const CapstoneCertificate = lazyWithRetry(() => import("./pages/CapstoneCertificate"));
 const PendingApproval = lazyWithRetry(() => import("./pages/PendingApproval"));
 const ReceiptView = lazyWithRetry(() => import("./pages/ReceiptView"));
+const Schedule = lazyWithRetry(() => import("./pages/Schedule"));
 const queryClient = new QueryClient();
 
 function PageLoader() {
@@ -146,6 +147,7 @@ const App = () => (
               <Route path="/practice" element={<ProtectedRoute><PracticeSpeaking /></ProtectedRoute>} />
               <Route path="/teachers" element={<Teachers />} />
               <Route path="/groups" element={<Groups />} />
+              <Route path="/schedule" element={<Schedule />} />
               <Route path="/placement-test" element={<PlacementTest />} />
               <Route path="/phonics-test" element={<ProtectedRoute requireMember><PhonicsDiagnostic /></ProtectedRoute>} />
 

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, Download, Users2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import {
   buildGroupEntries,
   ClubEvent,
@@ -12,6 +13,11 @@ import {
 } from "@/lib/club-schedule";
 
 const INITIAL_MONTH = new Date(2026, 9, 1);
+const publicScheduleClient = createClient<Database>(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+  { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } },
+);
 
 export default function Schedule() {
   const [month, setMonth] = useState(INITIAL_MONTH);
@@ -29,8 +35,8 @@ export default function Schedule() {
       const next = new Date(year, index + 1, 1);
       const nextFirst = `${monthKey(next.getFullYear(), next.getMonth())}-01`;
       const [eventResult, groupResult] = await Promise.all([
-        supabase.from("club_events").select("*").gte("event_date", first).lt("event_date", nextFirst).order("event_date").order("start_time"),
-        supabase.from("schedule_group_feed").select("group_id, name, level, days, start_time, end_time"),
+        publicScheduleClient.from("club_events").select("*").gte("event_date", first).lt("event_date", nextFirst).order("event_date").order("start_time"),
+        publicScheduleClient.from("schedule_group_feed").select("group_id, name, level, days, start_time, end_time"),
       ]);
       if (!active) return;
       setEvents((eventResult.data as ClubEvent[] | null) || []);
