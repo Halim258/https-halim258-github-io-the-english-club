@@ -1,0 +1,1 @@
+UPDATE public.club_events SET start_time = '17:00' WHERE event_date = '2026-10-07' AND title_en = 'Chess Open Tournament';
