@@ -7,13 +7,25 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { CalendarClock, Trash2, Video, MapPin } from "lucide-react";
+import { CalendarClock, Trash2, Video, MapPin, Star } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
 
 // Club payment numbers — replace with the real InstaPay / Vodafone Cash details.
 const PAY_NUMBER = "01554901390";
 
 type Slot = { id: string; teacher_id: string; start_at: string; price: number };
-type Tutor = { id: string; full_name: string | null; avatar_url: string | null };
+type Tutor = { id: string; full_name: string | null; avatar_url: string | null; bio: string | null; specialties: string | null; avg_rating: number | null; review_count: number };
+type Review = { id: string; rating: number; comment: string | null; student_name: string; created_at: string };
+
+const Stars = ({ value, onPick, size = "h-4 w-4" }: { value: number; onPick?: (n: number) => void; size?: string }) => (
+  <span className="inline-flex" aria-label={`${value} out of 5 stars`}>
+    {[1, 2, 3, 4, 5].map((n) => (
+      <button key={n} type="button" disabled={!onPick} onClick={() => onPick?.(n)} className={onPick ? "p-1" : ""} aria-label={onPick ? `${n} stars` : undefined}>
+        <Star className={`${size} ${n <= Math.round(value) ? "fill-accent text-accent" : "text-muted-foreground"}`} />
+      </button>
+    ))}
+  </span>
+);
 type Booking = {
   id: string; slot_id: string; student_id: string; teacher_id: string; mode: string;
   payment_method: string; payment_ref: string; status: string; meeting_link: string | null; note: string | null;
@@ -39,6 +51,14 @@ export default function BookTutor() {
   const [busy, setBusy] = useState(false);
   const [newTime, setNewTime] = useState("");
   const [newPrice, setNewPrice] = useState("300");
+  const [viewTutor, setViewTutor] = useState<Tutor | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [rateFor, setRateFor] = useState<string | null>(null);
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [bio, setBio] = useState("");
+  const [spec, setSpec] = useState("");
+  const [uploading, setUploading] = useState(false);
 
   const load = useCallback(async () => {
     const [t, s, b] = await Promise.all([
@@ -55,6 +75,40 @@ export default function BookTutor() {
     }
   }, [user]);
   useEffect(() => { load(); }, [load]);
+
+  const me = tutors.find((t) => t.id === user?.id);
+  useEffect(() => { if (me) { setBio(me.bio || ""); setSpec(me.specialties || ""); } }, [me?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const openTutor = async (t: Tutor) => {
+    setViewTutor(t); setReviews([]);
+    const { data } = await supabase.rpc("get_tutor_reviews" as never, { _teacher_id: t.id } as never);
+    setReviews((data as Review[]) || []);
+  };
+  const saveProfile = async (photo_url?: string) => {
+    if (!user) return;
+    const row: Record<string, unknown> = { teacher_id: user.id, bio: bio.trim().slice(0, 1000) || null, specialties: spec.trim().slice(0, 200) || null, updated_at: new Date().toISOString() };
+    if (photo_url) row.photo_url = photo_url;
+    const { error } = await supabase.from("tutor_profiles" as never).upsert(row as never);
+    if (error) return toast.error(error.message);
+    toast.success("Profile saved"); load();
+  };
+  const uploadPhoto = async (file?: File) => {
+    if (!file || !user) return;
+    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) return toast.error("Please choose an image under 5 MB");
+    setUploading(true);
+    const path = `${user.id}/photo-${Date.now()}`;
+    const up = await supabase.storage.from("tutor-photos").upload(path, file, { upsert: true, contentType: file.type });
+    if (up.error) { setUploading(false); return toast.error(up.error.message); }
+    const signed = await supabase.storage.from("tutor-photos").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+    setUploading(false);
+    if (signed.data?.signedUrl) saveProfile(signed.data.signedUrl);
+  };
+  const sendReview = async () => {
+    if (!rateFor) return;
+    const { error } = await supabase.rpc("review_tutor" as never, { _teacher_id: rateFor, _rating: rating, _comment: comment.trim() } as never);
+    if (error) return toast.error(error.message);
+    toast.success("Thank you for your review!"); setRateFor(null); setComment(""); load();
+  };
 
   const tutorName = (id: string) => tutors.find((t) => t.id === id)?.full_name || "Club teacher";
   const slotById = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
@@ -103,14 +157,29 @@ export default function BookTutor() {
       </header>
 
       <section className="space-y-4">
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant={tutorFilter === "all" ? "default" : "outline"} onClick={() => setTutorFilter("all")}>All tutors</Button>
+        <h2 className="font-serif text-2xl font-bold text-foreground">Choose your teacher</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tutors.map((t) => (
-            <Button key={t.id} size="sm" variant={tutorFilter === t.id ? "default" : "outline"} onClick={() => setTutorFilter(t.id)}>
-              {t.full_name || "Teacher"}
-            </Button>
+            <article key={t.id} className={`rounded-lg border bg-card p-4 space-y-3 ${tutorFilter === t.id ? "border-primary ring-2 ring-primary/30" : "border-border"}`}>
+              <div className="flex items-center gap-3">
+                {t.avatar_url ? <img src={t.avatar_url} alt={t.full_name || "Teacher"} className="h-16 w-16 rounded-full object-cover" loading="lazy" />
+                  : <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center font-serif text-2xl text-primary">{(t.full_name || "T")[0]}</div>}
+                <div>
+                  <p className="font-serif text-lg font-bold text-foreground">{t.full_name || "Teacher"}</p>
+                  {t.review_count > 0 ? <p className="text-sm text-muted-foreground flex items-center gap-1"><Stars value={Number(t.avg_rating)} /> {t.avg_rating} ({t.review_count})</p>
+                    : <p className="text-sm text-muted-foreground">No reviews yet</p>}
+                </div>
+              </div>
+              {t.specialties && <p className="text-sm font-medium text-secondary-foreground">{t.specialties}</p>}
+              {t.bio && <p className="text-sm text-muted-foreground line-clamp-3">{t.bio}</p>}
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" className="min-h-10 flex-1" onClick={() => openTutor(t)}>Profile & reviews</Button>
+                <Button size="sm" className="min-h-10 flex-1" onClick={() => setTutorFilter(tutorFilter === t.id ? "all" : t.id)}>{tutorFilter === t.id ? "Show all times" : "See times"}</Button>
+              </div>
+            </article>
           ))}
         </div>
+        <h2 className="font-serif text-2xl font-bold text-foreground pt-4">{tutorFilter === "all" ? "Free times" : `Free times with ${tutorName(tutorFilter)}`}</h2>
         {open.length === 0 ? (
           <p className="rounded-lg border border-border bg-card p-6 text-muted-foreground">No free times yet. Please check back soon.</p>
         ) : (
@@ -143,6 +212,7 @@ export default function BookTutor() {
                   <p className="text-sm text-muted-foreground">{b.mode === "online" ? "Online" : "At the club"} · paid by {b.payment_method === "instapay" ? "InstaPay" : "Vodafone Cash"}</p>
                   {b.meeting_link && b.status === "confirmed" && <a href={b.meeting_link} target="_blank" rel="noreferrer" className="text-sm text-primary underline">Join video call</a>}
                 </div>
+                {b.status === "confirmed" && <Button size="sm" variant="outline" onClick={() => { setRateFor(b.teacher_id); setRating(5); }}>Rate teacher</Button>}
                 <Badge variant={b.status === "confirmed" ? "default" : b.status === "cancelled" ? "destructive" : "secondary"}>
                   {b.status === "pending" ? "Waiting for payment check" : b.status}
                 </Badge>
@@ -154,7 +224,15 @@ export default function BookTutor() {
 
       {isTeacher && (
         <section className="space-y-3 rounded-lg border border-border bg-muted/40 p-5">
-          <h2 className="font-serif text-2xl font-bold text-foreground">My free times (teacher)</h2>
+          <h2 className="font-serif text-2xl font-bold text-foreground">My tutor profile</h2>
+          <div className="flex items-center gap-3">
+            {me?.avatar_url && <img src={me.avatar_url} alt="My photo" className="h-16 w-16 rounded-full object-cover" />}
+            <label className="text-sm">Photo<Input type="file" accept="image/*" disabled={uploading} onChange={(e) => uploadPhoto(e.target.files?.[0])} /></label>
+          </div>
+          <Input placeholder="What you teach (e.g. IELTS, Conversation, Kids)" maxLength={200} value={spec} onChange={(e) => setSpec(e.target.value)} />
+          <Textarea placeholder="A short introduction for students" maxLength={1000} value={bio} onChange={(e) => setBio(e.target.value)} />
+          <Button onClick={() => saveProfile()} className="min-h-10">Save profile</Button>
+          <h2 className="font-serif text-2xl font-bold text-foreground pt-4">My free times (teacher)</h2>
           <div className="flex flex-wrap gap-2 items-end">
             <label className="text-sm">Date & time<Input type="datetime-local" value={newTime} onChange={(e) => setNewTime(e.target.value)} /></label>
             <label className="text-sm">Price (EGP)<Input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="w-28" /></label>
@@ -194,6 +272,36 @@ export default function BookTutor() {
           })}
         </section>
       )}
+
+      <Dialog open={!!viewTutor} onOpenChange={(o) => !o && setViewTutor(null)}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto">
+          {viewTutor && (
+            <div className="space-y-4">
+              <DialogHeader><DialogTitle className="font-serif text-2xl">{viewTutor.full_name || "Teacher"}</DialogTitle></DialogHeader>
+              {viewTutor.avatar_url && <img src={viewTutor.avatar_url} alt={viewTutor.full_name || "Teacher"} className="h-40 w-40 rounded-lg object-cover mx-auto" />}
+              {viewTutor.specialties && <p className="font-medium text-foreground">{viewTutor.specialties}</p>}
+              {viewTutor.bio && <p className="text-muted-foreground whitespace-pre-line">{viewTutor.bio}</p>}
+              <h3 className="font-serif text-lg font-bold">Reviews {viewTutor.review_count > 0 && `· ${viewTutor.avg_rating} / 5`}</h3>
+              {reviews.length === 0 ? <p className="text-sm text-muted-foreground">No reviews yet.</p> : reviews.map((r) => (
+                <div key={r.id} className="border-t border-border pt-2">
+                  <p className="text-sm font-semibold flex items-center gap-2">{r.student_name} <Stars value={r.rating} /></p>
+                  {r.comment && <p className="text-sm text-muted-foreground">{r.comment}</p>}
+                </div>
+              ))}
+              <Button className="w-full min-h-11" onClick={() => { setTutorFilter(viewTutor.id); setViewTutor(null); }}>See free times</Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!rateFor} onOpenChange={(o) => !o && setRateFor(null)}>
+        <DialogContent>
+          <DialogHeader><DialogTitle className="font-serif">Rate {rateFor && tutorName(rateFor)}</DialogTitle></DialogHeader>
+          <Stars value={rating} onPick={setRating} size="h-8 w-8" />
+          <Textarea placeholder="How was your lesson? (optional)" maxLength={800} value={comment} onChange={(e) => setComment(e.target.value)} />
+          <Button className="w-full min-h-11" onClick={sendReview}>Send review</Button>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={!!picked} onOpenChange={(o) => !o && setPicked(null)}>
         <DialogContent>
