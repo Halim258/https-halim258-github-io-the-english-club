@@ -18,7 +18,7 @@ const Loading = () => (
 );
 
 const lessonRoutePatterns = [
-  /^\/courses\/[^/]+\/[^/]+/,
+  /^\/courses\/(?!category\/)[^/]+\/(?!test$)[^/]+/,
   /^\/courses\/kids$/,
   /^\/courses\/stories$/,
   /^\/courses\/movies$/,
