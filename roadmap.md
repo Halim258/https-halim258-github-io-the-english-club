@@ -13,3 +13,4 @@
 - [ ] Validate navigation, notifications, and representative pages with responsive browser checks
 - [x] Add a bilingual, screenshot-friendly monthly club schedule with staff-managed events and automatically synced group classes
 - [x] Modernise the admin dashboard: grouped section navigation, cleaner header, automatic monthly money totals and payment chart
+- [x] Tutor booking at /book-tutor (InstaPay/Vodafone Cash, manual confirm)

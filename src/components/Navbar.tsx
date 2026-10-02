@@ -28,6 +28,7 @@ const moreLinks = [
   { to: "/library", label: "Library" },
   { to: "/groups", label: "Groups" },
   { to: "/schedule", label: "Schedule" },
+  { to: "/book-tutor", label: "Book a Tutor" },
   { to: "/idioms", label: "Idioms & Phrasal Verbs" },
   { to: "/writing", label: "Writing" },
   { to: "/grammar", label: "Grammar" },
