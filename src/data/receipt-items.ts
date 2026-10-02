@@ -45,7 +45,7 @@ export function receiptCoversMonth(
   month = currentMonthStart(),
 ) {
   if (r.status === "faulty" || !r.period_month) return false;
-  if (r.item_key === "space" || r.item_key === "remaining") return false;
+  if (["space", "remaining", "exam", "certificate"].includes(r.item_key || "")) return false;
   const start = r.period_month.slice(0, 7);
   const [y, m] = start.split("-").map(Number);
   const n = Math.max(1, r.months_covered || 1);
