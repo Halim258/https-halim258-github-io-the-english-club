@@ -1717,6 +1717,7 @@ export type Database = {
       tutor_profiles: {
         Row: {
           bio: string | null
+          is_listed: boolean
           photo_url: string | null
           specialties: string | null
           teacher_id: string
@@ -1724,6 +1725,7 @@ export type Database = {
         }
         Insert: {
           bio?: string | null
+          is_listed?: boolean
           photo_url?: string | null
           specialties?: string | null
           teacher_id?: string
@@ -1731,6 +1733,7 @@ export type Database = {
         }
         Update: {
           bio?: string | null
+          is_listed?: boolean
           photo_url?: string | null
           specialties?: string | null
           teacher_id?: string
