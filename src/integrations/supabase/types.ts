@@ -1714,6 +1714,57 @@ export type Database = {
         }
         Relationships: []
       }
+      tutor_profiles: {
+        Row: {
+          bio: string | null
+          photo_url: string | null
+          specialties: string | null
+          teacher_id: string
+          updated_at: string
+        }
+        Insert: {
+          bio?: string | null
+          photo_url?: string | null
+          specialties?: string | null
+          teacher_id?: string
+          updated_at?: string
+        }
+        Update: {
+          bio?: string | null
+          photo_url?: string | null
+          specialties?: string | null
+          teacher_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tutor_reviews: {
+        Row: {
+          comment: string | null
+          created_at: string
+          id: string
+          rating: number
+          student_id: string
+          teacher_id: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating: number
+          student_id?: string
+          teacher_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating?: number
+          student_id?: string
+          teacher_id?: string
+        }
+        Relationships: []
+      }
       tutor_slots: {
         Row: {
           created_at: string
@@ -2118,12 +2169,26 @@ export type Database = {
           user_id: string
         }[]
       }
+      get_tutor_reviews: {
+        Args: { _teacher_id: string }
+        Returns: {
+          comment: string
+          created_at: string
+          id: string
+          rating: number
+          student_name: string
+        }[]
+      }
       get_tutors: {
         Args: never
         Returns: {
           avatar_url: string
+          avg_rating: number
+          bio: string
           full_name: string
           id: string
+          review_count: number
+          specialties: string
         }[]
       }
       has_role: {
@@ -2181,6 +2246,10 @@ export type Database = {
           _user_id: string
         }
         Returns: string
+      }
+      review_tutor: {
+        Args: { _comment: string; _rating: number; _teacher_id: string }
+        Returns: undefined
       }
       student_covers_month: {
         Args: { _month: string; _student_id: string }
