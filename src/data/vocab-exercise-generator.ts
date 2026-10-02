@@ -46,7 +46,7 @@ function blankWord(example: string, word: string): string {
   return example.replace(/\w{4,}/, '______');
 }
 
-export function generateVocabExercises(vocab: VocabWord[]): MCQItem[] {
+export function generateVocabExercises(vocab: VocabWord[], lang: "en" | "it" = "en"): MCQItem[] {
   if (!vocab || vocab.length < 2) return [];
 
   const exercises: MCQItem[] = [];
@@ -65,7 +65,7 @@ export function generateVocabExercises(vocab: VocabWord[]): MCQItem[] {
     if (d1.length >= 3) {
       const { options, correctIndex } = placeCorrect(d1, v.meaning, seed1);
       exercises.push({
-        question: `What does "${v.word}" mean?`,
+        question: lang === "it" ? `Cosa significa "${v.word}"?` : `What does "${v.word}" mean?`,
         options,
         correct: correctIndex,
       });
@@ -76,7 +76,7 @@ export function generateVocabExercises(vocab: VocabWord[]): MCQItem[] {
     if (d2.length >= 3) {
       const { options, correctIndex } = placeCorrect(d2, v.word, seed2);
       exercises.push({
-        question: `Which word means "${v.meaning}"?`,
+        question: lang === "it" ? `Quale parola significa "${v.meaning}"?` : `Which word means "${v.meaning}"?`,
         options,
         correct: correctIndex,
       });
@@ -89,7 +89,7 @@ export function generateVocabExercises(vocab: VocabWord[]): MCQItem[] {
       if (d3.length >= 3) {
         const { options, correctIndex } = placeCorrect(d3, v.word, seed3);
         exercises.push({
-          question: `Fill in the blank: "${blanked}"`,
+          question: lang === "it" ? `Completa la frase: "${blanked}"` : `Fill in the blank: "${blanked}"`,
           options,
           correct: correctIndex,
         });
@@ -119,7 +119,8 @@ export function applyVocabExercises(allLessons: Record<string, LessonData>): voi
   for (const key of Object.keys(allLessons)) {
     const lesson = allLessons[key];
     if (lesson.vocabulary && lesson.vocabulary.length >= 4) {
-      lesson.vocabExercises = generateVocabExercises(lesson.vocabulary);
+      const lang: "en" | "it" = lesson.levelId.startsWith("it-") ? "it" : "en";
+      lesson.vocabExercises = generateVocabExercises(lesson.vocabulary, lang);
     }
   }
 }
