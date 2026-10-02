@@ -46,7 +46,15 @@ function blankWord(example: string, word: string): string {
   return example.replace(/\w{4,}/, '______');
 }
 
-export function generateVocabExercises(vocab: VocabWord[], lang: "en" | "it" = "en"): MCQItem[] {
+type Lang = "en" | "it" | "es" | "de";
+const Q: Record<Lang, { mean: (w: string) => string; which: (m: string) => string; fill: (b: string) => string }> = {
+  en: { mean: (w) => `What does "${w}" mean?`, which: (m) => `Which word means "${m}"?`, fill: (b) => `Fill in the blank: "${b}"` },
+  it: { mean: (w) => `Cosa significa "${w}"?`, which: (m) => `Quale parola significa "${m}"?`, fill: (b) => `Completa la frase: "${b}"` },
+  es: { mean: (w) => `¿Qué significa "${w}"?`, which: (m) => `¿Qué palabra significa "${m}"?`, fill: (b) => `Completa la frase: "${b}"` },
+  de: { mean: (w) => `Was bedeutet "${w}"?`, which: (m) => `Welches Wort bedeutet "${m}"?`, fill: (b) => `Ergänze den Satz: "${b}"` },
+};
+
+export function generateVocabExercises(vocab: VocabWord[], lang: Lang = "en"): MCQItem[] {
   if (!vocab || vocab.length < 2) return [];
 
   const exercises: MCQItem[] = [];
@@ -65,7 +73,7 @@ export function generateVocabExercises(vocab: VocabWord[], lang: "en" | "it" = "
     if (d1.length >= 3) {
       const { options, correctIndex } = placeCorrect(d1, v.meaning, seed1);
       exercises.push({
-        question: lang === "it" ? `Cosa significa "${v.word}"?` : `What does "${v.word}" mean?`,
+        question: Q[lang].mean(v.word),
         options,
         correct: correctIndex,
       });
@@ -76,7 +84,7 @@ export function generateVocabExercises(vocab: VocabWord[], lang: "en" | "it" = "
     if (d2.length >= 3) {
       const { options, correctIndex } = placeCorrect(d2, v.word, seed2);
       exercises.push({
-        question: lang === "it" ? `Quale parola significa "${v.meaning}"?` : `Which word means "${v.meaning}"?`,
+        question: Q[lang].which(v.meaning),
         options,
         correct: correctIndex,
       });
@@ -89,7 +97,7 @@ export function generateVocabExercises(vocab: VocabWord[], lang: "en" | "it" = "
       if (d3.length >= 3) {
         const { options, correctIndex } = placeCorrect(d3, v.word, seed3);
         exercises.push({
-          question: lang === "it" ? `Completa la frase: "${blanked}"` : `Fill in the blank: "${blanked}"`,
+          question: Q[lang].fill(blanked),
           options,
           correct: correctIndex,
         });
@@ -119,7 +127,8 @@ export function applyVocabExercises(allLessons: Record<string, LessonData>): voi
   for (const key of Object.keys(allLessons)) {
     const lesson = allLessons[key];
     if (lesson.vocabulary && lesson.vocabulary.length >= 4) {
-      const lang: "en" | "it" = lesson.levelId.startsWith("it-") ? "it" : "en";
+      const pre = lesson.levelId.slice(0, 3);
+      const lang: Lang = pre === "it-" ? "it" : pre === "es-" ? "es" : pre === "de-" ? "de" : "en";
       lesson.vocabExercises = generateVocabExercises(lesson.vocabulary, lang);
     }
   }
