@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, Clock, Download, Users2 } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Clock, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import {
-  buildGroupEntries,
   ClubEvent,
   formatScheduleTime,
   monthKey,
   ScheduleEntry,
-  ScheduleGroup,
 } from "@/lib/club-schedule";
 
 const INITIAL_MONTH = new Date(2026, 9, 1);
@@ -22,7 +20,6 @@ const publicScheduleClient = createClient<Database>(
 export default function Schedule() {
   const [month, setMonth] = useState(INITIAL_MONTH);
   const [events, setEvents] = useState<ClubEvent[]>([]);
-  const [groups, setGroups] = useState<ScheduleGroup[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -34,13 +31,15 @@ export default function Schedule() {
       const first = `${monthKey(year, index)}-01`;
       const next = new Date(year, index + 1, 1);
       const nextFirst = `${monthKey(next.getFullYear(), next.getMonth())}-01`;
-      const [eventResult, groupResult] = await Promise.all([
-        publicScheduleClient.from("club_events").select("*").gte("event_date", first).lt("event_date", nextFirst).order("event_date").order("start_time"),
-        publicScheduleClient.from("schedule_group_feed").select("group_id, name, level, days, start_time, end_time"),
-      ]);
+      const eventResult = await publicScheduleClient
+        .from("club_events")
+        .select("*")
+        .gte("event_date", first)
+        .lt("event_date", nextFirst)
+        .order("event_date")
+        .order("start_time");
       if (!active) return;
       setEvents((eventResult.data as ClubEvent[] | null) || []);
-      setGroups((groupResult.data as ScheduleGroup[] | null) || []);
       setLoading(false);
     };
     load();
@@ -59,9 +58,8 @@ export default function Schedule() {
       endTime: event.end_time,
       kind: "event",
     }));
-    return [...special, ...buildGroupEntries(groups, month.getFullYear(), month.getMonth())]
-      .sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || "99:99").localeCompare(b.startTime || "99:99"));
-  }, [events, groups, month]);
+    return special.sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || "99:99").localeCompare(b.startTime || "99:99"));
+  }, [events]);
 
   const monthEn = month.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   const monthAr = month.toLocaleDateString("ar-EG", { month: "long", year: "numeric" });
@@ -96,7 +94,6 @@ export default function Schedule() {
         <div className="border-b border-border bg-muted/60 px-5 py-3 sm:px-9">
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
             <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 bg-primary" /> Club event · فعالية</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 bg-secondary" /> Group class · حصة مجموعة</span>
           </div>
         </div>
 
@@ -113,15 +110,15 @@ export default function Schedule() {
             const date = new Date(`${entry.date}T12:00:00`);
             return (
               <article key={entry.id} className="grid grid-cols-[4.25rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
-                <div className={`flex flex-col items-center justify-center border-r border-border px-2 py-5 ${entry.kind === "event" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>
+                <div className="flex flex-col items-center justify-center border-r border-border bg-primary px-2 py-5 text-primary-foreground">
                   <span className="font-editorial-mono text-[10px] font-semibold uppercase">{date.toLocaleDateString("en-GB", { weekday: "short" })}</span>
                   <strong className="font-display text-3xl leading-none sm:text-4xl">{date.getDate()}</strong>
                   <span className="mt-1 text-[10px] font-semibold uppercase">{date.toLocaleDateString("en-GB", { month: "short" })}</span>
                 </div>
                 <div className="px-4 py-4 sm:px-6 sm:py-5">
                   <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase text-primary">
-                    {entry.kind === "group" ? <Users2 className="h-3.5 w-3.5" /> : <CalendarDays className="h-3.5 w-3.5" />}
-                    <span>{entry.kind === "group" ? "Group class" : "Club event"}</span>
+                    <CalendarDays className="h-3.5 w-3.5" />
+                    <span>Club event</span>
                     <span className="flex items-center gap-1 text-foreground"><Clock className="h-3.5 w-3.5" /> {formatScheduleTime(entry.startTime, entry.endTime)}</span>
                   </div>
                   <h2 className="text-lg leading-snug sm:text-xl">{entry.titleEn}</h2>
