@@ -603,6 +603,59 @@ export type Database = {
           },
         ]
       }
+      lesson_bookings: {
+        Row: {
+          created_at: string
+          id: string
+          meeting_link: string | null
+          mode: string
+          note: string | null
+          payment_method: string
+          payment_ref: string
+          slot_id: string
+          status: string
+          student_id: string
+          teacher_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          meeting_link?: string | null
+          mode: string
+          note?: string | null
+          payment_method: string
+          payment_ref: string
+          slot_id: string
+          status?: string
+          student_id: string
+          teacher_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          meeting_link?: string | null
+          mode?: string
+          note?: string | null
+          payment_method?: string
+          payment_ref?: string
+          slot_id?: string
+          status?: string
+          student_id?: string
+          teacher_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_bookings_slot_id_fkey"
+            columns: ["slot_id"]
+            isOneToOne: true
+            referencedRelation: "tutor_slots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_progress: {
         Row: {
           completed: boolean
@@ -1661,6 +1714,30 @@ export type Database = {
         }
         Relationships: []
       }
+      tutor_slots: {
+        Row: {
+          created_at: string
+          id: string
+          price: number
+          start_at: string
+          teacher_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          price?: number
+          start_at: string
+          teacher_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          price?: number
+          start_at?: string
+          teacher_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -1771,6 +1848,17 @@ export type Database = {
           xp_earned: number
         }[]
       }
+      book_tutor_slot: {
+        Args: {
+          _mode: string
+          _note: string
+          _payment_method: string
+          _payment_ref: string
+          _slot_id: string
+        }
+        Returns: string
+      }
+      booked_slot_ids: { Args: never; Returns: string[] }
       complete_lesson: {
         Args: { _lesson_number: number; _level_id: string; _score?: number }
         Returns: {
@@ -2028,6 +2116,14 @@ export type Database = {
           student_name: string
           total_xp: number
           user_id: string
+        }[]
+      }
+      get_tutors: {
+        Args: never
+        Returns: {
+          avatar_url: string
+          full_name: string
+          id: string
         }[]
       }
       has_role: {
