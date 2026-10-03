@@ -40,8 +40,10 @@ import AdminGrantAccess from "@/pages/AdminGrantAccess";
 import AdminCommandCenter from "@/components/admin/AdminCommandCenter";
 import AdminClubEvents from "@/components/admin/AdminClubEvents";
 import AdminTutors from "@/components/admin/AdminTutors";
-
-type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "tutors" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log";
+import AdminTutorPayments from "@/components/admin/AdminTutorPayments";
+import { Wallet } from "lucide-react";
+...
+type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log";
 
 const LEVEL_COLORS: Record<string, string> = {
   A1: "bg-emerald-500", A2: "bg-teal-500", B1: "bg-blue-500",
@@ -157,6 +159,7 @@ export default function AdminDashboard() {
     { id: "sessions", label: "Sessions", icon: Calendar },
     { id: "club-events", label: "Club Events", icon: CalendarDays },
     { id: "tutors", label: "Tutors", icon: GraduationCap },
+    { id: "tutor-payments", label: "Tutor Payments", icon: Wallet },
     { id: "attendance", label: "Attendance", icon: ClipboardCheck },
     { id: "teacher-hours", label: "Teacher Hours", icon: Timer },
     { id: "unpaid", label: "Unpaid", icon: AlertCircle },
@@ -370,6 +373,12 @@ export default function AdminDashboard() {
       {tab === "tutors" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <AdminTutors />
+        </motion.div>
+      )}
+
+      {tab === "tutor-payments" && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <AdminTutorPayments />
         </motion.div>
       )}
 
