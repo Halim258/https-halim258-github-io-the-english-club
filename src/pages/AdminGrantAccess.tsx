@@ -1,3 +1,4 @@
+import { grantSiteAccess, BLOCK_LABEL } from "@/lib/grant-access";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, UserPlus, Loader2, KeyRound, CheckCircle2, XCircle, Trash2, Search, RefreshCw, ShieldOff, Sparkles, Clock, UserCheck, UserX, Zap, CalendarClock, Infinity as InfinityIcon } from "lucide-react";
@@ -38,6 +39,8 @@ interface Signup {
   avatar_url: string | null;
   created_at: string;
   is_student: boolean;
+  has_access?: boolean;
+  block_reason?: string | null;
   role: string | null;
 }
 
@@ -136,7 +139,7 @@ export default function AdminGrantAccess() {
   useEffect(() => { refreshAll(); }, []);
 
   const pendingSignups = useMemo(() => {
-    let list = signups.filter((s) => !s.is_student);
+    let list = signups.filter((s) => (s.has_access === undefined ? !s.is_student : !s.has_access));
     if (signupFilter !== "all") {
       const cutoff = Date.now() - (signupFilter === "today" ? 86400000 : 7 * 86400000);
       list = list.filter((s) => new Date(s.created_at).getTime() >= cutoff);
@@ -171,16 +174,7 @@ export default function AdminGrantAccess() {
 
   const grantSignup = async (s: Signup) => {
     setGrantingId(s.id);
-    const cleanName = s.full_name || (s.email ? s.email.split("@")[0] : "New member");
-    const { error } = await supabase.from("school_students").insert({
-      name: cleanName,
-      email: s.email,
-      user_id: s.id,
-      status: "active",
-      fees: 0,
-      paid_fees: 0,
-      remaining_fees: 0,
-    });
+    const { error, name: cleanName } = await grantSiteAccess(s);
     if (error) {
       toast({ title: "Could not grant access", description: error.message, variant: "destructive" });
       setGrantingId(null);
@@ -199,7 +193,7 @@ export default function AdminGrantAccess() {
       });
     }
     toast({ title: "Access granted ✅", description: `${cleanName} can now access the platform.` });
-    setSignups((prev) => prev.map((x) => (x.id === s.id ? { ...x, is_student: true } : x)));
+    setSignups((prev) => prev.map((x) => (x.id === s.id ? { ...x, is_student: true, has_access: true, block_reason: null } : x)));
     setGrantingId(null);
     loadAccessStats();
     loadMembers();
@@ -549,7 +543,7 @@ export default function AdminGrantAccess() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium truncate">{s.full_name || "Unnamed"}</p>
-                  <p className="text-xs text-muted-foreground truncate">{s.email || "no email"}</p>
+                  <p className="text-xs text-muted-foreground truncate">{s.email || "no email"}{s.block_reason && BLOCK_LABEL[s.block_reason] ? ` · ${BLOCK_LABEL[s.block_reason]}` : ""}</p>
                 </div>
                 <span className="text-[10px] text-muted-foreground hidden sm:flex items-center gap-1 shrink-0">
                   <Clock className="h-3 w-3" /> {timeAgo(s.created_at)}

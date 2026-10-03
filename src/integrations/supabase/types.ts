@@ -2171,9 +2171,11 @@ export type Database = {
         Args: { _limit?: number }
         Returns: {
           avatar_url: string
+          block_reason: string
           created_at: string
           email: string
           full_name: string
+          has_access: boolean
           id: string
           is_student: boolean
           role: Database["public"]["Enums"]["app_role"]
