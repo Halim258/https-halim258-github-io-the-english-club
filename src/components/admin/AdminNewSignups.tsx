@@ -1,4 +1,4 @@
-import { grantSiteAccess, BLOCK_LABEL, MANUAL_ACCESS_DAYS } from "@/lib/grant-access";
+import { grantSiteAccess, BLOCK_LABEL, ACCESS_LENGTHS } from "@/lib/grant-access";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { UserPlus, Loader2, CheckCircle2, RefreshCw, Search, Mail, Calendar, BarChart3, CircleDollarSign, CircleAlert, Lock, XCircle, RotateCcw } from "lucide-react";
@@ -37,6 +37,8 @@ export default function AdminNewSignups({ onRefresh }: Props) {
   const [form, setForm] = useState({ name: "", email: "", phone_number: "", whatsapp: "", fees: "", paid_fees: "" });
   const [paymentConfirmed, setPaymentConfirmed] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [bulkDays, setBulkDays] = useState(30);
   const { toast } = useToast();
 
   // Per-signup payment status ("unconfirmed" | "confirmed"), persisted locally.
@@ -210,6 +212,25 @@ export default function AdminNewSignups({ onRefresh }: Props) {
   const blocked = (s: Signup) => (s.has_access === undefined ? !s.is_student : !s.has_access);
   const newest = filtered.filter(s => blocked(s) && !isRejected(s.id));
   const already = filtered.filter(s => !blocked(s));
+  const unpaidList = newest.filter(s => s.block_reason === "unpaid" || s.block_reason === "revoked");
+  const lengthLabel = (d: number) => (d === 7 ? "1 week" : d === 30 ? "1 month" : "3 months");
+  const openOne = async (s: Signup, d: number) => {
+    setBusy(true);
+    const { error, name } = await grantSiteAccess(s, d);
+    setBusy(false);
+    if (error) return toast({ title: "Could not open access", description: error.message, variant: "destructive" });
+    toast({ title: "Access opened", description: `${name} can use the site for ${lengthLabel(d)}.` });
+    load();
+  };
+  const openAll = async () => {
+    if (!confirm(`Open access for ${unpaidList.length} students for ${lengthLabel(bulkDays)}?`)) return;
+    setBusy(true);
+    let ok = 0;
+    for (const s of unpaidList) { const { error } = await grantSiteAccess(s, bulkDays); if (!error) ok++; }
+    setBusy(false);
+    toast({ title: "Access opened", description: `${ok} of ${unpaidList.length} students can use the site for ${lengthLabel(bulkDays)}.` });
+    load();
+  };
   const rejectedList = filtered.filter(s => blocked(s) && isRejected(s.id));
 
   return (
@@ -240,9 +261,20 @@ export default function AdminNewSignups({ onRefresh }: Props) {
       ) : (
         <>
           <section>
-            <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
+            <h3 className="text-sm font-semibold mb-3 flex items-center gap-2 flex-wrap">
               Not yet enrolled
               <span className="text-xs bg-primary/10 text-primary rounded-full px-2 py-0.5">{newest.length}</span>
+              {unpaidList.length > 0 && (
+                <span className="ml-auto flex items-center gap-2 font-normal">
+                  <span className="text-xs text-muted-foreground">Open access for all {unpaidList.length} existing students:</span>
+                  <select className="h-8 rounded-md border bg-background px-2 text-xs" value={bulkDays} onChange={e => setBulkDays(Number(e.target.value))}>
+                    <option value={7}>1 week</option><option value={30}>1 month</option><option value={90}>3 months</option>
+                  </select>
+                  <Button size="sm" disabled={busy} onClick={openAll}>
+                    {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Open all"}
+                  </Button>
+                </span>
+              )}
             </h3>
             {newest.length === 0 ? (
               <div className="rounded-xl border bg-card p-8 text-center text-sm text-muted-foreground">
@@ -312,6 +344,7 @@ export default function AdminNewSignups({ onRefresh }: Props) {
                     </>
                     )}
                     <div className="flex items-center gap-2">
+                    {!(s.block_reason === "unpaid" || s.block_reason === "revoked") && (
                     <Button
                       size="sm"
                       onClick={() => openAdd(s)}
@@ -325,6 +358,7 @@ export default function AdminNewSignups({ onRefresh }: Props) {
                         <><Lock className="h-3.5 w-3.5 mr-1" /> Enrollment locked</>
                       )}
                     </Button>
+                    )}
                     <Button
                       size="sm"
                       variant="outline"
