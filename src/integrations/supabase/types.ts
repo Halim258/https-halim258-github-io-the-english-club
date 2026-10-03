@@ -610,6 +610,7 @@ export type Database = {
           meeting_link: string | null
           mode: string
           note: string | null
+          package_id: string | null
           payment_method: string
           payment_ref: string
           slot_id: string
@@ -624,6 +625,7 @@ export type Database = {
           meeting_link?: string | null
           mode: string
           note?: string | null
+          package_id?: string | null
           payment_method: string
           payment_ref: string
           slot_id: string
@@ -638,6 +640,7 @@ export type Database = {
           meeting_link?: string | null
           mode?: string
           note?: string | null
+          package_id?: string | null
           payment_method?: string
           payment_ref?: string
           slot_id?: string
@@ -647,6 +650,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "lesson_bookings_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "tutor_packages"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "lesson_bookings_slot_id_fkey"
             columns: ["slot_id"]
@@ -1714,30 +1724,87 @@ export type Database = {
         }
         Relationships: []
       }
-      tutor_profiles: {
+      tutor_packages: {
         Row: {
-          bio: string | null
-          is_listed: boolean
-          photo_url: string | null
-          specialties: string | null
+          classes_total: number
+          classes_used: number
+          created_at: string
+          id: string
+          mode: string
+          note: string | null
+          payment_method: string
+          payment_ref: string
+          price: number
+          status: string
+          student_id: string
           teacher_id: string
           updated_at: string
         }
         Insert: {
-          bio?: string | null
-          is_listed?: boolean
-          photo_url?: string | null
-          specialties?: string | null
-          teacher_id?: string
+          classes_total?: number
+          classes_used?: number
+          created_at?: string
+          id?: string
+          mode?: string
+          note?: string | null
+          payment_method: string
+          payment_ref: string
+          price?: number
+          status?: string
+          student_id: string
+          teacher_id: string
           updated_at?: string
         }
         Update: {
+          classes_total?: number
+          classes_used?: number
+          created_at?: string
+          id?: string
+          mode?: string
+          note?: string | null
+          payment_method?: string
+          payment_ref?: string
+          price?: number
+          status?: string
+          student_id?: string
+          teacher_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tutor_profiles: {
+        Row: {
+          bio: string | null
+          headline: string | null
+          is_listed: boolean
+          languages: string | null
+          photo_url: string | null
+          specialties: string | null
+          teacher_id: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
           bio?: string | null
+          headline?: string | null
           is_listed?: boolean
+          languages?: string | null
           photo_url?: string | null
           specialties?: string | null
           teacher_id?: string
           updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          bio?: string | null
+          headline?: string | null
+          is_listed?: boolean
+          languages?: string | null
+          photo_url?: string | null
+          specialties?: string | null
+          teacher_id?: string
+          updated_at?: string
+          video_url?: string | null
         }
         Relationships: []
       }
@@ -1901,6 +1968,16 @@ export type Database = {
           total_xp: number
           xp_earned: number
         }[]
+      }
+      book_tutor_package: {
+        Args: {
+          _mode: string
+          _note: string
+          _payment_method: string
+          _payment_ref: string
+          _teacher_id: string
+        }
+        Returns: string
       }
       book_tutor_slot: {
         Args: {
@@ -2189,9 +2266,14 @@ export type Database = {
           avg_rating: number
           bio: string
           full_name: string
+          headline: string
           id: string
+          languages: string
+          lesson_count: number
           review_count: number
           specialties: string
+          student_count: number
+          video_url: string
         }[]
       }
       has_role: {
