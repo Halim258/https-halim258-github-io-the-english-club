@@ -42,7 +42,6 @@ import AdminClubEvents from "@/components/admin/AdminClubEvents";
 import AdminTutors from "@/components/admin/AdminTutors";
 import AdminTutorPayments from "@/components/admin/AdminTutorPayments";
 import { Wallet } from "lucide-react";
-...
 type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log";
 
 const LEVEL_COLORS: Record<string, string> = {
