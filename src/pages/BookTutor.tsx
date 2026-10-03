@@ -240,7 +240,7 @@ export default function BookTutor() {
 
       {myPkgs.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-serif text-2xl font-bold text-foreground">My packages</h2>
+          <div className="flex items-center justify-between gap-2"><h2 className="font-serif text-2xl font-bold text-foreground">My packages</h2><Button asChild variant="outline"><Link to="/my-classes">Open my class calendar</Link></Button></div>
           {myPkgs.map((p) => (
             <div key={p.id} className="rounded-lg border border-border bg-card p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
