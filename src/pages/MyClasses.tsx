@@ -17,7 +17,7 @@ const statusStyle: Record<string, string> = {
   attended: "bg-primary text-primary-foreground",
   cancelled: "bg-muted text-muted-foreground line-through",
   confirmed: "bg-accent text-accent-foreground",
-  pending: "bg-secondary text-secondary-foreground",
+  pending: "border border-dashed border-foreground/40 bg-card text-foreground",
 };
 const statusLabel: Record<string, string> = { attended: "Attended", cancelled: "Cancelled", confirmed: "Booked", pending: "Waiting" };
 
@@ -122,7 +122,7 @@ export default function MyClasses() {
             const k = dayKey(d); const list = byDay.get(k) || [];
             return (
               <button key={i} type="button" onClick={() => setDay(day === k ? null : k)}
-                className={`min-h-16 rounded-md border p-1 text-left align-top transition-colors ${day === k ? "border-primary ring-2 ring-primary/30" : "border-border"} ${k === today ? "bg-secondary/50" : ""}`}>
+                className={`min-h-16 rounded-md border p-1 text-left align-top transition-colors ${day === k ? "border-primary ring-2 ring-primary/30" : "border-border"} ${k === today ? "bg-primary/10 font-bold" : ""}`}>
                 <span className="text-xs font-semibold">{d.getDate()}</span>
                 <div className="mt-1 space-y-0.5">
                   {list.map((c) => <span key={c.id} className={`block truncate rounded px-1 text-[10px] ${statusStyle[c.status]}`}>{c.start.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" })}</span>)}
