@@ -42,7 +42,6 @@ import AdminClubEvents from "@/components/admin/AdminClubEvents";
 import AdminTutors from "@/components/admin/AdminTutors";
 import AdminTutorPayments from "@/components/admin/AdminTutorPayments";
 import { Wallet } from "lucide-react";
-...
 type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log";
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -187,7 +186,7 @@ export default function AdminDashboard() {
   const GROUPS: { title: string; ids: Tab[] }[] = [
     { title: "Daily", ids: ["command-center", "overview", "new-signups", "grant-access", "notifications"] },
     { title: "People", ids: ["school-students", "employees", "groups", "newcomers", "online-students", "roles"] },
-    { title: "Classes", ids: ["sessions", "club-events", "tutors", "attendance", "schedule", "teacher-hours", "tests", "reports"] },
+    { title: "Classes", ids: ["sessions", "club-events", "tutors", "tutor-payments", "attendance", "schedule", "teacher-hours", "tests", "reports"] },
     { title: "Money", ids: ["receipts", "unpaid", "finance", "products", "revenue-charts"] },
     { title: "Insights", ids: ["analytics", "cohorts", "export", "audit-log"] },
   ];
