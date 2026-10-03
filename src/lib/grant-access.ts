@@ -9,11 +9,12 @@ export const BLOCK_LABEL: Record<string, string> = {
 };
 
 export const MANUAL_ACCESS_DAYS = 30;
+export const ACCESS_LENGTHS = [7, 30, 90] as const;
 
 /** Opens the site for a signed-up user: reuses their student record if one exists, otherwise creates it. */
-export async function grantSiteAccess(s: { id: string; full_name: string | null; email: string | null }) {
+export async function grantSiteAccess(s: { id: string; full_name: string | null; email: string | null }, days: number = MANUAL_ACCESS_DAYS) {
   const name = s.full_name || (s.email ? s.email.split("@")[0] : "New member");
-  const until = new Date(Date.now() + MANUAL_ACCESS_DAYS * 86400000).toISOString();
+  const until = new Date(Date.now() + days * 86400000).toISOString();
   const filter = s.email ? `user_id.eq.${s.id},email.ilike.${s.email}` : `user_id.eq.${s.id}`;
   const { data: existing } = await supabase.from("school_students").select("id").or(filter).limit(1);
   const res = existing && existing.length
