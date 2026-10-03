@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { EgyptFlag, PackageDialog, Stars, TutorPhoto, TutorVideo, useMessageTutor } from "@/components/tutors/TutorBits";
+import { TutorInbox } from "@/components/tutors/TutorInbox";
 import { PACKAGE_CLASSES, PACKAGE_PRICE, Slot, Tutor, fmtSlot } from "@/lib/tutors";
 
 type Review = { id: string; rating: number; comment: string | null; student_name: string; created_at: string };
@@ -71,6 +72,8 @@ export default function TutorProfile() {
         )}
         <Link to="/book-tutor#free-times" className="text-sm underline text-primary">Book a class from your package</Link>
       </section>
+
+      {t.has_account !== false && <TutorInbox tutorId={t.id} tutorName={(t.full_name || "your tutor").split(" ")[0]} />}
 
       <section className="space-y-3">
         <h2 className="font-serif text-2xl font-bold">Reviews</h2>
