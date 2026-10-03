@@ -1,7 +1,7 @@
 export const PACKAGE_PRICE = 2000;
 export const PACKAGE_CLASSES = 8;
-// Club payment number — replace with the real InstaPay / Vodafone Cash details.
-export const PAY_NUMBER = "01554901390";
+// Club payment number for InstaPay and Orange Cash.
+export const PAY_NUMBER = "01274746031";
 
 export type Tutor = {
   id: string; full_name: string | null; avatar_url: string | null; bio: string | null; specialties: string | null;

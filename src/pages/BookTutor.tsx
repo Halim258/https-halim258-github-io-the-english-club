@@ -245,7 +245,7 @@ export default function BookTutor() {
             <div key={p.id} className="rounded-lg border border-border bg-card p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-semibold text-foreground">{tutorName(p.teacher_id)} · {p.classes_total} classes</p>
-                <p className="text-sm text-muted-foreground">{p.status === "confirmed" ? `${p.classes_total - p.classes_used} classes left` : `Paid by ${p.payment_method === "instapay" ? "InstaPay" : "Vodafone Cash"}`}</p>
+                <p className="text-sm text-muted-foreground">{p.status === "confirmed" ? `${p.classes_total - p.classes_used} classes left` : `Paid by ${p.payment_method === "instapay" ? "InstaPay" : p.payment_method === "orange_cash" ? "Orange Cash" : "Vodafone Cash"}`}</p>
               </div>
               <Badge variant={p.status === "confirmed" ? "default" : p.status === "cancelled" ? "destructive" : "secondary"}>
                 {p.status === "pending" ? "Waiting for payment check" : p.status}
@@ -311,7 +311,7 @@ export default function BookTutor() {
           {pkgsToManage.map((p) => (
             <div key={p.id} className="rounded-lg border border-border bg-card p-4 space-y-2">
               <p className="font-semibold text-foreground">{tutorName(p.teacher_id)} · {PACKAGE_PRICE.toLocaleString()} EGP · {p.classes_used}/{p.classes_total} used</p>
-              <p className="text-sm text-muted-foreground">{p.payment_method === "instapay" ? "InstaPay" : "Vodafone Cash"} reference: <span className="font-mono text-foreground">{p.payment_ref}</span>{p.note ? ` · ${p.note}` : ""}</p>
+              <p className="text-sm text-muted-foreground">{p.payment_method === "instapay" ? "InstaPay" : p.payment_method === "orange_cash" ? "Orange Cash" : "Vodafone Cash"} reference: <span className="font-mono text-foreground">{p.payment_ref}</span>{p.note ? ` · ${p.note}` : ""}</p>
               <div className="flex gap-2 items-center">
                 <Badge variant="outline">{p.status}</Badge>
                 {p.status !== "confirmed" && <Button size="sm" onClick={() => update("tutor_packages", p.id, { status: "confirmed" })}>Payment received — confirm</Button>}

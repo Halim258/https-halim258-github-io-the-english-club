@@ -50,7 +50,7 @@ export function useMessageTutor() {
 
 export function PackageDialog({ tutor, onClose, onDone }: { tutor: Tutor | null; onClose: () => void; onDone?: () => void }) {
   const [mode, setMode] = useState<"online" | "club">("online");
-  const [pay, setPay] = useState<"instapay" | "vodafone_cash">("instapay");
+  const [pay, setPay] = useState<"instapay" | "orange_cash">("instapay");
   const [ref, setRef] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -77,10 +77,10 @@ export function PackageDialog({ tutor, onClose, onDone }: { tutor: Tutor | null;
           </div>
           <div className="grid grid-cols-2 gap-2">
             <Button variant={pay === "instapay" ? "default" : "outline"} onClick={() => setPay("instapay")} className="min-h-11">InstaPay</Button>
-            <Button variant={pay === "vodafone_cash" ? "default" : "outline"} onClick={() => setPay("vodafone_cash")} className="min-h-11">Vodafone Cash</Button>
+            <Button variant={pay === "orange_cash" ? "default" : "outline"} onClick={() => setPay("orange_cash")} className="min-h-11">Orange Cash</Button>
           </div>
           <div className="rounded-md bg-muted p-3 text-sm">
-            Send <strong>{PACKAGE_PRICE.toLocaleString()} EGP</strong> by {pay === "instapay" ? "InstaPay" : "Vodafone Cash"} to <strong className="font-mono">{PAY_NUMBER}</strong>, then type the transfer reference or your sending number below.
+            Send <strong>{PACKAGE_PRICE.toLocaleString()} EGP</strong> by {pay === "instapay" ? "InstaPay" : "Orange Cash"} to <strong className="font-mono">{PAY_NUMBER}</strong>, then type the transfer reference or your sending number below.
           </div>
           <Input placeholder="Transfer reference or your phone number" value={ref} maxLength={100} onChange={(e) => setRef(e.target.value)} />
           <Input placeholder="Your goals or a note for the tutor (optional)" value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
