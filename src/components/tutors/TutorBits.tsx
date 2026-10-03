@@ -32,6 +32,8 @@ export const TutorVideo = ({ t }: { t: Tutor }) => {
   return src ? (
     <iframe src={src} title={`${t.full_name || "Tutor"} introduction video`} className="aspect-video w-full rounded-md border border-border"
       allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" loading="lazy" />
+  ) : t.video_url ? (
+    <video src={t.video_url} controls preload="metadata" poster={t.avatar_url || undefined} className="aspect-video w-full rounded-md border border-border bg-muted" />
   ) : <TutorPhoto t={t} className="aspect-video w-full rounded-md" />;
 };
 
@@ -114,7 +116,7 @@ export function TutorCard({ t, active, onActivate, onBook, onMessage }: {
           <div><p className="font-bold text-lg">{t.lesson_count}</p><p className="text-xs text-muted-foreground">lessons</p></div>
         </div>
         <Button className="w-full min-h-11" onClick={onBook}>Book {PACKAGE_CLASSES}-class package</Button>
-        <Button variant="outline" className="w-full min-h-11" onClick={onMessage}>Send message</Button>
+        {t.has_account !== false && <Button variant="outline" className="w-full min-h-11" onClick={onMessage}>Send message</Button>}
         <Link to={`/tutors/${t.id}`} className="block text-center text-sm underline text-muted-foreground md:hidden">See {first}'s profile</Link>
       </div>
     </article>

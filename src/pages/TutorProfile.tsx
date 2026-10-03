@@ -5,8 +5,8 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { EgyptFlag, PackageDialog, Stars, TutorPhoto, useMessageTutor } from "@/components/tutors/TutorBits";
-import { PACKAGE_CLASSES, PACKAGE_PRICE, Slot, Tutor, fmtSlot, youtubeEmbed } from "@/lib/tutors";
+import { EgyptFlag, PackageDialog, Stars, TutorPhoto, TutorVideo, useMessageTutor } from "@/components/tutors/TutorBits";
+import { PACKAGE_CLASSES, PACKAGE_PRICE, Slot, Tutor, fmtSlot } from "@/lib/tutors";
 
 type Review = { id: string; rating: number; comment: string | null; student_name: string; created_at: string };
 
@@ -37,7 +37,6 @@ export default function TutorProfile() {
 
   if (t === undefined) return <div className="container py-16 text-muted-foreground">Loading…</div>;
   if (!t) return <div className="container py-16 space-y-4"><p>This tutor page is not available.</p><Link to="/book-tutor" className="underline">See all tutors</Link></div>;
-  const video = youtubeEmbed(t.video_url);
 
   return (
     <div className="container max-w-5xl py-8 space-y-8">
@@ -54,12 +53,12 @@ export default function TutorProfile() {
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             <Button className="min-h-11" onClick={() => (user ? setPkg(true) : toast("Please sign in to book"))}>Book {PACKAGE_CLASSES}-class package · {PACKAGE_PRICE.toLocaleString()} EGP</Button>
-            <Button variant="outline" className="min-h-11" onClick={() => messageTutor(t.id)}>Send message</Button>
+            {t.has_account !== false && <Button variant="outline" className="min-h-11" onClick={() => messageTutor(t.id)}>Send message</Button>}
           </div>
         </div>
       </header>
 
-      {video && <iframe src={video} title={`${t.full_name} introduction video`} className="aspect-video w-full rounded-lg border border-border" allow="encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
+      {t.video_url && <TutorVideo t={t} />}
 
       {t.bio && <section className="space-y-2"><h2 className="font-serif text-2xl font-bold">About me</h2><p className="whitespace-pre-line text-foreground">{t.bio}</p></section>}
 
