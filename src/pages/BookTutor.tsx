@@ -105,6 +105,7 @@ export default function BookTutor() {
   const slotById = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
   const openSlots = slots.filter((s) => !taken.has(s.id));
   const shown = tutors.filter((t) => {
+    if (t.is_listed === false) return false;
     if (subject !== "all" && !(t.specialties || "").toLowerCase().includes(subject.toLowerCase().split(" ")[0])) return false;
     if (when !== "any" && !openSlots.some((s) => s.teacher_id === t.id && timeOfDay(s.start_at) === when)) return false;
     const text = `${t.full_name} ${t.specialties} ${t.bio} ${t.headline}`.toLowerCase();

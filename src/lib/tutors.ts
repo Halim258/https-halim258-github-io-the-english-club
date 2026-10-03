@@ -6,7 +6,7 @@ export const PAY_NUMBER = "01554901390";
 export type Tutor = {
   id: string; full_name: string | null; avatar_url: string | null; bio: string | null; specialties: string | null;
   avg_rating: number | null; review_count: number; video_url: string | null; headline: string | null;
-  languages: string | null; student_count: number; lesson_count: number;
+  languages: string | null; student_count: number; lesson_count: number; has_account?: boolean; is_listed?: boolean;
 };
 export type Slot = { id: string; teacher_id: string; start_at: string; price: number };
 export type TutorPackage = {
