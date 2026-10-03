@@ -1775,33 +1775,39 @@ export type Database = {
       tutor_profiles: {
         Row: {
           bio: string | null
+          display_name: string | null
           headline: string | null
           is_listed: boolean
           languages: string | null
           photo_url: string | null
           specialties: string | null
+          standalone: boolean
           teacher_id: string
           updated_at: string
           video_url: string | null
         }
         Insert: {
           bio?: string | null
+          display_name?: string | null
           headline?: string | null
           is_listed?: boolean
           languages?: string | null
           photo_url?: string | null
           specialties?: string | null
+          standalone?: boolean
           teacher_id?: string
           updated_at?: string
           video_url?: string | null
         }
         Update: {
           bio?: string | null
+          display_name?: string | null
           headline?: string | null
           is_listed?: boolean
           languages?: string | null
           photo_url?: string | null
           specialties?: string | null
+          standalone?: boolean
           teacher_id?: string
           updated_at?: string
           video_url?: string | null
@@ -2266,8 +2272,10 @@ export type Database = {
           avg_rating: number
           bio: string
           full_name: string
+          has_account: boolean
           headline: string
           id: string
+          is_listed: boolean
           languages: string
           lesson_count: number
           review_count: number
