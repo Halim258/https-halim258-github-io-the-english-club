@@ -605,6 +605,7 @@ export type Database = {
       }
       lesson_bookings: {
         Row: {
+          attended_at: string | null
           created_at: string
           id: string
           meeting_link: string | null
@@ -620,6 +621,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          attended_at?: string | null
           created_at?: string
           id?: string
           meeting_link?: string | null
@@ -635,6 +637,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          attended_at?: string | null
           created_at?: string
           id?: string
           meeting_link?: string | null
@@ -2305,6 +2308,10 @@ export type Database = {
           total_seconds: number
           week_seconds: number
         }[]
+      }
+      mark_my_class: {
+        Args: { _booking_id: string; _status: string }
+        Returns: string
       }
       next_receipt_number: { Args: never; Returns: number }
       notify_admins: {
