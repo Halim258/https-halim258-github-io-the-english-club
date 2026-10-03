@@ -51,7 +51,7 @@ const LEVEL_COLORS: Record<string, string> = {
 
 export default function AdminDashboard() {
   const { user, role } = useAuth();
-  const [tab, setTab] = useState<Tab>(() => (localStorage.getItem("admin-tab") as Tab) || "command-center");
+  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(window.location.search).get("tab") as Tab) || (localStorage.getItem("admin-tab") as Tab) || "command-center");
   const [navQuery, setNavQuery] = useState("");
   const [navOpen, setNavOpen] = useState(false);
 
