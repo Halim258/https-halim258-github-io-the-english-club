@@ -187,7 +187,7 @@ export default function AdminDashboard() {
   const GROUPS: { title: string; ids: Tab[] }[] = [
     { title: "Daily", ids: ["command-center", "overview", "new-signups", "grant-access", "notifications"] },
     { title: "People", ids: ["school-students", "employees", "groups", "newcomers", "online-students", "roles"] },
-    { title: "Classes", ids: ["sessions", "club-events", "tutors", "attendance", "schedule", "teacher-hours", "tests", "reports"] },
+    { title: "Classes", ids: ["sessions", "club-events", "tutors", "tutor-payments", "attendance", "schedule", "teacher-hours", "tests", "reports"] },
     { title: "Money", ids: ["receipts", "unpaid", "finance", "products", "revenue-charts"] },
     { title: "Insights", ids: ["analytics", "cohorts", "export", "audit-log"] },
   ];
