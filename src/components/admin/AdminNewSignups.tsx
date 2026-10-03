@@ -1,3 +1,4 @@
+import { grantSiteAccess, BLOCK_LABEL, MANUAL_ACCESS_DAYS } from "@/lib/grant-access";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { UserPlus, Loader2, CheckCircle2, RefreshCw, Search, Mail, Calendar, BarChart3, CircleDollarSign, CircleAlert, Lock, XCircle, RotateCcw } from "lucide-react";
@@ -19,6 +20,8 @@ interface Signup {
   created_at: string;
   is_student: boolean;
   role: string | null;
+  has_access?: boolean;
+  block_reason?: string | null;
 }
 
 interface Props {
@@ -204,9 +207,10 @@ export default function AdminNewSignups({ onRefresh }: Props) {
     return (s.full_name || "").toLowerCase().includes(q) || (s.email || "").toLowerCase().includes(q);
   });
 
-  const newest = filtered.filter(s => !s.is_student && !isRejected(s.id));
-  const already = filtered.filter(s => s.is_student);
-  const rejectedList = filtered.filter(s => !s.is_student && isRejected(s.id));
+  const blocked = (s: Signup) => (s.has_access === undefined ? !s.is_student : !s.has_access);
+  const newest = filtered.filter(s => blocked(s) && !isRejected(s.id));
+  const already = filtered.filter(s => !blocked(s));
+  const rejectedList = filtered.filter(s => blocked(s) && isRejected(s.id));
 
   return (
     <div className="space-y-6">
@@ -266,8 +270,19 @@ export default function AdminNewSignups({ onRefresh }: Props) {
                           Joined {new Date(s.created_at).toLocaleDateString()}
                           {s.role && <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-[10px]">{s.role}</span>}
                         </p>
+                        {s.block_reason && BLOCK_LABEL[s.block_reason] && (
+                          <p className="mt-1 inline-flex rounded-full bg-destructive/10 text-destructive px-2 py-0.5 text-[11px] font-medium">{BLOCK_LABEL[s.block_reason]}</p>
+                        )}
                       </div>
                     </div>
+                    {(s.block_reason === "unpaid" || s.block_reason === "revoked") && (
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        const { error, name } = await grantSiteAccess(s);
+                        if (error) return toast({ title: "Could not open access", description: error.message, variant: "destructive" });
+                        toast({ title: "Access opened", description: `${name} can use the site for ${MANUAL_ACCESS_DAYS} days.` });
+                        load();
+                      }}>Open access for {MANUAL_ACCESS_DAYS} days</Button>
+                    )}
                     <div className="flex items-center justify-between gap-2">
                       {isConfirmed(s.id) ? (
                         <button
