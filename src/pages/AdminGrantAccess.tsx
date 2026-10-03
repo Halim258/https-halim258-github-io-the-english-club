@@ -38,6 +38,8 @@ interface Signup {
   avatar_url: string | null;
   created_at: string;
   is_student: boolean;
+  has_access?: boolean;
+  block_reason?: string | null;
   role: string | null;
 }
 
@@ -136,7 +138,7 @@ export default function AdminGrantAccess() {
   useEffect(() => { refreshAll(); }, []);
 
   const pendingSignups = useMemo(() => {
-    let list = signups.filter((s) => !s.is_student);
+    let list = signups.filter((s) => (s.has_access === undefined ? !s.is_student : !s.has_access));
     if (signupFilter !== "all") {
       const cutoff = Date.now() - (signupFilter === "today" ? 86400000 : 7 * 86400000);
       list = list.filter((s) => new Date(s.created_at).getTime() >= cutoff);
@@ -171,16 +173,7 @@ export default function AdminGrantAccess() {
 
   const grantSignup = async (s: Signup) => {
     setGrantingId(s.id);
-    const cleanName = s.full_name || (s.email ? s.email.split("@")[0] : "New member");
-    const { error } = await supabase.from("school_students").insert({
-      name: cleanName,
-      email: s.email,
-      user_id: s.id,
-      status: "active",
-      fees: 0,
-      paid_fees: 0,
-      remaining_fees: 0,
-    });
+    const { error, name: cleanName } = await grantSiteAccess(s);
     if (error) {
       toast({ title: "Could not grant access", description: error.message, variant: "destructive" });
       setGrantingId(null);
