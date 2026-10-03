@@ -275,14 +275,19 @@ export default function AdminNewSignups({ onRefresh }: Props) {
                         )}
                       </div>
                     </div>
-                    {(s.block_reason === "unpaid" || s.block_reason === "revoked") && (
-                      <Button size="sm" variant="outline" onClick={async () => {
-                        const { error, name } = await grantSiteAccess(s);
-                        if (error) return toast({ title: "Could not open access", description: error.message, variant: "destructive" });
-                        toast({ title: "Access opened", description: `${name} can use the site for ${MANUAL_ACCESS_DAYS} days.` });
-                        load();
-                      }}>Open access for {MANUAL_ACCESS_DAYS} days</Button>
-                    )}
+                    {(s.block_reason === "unpaid" || s.block_reason === "revoked") ? (
+                      <div className="flex flex-col gap-2">
+                        <p className="text-xs text-muted-foreground">Already a student. Make a receipt for this month, or open access:</p>
+                        <div className="flex gap-2">
+                          {ACCESS_LENGTHS.map(d => (
+                            <Button key={d} size="sm" variant="outline" className="flex-1" disabled={busy} onClick={() => openOne(s, d)}>
+                              {d === 7 ? "1 week" : d === 30 ? "1 month" : "3 months"}
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                    <>
                     <div className="flex items-center justify-between gap-2">
                       {isConfirmed(s.id) ? (
                         <button
@@ -304,6 +309,8 @@ export default function AdminNewSignups({ onRefresh }: Props) {
                         </button>
                       )}
                     </div>
+                    </>
+                    )}
                     <div className="flex items-center gap-2">
                     <Button
                       size="sm"
