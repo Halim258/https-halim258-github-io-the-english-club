@@ -188,6 +188,35 @@ export default function CourseProgress() {
         </div>
       </motion.div>
 
+      <div className="mb-6 grid gap-3 md:grid-cols-2">
+        <StudyTimeCard />
+        <CourseStudyTime userId={user!.id} />
+      </div>
+
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 rounded-2xl border bg-card p-5 shadow-soft">
+        <div className="mb-3 flex items-center gap-2">
+          <Video className="h-5 w-5 text-primary" />
+          <span className="text-sm font-semibold font-display">My classes with tutors</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-xl bg-muted/40 p-2">
+            <p className="text-lg font-bold text-primary">{classStats.attended}</p>
+            <p className="text-[10px] text-muted-foreground">Attended in total</p>
+          </div>
+          <div className="rounded-xl bg-muted/40 p-2">
+            <p className="text-lg font-bold">{classStats.attendedThisMonth}</p>
+            <p className="text-[10px] text-muted-foreground">Attended this month</p>
+          </div>
+          <div className="rounded-xl bg-muted/40 p-2">
+            <p className="text-lg font-bold">{classStats.upcoming}</p>
+            <p className="text-[10px] text-muted-foreground">Booked ahead</p>
+          </div>
+        </div>
+        <Button asChild variant="outline" size="sm" className="mt-3">
+          <Link to="/my-classes">Open my class calendar</Link>
+        </Button>
+      </motion.div>
+
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter lessons by status">
         {FILTERS.map((item) => (
           <Button key={item.key} type="button" variant={filter === item.key ? "default" : "outline"} size="sm" onClick={() => setFilter(item.key)}>
