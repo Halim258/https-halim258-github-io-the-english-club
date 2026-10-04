@@ -297,6 +297,9 @@ export default function Home() {
               <Button asChild size="lg" variant="ghost-ink" className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8">
                 <Link to="/courses">View Courses</Link>
               </Button>
+              <Button asChild size="lg" variant="ghost-ink" className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8">
+                <Link to="/book-tutor">Online Classes</Link>
+              </Button>
             </div>
 
             <div className="grid grid-cols-3 gap-3 border-t border-foreground/15 pt-6 sm:gap-6 md:pt-8">
