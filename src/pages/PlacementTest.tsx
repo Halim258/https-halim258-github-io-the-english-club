@@ -325,7 +325,7 @@ export default function PlacementTest() {
                   </div>
                 </div>
               </div>
-              <Progress value={progress} className="h-2" />
+              <Progress value={progress} className="h-1.5 bg-border" />
               <div className="flex justify-between mt-1.5">
                 <span className="text-[10px] text-muted-foreground flex items-center gap-1">
                   <TrendingUp className="h-3 w-3" />
