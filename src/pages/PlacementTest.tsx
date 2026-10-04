@@ -208,7 +208,7 @@ export default function PlacementTest() {
             exit={{ opacity: 0 }}
             className="mx-auto flex min-h-[calc(100svh-7rem)] max-w-6xl items-center px-4 py-8 sm:px-6 md:py-12"
           >
-            <div className="w-full overflow-hidden rounded-lg border border-border bg-card shadow-xl">
+            <div className="w-full overflow-hidden rounded-sm border border-border bg-card shadow-xl">
               <FadeInUp>
                 <header className="border-b border-border px-6 py-8 text-center sm:px-10 md:px-12 md:py-10">
                   <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center border border-primary/20 bg-primary/5 text-primary">
@@ -289,18 +289,16 @@ export default function PlacementTest() {
                     Question {answered.length + 1}
                     <span className="text-muted-foreground font-normal"> / {ADAPTIVE_CONFIG.totalQuestions}</span>
                   </span>
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                    currentQuestion.type === "grammar" ? "bg-blue-500/10 text-blue-600 dark:text-blue-400" :
-                    currentQuestion.type === "vocabulary" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" :
-                    "bg-violet-500/10 text-violet-600 dark:text-violet-400"
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm ${
+                    "border border-border bg-muted text-foreground"
                   }`}>
                     {currentQuestion.type}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 md:gap-4">
                   {/* Streak */}
-                  <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full border ${
-                    streak >= 3 ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400" : "border-transparent bg-muted text-muted-foreground"
+                  <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-sm border ${
+                    streak >= 3 ? "border-primary/30 bg-primary/10 text-primary " : "border-transparent bg-muted text-muted-foreground"
                   }`}>
                     <Flame className={`h-3.5 w-3.5 ${streak >= 3 ? "fill-current" : ""}`} />
                     {streak}
@@ -310,7 +308,7 @@ export default function PlacementTest() {
                     {LEVELS.map((lvl, i) => (
                       <div
                         key={lvl}
-                        className={`h-1.5 w-4 md:w-6 rounded-full transition-all duration-300 ${
+                        className={`h-1.5 w-4 md:w-6 rounded-sm transition-all duration-300 ${
                           i === currentLevelIndex
                             ? "bg-primary scale-y-150"
                             : i < currentLevelIndex
@@ -327,7 +325,7 @@ export default function PlacementTest() {
                   </div>
                 </div>
               </div>
-              <Progress value={progress} className="h-2" />
+              <Progress value={progress} className="h-1.5 bg-border" />
               <div className="flex justify-between mt-1.5">
                 <span className="text-[10px] text-muted-foreground flex items-center gap-1">
                   <TrendingUp className="h-3 w-3" />
@@ -347,16 +345,16 @@ export default function PlacementTest() {
                 transition={{ duration: 0.25 }}
                 className="max-w-3xl mx-auto"
               >
-                <div className="rounded-2xl border bg-card p-5 md:p-8 shadow-soft">
+                <div className="rounded-sm border bg-card p-5 md:p-8 shadow-soft">
                   {/* Reading passage */}
                   {currentQuestion.passage && (
-                    <div className="mb-5 md:mb-6 p-4 rounded-xl bg-muted/50 border text-sm text-muted-foreground leading-relaxed italic">
+                    <div className="mb-5 md:mb-6 p-4 rounded-sm bg-muted/50 border text-sm text-muted-foreground leading-relaxed italic">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 not-italic">Read the passage:</p>
                       {currentQuestion.passage}
                     </div>
                   )}
 
-                  <h2 className="text-base md:text-xl font-semibold font-display mb-5 md:mb-6 leading-snug">
+                  <h2 className="font-display text-lg md:text-2xl mb-5 md:mb-6 leading-snug">
                     {currentQuestion.question}
                   </h2>
 
@@ -371,9 +369,9 @@ export default function PlacementTest() {
                           key={i}
                           onClick={() => { if (!confirmed) setSelectedOption(i); }}
                           disabled={confirmed}
-                          className={`w-full text-left rounded-xl border p-3.5 md:p-4 transition-all duration-200 flex items-center gap-3 group ${
+                          className={`w-full text-left rounded-sm border p-3.5 md:p-4 transition-all duration-200 flex items-center gap-3 group ${
                             isCorrect
-                              ? "border-emerald-500 bg-emerald-500/10"
+                              ? "border-secondary bg-secondary/10"
                               : isWrong
                               ? "border-destructive bg-destructive/10"
                               : isSelected
@@ -381,9 +379,9 @@ export default function PlacementTest() {
                               : "hover:border-primary/30 hover:bg-muted/30"
                           } ${confirmed ? "cursor-default" : "cursor-pointer"}`}
                         >
-                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
+                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-xs font-bold transition-colors ${
                             isCorrect
-                              ? "bg-emerald-500 text-white"
+                              ? "bg-secondary text-secondary-foreground"
                               : isWrong
                               ? "bg-destructive text-destructive-foreground"
                               : isSelected
@@ -396,7 +394,7 @@ export default function PlacementTest() {
                           <span className="hidden sm:inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded bg-muted text-[10px] font-bold text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
                             {String.fromCharCode(65 + i)}
                           </span>
-                          {isCorrect && <CheckCircle2 className="h-5 w-5 text-emerald-500 ml-auto shrink-0" />}
+                          {isCorrect && <CheckCircle2 className="h-5 w-5 text-secondary ml-auto shrink-0" />}
                           {isWrong && <XCircle className="h-5 w-5 text-destructive ml-auto shrink-0" />}
                         </button>
                       );
@@ -410,13 +408,13 @@ export default function PlacementTest() {
                       animate={{ opacity: 1, height: "auto" }}
                       className="mt-5 overflow-hidden"
                     >
-                      <div className={`rounded-xl border p-4 flex items-start gap-3 ${
+                      <div className={`rounded-sm border p-4 flex items-start gap-3 ${
                         selectedOption === currentQuestion.correctIndex
-                          ? "bg-emerald-500/5 border-emerald-500/20"
-                          : "bg-amber-500/5 border-amber-500/20"
+                          ? "bg-secondary/5 border-secondary/20"
+                          : "bg-primary/5 border-primary/20"
                       }`}>
                         <Lightbulb className={`h-4 w-4 mt-0.5 shrink-0 ${
-                          selectedOption === currentQuestion.correctIndex ? "text-emerald-500" : "text-amber-500"
+                          selectedOption === currentQuestion.correctIndex ? "text-secondary" : "text-primary"
                         }`} />
                         <div>
                           <p className="text-xs font-semibold mb-1">
@@ -439,7 +437,7 @@ export default function PlacementTest() {
                     >
                       {selectedOption === currentQuestion.correctIndex ? (
                         <>
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-secondary" />
                           <span>Correct! {consecutiveCorrect + 1 >= ADAPTIVE_CONFIG.correctToLevelUp && currentLevelIndex < LEVELS.length - 1 ? "Difficulty increasing..." : ""}</span>
                         </>
                       ) : (
@@ -457,7 +455,7 @@ export default function PlacementTest() {
                       variant="ghost"
                       size="sm"
                       onClick={() => { setState("intro"); setElapsed(0); clearInterval(timerRef.current); }}
-                      className="rounded-full text-muted-foreground hover:text-destructive order-2 sm:order-1"
+                      className="rounded-sm text-muted-foreground hover:text-destructive order-2 sm:order-1"
                     >
                       <LogOut className="mr-1.5 h-4 w-4" /> Quit Test
                     </Button>
@@ -465,14 +463,14 @@ export default function PlacementTest() {
                       <Button
                         onClick={confirmAnswer}
                         disabled={selectedOption === null}
-                        className="rounded-full px-6 font-semibold order-1 sm:order-2"
+                        className="rounded-sm px-6 font-semibold order-1 sm:order-2"
                       >
                         Confirm Answer
                       </Button>
                     ) : (
                       <Button
                         onClick={nextQuestion}
-                        className="rounded-full px-6 font-semibold order-1 sm:order-2"
+                        className="rounded-sm px-6 font-semibold order-1 sm:order-2"
                       >
                         {answered.length + 1 >= ADAPTIVE_CONFIG.totalQuestions ? (
                           <>See Results <Trophy className="ml-1 h-4 w-4" /></>
@@ -492,18 +490,18 @@ export default function PlacementTest() {
                 {answered.map((a, i) => (
                   <div
                     key={i}
-                    className={`h-2.5 w-2.5 rounded-full ${
+                    className={`h-2.5 w-2.5 rounded-sm ${
                       a.selectedIndex === a.question.correctIndex
-                        ? "bg-emerald-500"
+                        ? "bg-secondary"
                         : "bg-destructive"
                     }`}
                     title={`Q${i + 1}: ${a.question.level} — ${a.selectedIndex === a.question.correctIndex ? "✓" : "✗"}`}
                   />
                 ))}
                 {/* Current + remaining */}
-                <div className="h-2.5 w-2.5 rounded-full bg-primary scale-125" />
+                <div className="h-2.5 w-2.5 rounded-sm bg-primary scale-125" />
                 {Array.from({ length: Math.max(0, ADAPTIVE_CONFIG.totalQuestions - answered.length - 1) }).map((_, i) => (
-                  <div key={`rem-${i}`} className="h-2.5 w-2.5 rounded-full bg-muted-foreground/15" />
+                  <div key={`rem-${i}`} className="h-2.5 w-2.5 rounded-sm bg-muted-foreground/15" />
                 ))}
               </div>
 
@@ -538,13 +536,13 @@ export default function PlacementTest() {
           >
             <div className="max-w-2xl mx-auto text-center">
               <ScaleIn>
-                <div className={`inline-flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br ${cefrInfo.color} mb-6 shadow-lg`}>
-                  <span className="text-3xl font-bold text-white font-display">{cefrLevel}</span>
+                <div className={`inline-flex h-24 w-24 items-center justify-center rounded-sm bg-secondary border-b-4 border-primary mb-6 shadow-lg`}>
+                  <span className="text-3xl font-bold text-secondary-foreground font-display">{cefrLevel}</span>
                 </div>
               </ScaleIn>
 
               <FadeInUp>
-                <h1 className="text-3xl md:text-4xl font-bold font-display">
+                <h1 className="font-display text-3xl md:text-5xl leading-tight">
                   Your Level: {cefrLevel} — {cefrInfo.label}
                 </h1>
                 <p className="mt-4 text-muted-foreground text-lg max-w-lg mx-auto">
@@ -556,19 +554,19 @@ export default function PlacementTest() {
               {/* Score summary */}
               <FadeInUp delay={0.1}>
                 <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="rounded-xl border bg-card p-5 shadow-soft">
+                  <div className="rounded-sm border bg-card p-5 shadow-soft">
                     <p className="text-3xl font-bold text-primary font-display">{score}/{answered.length}</p>
                     <p className="text-xs text-muted-foreground mt-1">Correct Answers</p>
                   </div>
-                  <div className="rounded-xl border bg-card p-5 shadow-soft">
+                  <div className="rounded-sm border bg-card p-5 shadow-soft">
                     <p className="text-3xl font-bold text-primary font-display">{answered.length > 0 ? Math.round((score / answered.length) * 100) : 0}%</p>
                     <p className="text-xs text-muted-foreground mt-1">Score</p>
                   </div>
-                  <div className="rounded-xl border bg-card p-5 shadow-soft">
-                    <p className="text-3xl font-bold text-amber-500 font-display">{bestStreak}</p>
+                  <div className="rounded-sm border bg-card p-5 shadow-soft">
+                    <p className="text-3xl font-bold text-primary font-display">{bestStreak}</p>
                     <p className="text-xs text-muted-foreground mt-1">Best Streak</p>
                   </div>
-                  <div className="rounded-xl border bg-card p-5 shadow-soft">
+                  <div className="rounded-sm border bg-card p-5 shadow-soft">
                     <p className="text-3xl font-bold text-primary font-display">{formatTime(elapsed)}</p>
                     <p className="text-xs text-muted-foreground mt-1">Time Taken</p>
                   </div>
@@ -577,7 +575,7 @@ export default function PlacementTest() {
 
               {/* Level breakdown */}
               <FadeInUp delay={0.2}>
-                <div className="mt-8 rounded-2xl border bg-card p-6 shadow-soft text-left">
+                <div className="mt-8 rounded-sm border bg-card p-6 shadow-soft text-left">
                   <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
                     <BarChart3 className="h-4 w-4 text-primary" /> Performance by Level
                   </h3>
@@ -585,12 +583,12 @@ export default function PlacementTest() {
                     {levelBreakdown.filter((lb) => lb.total > 0).map((lb) => (
                       <div key={lb.level} className="flex items-center gap-3">
                         <span className={`text-xs font-bold font-display w-8 shrink-0 ${lb.level === cefrLevel ? "text-primary" : ""}`}>{lb.level}</span>
-                        <div className="flex-1 h-3 rounded-full bg-muted overflow-hidden">
+                        <div className="flex-1 h-3 rounded-sm bg-muted overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${lb.total > 0 ? (lb.correct / lb.total) * 100 : 0}%` }}
                             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-                            className={`h-full rounded-full bg-gradient-to-r ${cefrDescriptions[lb.level].color}`}
+                            className={`h-full rounded-sm ${lb.level === cefrLevel ? "bg-primary" : "bg-secondary"}`}
                           />
                         </div>
                         <span className="text-xs text-muted-foreground w-12 text-right">{lb.correct}/{lb.total}</span>
@@ -611,7 +609,7 @@ export default function PlacementTest() {
 
               {/* Recommended course */}
               <FadeInUp delay={0.3}>
-                <div className="mt-8 rounded-2xl border bg-gradient-to-br from-primary/10 to-primary/5 p-6 shadow-soft">
+                <div className="mt-8 rounded-sm border border-l-4 border-l-primary bg-card p-6 shadow-soft">
                   <div className="flex items-center justify-center gap-2 mb-3">
                     <Sparkles className="h-5 w-5 text-primary" />
                     <h3 className="text-base font-semibold font-display">Recommended Course</h3>
@@ -621,13 +619,13 @@ export default function PlacementTest() {
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                     <Link to={`/courses/${cefrLevel.toLowerCase()}`}>
-                      <Button className="rounded-full px-6 font-semibold font-display">
+                      <Button className="rounded-sm px-6 font-semibold font-display">
                         Start {cefrLevel} Course <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </Link>
                     <Button
                       variant="outline"
-                      className="rounded-full px-6 font-semibold"
+                      className="rounded-sm px-6 font-semibold"
                       onClick={() => {
                         generateCertificate({
                           cefrLevel,
@@ -642,7 +640,7 @@ export default function PlacementTest() {
                     >
                       <Download className="mr-2 h-4 w-4" /> Download Certificate
                     </Button>
-                    <Button variant="ghost" onClick={() => { setState("intro"); setElapsed(0); }} className="rounded-full px-6 font-semibold">
+                    <Button variant="ghost" onClick={() => { setState("intro"); setElapsed(0); }} className="rounded-sm px-6 font-semibold">
                       Retake Test
                     </Button>
                   </div>

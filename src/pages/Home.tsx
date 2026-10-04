@@ -289,9 +289,9 @@ export default function Home() {
             </div>
 
              <div className="relative z-20 grid gap-3 sm:flex sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg" variant="editorial" className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8">
+              <Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center px-6 shadow-md transition-shadow hover:shadow-lg sm:w-auto sm:px-8">
                 <Link to="/placement-test">
-                  Start Placement Test <ArrowRight className="h-4 w-4" />
+                  Start Placement Test <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="ghost-ink" className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8">
