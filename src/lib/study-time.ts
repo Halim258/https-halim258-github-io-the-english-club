@@ -11,6 +11,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 const STORAGE_PREFIX = "study-time-v1:"; // + userId => JSON { [levelId]: { total, byDay: {YYYY-MM-DD: sec} } }
 const IDLE_MS = 60_000;
@@ -96,19 +97,40 @@ export function useStudyTimer(userId: string | undefined, levelId: string | unde
   const lastInteraction = useRef<number>(Date.now());
   useEffect(() => {
     if (!userId || !levelId) return;
+    let pending = 0;
+    const flush = () => {
+      const s = pending;
+      if (s <= 0) return;
+      pending = 0;
+      void supabase.rpc("log_course_seconds" as never, { _level_id: levelId, _seconds: s } as never);
+    };
     const bump = () => { lastInteraction.current = Date.now(); };
     const events: (keyof WindowEventMap)[] = ["keydown", "mousemove", "click", "touchstart", "scroll"];
     events.forEach((e) => window.addEventListener(e, bump, { passive: true }));
+    let ticks = 0;
     const interval = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
       if (Date.now() - lastInteraction.current > IDLE_MS) return;
       addSeconds(userId, levelId, 15);
+      pending += 15;
+      ticks += 1;
+      if (ticks % 4 === 0) flush();
     }, 15_000);
+    const onHide = () => { if (document.visibilityState === "hidden") flush(); };
+    document.addEventListener("visibilitychange", onHide);
     return () => {
       events.forEach((e) => window.removeEventListener(e, bump));
+      document.removeEventListener("visibilitychange", onHide);
       window.clearInterval(interval);
+      flush();
     };
   }, [userId, levelId]);
+}
+
+/** Human label for a course/level id. */
+export function courseLabel(id: string): string {
+  if (/^[abc][12]$/i.test(id)) return id.toUpperCase();
+  return id.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 /** Subscribe to study-time updates for reactive UIs. */
