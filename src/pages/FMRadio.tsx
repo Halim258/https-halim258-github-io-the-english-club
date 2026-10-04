@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Radio, Play, Pause, Volume2, VolumeX, Newspaper, Music2, Mic2, BookOpen, Globe2, Headphones } from "lucide-react";
@@ -16,29 +17,28 @@ const stations: Station[] = [
   // News
   { name: "BBC World Service", description: "Global news, analysis & features in English", streamUrl: "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service", category: "News", country: "🇬🇧 UK" },
   { name: "NPR News", description: "America's leading non-profit news station", streamUrl: "https://npr-ice.streamguys1.com/live.mp3", category: "News", country: "🇺🇸 USA" },
-  { name: "ABC News Radio", description: "Australian news in clear English", streamUrl: "https://mediaserv33.live-streams.nl/live/mp3:abcnews/playlist.m3u8", category: "News", country: "🇦🇺 AU" },
-  { name: "Sky News Radio", description: "Breaking news from around the world", streamUrl: "https://video.buto.tv/media/sky-news-radio/hls/stream.m3u8", category: "News", country: "🇬🇧 UK" },
+  { name: "Sky News Australia", description: "Australian and world news in clear English", streamUrl: "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVA_SKYNEWSAAC.aac", category: "News", country: "🇦🇺 AU" },
+  { name: "Sky News Radio", description: "Breaking news from around the world", streamUrl: "https://video.news.sky.com/snr/news/snrnews.mp3", category: "News", country: "🇬🇧 UK" },
 
   // Music
-  { name: "BBC Radio 1", description: "New music & entertainment", streamUrl: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one", category: "Music", country: "🇬🇧 UK" },
-  { name: "BBC Radio 2", description: "Great music variety & entertainment", streamUrl: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_two", category: "Music", country: "🇬🇧 UK" },
+  { name: "Virgin Radio UK", description: "Rock, pop & big UK breakfast shows", streamUrl: "https://radio.virginradio.co.uk/stream", category: "Music", country: "🇬🇧 UK" },
+  { name: "Greatest Hits Radio", description: "Classic hits from the 70s, 80s & 90s", streamUrl: "https://stream.radiojar.com/6pz06e8nv4zuv", category: "Music", country: "🇺🇸 USA" },
   { name: "Classic FM", description: "The world's greatest classical music", streamUrl: "https://media-ice.musicradio.com/ClassicFMMP3", category: "Music", country: "🇬🇧 UK" },
   { name: "Heart FM", description: "Feel-good hits & pop music", streamUrl: "https://media-ice.musicradio.com/HeartLondonMP3", category: "Music", country: "🇬🇧 UK" },
   { name: "Capital FM", description: "The UK's No.1 hit music station", streamUrl: "https://media-ice.musicradio.com/CapitalMP3", category: "Music", country: "🇬🇧 UK" },
   { name: "Smooth Radio", description: "Relaxing hits from the 70s to today", streamUrl: "https://media-ice.musicradio.com/SmoothUKMP3", category: "Music", country: "🇬🇧 UK" },
   { name: "Absolute Radio", description: "Real music, no repeat guarantee", streamUrl: "https://ais-sa5.cdnstream1.com/b75154_128mp3", category: "Music", country: "🇬🇧 UK" },
-  { name: "Jazz FM", description: "The best jazz, soul, and blues", streamUrl: "https://media-ice.musicradio.com/JazzFMMP3", category: "Music", country: "🇬🇧 UK" },
-  { name: "Kiss FM UK", description: "Dance, R&B & hip-hop hits", streamUrl: "https://media-ice.musicradio.com/KissFMMP3", category: "Music", country: "🇬🇧 UK" },
-  { name: "Magic Radio", description: "More of the songs you love", streamUrl: "https://media-ice.musicradio.com/MagicMP3", category: "Music", country: "🇬🇧 UK" },
+  { name: "Jazz Radio", description: "The best jazz, soul, and blues", streamUrl: "https://jazz-wr04.ice.infomaniak.ch/jazz-wr04-128.mp3", category: "Music", country: "🇫🇷 FR" },
+  { name: "Kiss FM UK", description: "Dance, R&B & hip-hop hits", streamUrl: "https://live-kiss.sharp-stream.com/kiss100.mp3", category: "Music", country: "🇬🇧 UK" },
 
   // Talk Shows
-  { name: "BBC Radio 4", description: "Intelligent speech — drama, comedy, documentaries", streamUrl: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm", category: "Talk", country: "🇬🇧 UK" },
+  { name: "Times Radio", description: "Intelligent talk — news, interviews & debate", streamUrl: "https://timesradio.wireless.radio/stream", category: "Talk", country: "🇬🇧 UK" },
   { name: "LBC", description: "Leading Britain's Conversation — debates & discussion", streamUrl: "https://media-ice.musicradio.com/LBCUKMP3", category: "Talk", country: "🇬🇧 UK" },
   { name: "TalkSport", description: "Sports talk & live commentary", streamUrl: "https://radio.talksport.com/stream", category: "Talk", country: "🇬🇧 UK" },
 
   // Learning
   { name: "BBC Learning English", description: "Programmes designed for English learners", streamUrl: "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service", category: "Learning", country: "🇬🇧 UK" },
-  { name: "Voice of America", description: "Clear, slow English for learners worldwide", streamUrl: "https://voa-ingest.akamaized.net/hls/live/2035800/161/playlist.m3u8", category: "Learning", country: "🇺🇸 USA" },
+  { name: "VOA Learning English", description: "Clear, slow English for learners worldwide", streamUrl: "https://voa-ingest.akamaized.net/hls/live/2035234/160_342L/playlist.m3u8", category: "Learning", country: "🇺🇸 USA" },
 ];
 
 const categoryConfig: Record<string, { icon: typeof Radio; color: string; bg: string }> = {
@@ -55,6 +55,7 @@ export default function FMRadio() {
   const [playingStation, setPlayingStation] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hlsRef = useRef<{ destroy: () => void } | null>(null);
 
   const filteredStations = activeCategory === "All"
     ? stations
@@ -71,11 +72,32 @@ export default function FMRadio() {
       audioRef.current.pause();
     }
 
-    const audio = new Audio(station.streamUrl);
+    hlsRef.current?.destroy();
+    hlsRef.current = null;
+    const audio = new Audio();
     audio.muted = muted;
-    audio.play().catch(() => {
-      // stream may not be available
-    });
+    const fail = () => {
+      if (audioRef.current !== audio) return;
+      setPlayingStation(null);
+      toast.error(`${station.name} is not available right now. Please try another station.`);
+    };
+    audio.onerror = fail;
+    const isHls = station.streamUrl.includes(".m3u8");
+    if (isHls && !audio.canPlayType("application/vnd.apple.mpegurl")) {
+      import("hls.js").then(({ default: Hls }) => {
+        if (audioRef.current !== audio) return;
+        if (!Hls.isSupported()) return fail();
+        const hls = new Hls();
+        hlsRef.current = hls;
+        hls.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) fail(); });
+        hls.loadSource(station.streamUrl);
+        hls.attachMedia(audio);
+        audio.play().catch(() => {});
+      });
+    } else {
+      audio.src = station.streamUrl;
+      audio.play().catch((e) => { if (e?.name !== "AbortError") fail(); });
+    }
     audioRef.current = audio;
     setPlayingStation(station.name);
   };
@@ -90,6 +112,7 @@ export default function FMRadio() {
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
+      hlsRef.current?.destroy();
     };
   }, []);
 
