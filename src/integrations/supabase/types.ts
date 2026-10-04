@@ -2089,6 +2089,16 @@ export type Database = {
               student_record_id: string
             }[]
           }
+      credit_study_time: {
+        Args: {
+          _course: string
+          _course_cap?: number
+          _day: string
+          _seconds: number
+          _user: string
+        }
+        Returns: undefined
+      }
       get_admin_access_stats: {
         Args: never
         Returns: {

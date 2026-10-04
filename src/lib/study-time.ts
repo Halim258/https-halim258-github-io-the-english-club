@@ -129,6 +129,8 @@ export function useStudyTimer(userId: string | undefined, levelId: string | unde
 
 /** Human label for a course/level id. */
 export function courseLabel(id: string): string {
+  if (id === "tutor-classes") return "Tutor classes";
+  if (id === "tutor-chat") return "Tutor chat";
   if (/^[abc][12]$/i.test(id)) return id.toUpperCase();
   return id.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
