@@ -153,28 +153,36 @@ export default function BookTutor() {
 
   return (
     <div className="container max-w-6xl py-10 space-y-10">
-      <header className="space-y-2">
-        <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground">English Tutors in Egypt for private classes</h1>
+      <header className="text-center space-y-4 max-w-3xl mx-auto">
+        <span className="block text-xs font-bold uppercase tracking-widest text-primary">Private classes · Alexandria & online</span>
+        <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground">English Tutors in Egypt for private classes</h1>
         <p className="text-muted-foreground text-lg">One-to-one lessons with our club teachers, built around your goals and your schedule — online by video call or at the club in Alexandria.</p>
       </header>
 
-      <div className="rounded-lg border-2 border-primary bg-primary/5 p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="font-serif text-2xl font-bold text-foreground">{PACKAGE_PRICE.toLocaleString()} EGP · {PACKAGE_CLASSES}-class package</p>
-          <p className="text-muted-foreground">One fixed price for every tutor. 60-minute classes, booked at times that suit you.</p>
+      <div className="rounded-sm border-l-4 border-primary bg-secondary text-secondary-foreground p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <CalendarClock className="h-6 w-6 opacity-80" />
+          <div>
+            <span className="block text-xs font-bold uppercase tracking-widest opacity-80">Fixed package</span>
+            <p className="text-sm opacity-80">One price for every tutor. 60-minute classes at times that suit you.</p>
+          </div>
         </div>
+        <p className="text-right">
+          <span className="font-serif text-2xl font-bold">{PACKAGE_PRICE.toLocaleString()} EGP</span>
+          <span className="text-sm opacity-80 ml-2">per {PACKAGE_CLASSES} classes</span>
+        </p>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
-        <label className="rounded-lg border-2 border-border bg-card px-3 py-2">
-          <span className="text-xs text-muted-foreground">I want to learn</span>
+        <label className="rounded-sm border border-border bg-card px-4 py-2 transition-colors focus-within:border-secondary">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">I want to learn</span>
           <Select value={subject} onValueChange={setSubject}>
             <SelectTrigger className="border-0 px-0 h-8 text-base font-medium shadow-none focus:ring-0"><SelectValue /></SelectTrigger>
             <SelectContent><SelectItem value="all">Anything</SelectItem>{SUBJECTS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
           </Select>
         </label>
-        <label className="rounded-lg border-2 border-border bg-card px-3 py-2">
-          <span className="text-xs text-muted-foreground">I'm available</span>
+        <label className="rounded-sm border border-border bg-card px-4 py-2 transition-colors focus-within:border-secondary">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">I'm available</span>
           <Select value={when} onValueChange={setWhen}>
             <SelectTrigger className="border-0 px-0 h-8 text-base font-medium shadow-none focus:ring-0"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -183,7 +191,7 @@ export default function BookTutor() {
             </SelectContent>
           </Select>
         </label>
-        <label className="rounded-lg border-2 border-border bg-card px-3 py-2 flex items-center gap-2">
+        <label className="rounded-sm border border-border bg-card px-4 py-2 flex items-center gap-2 transition-colors focus-within:border-secondary">
           <Search className="h-5 w-5 text-muted-foreground" />
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or keyword" className="border-0 shadow-none focus-visible:ring-0 px-0" aria-label="Search tutors" />
         </label>
