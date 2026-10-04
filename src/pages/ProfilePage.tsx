@@ -8,6 +8,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import LearningBadge from "@/components/LearningBadge";
+import StudyTimeCard from "@/components/StudyTimeCard";
+import CourseStudyTime from "@/components/CourseStudyTime";
 
 
 export default function ProfilePage() {
@@ -177,6 +179,11 @@ export default function ProfilePage() {
             </motion.div>
           ))}
         </div>
+      </motion.div>
+
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mb-6 grid gap-4 md:grid-cols-2">
+        <StudyTimeCard />
+        {user && <CourseStudyTime userId={user.id} />}
       </motion.div>
 
       {/* Quick links */}

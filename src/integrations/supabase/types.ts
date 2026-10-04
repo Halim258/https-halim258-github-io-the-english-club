@@ -341,6 +341,30 @@ export type Database = {
         }
         Relationships: []
       }
+      course_study_time: {
+        Row: {
+          level_id: string
+          seconds: number
+          study_date: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          level_id: string
+          seconds?: number
+          study_date: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          level_id?: string
+          seconds?: number
+          study_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       curriculum_progress: {
         Row: {
           category_slug: string
@@ -2204,6 +2228,17 @@ export type Database = {
           updated_at: string
         }[]
       }
+      get_study_leaderboard: {
+        Args: { _days?: number }
+        Returns: {
+          courses: Json
+          days_studied: number
+          email: string
+          full_name: string
+          total_seconds: number
+          user_id: string
+        }[]
+      }
       get_teacher_group_enrollments: {
         Args: never
         Returns: {
@@ -2303,6 +2338,10 @@ export type Database = {
       is_current_user_member: { Args: never; Returns: boolean }
       is_group_teacher: { Args: { _group_id: string }; Returns: boolean }
       is_public_group: { Args: { _group_id: string }; Returns: boolean }
+      log_course_seconds: {
+        Args: { _level_id: string; _seconds: number }
+        Returns: undefined
+      }
       log_study_seconds: {
         Args: { _seconds: number }
         Returns: {
