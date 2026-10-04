@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BarChart3, BookOpen, CheckCircle2, ArrowRight, Trophy, Flame, Target, Clock, ChevronDown, CircleDashed, PlayCircle } from "lucide-react";
+import { BarChart3, BookOpen, CheckCircle2, ArrowRight, Trophy, Flame, Target, Clock, ChevronDown, CircleDashed, PlayCircle, Video } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { getLevelMinutes, getTotalMinutes, formatDuration, useStudyTimeVersion } from "@/lib/study-time";
+import StudyTimeCard from "@/components/StudyTimeCard";
+import CourseStudyTime from "@/components/CourseStudyTime";
 
 
 interface LevelProgress {
@@ -51,6 +53,7 @@ export default function CourseProgress() {
   const [filter, setFilter] = useState<Filter>("all");
   const [openLevel, setOpenLevel] = useState<string | null>(null);
   const timeVersion = useStudyTimeVersion();
+  const [bookings, setBookings] = useState<Array<{ id: string; status: string; start: Date }>>([]);
 
   useEffect(() => {
     if (!user) return;
@@ -68,6 +71,21 @@ export default function CourseProgress() {
       ]);
       setRows((progressRes.data as any) || []);
       setSlides((slidesRes.data as any) || []);
+
+      const bk = await supabase
+        .from("lesson_bookings")
+        .select("id, status, slot_id")
+        .eq("student_id", user!.id);
+      const slotIds = ((bk.data as any) || []).map((b: any) => b.slot_id);
+      const sl = slotIds.length
+        ? await supabase.from("tutor_slots").select("id, start_at").in("id", slotIds)
+        : { data: [] as any[] };
+      const startMap = new Map(((sl.data as any) || []).map((s: any) => [s.id, new Date(s.start_at)]));
+      setBookings(
+        ((bk.data as any) || [])
+          .filter((b: any) => startMap.has(b.slot_id))
+          .map((b: any) => ({ id: b.id, status: b.status as string, start: startMap.get(b.slot_id) as Date }))
+      );
       setLoading(false);
     }
     load();
@@ -82,6 +100,17 @@ export default function CourseProgress() {
     return (key: string): LessonState =>
       done.has(key) ? "done" : started.has(key) ? "in-progress" : "not-started";
   }, [rows, slides]);
+
+  const classStats = useMemo(() => {
+    const attended = bookings.filter((b) => b.status === "attended");
+    const upcoming = bookings.filter((b) => b.status === "confirmed" && b.start.getTime() > Date.now());
+    const now = new Date();
+    const monthKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}`;
+    const attendedThisMonth = attended.filter(
+      (b) => monthKey(b.start) === monthKey(now) && b.start.getTime() <= now.getTime()
+    ).length;
+    return { attended: attended.length, attendedThisMonth, upcoming: upcoming.length };
+  }, [bookings]);
 
   const progressData: LevelProgress[] = useMemo(() => {
     void timeVersion;
@@ -157,6 +186,35 @@ export default function CourseProgress() {
           {totalMinutes > 0 && <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {formatDuration(totalMinutes)} studied</span>}
           <span className="inline-flex items-center gap-1"><Flame className="h-3 w-3 text-amber-500" /> Keep your learning streak going</span>
         </div>
+      </motion.div>
+
+      <div className="mb-6 grid gap-3 md:grid-cols-2">
+        <StudyTimeCard />
+        <CourseStudyTime userId={user!.id} />
+      </div>
+
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 rounded-2xl border bg-card p-5 shadow-soft">
+        <div className="mb-3 flex items-center gap-2">
+          <Video className="h-5 w-5 text-primary" />
+          <span className="text-sm font-semibold font-display">My classes with tutors</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-xl bg-muted/40 p-2">
+            <p className="text-lg font-bold text-primary">{classStats.attended}</p>
+            <p className="text-[10px] text-muted-foreground">Attended in total</p>
+          </div>
+          <div className="rounded-xl bg-muted/40 p-2">
+            <p className="text-lg font-bold">{classStats.attendedThisMonth}</p>
+            <p className="text-[10px] text-muted-foreground">Attended this month</p>
+          </div>
+          <div className="rounded-xl bg-muted/40 p-2">
+            <p className="text-lg font-bold">{classStats.upcoming}</p>
+            <p className="text-[10px] text-muted-foreground">Booked ahead</p>
+          </div>
+        </div>
+        <Button asChild variant="outline" size="sm" className="mt-3">
+          <Link to="/my-classes">Open my class calendar</Link>
+        </Button>
       </motion.div>
 
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter lessons by status">
