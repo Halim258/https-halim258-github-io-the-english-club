@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { CalendarClock, Trash2, Video, MapPin, Search } from "lucide-react";
 import { PackageDialog, Stars, TutorCard, TutorVideo, useMessageTutor } from "@/components/tutors/TutorBits";
-import { PACKAGE_CLASSES, PACKAGE_PRICE, Slot, Tutor, TutorPackage, fmtSlot, timeOfDay } from "@/lib/tutors";
+import { PACKAGE_CLASSES, PACKAGE_PRICE, PACKAGE_REGULAR_PRICE, Slot, Tutor, TutorPackage, fmtSlot, timeOfDay } from "@/lib/tutors";
 
 type Booking = {
   id: string; slot_id: string; student_id: string; teacher_id: string; mode: string;
