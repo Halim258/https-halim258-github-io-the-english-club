@@ -38,4 +38,10 @@
   <url><loc>https://englishclubwebsite.com/grammar</loc><priority>0.65</priority></url>
   <url><loc>https://englishclubwebsite.com/ai-tutor</loc><priority>0.65</priority></url>
   <url><loc>https://englishclubwebsite.com/fm</loc><priority>0.55</priority></url>
+  <url><loc>https://englishclubwebsite.com/book-tutor</loc><priority>0.8</priority></url>
+  <url><loc>https://englishclubwebsite.com/schedule</loc><priority>0.8</priority></url>
+  <url><loc>https://englishclubwebsite.com/movies</loc><priority>0.8</priority></url>
+  <url><loc>https://englishclubwebsite.com/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://englishclubwebsite.com/menu</loc><priority>0.8</priority></url>
+  <url><loc>https://englishclubwebsite.com/contact</loc><priority>0.8</priority></url>
 </urlset>
