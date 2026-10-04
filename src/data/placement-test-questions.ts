@@ -130,7 +130,7 @@ export const questionBank: PlacementQuestion[] = [
   { id: 35, level: "B1", type: "vocabulary", question: "I really _____ forward to the holiday.", options: ["see", "go", "look", "think"], correctIndex: 2,
     explanation: "'Look forward to' is the fixed phrasal verb."
   },
-  { id: 36, level: "B1", type: "grammar", question: "You _____ to see a doctor about that cough.", options: ["should", "ought", "must", "need"], correctIndex: 0,
+  { id: 36, level: "B1", type: "grammar", question: "You _____ to see a doctor about that cough.", options: ["should", "ought", "must", "can"], correctIndex: 1,
     explanation: "'Should' gives advice; 'ought' needs 'to' after it."
   },
   { id: 37, level: "B1", type: "reading", passage: "Sarah has been working at the company for three years. She started as an intern and has recently been promoted to team leader. Her colleagues admire her dedication and positive attitude.", question: "According to the passage, Sarah _____.", options: ["has always been a team leader", "recently started at the company", "moved up from a lower position", "does not get along with colleagues"], correctIndex: 2,
@@ -167,7 +167,7 @@ export const questionBank: PlacementQuestion[] = [
   { id: 46, level: "B2", type: "grammar", question: "Not only _____ late, but he also forgot the documents.", options: ["he was", "was he", "he is", "is he"], correctIndex: 1,
     explanation: "After negative adverbs at the start, invert subject and auxiliary verb ('was he')."
   },
-  { id: 47, level: "B2", type: "vocabulary", question: "The government decided to _____ new regulations on emissions.", options: ["enforce", "impose", "apply", "force"], correctIndex: 1,
+  { id: 47, level: "B2", type: "vocabulary", question: "The government decided to _____ new regulations on emissions.", options: ["oblige", "impose", "apply", "force"], correctIndex: 1,
     explanation: "'Impose' is used with 'on/upon' for introducing rules or restrictions."
   },
   { id: 48, level: "B2", type: "grammar", question: "Had I known about the traffic, I _____ earlier.", options: ["would leave", "would have left", "will leave", "had left"], correctIndex: 1,
@@ -194,7 +194,7 @@ export const questionBank: PlacementQuestion[] = [
   { id: 55, level: "B2", type: "grammar", question: "It's high time we _____ a decision about the future of the project.", options: ["make", "made", "making", "will make"], correctIndex: 1,
     explanation: "'It's high time' is followed by past simple ('made')."
   },
-  { id: 56, level: "B2", type: "vocabulary", question: "The company is _____ of going bankrupt if sales don't improve.", options: ["at risk", "in danger", "on the verge", "at the point"], correctIndex: 2,
+  { id: 56, level: "B2", type: "vocabulary", question: "The company is _____ of going bankrupt if sales don't improve.", options: ["at risk", "in fear", "on the verge", "at the point"], correctIndex: 2,
     explanation: "'On the verge of' means close to or about to happen."
   },
   { id: 57, level: "B2", type: "grammar", question: "She _____ have left already — her coat is gone.", options: ["can", "must", "should", "would"], correctIndex: 1,
@@ -222,7 +222,7 @@ export const questionBank: PlacementQuestion[] = [
   { id: 63, level: "C1", type: "reading", passage: "The proliferation of social media has fundamentally altered the landscape of public discourse. While proponents argue it has democratised access to information, critics contend that algorithmic echo chambers have polarised opinion and eroded the quality of debate. The challenge lies in harnessing its connective power without succumbing to its divisive tendencies.", question: "The author's tone in this passage is best described as _____.", options: ["overwhelmingly positive about social media", "dismissive of technology", "balanced and analytical", "primarily concerned with entertainment"], correctIndex: 2,
     explanation: "The author presents both sides (proponents and critics) in a balanced, analytical way."
   },
-  { id: 64, level: "C1", type: "grammar", question: "The proposal was rejected on the _____ that it was financially unviable.", options: ["grounds", "basis", "account", "reason"], correctIndex: 0,
+  { id: 64, level: "C1", type: "grammar", question: "The proposal was rejected on the _____ that it was financially unviable.", options: ["grounds", "cause", "account", "reason"], correctIndex: 0,
     explanation: "'On the grounds that' is the fixed formal expression for a reason."
   },
   { id: 65, level: "C1", type: "vocabulary", question: "His _____ remarks during the meeting alienated several colleagues.", options: ["offhand", "forthcoming", "outspoken", "outright"], correctIndex: 0,
@@ -237,7 +237,7 @@ export const questionBank: PlacementQuestion[] = [
   { id: 68, level: "C1", type: "grammar", question: "_____ the circumstances, I think we handled the situation well.", options: ["Given", "Providing", "Assuming", "Supposing"], correctIndex: 0,
     explanation: "'Given the circumstances' means considering the situation."
   },
-  { id: 69, level: "C1", type: "vocabulary", question: "The merger is likely to _____ considerable opposition from shareholders.", options: ["encounter", "face", "meet", "all of the above"], correctIndex: 3,
+  { id: 69, level: "C1", type: "vocabulary", question: "The merger is likely to _____ considerable opposition from shareholders.", options: ["encounter", "occur", "happen", "arise"], correctIndex: 0,
     explanation: "All three verbs fit the meaning of facing opposition."
   },
   { id: 70, level: "C1", type: "grammar", question: "Were it not for his intervention, the deal _____.", options: ["would collapse", "would have collapsed", "collapsed", "had collapsed"], correctIndex: 1,
@@ -274,7 +274,7 @@ export const questionBank: PlacementQuestion[] = [
   { id: 79, level: "C2", type: "vocabulary", question: "The author's _____ prose style belied the complexity of her arguments.", options: ["limpid", "turbid", "turgid", "vapid"], correctIndex: 0,
     explanation: "'Limpid' means clear and simple, which contrasts with complex arguments."
   },
-  { id: 80, level: "C2", type: "grammar", question: "_____ it not for the timely intervention of the paramedics, the outcome would have been tragic.", options: ["Were", "Had", "Should", "Was"], correctIndex: 1,
+  { id: 80, level: "C2", type: "grammar", question: "_____ it not been for the timely intervention of the paramedics, the outcome would have been tragic.", options: ["Were", "Had", "Should", "Was"], correctIndex: 1,
     explanation: "'Had it not been' is the third conditional inversion for past unreal situations."
   },
   { id: 81, level: "C2", type: "vocabulary", question: "The diplomat's _____ response managed to placate both parties without committing to either position.", options: ["equivocal", "unequivocal", "vociferous", "loquacious"], correctIndex: 0,
@@ -388,11 +388,15 @@ export function adaptiveScoreToCEFR(
     const correct = levelAnswers.filter(
       (a) => a.selectedIndex === a.question.correctIndex
     ).length;
-    const ratio = correct / levelAnswers.length;
-    if (ratio >= 0.5) {
+    // A single wrong answer at a level is not enough evidence to fail it.
+    if (levelAnswers.length === 1) {
+      if (correct === 1) determinedLevel = level;
+      continue;
+    }
+    if (correct / levelAnswers.length >= 0.6) {
       determinedLevel = level;
     } else {
-      break; // Stop at first level they fail
+      break; // Stop at first level they clearly fail
     }
   }
 
