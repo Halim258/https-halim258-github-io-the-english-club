@@ -153,28 +153,36 @@ export default function BookTutor() {
 
   return (
     <div className="container max-w-6xl py-10 space-y-10">
-      <header className="space-y-2">
-        <h1 className="font-serif text-3xl md:text-5xl font-bold text-foreground">English Tutors in Egypt for private classes</h1>
+      <header className="text-center space-y-4 max-w-3xl mx-auto">
+        <span className="block text-xs font-bold uppercase tracking-widest text-primary">Private classes · Alexandria & online</span>
+        <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground">English Tutors in Egypt for private classes</h1>
         <p className="text-muted-foreground text-lg">One-to-one lessons with our club teachers, built around your goals and your schedule — online by video call or at the club in Alexandria.</p>
       </header>
 
-      <div className="rounded-lg border-2 border-primary bg-primary/5 p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="font-serif text-2xl font-bold text-foreground">{PACKAGE_PRICE.toLocaleString()} EGP · {PACKAGE_CLASSES}-class package</p>
-          <p className="text-muted-foreground">One fixed price for every tutor. 60-minute classes, booked at times that suit you.</p>
+      <div className="rounded-sm border-l-4 border-primary bg-secondary text-secondary-foreground p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <CalendarClock className="h-6 w-6 opacity-80" />
+          <div>
+            <span className="block text-xs font-bold uppercase tracking-widest opacity-80">Fixed package</span>
+            <p className="text-sm opacity-80">One price for every tutor. 60-minute classes at times that suit you.</p>
+          </div>
         </div>
+        <p className="text-right">
+          <span className="font-serif text-2xl font-bold">{PACKAGE_PRICE.toLocaleString()} EGP</span>
+          <span className="text-sm opacity-80 ml-2">per {PACKAGE_CLASSES} classes</span>
+        </p>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
-        <label className="rounded-lg border-2 border-border bg-card px-3 py-2">
-          <span className="text-xs text-muted-foreground">I want to learn</span>
+        <label className="rounded-sm border border-border bg-card px-4 py-2 transition-colors focus-within:border-secondary">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">I want to learn</span>
           <Select value={subject} onValueChange={setSubject}>
             <SelectTrigger className="border-0 px-0 h-8 text-base font-medium shadow-none focus:ring-0"><SelectValue /></SelectTrigger>
             <SelectContent><SelectItem value="all">Anything</SelectItem>{SUBJECTS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
           </Select>
         </label>
-        <label className="rounded-lg border-2 border-border bg-card px-3 py-2">
-          <span className="text-xs text-muted-foreground">I'm available</span>
+        <label className="rounded-sm border border-border bg-card px-4 py-2 transition-colors focus-within:border-secondary">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">I'm available</span>
           <Select value={when} onValueChange={setWhen}>
             <SelectTrigger className="border-0 px-0 h-8 text-base font-medium shadow-none focus:ring-0"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -183,7 +191,7 @@ export default function BookTutor() {
             </SelectContent>
           </Select>
         </label>
-        <label className="rounded-lg border-2 border-border bg-card px-3 py-2 flex items-center gap-2">
+        <label className="rounded-sm border border-border bg-card px-4 py-2 flex items-center gap-2 transition-colors focus-within:border-secondary">
           <Search className="h-5 w-5 text-muted-foreground" />
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or keyword" className="border-0 shadow-none focus-visible:ring-0 px-0" aria-label="Search tutors" />
         </label>
@@ -200,10 +208,11 @@ export default function BookTutor() {
               ))}
             </div>
             {active && (
-              <aside className="hidden lg:block sticky top-24 rounded-lg border border-border bg-card p-4 space-y-3 shadow-sm">
+              <aside className="hidden lg:block sticky top-24 rounded-sm border-t-4 border-primary bg-secondary text-secondary-foreground p-4 space-y-3">
+                <span className="block text-[11px] font-bold uppercase tracking-widest opacity-80">Watch intro</span>
                 <TutorVideo t={active} />
-                <Button variant="outline" className="w-full min-h-11" onClick={() => { setTutorFilter(active.id); document.getElementById("free-times")?.scrollIntoView({ behavior: "smooth" }); }}>View full schedule</Button>
-                <Button asChild variant="outline" className="w-full min-h-11"><Link to={`/tutors/${active.id}`}>See {(active.full_name || "tutor").trim().split(/\s+/)[0]}'s profile</Link></Button>
+                <Button variant="secondary" className="w-full min-h-11 bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90 uppercase tracking-widest text-xs font-bold" onClick={() => { setTutorFilter(active.id); document.getElementById("free-times")?.scrollIntoView({ behavior: "smooth" }); }}>View full schedule</Button>
+                <Button asChild variant="outline" className="w-full min-h-11 bg-transparent border-secondary-foreground/40 text-secondary-foreground hover:bg-secondary-foreground/10 hover:text-secondary-foreground"><Link to={`/tutors/${active.id}`}>See {(active.full_name || "tutor").trim().split(/\s+/)[0]}'s profile</Link></Button>
               </aside>
             )}
           </div>
@@ -217,14 +226,14 @@ export default function BookTutor() {
         </div>
         <p className="text-sm text-muted-foreground">Each class uses one of your {PACKAGE_CLASSES} package classes with that tutor.</p>
         {times.length === 0 ? (
-          <p className="rounded-lg border border-border bg-card p-6 text-muted-foreground">No free times yet. Please check back soon.</p>
+          <p className="rounded-sm border border-dashed border-border bg-card p-8 text-center text-muted-foreground">No free times yet. Please check back soon.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {times.map((s) => {
               const left = classesLeft(s.teacher_id);
               const t = tutors.find((x) => x.id === s.teacher_id);
               return (
-                <article key={s.id} className="rounded-lg border border-border bg-card p-4 space-y-3">
+                <article key={s.id} className="rounded-sm border border-border border-l-4 border-l-secondary bg-card p-4 space-y-3 transition-shadow hover:shadow-md">
                   <div className="flex items-center gap-2 text-primary"><CalendarClock className="h-4 w-4" /><span className="font-semibold">{fmtSlot(s.start_at)}</span></div>
                   <p className="font-serif text-lg text-foreground">{tutorName(s.teacher_id)}</p>
                   <p className="text-sm text-muted-foreground">60 minutes{user && left > 0 ? ` · ${left} classes left` : ""}</p>
