@@ -28,7 +28,7 @@ export default function RadioBanner() {
                 <span className="font-normal text-muted-foreground"> — news, talk shows &amp; music</span>
               </p>
               <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                19 stations
+                18 stations
               </p>
             </div>
           </div>
