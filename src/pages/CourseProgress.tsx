@@ -101,6 +101,17 @@ export default function CourseProgress() {
       done.has(key) ? "done" : started.has(key) ? "in-progress" : "not-started";
   }, [rows, slides]);
 
+  const classStats = useMemo(() => {
+    const attended = bookings.filter((b) => b.status === "attended");
+    const upcoming = bookings.filter((b) => b.status === "confirmed" && b.start.getTime() > Date.now());
+    const now = new Date();
+    const monthKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}`;
+    const attendedThisMonth = attended.filter(
+      (b) => monthKey(b.start) === monthKey(now) && b.start.getTime() <= now.getTime()
+    ).length;
+    return { attended: attended.length, attendedThisMonth, upcoming: upcoming.length };
+  }, [bookings]);
+
   const progressData: LevelProgress[] = useMemo(() => {
     void timeVersion;
     return LEVELS.map((l) => {
