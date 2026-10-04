@@ -1,4 +1,5 @@
 export const PACKAGE_PRICE = 2000;
+export const PACKAGE_REGULAR_PRICE = 2999;
 export const PACKAGE_CLASSES = 8;
 // Club payment number for InstaPay and Orange Cash.
 export const PAY_NUMBER = "01274746031";

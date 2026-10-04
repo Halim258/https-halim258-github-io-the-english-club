@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { CalendarClock, Trash2, Video, MapPin, Search } from "lucide-react";
 import { PackageDialog, Stars, TutorCard, TutorVideo, useMessageTutor } from "@/components/tutors/TutorBits";
-import { PACKAGE_CLASSES, PACKAGE_PRICE, Slot, Tutor, TutorPackage, fmtSlot, timeOfDay } from "@/lib/tutors";
+import { PACKAGE_CLASSES, PACKAGE_PRICE, PACKAGE_REGULAR_PRICE, Slot, Tutor, TutorPackage, fmtSlot, timeOfDay } from "@/lib/tutors";
 
 type Booking = {
   id: string; slot_id: string; student_id: string; teacher_id: string; mode: string;
@@ -167,10 +167,14 @@ export default function BookTutor() {
             <p className="text-sm opacity-80">One price for every tutor. 60-minute classes at times that suit you.</p>
           </div>
         </div>
-        <p className="text-right">
-          <span className="font-serif text-2xl font-bold">{PACKAGE_PRICE.toLocaleString()} EGP</span>
-          <span className="text-sm opacity-80 ml-2">per {PACKAGE_CLASSES} classes</span>
-        </p>
+        <div className="text-right">
+          <span className="block text-xs font-bold uppercase tracking-widest text-primary">Limited offer · save {(PACKAGE_REGULAR_PRICE - PACKAGE_PRICE).toLocaleString()} EGP</span>
+          <p>
+            <span className="font-serif text-lg opacity-70 line-through mr-2">{PACKAGE_REGULAR_PRICE.toLocaleString()} EGP</span>
+            <span className="font-serif text-2xl font-bold text-primary">{PACKAGE_PRICE.toLocaleString()} EGP</span>
+            <span className="text-sm opacity-80 ml-2">per {PACKAGE_CLASSES} classes</span>
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">

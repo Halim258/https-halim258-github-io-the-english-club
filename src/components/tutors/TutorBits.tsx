@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { PACKAGE_CLASSES, PACKAGE_PRICE, PAY_NUMBER, Tutor, youtubeEmbed } from "@/lib/tutors";
+import { PACKAGE_CLASSES, PACKAGE_PRICE, PACKAGE_REGULAR_PRICE, PAY_NUMBER, Tutor, youtubeEmbed } from "@/lib/tutors";
 
 export const Stars = ({ value, onPick, size = "h-4 w-4" }: { value: number; onPick?: (n: number) => void; size?: string }) => (
   <span className="inline-flex" aria-label={`${value} out of 5 stars`}>
@@ -70,7 +70,7 @@ export function PackageDialog({ tutor, onClose, onDone }: { tutor: Tutor | null;
       <DialogContent>
         <DialogHeader><DialogTitle className="font-serif">{PACKAGE_CLASSES}-class package with {tutor?.full_name || "your tutor"}</DialogTitle></DialogHeader>
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">{PACKAGE_CLASSES} private classes · 60 minutes each · <strong className="text-foreground">{PACKAGE_PRICE.toLocaleString()} EGP</strong></p>
+          <p className="text-sm text-muted-foreground">{PACKAGE_CLASSES} private classes · 60 minutes each · <span className="line-through mr-1">{PACKAGE_REGULAR_PRICE.toLocaleString()} EGP</span><strong className="text-primary">{PACKAGE_PRICE.toLocaleString()} EGP</strong></p>
           <div className="grid grid-cols-2 gap-2">
             <Button variant={mode === "online" ? "default" : "outline"} onClick={() => setMode("online")} className="min-h-11"><Video className="h-4 w-4 mr-1" />Online</Button>
             <Button variant={mode === "club" ? "default" : "outline"} onClick={() => setMode("club")} className="min-h-11"><MapPin className="h-4 w-4 mr-1" />At the club</Button>
