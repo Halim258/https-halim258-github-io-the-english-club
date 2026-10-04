@@ -208,10 +208,11 @@ export default function BookTutor() {
               ))}
             </div>
             {active && (
-              <aside className="hidden lg:block sticky top-24 rounded-lg border border-border bg-card p-4 space-y-3 shadow-sm">
+              <aside className="hidden lg:block sticky top-24 rounded-sm border-t-4 border-primary bg-secondary text-secondary-foreground p-4 space-y-3">
+                <span className="block text-[11px] font-bold uppercase tracking-widest opacity-80">Watch intro</span>
                 <TutorVideo t={active} />
-                <Button variant="outline" className="w-full min-h-11" onClick={() => { setTutorFilter(active.id); document.getElementById("free-times")?.scrollIntoView({ behavior: "smooth" }); }}>View full schedule</Button>
-                <Button asChild variant="outline" className="w-full min-h-11"><Link to={`/tutors/${active.id}`}>See {(active.full_name || "tutor").trim().split(/\s+/)[0]}'s profile</Link></Button>
+                <Button variant="secondary" className="w-full min-h-11 bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90 uppercase tracking-widest text-xs font-bold" onClick={() => { setTutorFilter(active.id); document.getElementById("free-times")?.scrollIntoView({ behavior: "smooth" }); }}>View full schedule</Button>
+                <Button asChild variant="outline" className="w-full min-h-11 bg-transparent border-secondary-foreground/40 text-secondary-foreground hover:bg-secondary-foreground/10 hover:text-secondary-foreground"><Link to={`/tutors/${active.id}`}>See {(active.full_name || "tutor").trim().split(/\s+/)[0]}'s profile</Link></Button>
               </aside>
             )}
           </div>
@@ -225,14 +226,14 @@ export default function BookTutor() {
         </div>
         <p className="text-sm text-muted-foreground">Each class uses one of your {PACKAGE_CLASSES} package classes with that tutor.</p>
         {times.length === 0 ? (
-          <p className="rounded-lg border border-border bg-card p-6 text-muted-foreground">No free times yet. Please check back soon.</p>
+          <p className="rounded-sm border border-dashed border-border bg-card p-8 text-center text-muted-foreground">No free times yet. Please check back soon.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {times.map((s) => {
               const left = classesLeft(s.teacher_id);
               const t = tutors.find((x) => x.id === s.teacher_id);
               return (
-                <article key={s.id} className="rounded-lg border border-border bg-card p-4 space-y-3">
+                <article key={s.id} className="rounded-sm border border-border border-l-4 border-l-secondary bg-card p-4 space-y-3 transition-shadow hover:shadow-md">
                   <div className="flex items-center gap-2 text-primary"><CalendarClock className="h-4 w-4" /><span className="font-semibold">{fmtSlot(s.start_at)}</span></div>
                   <p className="font-serif text-lg text-foreground">{tutorName(s.teacher_id)}</p>
                   <p className="text-sm text-muted-foreground">60 minutes{user && left > 0 ? ` · ${left} classes left` : ""}</p>
