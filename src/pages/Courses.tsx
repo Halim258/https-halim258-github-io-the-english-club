@@ -1412,7 +1412,7 @@ export default function Courses() {
                   {/* Content */}
                   <div className="flex flex-1 flex-col border-t border-border p-5">
                     <p className="text-xs text-muted-foreground leading-relaxed mb-3 line-clamp-2">{cat.description}</p>
-                    <ul className="space-y-1.5">
+                    <ul className="mb-4 space-y-1.5">
                       {cat.courses.slice(0, 3).map((course) => (
                         <li key={course.name} className="flex items-center gap-2 text-xs text-muted-foreground group-hover:text-foreground/80 transition-colors">
                           <CheckCircle2 className="h-3 w-3 text-primary/60 shrink-0" />
@@ -1423,7 +1423,7 @@ export default function Courses() {
                         <li className="text-[11px] text-primary font-semibold">+{cat.courses.length - 3} more</li>
                       )}
                     </ul>
-                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 pt-0 text-[11px] font-bold uppercase tracking-[0.14em] text-primary [margin-top:auto] mt-4">
+                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 pt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
                       Explore courses <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
