@@ -1406,7 +1406,7 @@ export default function Courses() {
                       <span className="font-display text-base font-bold text-background">{cat.title}</span>
                     </div>
                     <span className="absolute right-3 top-3 border border-background/40 bg-background/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground">
-                      {cat.courses.length} courses
+                      {cat.courses.length} {cat.courses.length === 1 ? "course" : "courses"}
                     </span>
                   </div>
                   {/* Content */}
@@ -1423,7 +1423,7 @@ export default function Courses() {
                         <li className="text-[11px] text-primary font-semibold">+{cat.courses.length - 3} more</li>
                       )}
                     </ul>
-                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 pt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
                       Explore courses <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
