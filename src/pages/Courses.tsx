@@ -927,7 +927,7 @@ export default function Courses() {
                 { value: "20", label: "Lessons per level" },
                 { value: "40+", label: "Courses" },
               ].map((s) => (
-                <div key={s.label} className="bg-card px-3 py-4 text-center">
+                <div key={s.label} className="bg-card px-2 py-3 text-center sm:px-3 sm:py-4">
                   <p className="font-display text-xl font-bold md:text-2xl">{s.value}</p>
                   <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {s.label}
@@ -963,12 +963,12 @@ export default function Courses() {
               <span className="font-semibold uppercase tracking-widest text-[10px]">
                 {courseSearch ? `${resultCount} matching results` : "Try"}
               </span>
-              {["Egyptian Schools", "Public School", "National", "International", "IELTS", "Kids"].map((term) => (
+              {["IELTS", "Speaking", "Kids", "Business", "Grammar", "Egyptian Schools"].map((term) => (
                 <button
                   key={term}
                   type="button"
                   onClick={() => setCourseSearch(term)}
-                  className="border border-border px-2.5 py-1 font-medium transition-colors hover:border-primary/50 hover:text-primary"
+                  className="min-h-9 border border-border bg-background px-3 py-1.5 font-medium transition-colors hover:border-primary/50 hover:text-primary active:scale-95"
                 >
                   {term}
                 </button>
@@ -988,11 +988,17 @@ export default function Courses() {
               <Link
                 key={lvl.id}
                 to={`/courses/${lvl.id}`}
-                className="inline-flex items-center border border-foreground/15 bg-card px-3.5 py-1.5 font-display text-xs font-bold transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex min-h-10 min-w-11 items-center justify-center border border-foreground/15 bg-card px-3.5 py-1.5 font-display text-xs font-bold transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 {lvl.label}
               </Link>
             ))}
+            <Link
+              to="/placement-test"
+              className="inline-flex min-h-10 items-center gap-1.5 border-l-2 border-primary pl-3 text-xs font-semibold text-primary hover:underline"
+            >
+              Not sure? Take the placement test <ArrowRight className="h-3 w-3" />
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -1032,7 +1038,7 @@ export default function Courses() {
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }
                   }}
-                  className={`shrink-0 border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-all ${
+                  className={`min-h-10 shrink-0 border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.12em] transition-all ${
                     active
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-card text-foreground/75 hover:border-primary/50 hover:text-primary"
@@ -1059,8 +1065,8 @@ export default function Courses() {
       {/* Global empty state when a search returns nothing */}
       {normalizedSearch && resultCount === 0 && (
         <section className="container mx-auto px-4 py-16">
-          <div className="mx-auto max-w-lg text-center rounded-2xl border bg-card p-8 shadow-soft">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <div className="mx-auto max-w-lg border border-border bg-card p-8 text-center">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center bg-primary/10 text-primary">
               <Search className="h-6 w-6" />
             </div>
             <h2 className="font-display text-xl font-bold">No courses match "{courseSearch}"</h2>
@@ -1226,7 +1232,7 @@ export default function Courses() {
                 >
 
                   <div className="relative h-44 overflow-hidden">
-                    <img src={phonicsLevel.image} alt={phonicsLevel.label} loading="lazy" width={1024} height={640} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src={phonicsLevel.image} alt={phonicsLevel.label} loading="lazy" decoding="async" width={1024} height={640} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     <span className="absolute top-3 left-3 rounded-full bg-sky-600 px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">
                       Sound by Sound
@@ -1305,7 +1311,7 @@ export default function Courses() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-40px" }}
+            viewport={{ once: true, amount: 0.05 }}
             className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filteredCefrLevels.map((lvl, idx) => (
@@ -1316,7 +1322,7 @@ export default function Courses() {
                 >
                   {/* Image */}
                   <div className="relative h-40 overflow-hidden bg-muted">
-                    <img src={lvl.image} alt={`${lvl.label} ${lvl.sublabel}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={lvl.image} alt={`${lvl.label} ${lvl.sublabel}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
                     <div className="absolute bottom-0 left-0 flex items-end gap-3 p-4">
                       <span className="flex h-11 w-11 items-center justify-center bg-primary font-display text-base font-bold text-primary-foreground">
@@ -1375,36 +1381,36 @@ export default function Courses() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: 0.05 }}
             className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredCategories.map((cat) => (
               <motion.div key={cat.title} variants={staggerItem}>
                 <Link
                   to={`/courses/category/${cat.slug}`}
-                  className="group relative block rounded-2xl border bg-card shadow-soft transition-all hover:shadow-card hover:border-primary/30 hover:-translate-y-1.5 duration-300 overflow-hidden h-full"
+                  className="group relative flex h-full flex-col overflow-hidden border border-border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-elevated"
                 >
                   {/* Image */}
                   <div className="relative h-40 overflow-hidden">
                     <img
                       src={cat.image}
                       alt={cat.title}
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-transparent" />
                     <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm shadow-sm">
-                        <cat.icon className="h-4 w-4 text-foreground" />
+                      <div className="flex h-9 w-9 items-center justify-center bg-primary text-primary-foreground">
+                        <cat.icon className="h-4 w-4" />
                       </div>
-                      <span className="text-sm font-bold text-white font-display drop-shadow-sm">{cat.title}</span>
+                      <span className="font-display text-base font-bold text-background">{cat.title}</span>
                     </div>
-                    <span className="absolute top-3 right-3 rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-semibold text-foreground shadow-sm">
+                    <span className="absolute right-3 top-3 border border-background/40 bg-background/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground">
                       {cat.courses.length} courses
                     </span>
                   </div>
                   {/* Content */}
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col border-t border-border p-5">
                     <p className="text-xs text-muted-foreground leading-relaxed mb-3 line-clamp-2">{cat.description}</p>
                     <ul className="space-y-1.5">
                       {cat.courses.slice(0, 3).map((course) => (
@@ -1417,8 +1423,8 @@ export default function Courses() {
                         <li className="text-[11px] text-primary font-semibold">+{cat.courses.length - 3} more</li>
                       )}
                     </ul>
-                    <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                      Explore courses <ArrowRight className="h-3.5 w-3.5" />
+                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 pt-0 text-[11px] font-bold uppercase tracking-[0.14em] text-primary [margin-top:auto] mt-4">
+                      Explore courses <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
                 </Link>
@@ -1430,7 +1436,7 @@ export default function Courses() {
           <FadeInUp delay={0.2}>
             <div className="mt-12 text-center">
               <p className="text-sm text-muted-foreground mb-4">Interested in any course? Contact us to get started!</p>
-              <a href="tel:+201554901390" className="inline-flex items-center gap-2 rounded-full px-8 py-2.5 bg-foreground text-background font-semibold font-display hover:bg-foreground/90 transition-colors">
+              <a href="tel:+201554901390" className="inline-flex min-h-11 items-center gap-2 border-l-4 border-primary bg-foreground px-8 py-2.5 font-display font-semibold text-background transition-colors hover:bg-foreground/90">
                 <Phone className="h-4 w-4" />
                 +20 155 490 1390
               </a>
@@ -1471,7 +1477,7 @@ export default function Courses() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-40px" }}
+            viewport={{ once: true, amount: 0.05 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border"
           >
             {[
