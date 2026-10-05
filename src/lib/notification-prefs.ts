@@ -148,3 +148,59 @@ export function groupByRecency<T extends Groupable>(items: T[]): { label: string
   }
   return Object.entries(buckets).filter(([, v]) => v.length).map(([label, items]) => ({ label, items }));
 }
+/* ── Role-aware sections: each role sees the groups that matter to them ── */
+export type RoleKind = "admin" | "teacher" | "student";
+export interface RoleSection { key: string; label: string }
+
+export const ROLE_SECTIONS: Record<RoleKind, RoleSection[]> = {
+  admin: [
+    { key: "payments", label: "Payments" },
+    { key: "signups", label: "Sign-ups" },
+    { key: "activity", label: "Student activity" },
+    { key: "messages", label: "Messages" },
+    { key: "other", label: "Other" },
+  ],
+  teacher: [
+    { key: "bookings", label: "Bookings & classes" },
+    { key: "students", label: "My students" },
+    { key: "messages", label: "Messages" },
+    { key: "other", label: "Other" },
+  ],
+  student: [
+    { key: "lessons", label: "Lessons" },
+    { key: "rewards", label: "Rewards" },
+    { key: "classes", label: "My classes" },
+    { key: "messages", label: "Messages" },
+    { key: "news", label: "Tips & news" },
+  ],
+};
+
+export function roleKind(role: string | null | undefined): RoleKind {
+  if (role === "admin" || role === "secretary") return "admin";
+  if (role === "teacher") return "teacher";
+  return "student";
+}
+
+export function sectionOf(n: { title: string; message: string; type: string; link: string | null }, kind: RoleKind): string {
+  const t = `${n.title} ${n.message}`.toLowerCase();
+  const l = (n.link || "").toLowerCase();
+  const isMsg = l.includes("/messages") || /message|chat|inbox/.test(t);
+  if (kind === "admin") {
+    if (l.includes("payment") || l.includes("receipt") || /paid|payment|egp|receipt/.test(t)) return "payments";
+    if (l.includes("signup") || l.includes("approval") || l.includes("grant") || /sign(ed)? ?up|approval|new student|registered|joined/.test(t)) return "signups";
+    if (isMsg) return "messages";
+    if (n.type === "lesson" || l.includes("/admin/student") || l.includes("/courses") || /started|signed in|completed|finished|lesson|course/.test(t)) return "activity";
+    return "other";
+  }
+  if (kind === "teacher") {
+    if (l.includes("tutor") || l.includes("class") || /book|package|class|slot|lesson time/.test(t)) return "bookings";
+    if (isMsg) return "messages";
+    if (n.type === "lesson" || /student|answer|assessment|review|rated/.test(t)) return "students";
+    return "other";
+  }
+  if (l.includes("my-classes") || l.includes("tutor") || /class|package|booking|tutor/.test(t)) return "classes";
+  if (isMsg) return "messages";
+  if (n.type === "achievement" || n.type === "streak" || /badge|achievement|streak|xp|certificate/.test(t)) return "rewards";
+  if (n.type === "lesson") return "lessons";
+  return "news";
+}

@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Bell, Trash2, Sparkles, Trophy, BookOpen, Flame, Info, MoreHorizontal, Settings, Filter, Search, X } from "lucide-react";
+import { Bell, Trash2, Sparkles, Trophy, BookOpen, Flame, Info, MoreHorizontal, Settings, Filter, Search, X, Check, ExternalLink, BellOff, Mail, CheckCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { loadPrefs, playNotifSound, groupByRecency, stackDuplicates, NOTIF_CATEGORIES, isQuietNow, showDesktopNotification, setTitleBadge, type NotifCategory } from "@/lib/notification-prefs";
+import { loadPrefs, playNotifSound, groupByRecency, stackDuplicates, NOTIF_CATEGORIES, isQuietNow, ROLE_SECTIONS, roleKind, sectionOf, savePrefs, showDesktopNotification, setTitleBadge, type NotifCategory } from "@/lib/notification-prefs";
 import { showRichNotifToast } from "@/lib/notification-toast";
 import { toast } from "sonner";
 import NotificationPreferences from "./NotificationPreferences";
@@ -52,13 +52,15 @@ function timeAgo(date: string) {
 export default function NotificationBell() {
   const { user, role } = useAuth();
   const isAdmin = role === "admin" || role === "secretary";
+  const kind = roleKind(role);
+  const sections = ROLE_SECTIONS[kind];
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"all" | "unread">("all");
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [showPrefs, setShowPrefs] = useState(false);
-  const [categoryFilter, setCategoryFilter] = useState<NotifCategory | "all">("all");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(20);
   const [hasMore, setHasMore] = useState(false);
@@ -68,11 +70,11 @@ export default function NotificationBell() {
   const unreadCount = notifications.filter(n => !n.read).length;
   const visible = useMemo(() => {
     let list = tab === "unread" ? notifications.filter(n => !n.read) : notifications;
-    if (categoryFilter !== "all") list = list.filter(n => n.type === categoryFilter);
+    if (categoryFilter !== "all") list = list.filter(n => sectionOf(n, kind) === categoryFilter);
     const q = query.trim().toLowerCase();
     if (q) list = list.filter(n => (n.title + " " + n.message).toLowerCase().includes(q));
     return stackDuplicates(list);
-  }, [notifications, tab, categoryFilter, query]);
+  }, [notifications, tab, categoryFilter, query, kind]);
   const grouped = useMemo(() => groupByRecency(visible), [visible]);
 
   useEffect(() => {
@@ -180,6 +182,20 @@ export default function NotificationBell() {
     if (error) toast.error("Couldn't update that notification");
   };
 
+  const markAsUnread = async (ids: string[]) => {
+    setNotifications(prev => prev.map(n => ids.includes(n.id) ? { ...n, read: false } : n));
+    const { error } = await supabase.from("notifications").update({ read: false }).in("id", ids);
+    if (error) toast.error("Couldn't update that notification");
+  };
+
+  const muteType = (type: string) => {
+    const prefs = loadPrefs();
+    if (!prefs.muted.includes(type as NotifCategory)) {
+      savePrefs({ ...prefs, muted: [...prefs.muted, type as NotifCategory] });
+    }
+    toast("Pop-ups and sounds for this kind are off", { description: "They'll still appear in this list. Change it in settings." });
+  };
+
   const markVisibleAsRead = async () => {
     const unreadIds = notifications.filter(n => !n.read).map(n => n.id);
     if (unreadIds.length === 0) return;
@@ -272,7 +288,7 @@ export default function NotificationBell() {
             {/* Header — Facebook style */}
             <div className="px-4 pt-3 pb-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-extrabold tracking-tight font-display">Notifications</h3>
+                <div><h3 className="text-xl font-extrabold tracking-tight font-display">Notifications</h3><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{kind === "admin" ? "Admin desk" : kind === "teacher" ? "Teacher desk" : "Your learning"}</p></div>
                 <div className="flex items-center gap-1">
                   {notifications.length > 0 && (
                     <button
@@ -348,7 +364,7 @@ export default function NotificationBell() {
                 >
                   <Filter className="h-3 w-3" /> All types
                 </button>
-                {NOTIF_CATEGORIES.map(c => (
+                {sections.map(c => (
                   <button
                     key={c.key}
                     onClick={() => setCategoryFilter(c.key)}
@@ -357,6 +373,7 @@ export default function NotificationBell() {
                     }`}
                   >
                     {c.label}
+                    {(() => { const k = notifications.filter(n => !n.read && sectionOf(n, kind) === c.key).length; return k ? <span className="ml-1 text-primary">{k}</span> : null; })()}
                   </button>
                 ))}
               </div>
@@ -389,7 +406,7 @@ export default function NotificationBell() {
                     {tab === "unread" ? "You're all caught up" : "No notifications yet"}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {tab === "unread" ? "New alerts will show up here." : "Complete lessons to earn achievements!"}
+                    {tab === "unread" ? "New alerts will show up here." : kind === "admin" ? "Payments, sign-ups and student activity will appear here." : kind === "teacher" ? "Bookings and messages from your students will appear here." : "Complete lessons to earn achievements!"}
                   </p>
                 </div>
               ) : (
@@ -443,7 +460,7 @@ export default function NotificationBell() {
                           setMenuFor(menuFor === n.id ? null : n.id);
                         }}
                         className={`absolute right-1.5 top-1.5 rounded-full p-1.5 bg-card border shadow-sm transition-opacity ${
-                          menuFor === n.id ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                          menuFor === n.id ? "opacity-100" : "opacity-70 hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                         }`}
                         title="Options"
                       >
@@ -452,14 +469,31 @@ export default function NotificationBell() {
 
                       {menuFor === n.id && (
                         <div
-                          className="absolute right-1.5 top-9 z-10 w-44 rounded-xl border bg-popover shadow-xl overflow-hidden"
+                          className="absolute right-1.5 top-9 z-10 w-56 rounded-xl border bg-popover shadow-xl overflow-hidden"
                           onClick={(e) => e.stopPropagation()}
                         >
+                          {n.link && (
+                            <Link to={n.link} onClick={() => { markAsRead(n.stackedIds); setMenuFor(null); setOpen(false); }} className="flex w-full items-center gap-2 px-3 py-2.5 text-xs hover:bg-muted">
+                              <ExternalLink className="h-3.5 w-3.5" /> Open
+                            </Link>
+                          )}
+                          <button
+                            onClick={(e) => { e.preventDefault(); n.read ? markAsUnread(n.stackedIds) : markAsRead(n.stackedIds); setMenuFor(null); }}
+                            className="flex w-full items-center gap-2 px-3 py-2.5 text-xs hover:bg-muted"
+                          >
+                            {n.read ? <><Mail className="h-3.5 w-3.5" /> Mark as unread</> : <><Check className="h-3.5 w-3.5" /> Mark as read</>}
+                          </button>
+                          <button
+                            onClick={(e) => { e.preventDefault(); muteType(n.type); setMenuFor(null); }}
+                            className="flex w-full items-center gap-2 px-3 py-2.5 text-xs hover:bg-muted"
+                          >
+                            <BellOff className="h-3.5 w-3.5" /> Turn off pop-ups like this
+                          </button>
                           <button
                             onClick={(e) => { e.preventDefault(); deleteNotification(n.stackedIds); setMenuFor(null); }}
-                            className="flex w-full items-center gap-2 px-3 py-2 text-xs text-destructive hover:bg-destructive/10"
+                            className="flex w-full items-center gap-2 px-3 py-2.5 text-xs text-destructive hover:bg-destructive/10"
                           >
-                            <Trash2 className="h-3.5 w-3.5" /> {n.stackCount > 1 ? `Remove all ${n.stackCount}` : "Remove this notification"}
+                            <Trash2 className="h-3.5 w-3.5" /> {n.stackCount > 1 ? `Remove all ${n.stackCount}` : "Remove"}
                           </button>
                         </div>
                       )}
