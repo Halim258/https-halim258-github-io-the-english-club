@@ -32,7 +32,26 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [qrFor, setQrFor] = useState<any | null>(null);
   const [qrImg, setQrImg] = useState("");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [itemFilter, setItemFilter] = useState("all");
+  const [giverFilter, setGiverFilter] = useState("all");
   const perPage = 50;
+  const rDate = (r: any) => String(r.reservation_date || r.created_at || "").slice(0, 10);
+  const itemOf = (r: any) => receiptItemLabel(r.item_key, r.item_label) || "Other";
+  const itemOptions = useMemo(() => Array.from(new Set(receipts.map(itemOf))).sort(), [receipts]);
+  const giverOptions = useMemo(() => Array.from(new Set(receipts.map((r) => r.given_by_name).filter(Boolean))).sort() as string[], [receipts]);
+  const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const setPeriod = (k: "today" | "week" | "month" | "last" | "year" | "all") => {
+    const n = new Date();
+    if (k === "all") { setDateFrom(""); setDateTo(""); }
+    else if (k === "today") { setDateFrom(ymd(n)); setDateTo(ymd(n)); }
+    else if (k === "week") { const a = new Date(n); a.setDate(n.getDate() - 6); setDateFrom(ymd(a)); setDateTo(ymd(n)); }
+    else if (k === "month") { setDateFrom(ymd(new Date(n.getFullYear(), n.getMonth(), 1))); setDateTo(ymd(n)); }
+    else if (k === "last") { setDateFrom(ymd(new Date(n.getFullYear(), n.getMonth() - 1, 1))); setDateTo(ymd(new Date(n.getFullYear(), n.getMonth(), 0))); }
+    else { setDateFrom(ymd(new Date(n.getFullYear(), 0, 1))); setDateTo(ymd(n)); }
+    setPage(0);
+  };
   const { toast } = useToast();
 
   const filtered = useMemo(() => {
@@ -49,13 +68,27 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
     if (filterBy === "paid") list = list.filter((r) => (r.remaining_fees || 0) === 0 && r.status !== "faulty");
     if (filterBy === "remaining") list = list.filter((r) => (r.remaining_fees || 0) > 0 && r.status !== "faulty");
     if (filterBy === "faulty") list = list.filter((r) => r.status === "faulty");
+    if (dateFrom) list = list.filter((r) => rDate(r) >= dateFrom);
+    if (dateTo) list = list.filter((r) => rDate(r) && rDate(r) <= dateTo);
+    if (itemFilter !== "all") list = list.filter((r) => itemOf(r) === itemFilter);
+    if (giverFilter !== "all") list = list.filter((r) => r.given_by_name === giverFilter);
     return list;
-  }, [receipts, search, filterBy]);
+  }, [receipts, search, filterBy, dateFrom, dateTo, itemFilter, giverFilter]);
 
   const live = filtered.filter((r) => r.status !== "faulty");
   const totalFees = live.reduce((s: number, r: any) => s + (r.fees || 0), 0);
   const totalPaid = live.reduce((s: number, r: any) => s + (r.paid_fees || 0), 0);
   const totalRemaining = live.reduce((s: number, r: any) => s + (r.remaining_fees || 0), 0);
+  const selLive = receipts.filter((r) => selectedIds.includes(r.id) && r.status !== "faulty");
+  const selPaid = selLive.reduce((s: number, r: any) => s + (r.paid_fees || 0), 0);
+  const selFees = selLive.reduce((s: number, r: any) => s + (r.fees || 0), 0);
+  const byItem = useMemo(() => {
+    const m = new Map<string, { count: number; paid: number }>();
+    live.forEach((r) => { const k = itemOf(r); const e = m.get(k) || { count: 0, paid: 0 }; e.count++; e.paid += r.paid_fees || 0; m.set(k, e); });
+    return Array.from(m.entries()).sort((a, b) => b[1].paid - a[1].paid);
+  }, [live]);
+  const filtersOn = !!(search || filterBy !== "all" || dateFrom || dateTo || itemFilter !== "all" || giverFilter !== "all");
+  const clearFilters = () => { setSearch(""); setFilterBy("all"); setDateFrom(""); setDateTo(""); setItemFilter("all"); setGiverFilter("all"); setPage(0); };
   const totalPages = Math.ceil(filtered.length / perPage);
   const paged = filtered.slice(page * perPage, (page + 1) * perPage);
 
@@ -125,20 +158,6 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
 
   return (
     <div>
-      {/* Summary cards */}
-      <div className="grid gap-4 sm:grid-cols-3 mb-6">
-        {[
-          { label: "Total Fees", value: totalFees, color: "text-foreground" },
-          { label: "Total Paid", value: totalPaid, color: "text-emerald-600" },
-          { label: "Remaining", value: totalRemaining, color: "text-destructive" },
-        ].map((c) => (
-          <div key={c.label} className="rounded-xl border bg-card p-4 shadow-soft">
-            <p className="text-xs text-muted-foreground">{c.label}</p>
-            <p className={`text-xl font-bold font-display ${c.color}`}>{c.value.toLocaleString()} ج.م</p>
-          </div>
-        ))}
-      </div>
-
       {/* Search & filter */}
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <div className="relative flex-1">
@@ -163,6 +182,59 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
         </Button>
       </div>
 
+      {/* Period, item and staff filters */}
+      <div className="mb-4 rounded-xl border bg-card p-3 space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-1">Period</span>
+          {([["all","All time"],["today","Today"],["week","Last 7 days"],["month","This month"],["last","Last month"],["year","This year"]] as const).map(([k,l]) => (
+            <Button key={k} size="sm" variant="outline" className="h-8 text-xs" onClick={() => setPeriod(k)}>{l}</Button>
+          ))}
+        </div>
+        <div className="grid gap-2 grid-cols-2 lg:grid-cols-4">
+          <div><Label className="text-xs">From</Label><Input type="date" value={dateFrom} onChange={(e) => { setDateFrom(e.target.value); setPage(0); }} /></div>
+          <div><Label className="text-xs">To</Label><Input type="date" value={dateTo} onChange={(e) => { setDateTo(e.target.value); setPage(0); }} /></div>
+          <div><Label className="text-xs">Item</Label>
+            <select value={itemFilter} onChange={(e) => { setItemFilter(e.target.value); setPage(0); }} className="h-10 w-full rounded-md border border-input bg-background px-2 text-sm">
+              <option value="all">All items</option>{itemOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+            </select></div>
+          <div><Label className="text-xs">Given by</Label>
+            <select value={giverFilter} onChange={(e) => { setGiverFilter(e.target.value); setPage(0); }} className="h-10 w-full rounded-md border border-input bg-background px-2 text-sm">
+              <option value="all">Everyone</option>{giverOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+            </select></div>
+        </div>
+      </div>
+
+      {/* Totals for the current filters */}
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">
+          Totals for <span className="font-semibold text-foreground">{live.length} receipts</span>{filtersOn ? " matching your filters" : " (all)"} — faulty receipts not counted
+        </p>
+        {filtersOn && <button onClick={clearFilters} className="text-xs font-semibold text-primary hover:underline">Clear all filters</button>}
+      </div>
+      <div className="grid gap-3 grid-cols-2 sm:grid-cols-4 mb-3">
+        {[
+          { label: "Total paid", value: totalPaid, color: "text-primary" },
+          { label: "Total fees", value: totalFees, color: "text-foreground" },
+          { label: "Remaining", value: totalRemaining, color: "text-destructive" },
+          { label: "Average paid", value: live.length ? Math.round(totalPaid / live.length) : 0, color: "text-foreground" },
+        ].map((c) => (
+          <div key={c.label} className="rounded-xl border bg-card p-4">
+            <p className="text-xs text-muted-foreground">{c.label}</p>
+            <p className={`text-xl font-bold font-display ${c.color}`}>{c.value.toLocaleString()} ج.م</p>
+          </div>
+        ))}
+      </div>
+      {byItem.length > 1 && (
+        <div className="mb-6 flex flex-wrap gap-1.5">
+          {byItem.map(([k, v]) => (
+            <button key={k} onClick={() => { setItemFilter(itemFilter === k ? "all" : k); setPage(0); }}
+              className={`rounded-md border px-2.5 py-1 text-xs ${itemFilter === k ? "border-primary bg-primary/10 text-primary" : "bg-muted/40 text-muted-foreground hover:text-foreground"}`}>
+              {k}: <span className="font-semibold">{v.paid.toLocaleString()}</span> · {v.count}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
           <input type="checkbox" className="h-4 w-4 accent-primary"
@@ -171,9 +243,12 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
           Select all
         </label>
         <span className="text-xs text-muted-foreground">{filtered.length} receipts</span>
+        {filtered.length > paged.length && (
+          <button onClick={() => setSelectedIds(filtered.map((r) => r.id))} className="text-xs font-semibold text-primary hover:underline">Select all {filtered.length}</button>
+        )}
         {selectedIds.length > 0 && (
           <>
-            <span className="text-xs font-semibold">{selectedIds.length} selected</span>
+            <span className="rounded-md bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">{selectedIds.length} selected · paid {selPaid.toLocaleString()} ج.م of {selFees.toLocaleString()}</span>
             <Button size="sm" variant="outline" onClick={() => bulkAction("faulty")}>Mark faulty</Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
