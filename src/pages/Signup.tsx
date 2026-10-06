@@ -100,14 +100,14 @@ export default function Signup() {
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/login`,
-        data: { full_name: name.trim(), phone: phone.trim(), role, youtube_intro_url: role === "teacher" ? youtubeUrl.trim() : undefined },
+        data: { full_name: name.trim(), phone: cleanPhone, role, youtube_intro_url: role === "teacher" ? youtubeUrl.trim() : undefined },
       },
     });
     setLoading(false);
 
     if (error) {
       const friendly = mapSignupError(error.message);
-      setErrors({ form: friendly });
+      setErrors(isPasswordError(error.message) ? { password: friendly, form: friendly } : { form: friendly });
       toast({ title: "Sign up failed", description: friendly, variant: "destructive" });
       return;
     }
