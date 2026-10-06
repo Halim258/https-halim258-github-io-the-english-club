@@ -30,12 +30,26 @@ const signupBaseSchema = z.object({
 
 const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+/i;
 
+/** Converts Arabic-Indic (٠-٩) and Persian (۰-۹) digits to 0-9 so Arabic keyboards work. */
+function toLatinDigits(s: string): string {
+  return s
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+}
+
+function isPasswordError(msg: string): boolean {
+  const m = msg.toLowerCase();
+  return m.includes("password") || m.includes("pwned") || m.includes("weak");
+}
+
 function mapSignupError(msg: string): string {
   const m = msg.toLowerCase();
   if (m.includes("already registered") || m.includes("already been registered") || m.includes("user already"))
     return "An account with this email already exists. Try logging in instead.";
+  if (m.includes("at least 6"))
+    return "Password must be at least 6 characters.";
   if (m.includes("pwned") || m.includes("leak") || m.includes("weak") || m.includes("known"))
-    return "This password has appeared in a data leak. Please choose a different one.";
+    return "This password is too common and easy to guess (like 123456 or a name + year). Please choose a less common one.";
   if (m.includes("password")) return "That password could not be used. Please try again.";
   if (m.includes("rate") || m.includes("too many")) return "Too many attempts. Please wait a minute and try again.";
   return msg;
@@ -61,7 +75,8 @@ export default function Signup() {
     e.preventDefault();
     setErrors({});
 
-    const parsed = signupBaseSchema.safeParse({ name, email, phone, password, youtubeUrl });
+    const cleanPhone = toLatinDigits(phone).trim();
+    const parsed = signupBaseSchema.safeParse({ name, email, phone: cleanPhone, password, youtubeUrl });
     const fieldErrors: typeof errors = {};
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
@@ -317,7 +332,11 @@ export default function Signup() {
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
+              {errors.password ? (
+                <p className="text-xs text-destructive">{errors.password}</p>
+              ) : (
+                <p className="text-xs text-muted-foreground">At least 6 characters. Common passwords like 123456 or a name + year are refused — try three random words, e.g. "blue-tiger-river".</p>
+              )}
               
             </div>
 
