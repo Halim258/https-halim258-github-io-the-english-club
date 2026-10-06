@@ -164,7 +164,7 @@ export default function AdminOnlineUsers({ profiles, testResults }: Props) {
 
                 <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-primary" />{fmt(s?.seconds30 || 0)} <span className="text-muted-foreground">· {s?.activeDays30 || 0} days</span></span>
-                  <span className="flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5 text-primary" />{s?.lessonsDone || 0} lessons done</span>
+                  <span className="flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5 text-primary" />{s?.lessonsDone || 0} {(s?.lessonsDone || 0) === 1 ? "lesson" : "lessons"} done</span>
                   <span className="flex items-center gap-1.5"><Star className="h-3.5 w-3.5 text-primary" />{s?.xp || 0} XP</span>
                   <span className="flex items-center gap-1.5"><Flame className="h-3.5 w-3.5 text-primary" />{s?.streak || 0}-day streak</span>
                 </div>
@@ -177,7 +177,7 @@ export default function AdminOnlineUsers({ profiles, testResults }: Props) {
                       {courses.slice(0, 4).map(([id, c]) => (
                         <span key={id} className="text-[11px] rounded-full border px-2 py-0.5">
                           {courseLabel(id)}
-                          <span className="text-muted-foreground"> · {c.lessons ? `${c.lessons} lessons` : fmt(c.seconds)}</span>
+                          <span className="text-muted-foreground"> · {c.lessons ? `${c.lessons} ${c.lessons === 1 ? "lesson" : "lessons"}` : fmt(c.seconds)}</span>
                         </span>
                       ))}
                       {courses.length > 4 && <span className="text-[11px] text-primary">+{courses.length - 4} more</span>}
