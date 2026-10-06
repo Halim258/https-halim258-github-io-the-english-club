@@ -26,6 +26,7 @@ import AdminAttendance from "@/components/admin/AdminAttendance";
 import AdminTeacherHours from "@/components/admin/AdminTeacherHours";
 import AdminUnpaidStudents from "@/components/admin/AdminUnpaidStudents";
 import AdminRoles from "@/components/admin/AdminRoles";
+import AdminOnlineUsers from "@/components/admin/AdminOnlineUsers";
 import AdminNotifications from "@/components/admin/AdminNotifications";
 
 import AdminStudentReports from "@/components/admin/AdminStudentReports";
@@ -88,7 +89,7 @@ export default function AdminDashboard() {
   const loadData = async () => {
     setLoading(true);
     const [profilesRes, testsRes, progressRes, studentsRes, empRes, groupsRes, sessionsRes, incomeRes, outcomeRes, newcomersRes, productsRes, receiptsRes] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, avatar_url, created_at").order("created_at", { ascending: false }),
+      supabase.from("profiles").select("id, full_name, avatar_url, phone, created_at").order("created_at", { ascending: false }),
       supabase.from("placement_test_results").select("*").order("created_at", { ascending: false }),
       supabase.from("lesson_progress").select("user_id, level_id, completed"),
       supabase.from("school_students").select("*").order("created_at", { ascending: false }),
@@ -433,49 +434,7 @@ export default function AdminDashboard() {
 
       {tab === "online-students" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          <div className="rounded-2xl border bg-card shadow-soft overflow-hidden">
-            <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 p-4 border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              <span>Student</span><span>Joined</span><span>Tests</span><span>Level</span>
-            </div>
-            {profiles.slice(0, 50).map((s: any) => {
-              const userTests = testResults.filter((t: any) => t.user_id === s.id);
-              const latestTest = userTests[0];
-              return (
-                <div key={s.id} className="grid grid-cols-[1fr_auto_auto_auto] gap-4 items-center p-4 border-b last:border-0 hover:bg-muted/20 transition-colors cursor-pointer" onClick={() => {
-                  const userTests = testResults.filter((t: any) => t.user_id === s.id);
-                  setSelectedProfile({ ...s, tests: userTests });
-                }}>
-                  <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary">
-                      {(s.full_name || "?")[0].toUpperCase()}
-                    </div>
-                    <span className="text-sm font-medium truncate text-primary hover:underline">{s.full_name || "Unnamed"}</span>
-                  </div>
-                  <span className="text-xs text-muted-foreground">{new Date(s.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
-                  <span className="text-xs font-medium">{userTests.length}</span>
-                  <span className={`text-xs font-bold rounded-full px-2.5 py-0.5 ${latestTest ? `${LEVEL_COLORS[latestTest.cefr_level]} text-white` : "bg-muted text-muted-foreground"}`}>
-                    {latestTest?.cefr_level || "—"}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          <DetailSheet
-            open={!!selectedProfile}
-            onOpenChange={(open) => { if (!open) setSelectedProfile(null); }}
-            title={selectedProfile?.full_name || "Unnamed"}
-            subtitle="Online Student"
-            avatar={selectedProfile?.full_name?.[0]?.toUpperCase() || "?"}
-            fields={selectedProfile ? [
-              { label: "Full Name", value: selectedProfile.full_name },
-              { label: "Joined", value: selectedProfile.created_at, type: "date" as const },
-              { label: "Tests Taken", value: selectedProfile.tests?.length || 0 },
-              { label: "Latest Level", value: selectedProfile.tests?.[0]?.cefr_level, type: "badge" as const },
-              { label: "Latest Score", value: selectedProfile.tests?.[0] ? `${selectedProfile.tests[0].score}/${selectedProfile.tests[0].total_questions}` : null },
-              { label: "Avatar URL", value: selectedProfile.avatar_url },
-            ] : []}
-          />
+          <AdminOnlineUsers profiles={profiles} testResults={testResults} />
         </motion.div>
       )}
 
