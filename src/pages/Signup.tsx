@@ -335,7 +335,7 @@ export default function Signup() {
               {errors.password ? (
                 <p className="text-xs text-destructive">{errors.password}</p>
               ) : (
-                <p className="text-xs text-muted-foreground">At least 6 characters. Common passwords like 123456 or a name + year are refused — try three random words, e.g. "blue-tiger-river".</p>
+                <p className="text-xs text-muted-foreground">At least 6 characters.</p>
               )}
               
             </div>
