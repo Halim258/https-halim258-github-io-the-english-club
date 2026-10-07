@@ -17,3 +17,4 @@
 - [x] Improve exam results with student name, mistake review and downloadable report; verified completion, saved score and PDF download
 - [x] Build student portal for lessons, exams, saved mistakes and certificates
 - [x] Verify saved exam review and portal navigation with a signed-in account
+- [x] Improve public-page search metadata, crawler guidance and sitemap; verify titles and private-page exclusion

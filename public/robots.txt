@@ -1,16 +1,5 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
 User-agent: *
 Allow: /
 
-Sitemap: https://englishclubwebsite.com/sitemap.xml
+# Only public pages are listed; account pages carry noindex after rendering.
+Sitemap: https://the-english-club.lovable.app/sitemap.xml

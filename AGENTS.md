@@ -2,3 +2,4 @@
 - Build the public monthly schedule by combining staff-managed one-off events with a read-only feed automatically synchronized from school groups, avoiding duplicate class data.
 - Keep exam result review separate from the exam runner, and render multilingual report text through browser fonts for PDF export so names and answers remain readable.
 - Store versioned question snapshots and selections in exam result answers JSON for new attempts, and read only the signed-in user's learning records in the student portal to enable accurate persistent review without reconstructing randomized questions.
+- Centralize indexable public-page metadata in the SEO registry, render route heads with Helmet, and keep the sitemap limited to that registry; private and unknown routes default to noindex to avoid indexing account pages.
