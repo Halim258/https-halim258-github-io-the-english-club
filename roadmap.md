@@ -15,3 +15,5 @@
 - [x] Modernise the admin dashboard: grouped section navigation, cleaner header, automatic monthly money totals and payment chart
 - [x] Tutor booking at /book-tutor (InstaPay/Vodafone Cash, manual confirm)
 - [x] Improve exam results with student name, mistake review and downloadable report; verified completion, saved score and PDF download
+- [ ] Build student portal for lessons, exams, saved mistakes and certificates
+- [ ] Verify saved exam review and portal navigation with a signed-in account
