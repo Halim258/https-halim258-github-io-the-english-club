@@ -67,6 +67,14 @@ export default function LevelExam() {
             <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-destructive">{part.title}</p>
             <h1 className="mt-2 font-serif text-4xl font-bold">{pct}%</h1>
             <p className="mt-1 text-sm text-muted-foreground">{result.score} of {result.total} correct · pass mark {PASS_MARK}%</p>
+            <div className="mx-auto mt-5 grid max-w-md grid-cols-2 gap-2 text-left sm:grid-cols-4">
+              {(["Vocabulary", "Grammar", "Conversation", "Reading"] as const).map((sec) => {
+                const idx = questions.map((q, i) => (q.section === sec ? i : -1)).filter((i) => i >= 0);
+                if (!idx.length) return null;
+                const ok = idx.filter((i) => answers[i] === questions[i].correct).length;
+                return <div key={sec} className="border bg-background p-2"><p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{sec}</p><p className="font-serif text-lg font-bold">{ok}/{idx.length}</p></div>;
+              })}
+            </div>
           </div>
           <div className="space-y-4 p-6">
             {passed && !isFinal && <p className="text-sm">Well done — you passed. The next part of the course is now open.</p>}
@@ -102,6 +110,15 @@ export default function LevelExam() {
       <div className="mb-2 flex justify-between text-xs text-muted-foreground"><span>Question {index + 1} of {questions.length}</span></div>
       <Progress value={(index / questions.length) * 100} className="mb-6 h-1.5" />
       <section className="border bg-card p-5 shadow-soft sm:p-7">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">Section · {current.section}</span>
+        </div>
+        {current.passage && (
+          <div className="mb-5 max-h-72 overflow-y-auto border-l-4 border-l-primary bg-muted/30 p-4">
+            {current.passageTitle && <p className="mb-2 font-serif text-sm font-bold">{current.passageTitle}</p>}
+            <p className="whitespace-pre-line text-sm leading-relaxed">{current.passage}</p>
+          </div>
+        )}
         <h2 className="font-serif text-xl font-bold leading-snug">{current.question}</h2>
         <div className="mt-5 grid gap-2">
           {current.options.map((option, i) => {
