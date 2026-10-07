@@ -42,30 +42,78 @@ const shuffle = <T,>(arr: T[]) => {
   return a;
 };
 
-/** Build the website questions from the lessons in that part (final covers the whole level). */
-export function buildExamQuestions(levelId: string, stage: ExamStage): MCQItem[] {
-  const parts = getExamParts(levelId);
-  const part = parts.find((p) => p.stage === stage);
-  if (!part) return [];
-  const from = stage === 3 ? 1 : part.from;
-  const count = stage === 3 ? 30 : 20;
-  const pool: MCQItem[] = [];
-  const seen = new Set<string>();
-  for (let n = from; n <= part.to; n++) {
-    const l = lessons[`${levelId}-${n}`];
-    if (!l) continue;
-    const items = [...(l.examQuestions || []), ...(l.grammarExercises || []), ...(l.vocabExercises || [])];
-    for (const q of items) {
-      if (!q?.options?.length || q.correct == null || seen.has(q.question)) continue;
-      seen.add(q.question);
-      pool.push(q);
+export type ExamSection = "Vocabulary" | "Grammar" | "Conversation" | "Reading";
+export type ExamQuestion = MCQItem & { section: ExamSection; passageTitle?: string; passage?: string };
+
+const isGood = (q: MCQItem | undefined): q is MCQItem => {
+  if (!q?.question || !Array.isArray(q.options) || q.options.length < 3) return false;
+  if (q.correct == null || q.correct < 0 || q.correct >= q.options.length) return false;
+  const opts = q.options.map((o) => String(o).trim().toLowerCase());
+  return new Set(opts).size === opts.length && opts.every(Boolean);
+};
+
+const shuffleOptions = (q: MCQItem): MCQItem => {
+  const order = shuffle(q.options.map((_, i) => i));
+  return { question: q.question, options: order.map((i) => q.options[i]), correct: order.indexOf(q.correct) };
+};
+
+/** Pick `count` questions round-robin across lessons so every lesson is tested. */
+function spread(byLesson: MCQItem[][], count: number, seen: Set<string>): MCQItem[] {
+  const queues = shuffle(byLesson.map((qs) => shuffle(qs))).filter((q) => q.length);
+  const out: MCQItem[] = [];
+  while (out.length < count && queues.some((q) => q.length)) {
+    for (const q of queues) {
+      if (out.length >= count) break;
+      let item = q.shift();
+      while (item && seen.has(item.question)) item = q.shift();
+      if (item) { seen.add(item.question); out.push(item); }
     }
   }
-  // Take evenly across lessons by shuffling then trimming.
-  return shuffle(pool).slice(0, count).map((q) => {
-    const order = shuffle(q.options.map((_, i) => i));
-    return { question: q.question, options: order.map((i) => q.options[i]), correct: order.indexOf(q.correct) };
-  });
+  return out;
+}
+
+/**
+ * Build a sectioned exam from the lessons in that part (the final covers the whole level):
+ * Vocabulary, Grammar, Conversation (with the dialogue shown) and Reading (with the passage shown).
+ */
+export function buildExamQuestions(levelId: string, stage: ExamStage): ExamQuestion[] {
+  const part = getExamParts(levelId).find((p) => p.stage === stage);
+  if (!part) return [];
+  const from = stage === 3 ? 1 : part.from;
+  const plan = stage === 3
+    ? { Vocabulary: 8, Grammar: 9, Conversation: 5, Reading: 8 }
+    : { Vocabulary: 6, Grammar: 6, Conversation: 4, Reading: 4 };
+  const total = Object.values(plan).reduce((a, b) => a + b, 0);
+  const ls = [] as (typeof lessons)[string][];
+  for (let n = from; n <= part.to; n++) if (lessons[`${levelId}-${n}`]) ls.push(lessons[`${levelId}-${n}`]);
+
+  const seen = new Set<string>();
+  const vocab = ls.map((l) => [...(l.vocabExercises || []), ...(l.examQuestions || []).filter((q) => !q.question.includes("___"))].filter(isGood));
+  const grammar = ls.map((l) => [...(l.grammarExercises || []), ...(l.examQuestions || []).filter((q) => q.question.includes("___"))].filter(isGood));
+
+  // Reading: whole passages with their questions.
+  const reading: ExamQuestion[] = [];
+  for (const l of shuffle(ls.filter((l) => l.reading?.text && l.reading.questions?.length))) {
+    if (reading.length >= plan.Reading) break;
+    const qs = l.reading!.questions.filter(isGood).filter((q) => !seen.has(q.question)).slice(0, Math.min(4, plan.Reading - reading.length));
+    qs.forEach((q) => { seen.add(q.question); reading.push({ ...shuffleOptions(q), section: "Reading", passageTitle: l.reading!.title, passage: l.reading!.text }); });
+  }
+
+  // Conversation: show the lesson dialogue, then its questions.
+  const conversation: ExamQuestion[] = [];
+  for (const l of shuffle(ls.filter((l) => l.dialogue?.length && l.conversationExercises?.length))) {
+    if (conversation.length >= plan.Conversation) break;
+    const dialogue = l.dialogue.map((d) => `${d.speaker}: ${d.text}`).join("\n");
+    const qs = l.conversationExercises.filter(isGood).filter((q) => !seen.has(q.question)).slice(0, Math.min(3, plan.Conversation - conversation.length));
+    qs.forEach((q) => { seen.add(q.question); conversation.push({ ...shuffleOptions(q), section: "Conversation", passageTitle: `Conversation — ${l.title}`, passage: dialogue }); });
+  }
+
+  // Any shortfall in reading/conversation is filled with extra grammar and vocabulary.
+  const missing = plan.Reading - reading.length + plan.Conversation - conversation.length;
+  const g = spread(grammar, plan.Grammar + Math.ceil(missing / 2), seen).map((q) => ({ ...shuffleOptions(q), section: "Grammar" as const }));
+  const v = spread(vocab, plan.Vocabulary + Math.floor(missing / 2), seen).map((q) => ({ ...shuffleOptions(q), section: "Vocabulary" as const }));
+
+  return [...v, ...g, ...conversation, ...reading].slice(0, total);
 }
 
 export type ExamResult = {
