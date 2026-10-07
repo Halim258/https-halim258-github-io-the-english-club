@@ -14,3 +14,4 @@
 - [x] Add a bilingual, screenshot-friendly monthly club schedule with staff-managed events and automatically synced group classes
 - [x] Modernise the admin dashboard: grouped section navigation, cleaner header, automatic monthly money totals and payment chart
 - [x] Tutor booking at /book-tutor (InstaPay/Vodafone Cash, manual confirm)
+- [ ] Improve exam results with student name, mistake review and downloadable report; verify completion and download
