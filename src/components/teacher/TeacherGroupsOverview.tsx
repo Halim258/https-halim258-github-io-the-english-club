@@ -8,7 +8,7 @@ type Assessment = { id: string; user_id: string; level_id: string; score: number
 
 const pct = (a: Assessment) => (a.total_questions ? Math.round((a.score / a.total_questions) * 100) : 0);
 const kind = (id: string) => (id.endsWith("-exam1") ? "m1" : id.endsWith("-exam2") ? "m2" : id.endsWith("-final") ? "final" : null);
-const label = (v: string | null) => (v ? v.toUpperCase().replace(/-/g, " ") : "Group");
+const label = (v: string | null) => v || "Group";
 
 function Cell({ a, final }: { a?: Assessment; final?: boolean }) {
   if (!a) return <span className="text-muted-foreground">—</span>;
