@@ -13,12 +13,12 @@ export type ExamReportData = {
 export async function downloadExamReport(data: ExamReportData) {
   await document.fonts.ready;
   const { default: jsPDF } = await import("jspdf");
-  const pdf = new jsPDF({ unit: "mm", format: "a4" });
+  const pdf = new jsPDF({ unit: "mm", format: "a4", compress: true });
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Your browser could not create the report.");
   const styles = getComputedStyle(document.documentElement);
-  const foreground = `hsl(${styles.getPropertyValue("--foreground").trim()})`;
+  const foreground = `hsl(${styles.getPropertyValue("--primary").trim()})`;
   let y = 16;
   const width = 1050;
   const lineHeight = 44;
@@ -46,7 +46,7 @@ export async function downloadExamReport(data: ExamReportData) {
       ctx.direction = rtl ? "rtl" : "ltr";
       ctx.textAlign = rtl ? "right" : "left";
       ctx.fillText(line, rtl ? width - 12 : 12, 33);
-      pdf.addImage(canvas.toDataURL("image/png"), "PNG", 15, y, 180, lineMm);
+      pdf.addImage(canvas.toDataURL("image/png"), "PNG", 15, y, 180, lineMm, undefined, "FAST");
       y += lineMm;
     }
     y += 2;
