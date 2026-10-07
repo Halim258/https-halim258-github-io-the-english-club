@@ -1,6 +1,7 @@
-import { MapPin, Clock, Phone, MessageCircle } from "lucide-react";
+import { MapPin, Clock, Phone, MessageCircle, Facebook, Instagram } from "lucide-react";
 import { FadeInUp } from "@/components/AnimatedSection";
 import { getWhatsAppUrl, openWhatsAppUrl } from "@/lib/whatsapp";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 const WHATSAPP_URL = getWhatsAppUrl();
 
@@ -57,6 +58,24 @@ export default function LocationSection() {
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp Us
               </a>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.key}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`The English Club on ${social.label}`}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border bg-background text-muted-foreground transition-all hover:scale-105 hover:border-primary hover:text-primary"
+                  >
+                    {social.key === "facebook" ? (
+                      <Facebook className="h-4 w-4" />
+                    ) : (
+                      <Instagram className="h-4 w-4" />
+                    )}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </FadeInUp>
