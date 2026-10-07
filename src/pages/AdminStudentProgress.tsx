@@ -337,14 +337,14 @@ export default function AdminStudentProgress() {
         );
         if (started.length === 0) return null;
         return (
-          <div className="rounded-2xl border bg-card p-5 shadow-soft">
-            <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
-              <h2 className="text-sm font-semibold flex items-center gap-2">
+          <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
+            <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 gap-3 flex-wrap">
+              <h2 className="font-serif text-sm font-bold text-foreground flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-primary" /> Currently in progress
               </h2>
               <span className="text-[11px] text-muted-foreground">{started.length} lesson(s) started, not finished</span>
             </div>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 p-4">
               {started.map(r => {
                 const dash = r.lesson_key.lastIndexOf("-");
                 const level = r.lesson_key.slice(0, dash);
@@ -374,7 +374,7 @@ export default function AdminStudentProgress() {
       <ActivityFeed items={activity} loading={activityLoading} title="What this student has done so far" />
 
       <div className="space-y-4">
-        <h2 className="text-lg font-semibold flex items-center gap-2">
+        <h2 className="font-serif text-lg font-bold text-foreground flex items-center gap-2">
           <BookOpen className="h-5 w-5 text-primary" /> Lesson-by-lesson progress
         </h2>
         {byLevel.length === 0 ? (
@@ -383,10 +383,10 @@ export default function AdminStudentProgress() {
           </div>
         ) : (
           byLevel.map(group => (
-            <div key={group.level} className="rounded-2xl border bg-card p-5 shadow-soft">
-              <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+            <div key={group.level} className="rounded-2xl border bg-card shadow-sm overflow-hidden">
+              <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 flex-wrap">
                 <div>
-                  <h3 className="font-semibold">{levelLabel(group.level)}</h3>
+                  <h3 className="font-serif font-bold text-foreground">{levelLabel(group.level)}</h3>
                   <p className="text-xs text-muted-foreground">
                     {group.completed}/{group.total} lessons · avg accuracy {group.avgAccuracy}% · reached lesson {Math.max(...group.rows.map(r => r.lesson_number))}
                   </p>
@@ -395,7 +395,7 @@ export default function AdminStudentProgress() {
                   <Progress value={group.total ? (group.completed / group.total) * 100 : 0} className="h-2" />
                 </div>
               </div>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto p-4 pt-3">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-left text-xs text-muted-foreground border-b">
