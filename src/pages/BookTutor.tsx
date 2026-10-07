@@ -303,7 +303,7 @@ export default function BookTutor() {
       )}
 
       {isTeacher && (
-        <section className="space-y-3 rounded-lg border border-border bg-muted/40 p-5">
+        <section id="my-tutor-page" className="scroll-mt-24 space-y-3 rounded-lg border border-border bg-muted/40 p-5">
           <h2 className="font-serif text-2xl font-bold text-foreground">My tutor page</h2>
           {me && <Link to={`/tutors/${me.id}`} className="text-sm underline text-primary">Open my public page</Link>}
           <div className="flex items-center gap-3">

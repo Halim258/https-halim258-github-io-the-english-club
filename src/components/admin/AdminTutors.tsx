@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2, Eye, EyeOff, CalendarClock } from "lucide-react";
+import { Pencil, Plus, UserPlus, Search, Trash2, Eye, EyeOff, CalendarClock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,6 +31,25 @@ export default function AdminTutors() {
   const [slotFor, setSlotFor] = useState<Tutor | null>(null);
   const [slots, setSlots] = useState<{ id: string; start_at: string }[]>([]);
   const [newTime, setNewTime] = useState("");
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [people, setPeople] = useState<{ id: string; full_name: string | null; phone: string | null }[]>([]);
+  const [q, setQ] = useState("");
+
+  const openInvite = async () => {
+    setInviteOpen(true); setQ("");
+    const { data, error } = await supabase.from("profiles").select("id, full_name, phone").order("full_name").limit(2000);
+    if (error) toast.error(error.message);
+    setPeople(data || []);
+  };
+  const invite = async (id: string, name: string) => {
+    if (!confirm(`Add ${name} as a tutor? They will get a notification to complete their tutor page.`)) return;
+    setBusy(id);
+    const { error } = await supabase.rpc("invite_tutor", { _user_id: id });
+    setBusy(null);
+    if (error) return toast.error(error.message);
+    toast.success(`${name} invited — hidden until their page is complete`); setInviteOpen(false); load();
+  };
+  const incomplete = (t: Tutor) => !t.avatar_url || !t.headline || !t.bio;
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.rpc("get_tutors" as never);
@@ -111,7 +130,10 @@ export default function AdminTutors() {
           <h2 className="font-serif text-2xl font-bold text-foreground">Tutors</h2>
           <p className="text-sm text-muted-foreground">What students see on the <Link to="/book-tutor" className="underline">Book a Tutor</Link> page.</p>
         </div>
-        <Button onClick={() => setForm({ ...empty })} className="min-h-10"><Plus className="h-4 w-4 mr-1" />Add tutor</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={openInvite} className="min-h-10"><UserPlus className="h-4 w-4 mr-1" />Choose from users</Button>
+          <Button variant="outline" onClick={() => setForm({ ...empty })} className="min-h-10"><Plus className="h-4 w-4 mr-1" />Add without account</Button>
+        </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -125,6 +147,7 @@ export default function AdminTutors() {
                   {t.is_listed === false ? <Badge variant="secondary"><EyeOff className="h-3 w-3 mr-1" />Hidden</Badge> : <Badge><Eye className="h-3 w-3 mr-1" />Shown</Badge>}
                   {t.video_url && <Badge variant="outline">Video</Badge>}
                   {t.has_account === false && <Badge variant="outline">No account</Badge>}
+                  {incomplete(t) && <Badge variant="destructive">Profile incomplete</Badge>}
                 </div>
               </div>
             </div>
@@ -181,6 +204,21 @@ export default function AdminTutors() {
                 <Button size="icon" variant="ghost" aria-label="Remove time" onClick={() => delSlot(s.id)}><Trash2 className="h-4 w-4" /></Button></li>
             ))}
           </ul>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader><DialogTitle className="font-serif">Choose a user to add as tutor</DialogTitle></DialogHeader>
+          <p className="text-sm text-muted-foreground">They'll get a notification asking them to add their photo, headline, introduction and free times. They stay hidden from students until you show them.</p>
+          <div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or phone" className="pl-9" /></div>
+          <div className="max-h-80 overflow-y-auto divide-y border">
+            {people.filter((p) => !tutors.some((t) => t.id === p.id) && (!q || `${p.full_name ?? ""} ${p.phone ?? ""}`.toLowerCase().includes(q.toLowerCase()))).slice(0, 100).map((p) => (
+              <div key={p.id} className="flex items-center justify-between gap-2 px-3 py-2">
+                <div className="min-w-0"><p className="truncate font-medium">{p.full_name || "Unnamed user"}</p>{p.phone && <p className="text-xs text-muted-foreground">{p.phone}</p>}</div>
+                <Button size="sm" disabled={busy === p.id} onClick={() => invite(p.id, p.full_name || "this user")}>Add</Button>
+              </div>
+            ))}
+          </div>
         </DialogContent>
       </Dialog>
     </div>
