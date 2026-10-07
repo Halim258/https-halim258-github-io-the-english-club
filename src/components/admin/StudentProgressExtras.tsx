@@ -40,8 +40,8 @@ export default function StudentProgressExtras({ userId }: { userId: string }) {
     const b = Array.from({ length: 12 }, () => 0);
     const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
     study.forEach((r) => {
-      const ago = Math.floor((start.getTime() - new Date(r.study_date).getTime()) / (7 * 864e5)) + (new Date(r.study_date) >= start ? 0 : 1);
-      const idx = new Date(r.study_date) >= start ? 11 : 11 - ago + 0;
+      const x = new Date(r.study_date + "T00:00:00"); x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+      const idx = 11 - Math.round((start.getTime() - x.getTime()) / (7 * 864e5));
       if (idx >= 0 && idx < 12) b[idx] += r.seconds || 0;
     });
     return { b, max: Math.max(1, ...b), total: b.reduce((a, c) => a + c, 0), days: study.filter((r) => r.seconds > 0).length };
