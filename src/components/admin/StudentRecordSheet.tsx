@@ -79,54 +79,83 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
 
   return (
     <Sheet open={!!studentId} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-        <SheetHeader className="pb-4 border-b">
-          <SheetTitle className="text-lg">{s?.name || "Student"}</SheetTitle>
+      <SheetContent className="w-full sm:max-w-md overflow-y-auto bg-background">
+        <SheetHeader className="pb-4 border-b bg-muted/30">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium">Student record</p>
+          <SheetTitle className="font-serif text-xl leading-tight text-foreground">{s?.name || "Student"}</SheetTitle>
+          {s?.student_number && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              <span className="rounded-full bg-primary/10 text-primary px-2.5 py-0.5 text-xs font-semibold">#{s.student_number}</span>
+              {g && <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">{g.name || g.level}</span>}
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${s.user_id ? "bg-accent/15 text-accent" : "bg-muted text-muted-foreground"}`}>{s.user_id ? "Account linked" : "No account"}</span>
+            </div>
+          )}
         </SheetHeader>
         {loading || !s ? (
           <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
         ) : (
-          <div className="mt-4 space-y-5">
+          <div className="mt-5 space-y-6 px-1">
             {s.user_id && (
-              <Button asChild className="w-full gap-2"><Link to={`/admin/students/${s.user_id}/progress`}><TrendingUp className="h-4 w-4" /> Open study progress</Link></Button>
+              <Button asChild className="w-full gap-2 h-11 shadow-sm"><Link to={`/admin/students/${s.user_id}/progress`}><TrendingUp className="h-4 w-4" /> Open study progress</Link></Button>
             )}
             {study && (
-              <div className="rounded-lg border p-3 space-y-3">
-                <h3 className="text-sm font-semibold">Studying</h3>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  {[["Last 30 days", `${fmt(study.month)} · ${study.days} days`], ["All time", fmt(study.total)], ["Lessons done", study.lessons], ["XP · streak", `${study.xp} · ${study.streak} days`], ["Level (test)", study.level || "—"], ["Last active", d(study.lastActive)], ["Tutor classes attended", study.attended]].map(([k, v]) => (
-                    <div key={k as string} className="rounded-md bg-muted/40 p-2"><p className="text-muted-foreground">{k}</p><p className="font-semibold">{v}</p></div>
-                  ))}
+              <section className="rounded-xl border bg-card shadow-sm overflow-hidden">
+                <h3 className="font-serif text-sm font-bold text-foreground px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20">Studying</h3>
+                <div className="p-4 space-y-4">
+                  <div className="grid grid-cols-2 gap-2">
+                    {[["Last 30 days", `${fmt(study.month)}`, `${study.days} active day${study.days === 1 ? "" : "s"}`], ["All time", fmt(study.total), `${study.lessons} lessons done`], ["XP", study.xp.toLocaleString(), `${study.streak}-day streak`], ["Level (test)", study.level || "—", study.lastActive ? `active ${d(study.lastActive)}` : "no activity yet"]].map(([k, v, sub]) => (
+                      <div key={k as string} className="rounded-lg bg-muted/40 p-2.5">
+                        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{k}</p>
+                        <p className="font-serif text-base font-bold text-foreground leading-tight">{v}</p>
+                        <p className="text-[11px] text-muted-foreground">{sub}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">Courses</p>
+                    {study.courses.length === 0 ? <p className="text-xs text-muted-foreground">No courses started yet.</p> : study.courses.map(([id, c]: any) => (
+                      <div key={id} className="flex justify-between gap-3 py-2 border-b border-border/40 text-xs last:border-0">
+                        <span className="font-semibold text-foreground">{courseLabel(id)}</span>
+                        <span className="text-muted-foreground text-right">{fmt(c.sec)} · {c.done} done{c.last ? ` · lesson ${c.last}` : ""}{c.scores.length ? ` · ${Math.round(c.scores.reduce((a: number, b: number) => a + b, 0) / c.scores.length)}% avg` : ""}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {study.tests.length > 0 && <p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">Level tests: </span>{study.tests.map((t: any) => `${t.level_id.toUpperCase()} ${t.passed ? "passed" : "not passed"} (${t.score}/${t.total_questions})`).join(", ")}</p>}
                 </div>
-                <div>
-                  <p className="text-xs font-semibold mb-1">Courses</p>
-                  {study.courses.length === 0 ? <p className="text-xs text-muted-foreground">No courses started yet.</p> : study.courses.map(([id, c]: any) => (
-                    <div key={id} className="flex justify-between gap-2 py-1.5 border-b border-border/50 text-xs last:border-0">
-                      <span className="font-medium">{courseLabel(id)}</span>
-                      <span className="text-muted-foreground text-right">{fmt(c.sec)} · {c.done} done{c.last ? ` · reached lesson ${c.last}` : ""}{c.scores.length ? ` · ${Math.round(c.scores.reduce((a: number, b: number) => a + b, 0) / c.scores.length)}% avg` : ""}</span>
+              </section>
+            )}
+            <section>
+              <h3 className="font-serif text-sm font-bold text-foreground mb-1 pb-2 border-b-2 border-primary/20">Details</h3>
+              <dl>
+                {rows.map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-4 py-2 border-b border-border/40 text-sm">
+                    <dt className="text-muted-foreground shrink-0">{k}</dt>
+                    <dd className={`text-right ${v ? "font-medium text-foreground" : "text-muted-foreground/70"}`}>{v || "—"}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+            <section>
+              <h3 className="font-serif text-sm font-bold text-foreground mb-2 pb-2 border-b-2 border-primary/20">Receipts ({receipts.length}) · paid {paid.toLocaleString()} EGP{left > 0 ? ` · ${left.toLocaleString()} left` : ""}</h3>
+              {receipts.length === 0 ? <p className="text-xs text-muted-foreground">No receipts.</p> : (
+                <div className="space-y-2">
+                  {receipts.map((r) => (
+                    <div key={r.id} className={`rounded-lg border p-3 text-xs shadow-sm ${r.status === "faulty" ? "border-destructive/40 bg-destructive/5" : "bg-card"}`}>
+                      <div className="flex justify-between gap-3">
+                        <div>
+                          <p className="font-semibold text-foreground"><span className="text-primary font-serif">#{r.receipt_number}</span> · {r.item_label || "Receipt"}{r.status === "faulty" ? <span className="text-destructive font-medium"> · faulty</span> : ""}</p>
+                          <p className="text-muted-foreground mt-0.5">{d(r.created_at)}{r.given_by_name ? ` · by ${r.given_by_name}` : ""}</p>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <p className="font-serif font-bold text-foreground">{Number(r.paid_fees || 0).toLocaleString()} <span className="text-[10px] font-normal text-muted-foreground">EGP</span></p>
+                          {Number(r.remaining_fees) > 0 && <p className="text-destructive font-medium mt-0.5">{r.remaining_fees} left</p>}
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
-                {study.tests.length > 0 && <p className="text-xs"><span className="font-semibold">Level tests: </span>{study.tests.map((t: any) => `${t.level_id.toUpperCase()} ${t.passed ? "passed" : "not passed"} (${t.score}/${t.total_questions})`).join(", ")}</p>}
-              </div>
-            )}
-            <div>
-              {rows.map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 py-2.5 border-b border-border/50 text-sm">
-                  <span className="text-muted-foreground shrink-0">{k}</span>
-                  <span className={`text-right ${v ? "font-medium" : "text-muted-foreground"}`}>{v || "—"}</span>
-                </div>
-              ))}
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold mb-2">Receipts ({receipts.length}) · paid {paid.toLocaleString()} EGP{left > 0 ? ` · ${left.toLocaleString()} left` : ""}</h3>
-              {receipts.length === 0 ? <p className="text-xs text-muted-foreground">No receipts.</p> : receipts.map((r) => (
-                <div key={r.id} className="flex justify-between gap-2 py-2 border-b border-border/50 text-xs">
-                  <span>#{r.receipt_number} · {r.item_label || "Receipt"}{r.status === "faulty" ? " · faulty" : ""}<br /><span className="text-muted-foreground">{d(r.created_at)}{r.given_by_name ? ` · by ${r.given_by_name}` : ""}</span></span>
-                  <span className="font-medium text-right">{Number(r.paid_fees || 0).toLocaleString()} EGP{Number(r.remaining_fees) > 0 && <><br /><span className="text-destructive">{r.remaining_fees} left</span></>}</span>
-                </div>
-              ))}
-            </div>
+              )}
+            </section>
           </div>
         )}
       </SheetContent>
