@@ -1,7 +1,8 @@
-import { MapPin, Phone, MessageCircle, Clock, ArrowUpRight, Mail } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Clock, ArrowUpRight, Mail, Facebook, Instagram } from "lucide-react";
 import { FadeInUp, FadeIn } from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppUrl, openWhatsAppUrl } from "@/lib/whatsapp";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 const WHATSAPP_URL = getWhatsAppUrl();
 
@@ -83,6 +84,44 @@ export default function Contact() {
                 </p>
               </div>
             </FadeInUp>
+          </div>
+        </div>
+      </section>
+
+      {/* Follow Us */}
+      <section className="border-y bg-muted/30 py-14 md:py-16">
+        <div className="container mx-auto px-4">
+          <FadeInUp>
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Stay Connected</p>
+            <h2 className="mt-2 text-center text-2xl md:text-3xl font-bold font-display">Follow The English Club</h2>
+            <p className="mx-auto mt-3 max-w-lg text-center text-sm text-muted-foreground">
+              Course announcements, event photos and daily English tips — we post them on Facebook and Instagram first.
+            </p>
+          </FadeInUp>
+          <div className="mx-auto mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
+            {SOCIAL_LINKS.map((social, index) => (
+              <FadeInUp key={social.key} delay={index * 0.1}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border bg-card p-5 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                    {social.key === "facebook" ? (
+                      <Facebook className="h-5 w-5 text-primary" />
+                    ) : (
+                      <Instagram className="h-5 w-5 text-primary" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold font-display">{social.label}</p>
+                    <p className="truncate text-xs text-muted-foreground">{social.handle}</p>
+                  </div>
+                  <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-primary" />
+                </a>
+              </FadeInUp>
+            ))}
           </div>
         </div>
       </section>

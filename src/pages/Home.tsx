@@ -5,8 +5,9 @@ import {
   BookOpen, ArrowRight, Users, Award, GraduationCap,
   Headphones, PenLine, MessageCircle, BarChart3, Globe2, Star, CheckCircle2, Camera,
   Sparkles, Target, Zap, Trophy, Heart, Play, ChevronRight, Radio, Mic2, Quote,
-  Shield, Clock, MapPin, Video
+  Shield, Clock, MapPin, Video, Facebook, Instagram
 } from "lucide-react";
+import { SOCIAL_LINKS } from "@/lib/social";
 import gallery1 from "@/assets/gallery-1.png";
 import gallery2 from "@/assets/gallery-2.png";
 import gallery3 from "@/assets/gallery-3.png";
@@ -943,6 +944,21 @@ export default function Home() {
                   <GraduationCap className="mr-2 h-4 w-4" /> Apply as a Teacher
                 </Button>
               </a>
+            </div>
+            <div className="mt-8 flex items-center justify-center gap-3">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.key}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`The English Club on ${social.label}`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-primary-foreground/25 text-primary-foreground/80 transition-all hover:scale-105 hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                >
+                  {social.key === "facebook" ? <Facebook className="h-4 w-4" /> : <Instagram className="h-4 w-4" />}
+                  <span className="sr-only">{social.label}</span>
+                </a>
+              ))}
             </div>
           </FadeInUp>
         </div>
