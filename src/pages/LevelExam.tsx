@@ -1,14 +1,27 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, ChevronRight, ClipboardCheck, Loader2, RotateCcw, Trophy, UserCheck, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronRight, ClipboardCheck, Loader2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useAuth } from "@/hooks/useAuth";
+import ExamResults from "@/components/ExamResults";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { buildExamQuestions, getExamParts, PASS_MARK, type ExamStage } from "@/lib/level-exams";
 
 export default function LevelExam() {
   const { levelId = "", stage: stageParam = "1" } = useParams();
+  const { user } = useAuth();
+  const [studentName, setStudentName] = useState("Student");
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    setStudentName((user.user_metadata?.full_name as string) || "Student");
+    supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle().then(({ data }) => {
+      if (active && data?.full_name) setStudentName(data.full_name);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
   const stage = (Number(stageParam) || 1) as ExamStage;
   const part = getExamParts(levelId).find((p) => p.stage === stage);
   const [seed, setSeed] = useState(0);
@@ -17,7 +30,7 @@ export default function LevelExam() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
-  const [result, setResult] = useState<{ score: number; total: number } | null>(null);
+  const [result, setResult] = useState<{ score: number; total: number; completedAt: string } | null>(null);
 
   useEffect(() => { window.scrollTo(0, 0); }, [index, result]);
 
@@ -35,10 +48,9 @@ export default function LevelExam() {
   const isLast = index === questions.length - 1;
 
   const next = async () => {
-    if (selected === null) return;
+    if (selected === null || saving) return;
     const all = [...answers, selected];
-    setAnswers(all);
-    if (!isLast) { setIndex((i) => i + 1); setSelected(null); return; }
+    if (!isLast) { setAnswers(all); setIndex((i) => i + 1); setSelected(null); return; }
     const score = all.reduce((t, a, i) => t + (questions[i].correct === a ? 1 : 0), 0);
     setSaving(true);
     const { error } = await supabase.rpc("submit_level_assessment", {
@@ -46,53 +58,16 @@ export default function LevelExam() {
     });
     setSaving(false);
     if (error) { toast({ title: "Could not save your exam", description: error.message, variant: "destructive" }); return; }
-    setResult({ score, total: questions.length });
+    setAnswers(all);
+    setResult({ score, total: questions.length, completedAt: new Date().toISOString() });
   };
 
   const retry = () => { setSeed((s) => s + 1); setIndex(0); setAnswers([]); setSelected(null); setResult(null); };
 
   if (result) {
-    const pct = Math.round((result.score / result.total) * 100);
-    const passed = pct >= PASS_MARK;
-    return (
-      <main className="container mx-auto max-w-2xl px-4 py-8 sm:py-12">
-        <Link to={`/courses/${levelId}`} className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary">
-          <ArrowLeft className="h-4 w-4" /> Back to {levelId.toUpperCase()}
-        </Link>
-        <section className="border bg-card text-center shadow-soft">
-          <div className="border-b bg-muted/30 px-6 py-10">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-              {passed ? <Trophy className="h-8 w-8" /> : <ClipboardCheck className="h-8 w-8" />}
-            </div>
-            <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-destructive">{part.title}</p>
-            <h1 className="mt-2 font-serif text-4xl font-bold">{pct}%</h1>
-            <p className="mt-1 text-sm text-muted-foreground">{result.score} of {result.total} correct · pass mark {PASS_MARK}%</p>
-            <div className="mx-auto mt-5 grid max-w-md grid-cols-2 gap-2 text-left sm:grid-cols-4">
-              {(["Vocabulary", "Grammar", "Conversation", "Reading"] as const).map((sec) => {
-                const idx = questions.map((q, i) => (q.section === sec ? i : -1)).filter((i) => i >= 0);
-                if (!idx.length) return null;
-                const ok = idx.filter((i) => answers[i] === questions[i].correct).length;
-                return <div key={sec} className="border bg-background p-2"><p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{sec}</p><p className="font-serif text-lg font-bold">{ok}/{idx.length}</p></div>;
-              })}
-            </div>
-          </div>
-          <div className="space-y-4 p-6">
-            {passed && !isFinal && <p className="text-sm">Well done — you passed. The next part of the course is now open.</p>}
-            {passed && isFinal && (
-              <div className="flex items-start gap-3 border bg-muted/30 p-4 text-left text-sm">
-                <UserCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                <p>You passed the website part. Now do part 2 with your teacher. When your teacher enters a grade of {PASS_MARK}% or more, your certificate will be ready to download on the course page.</p>
-              </div>
-            )}
-            {!passed && <p className="text-sm text-muted-foreground">You need {PASS_MARK}% to pass. Review the lessons in this part and try again.</p>}
-            <div className="flex flex-col justify-center gap-2 sm:flex-row">
-              {!passed && <Button variant="outline" onClick={retry} className="gap-2"><RotateCcw className="h-4 w-4" /> Try again</Button>}
-              <Button asChild><Link to={`/courses/${levelId}`}>Back to the course</Link></Button>
-            </div>
-          </div>
-        </section>
-      </main>
-    );
+    return <ExamResults levelId={levelId} title={part.title} studentName={studentName}
+      completedAt={result.completedAt} isFinal={isFinal} score={result.score}
+      questions={questions} answers={answers} onRetry={retry} />;
   }
 
   return (
@@ -124,12 +99,12 @@ export default function LevelExam() {
           {current.options.map((option, i) => {
             const chosen = selected === i;
             return (
-              <button key={i} type="button" onClick={() => setSelected(i)}
-                className={`flex min-h-[48px] items-center gap-3 border px-4 py-3 text-left text-sm transition-colors ${chosen ? "border-primary bg-primary/10" : "hover:border-primary/40 hover:bg-muted/40"}`}>
+              <Button key={i} type="button" variant="outline" onClick={() => setSelected(i)}
+                className={`h-auto whitespace-normal flex min-h-[48px] items-center gap-3 border px-4 py-3 text-left text-sm transition-colors ${chosen ? "border-primary bg-primary/10" : "hover:border-primary/40 hover:bg-muted/40"}`}>
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold">{String.fromCharCode(65 + i)}</span>
                 <span className="flex-1">{option}</span>
                 {chosen && <CheckCircle2 className="h-4 w-4 text-primary" />}
-              </button>
+              </Button>
             );
           })}
         </div>
