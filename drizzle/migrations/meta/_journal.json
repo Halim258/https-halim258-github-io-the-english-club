@@ -22,6 +22,20 @@
       "when": 1791404204464,
       "tag": "0002_teacher_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791404438945,
+      "tag": "0003_teacher_progress_include_group_students",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791404482804,
+      "tag": "0004_teacher_progress_group_schedule",
+      "breakpoints": true
     }
   ]
 }
