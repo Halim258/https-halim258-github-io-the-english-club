@@ -50,7 +50,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
 const WHATSAPP_URL = getWhatsAppUrl();
-const TEACHER_APPLY_URL = getWhatsAppUrl({ message: "Hello, I would like to apply as a teacher at The English Club. My name is: " });
 const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
 /* ── Animated Counter ── */
@@ -939,11 +938,11 @@ export default function Home() {
                   <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp Us
                 </Button>
               </a>
-              <a href={TEACHER_APPLY_URL} target="_blank" rel="noopener noreferrer" onClick={(event) => openWhatsAppUrl(TEACHER_APPLY_URL, event)}>
+              <Link to="/apply-teacher">
                 <Button size="lg" variant="outline" className="rounded-full px-8 font-semibold font-display h-13 text-base border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:scale-[1.03] transition-all">
                   <GraduationCap className="mr-2 h-4 w-4" /> Apply as a Teacher
                 </Button>
-              </a>
+              </Link>
             </div>
             <div className="mt-8 flex items-center justify-center gap-3">
               {SOCIAL_LINKS.map((social) => (

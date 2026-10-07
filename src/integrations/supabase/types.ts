@@ -1754,6 +1754,63 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_applications: {
+        Row: {
+          about: string | null
+          admin_note: string | null
+          availability: string | null
+          created_at: string
+          cv_link: string | null
+          email: string
+          experience_years: number
+          full_name: string
+          id: string
+          phone: string
+          qualifications: string | null
+          status: string
+          subjects: string
+          teaching_mode: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          about?: string | null
+          admin_note?: string | null
+          availability?: string | null
+          created_at?: string
+          cv_link?: string | null
+          email: string
+          experience_years?: number
+          full_name: string
+          id?: string
+          phone: string
+          qualifications?: string | null
+          status?: string
+          subjects: string
+          teaching_mode?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          about?: string | null
+          admin_note?: string | null
+          availability?: string | null
+          created_at?: string
+          cv_link?: string | null
+          email?: string
+          experience_years?: number
+          full_name?: string
+          id?: string
+          phone?: string
+          qualifications?: string | null
+          status?: string
+          subjects?: string
+          teaching_mode?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       tutor_packages: {
         Row: {
           classes_total: number
