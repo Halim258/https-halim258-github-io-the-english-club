@@ -8,7 +8,8 @@ const fmt = (sec: number) => {
   return h ? `${h} h ${m} min` : `${Math.max(1, m)} min`;
 };
 const d = (s?: string | null) => (s ? new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—");
-const card = "rounded-2xl border bg-card p-5 shadow-soft";
+const card = "rounded-2xl border bg-card shadow-sm overflow-hidden";
+const header = "font-serif text-sm font-bold text-foreground flex items-center gap-2 px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20";
 
 export default function StudentProgressExtras({ userId }: { userId: string }) {
   const [study, setStudy] = useState<{ study_date: string; seconds: number }[]>([]);
@@ -56,11 +57,11 @@ export default function StudentProgressExtras({ userId }: { userId: string }) {
   return (
     <>
       <div className={card}>
-        <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <h2 className="text-sm font-semibold flex items-center gap-2"><Clock className="h-4 w-4 text-primary" /> Weekly study time</h2>
+        <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 flex-wrap gap-2">
+          <h2 className="font-serif text-sm font-bold text-foreground flex items-center gap-2"><Clock className="h-4 w-4 text-primary" /> Weekly study time</h2>
           <span className="text-[11px] text-muted-foreground">{fmt(weeks.total)} · {weeks.days} active days · last 12 weeks</span>
         </div>
-        <div className="flex items-end gap-1.5 h-28">
+        <div className="flex items-end gap-1.5 h-28 p-4">
           {weeks.b.map((v, i) => (
             <div key={i} className="flex-1 flex flex-col items-center justify-end gap-1 h-full" title={fmt(v)}>
               <span className="text-[9px] tabular-nums text-muted-foreground">{v ? Math.round(v / 60) + "m" : ""}</span>
@@ -72,17 +73,18 @@ export default function StudentProgressExtras({ userId }: { userId: string }) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className={card}>
-          <h2 className="text-sm font-semibold mb-3 flex items-center gap-2"><GraduationCap className="h-4 w-4 text-primary" /> Test & level history</h2>
+          <h2 className={header}><GraduationCap className="h-4 w-4 text-primary" /> Test & level history</h2>
+          <div className="p-4">
           {placement.length === 0 && levelTests.length === 0 ? <p className="text-sm text-muted-foreground">No tests taken yet.</p> : (
             <ul className="space-y-2 text-sm">
               {placement.map((t, i) => (
-                <li key={"p" + i} className="flex justify-between gap-2 border-b pb-2 last:border-0">
+                <li key={"p" + i} className="flex justify-between gap-2 border-b border-border/40 pb-2 last:border-0">
                   <span>Placement test · <b>{t.cefr_level}</b> <span className="text-muted-foreground text-xs">({t.score}/{t.total_questions})</span></span>
                   <span className="text-xs text-muted-foreground">{d(t.created_at)}</span>
                 </li>
               ))}
               {levelTests.map((t, i) => (
-                <li key={"l" + i} className="border-b pb-2 last:border-0">
+                <li key={"l" + i} className="border-b border-border/40 pb-2 last:border-0">
                   <div className="flex justify-between gap-2">
                     <span>{t.level_id.toUpperCase()} level test · <b className={t.passed ? "text-emerald-600" : "text-destructive"}>{t.passed ? "Passed" : "Not passed"}</b> <span className="text-muted-foreground text-xs">({t.score}/{t.total_questions})</span></span>
                     <span className="text-xs text-muted-foreground">{d(t.completed_at)}</span>
@@ -92,23 +94,26 @@ export default function StudentProgressExtras({ userId }: { userId: string }) {
               ))}
             </ul>
           )}
+          </div>
         </div>
 
         <div className={card}>
-          <h2 className="text-sm font-semibold mb-3 flex items-center gap-2"><Wallet className="h-4 w-4 text-primary" /> Classes & payments</h2>
+          <h2 className={header}><Wallet className="h-4 w-4 text-primary" /> Classes & payments</h2>
+          <div className="p-4">
           <div className="grid grid-cols-2 gap-2 text-xs mb-3">
-            <div className="rounded-lg bg-muted/40 p-2"><p className="text-muted-foreground">Group</p><p className="font-semibold">{student?.school_groups?.name || student?.school_groups?.level || "No group"}</p></div>
-            <div className="rounded-lg bg-muted/40 p-2"><p className="text-muted-foreground">Website access</p><p className={`font-semibold ${paidUp ? "text-emerald-600" : "text-destructive"}`}>{expires ? (paidUp ? `Until ${d(student.access_expires_at)}` : `Ended ${d(student.access_expires_at)}`) : "Not set"}</p></div>
-            <div className="rounded-lg bg-muted/40 p-2"><p className="text-muted-foreground flex items-center gap-1"><CalendarCheck className="h-3 w-3" /> Tutor classes</p><p className="font-semibold">{attended} attended · {cancelled} cancelled</p></div>
-            <div className="rounded-lg bg-muted/40 p-2"><p className="text-muted-foreground">Total paid (receipts)</p><p className="font-semibold">{totalPaid.toLocaleString()} EGP</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground">Group</p><p className="font-serif font-bold text-foreground">{student?.school_groups?.name || student?.school_groups?.level || "No group"}</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground">Website access</p><p className={`font-serif font-bold ${paidUp ? "text-emerald-600" : "text-destructive"}`}>{expires ? (paidUp ? `Until ${d(student.access_expires_at)}` : `Ended ${d(student.access_expires_at)}`) : "Not set"}</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground flex items-center gap-1"><CalendarCheck className="h-3 w-3" /> Tutor classes</p><p className="font-serif font-bold text-foreground">{attended} attended · {cancelled} cancelled</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground">Total paid (receipts)</p><p className="font-serif font-bold text-foreground">{totalPaid.toLocaleString()} EGP</p></div>
           </div>
           {packages.map((p) => (
-            <p key={p.id} className="text-xs border-t py-1.5 flex justify-between"><span>Tutor package · {p.classes_used}/{p.classes_total} used · {p.status}</span><span className="text-muted-foreground">{Number(p.price).toLocaleString()} EGP</span></p>
+            <p key={p.id} className="text-xs border-t border-border/40 py-1.5 flex justify-between"><span>Tutor package · {p.classes_used}/{p.classes_total} used · {p.status}</span><span className="text-muted-foreground">{Number(p.price).toLocaleString()} EGP</span></p>
           ))}
           {receipts.slice(0, 6).map((r) => (
-            <p key={r.receipt_number} className="text-xs border-t py-1.5 flex justify-between gap-2"><span>#{r.receipt_number} · {r.item_label || "Receipt"}{Number(r.remaining_fees) > 0 ? ` · ${r.remaining_fees} left` : ""}</span><span className="text-muted-foreground">{Number(r.paid_fees || 0).toLocaleString()} EGP · {d(r.created_at)}</span></p>
+            <p key={r.receipt_number} className="text-xs border-t border-border/40 py-1.5 flex justify-between gap-2"><span>#{r.receipt_number} · {r.item_label || "Receipt"}{Number(r.remaining_fees) > 0 ? ` · ${r.remaining_fees} left` : ""}</span><span className="text-muted-foreground">{Number(r.paid_fees || 0).toLocaleString()} EGP · {d(r.created_at)}</span></p>
           ))}
           {packages.length === 0 && receipts.length === 0 && <p className="text-xs text-muted-foreground">No payments recorded.</p>}
+          </div>
         </div>
       </div>
     </>
