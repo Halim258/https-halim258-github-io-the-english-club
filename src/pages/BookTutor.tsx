@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import AdminTutors from "@/components/admin/AdminTutors";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { CalendarClock, Trash2, Video, MapPin, Search } from "lucide-react";
+import { CalendarClock, Trash2, Video, MapPin, Search, UserPlus, ChevronDown } from "lucide-react";
 import { PackageDialog, Stars, TutorCard, TutorVideo, useMessageTutor } from "@/components/tutors/TutorBits";
 import { PACKAGE_CLASSES, PACKAGE_PRICE, PACKAGE_REGULAR_PRICE, Slot, Tutor, TutorPackage, fmtSlot, timeOfDay } from "@/lib/tutors";
 
@@ -158,6 +160,18 @@ export default function BookTutor() {
         <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground">English Tutors in Egypt for private classes</h1>
         <p className="text-muted-foreground text-lg">One-to-one lessons with our club teachers, built around your goals and your schedule — online by video call or at the club in Alexandria.</p>
       </header>
+
+      {role === "admin" && (
+        <Collapsible className="border border-l-4 border-l-destructive bg-card">
+          <CollapsibleTrigger asChild>
+            <button className="flex w-full items-center justify-between gap-3 p-4 text-left min-h-[44px]">
+              <span className="flex items-center gap-2 font-serif text-lg font-bold"><UserPlus className="h-5 w-5 text-destructive" /> Manage tutors (admin)</span>
+              <span className="flex items-center gap-1 text-sm text-muted-foreground">Add, edit or remove teachers <ChevronDown className="h-4 w-4" /></span>
+            </button>
+          </CollapsibleTrigger>
+          <CollapsibleContent className="border-t p-4"><AdminTutors /></CollapsibleContent>
+        </Collapsible>
+      )}
 
       <div className="rounded-sm border-l-4 border-primary bg-secondary text-secondary-foreground p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
