@@ -25,6 +25,12 @@ export function generateLevelCertificate(d: LevelCertificateData) {
   doc.setDrawColor(...NAVY); doc.setLineWidth(2.2); doc.rect(9, 9, w - 18, h - 18);
   doc.setDrawColor(...SAND); doc.setLineWidth(0.6); doc.rect(14, 14, w - 28, h - 28);
   doc.setFillColor(...RED); doc.rect(14, 14, w - 28, 3, "F");
+  // Corner ornaments
+  doc.setFillColor(...NAVY);
+  [[18, 22], [w - 26, 22], [18, h - 26], [w - 26, h - 26]].forEach(([x, y]) => { doc.rect(x, y, 8, 1.2, "F"); doc.rect(x + (x < c ? 0 : 6.8), y, 1.2, 8 * (y < h / 2 ? 1 : -1) + (y < h / 2 ? 0 : 1.2), "F"); });
+  // Faint watermark level
+  doc.setTextColor(236, 231, 220); doc.setFont("times", "bold"); doc.setFontSize(190);
+  doc.text(d.levelCode, c, 150, { align: "center" });
 
   doc.setFont("times", "bold"); doc.setTextColor(...NAVY); doc.setFontSize(13);
   doc.text("THE ENGLISH CLUB  ·  ALEXANDRIA", c, 32, { align: "center", charSpace: 1.2 });
@@ -65,6 +71,16 @@ export function generateLevelCertificate(d: LevelCertificateData) {
     doc.text(val, x + bw / 2, 157.5, { align: "center" });
   });
 
+  // Seal
+  const sx = w - 52, sy = 158;
+  doc.setFillColor(...RED); doc.circle(sx, sy, 15, "F");
+  doc.setDrawColor(255, 255, 255); doc.setLineWidth(0.5); doc.circle(sx, sy, 12.5, "S");
+  doc.setTextColor(255, 255, 255); doc.setFont("times", "bold"); doc.setFontSize(13);
+  doc.text(d.levelCode, sx, sy + 1, { align: "center" });
+  doc.setFontSize(5.5); doc.setFont("helvetica", "bold");
+  doc.text("CERTIFIED", sx, sy - 5, { align: "center", charSpace: 0.6 });
+  doc.text("EST. 2019", sx, sy + 6.5, { align: "center", charSpace: 0.6 });
+
   // Footer
   doc.setDrawColor(...NAVY); doc.setLineWidth(0.4);
   doc.line(40, 182, 100, 182); doc.line(w - 100, 182, w - 40, 182);
@@ -74,5 +90,6 @@ export function generateLevelCertificate(d: LevelCertificateData) {
   doc.setFontSize(8);
   doc.text(`Certificate No. ${d.certificateNo}`, c, 192, { align: "center" });
 
+  doc.setProperties({ title: `${d.levelCode} Certificate — ${d.studentName}` });
   doc.save(`English-Club-${d.levelCode}-Certificate.pdf`);
 }

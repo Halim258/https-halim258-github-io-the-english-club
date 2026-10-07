@@ -57,6 +57,13 @@ export default function LevelCertificate() {
         <>
           <section className="relative border-[6px] border-double border-foreground bg-background p-6 text-center shadow-soft sm:p-12">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-destructive" />
+            <span aria-hidden className="pointer-events-none absolute inset-0 flex select-none items-center justify-center font-serif text-[11rem] font-bold leading-none text-muted/60 sm:text-[16rem]">{code}</span>
+            <div className="absolute bottom-16 right-6 hidden h-24 w-24 flex-col items-center justify-center rounded-full bg-destructive text-background shadow-lg ring-4 ring-background ring-offset-2 ring-offset-destructive sm:flex">
+              <span className="text-[8px] font-bold tracking-[0.2em]">CERTIFIED</span>
+              <span className="font-serif text-2xl font-bold leading-none">{code}</span>
+              <span className="text-[8px] font-bold tracking-[0.2em]">EST. 2019</span>
+            </div>
+            <div className="relative">
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-foreground">The English Club · Alexandria</p>
             <h1 className="mt-4 font-serif text-3xl font-bold sm:text-5xl">Certificate of Achievement</h1>
             <div className="mx-auto mt-3 h-px w-40 bg-destructive" />
@@ -75,11 +82,13 @@ export default function LevelCertificate() {
               <div className="text-[10px]">Certificate No. {certNo}</div>
               <div className="w-32 border-t border-foreground pt-1">Academic Director</div>
             </div>
+            </div>
           </section>
-          <div className="mt-5 flex justify-center">
+          <div className="mt-5 flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
             <Button className="gap-2" onClick={() => generateLevelCertificate({ studentName: name, levelCode: code, levelName: levelName || code, websiteScore: web, teacherScore: row!.teacher_score!, date, certificateNo: certNo })}>
               <Download className="h-4 w-4" /> Download PDF certificate
             </Button>
+            <Button variant="outline" onClick={() => window.print()}>Print</Button>
           </div>
         </>
       )}
