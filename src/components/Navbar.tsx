@@ -23,6 +23,7 @@ const primaryLinks = [
 ];
 
 const moreLinks = [
+  { to: "/student-portal", label: "Student Portal" },
   { to: "/dictionary", label: "Dictionary" },
   { to: "/flashcards", label: "Flashcards" },
   { to: "/library", label: "Library" },

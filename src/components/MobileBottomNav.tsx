@@ -21,7 +21,7 @@ export default function MobileBottomNav() {
   if (pathname.includes("/slides") || pathname.includes("/admin") || pathname.includes("/teacher")) return null;
 
   const dashboardPath = role === "admin" || role === "secretary" ? "/admin" : role === "teacher" ? "/teacher-dashboard" : "/dashboard";
-  const items = navItems.map((item) => item.to === "/dashboard" ? { ...item, to: dashboardPath } : item);
+  const items = navItems.map((item) => item.to === "/dashboard" ? { ...item, to: role === "student" ? "/student-portal" : dashboardPath, label: role === "student" ? "Portal" : item.label } : item);
 
   return (
     <nav
