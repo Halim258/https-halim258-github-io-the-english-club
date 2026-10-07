@@ -58,7 +58,7 @@ export default function LevelCertificate() {
           <section className="relative border-[6px] border-double border-foreground bg-background p-6 text-center shadow-soft sm:p-12">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-destructive" />
             <span aria-hidden className="pointer-events-none absolute inset-0 flex select-none items-center justify-center font-serif text-[11rem] font-bold leading-none text-muted/60 sm:text-[16rem]">{code}</span>
-            <div className="absolute bottom-16 right-6 hidden h-24 w-24 flex-col items-center justify-center rounded-full bg-destructive text-background shadow-lg ring-4 ring-background ring-offset-2 ring-offset-destructive sm:flex">
+            <div className="absolute top-10 right-8 hidden h-24 w-24 rotate-[-8deg] flex-col items-center justify-center rounded-full bg-destructive text-background shadow-lg ring-4 ring-background ring-offset-2 ring-offset-destructive sm:flex">
               <span className="text-[8px] font-bold tracking-[0.2em]">CERTIFIED</span>
               <span className="font-serif text-2xl font-bold leading-none">{code}</span>
               <span className="text-[8px] font-bold tracking-[0.2em]">EST. 2019</span>
