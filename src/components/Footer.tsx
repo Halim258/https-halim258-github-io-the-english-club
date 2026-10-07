@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Facebook, MapPin, Phone, MessageCircle, GraduationCap, Heart, ArrowUpRight } from "lucide-react";
+import { Facebook, Instagram, MapPin, Phone, MessageCircle, GraduationCap, Heart, ArrowUpRight } from "lucide-react";
 import { getWhatsAppUrl, openWhatsAppUrl } from "@/lib/whatsapp";
+import { FACEBOOK_URL, INSTAGRAM_URL } from "@/lib/social";
 import { Button } from "@/components/ui/button";
 
 const WHATSAPP_URL = getWhatsAppUrl();
@@ -64,12 +65,22 @@ export default function Footer() {
             </p>
             <div className="mt-5 flex gap-2.5">
               <a
-                href="https://www.facebook.com/TheEnglishClubEG"
+                href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="The English Club on Facebook"
                 className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-foreground/5 border border-secondary-foreground/10 transition-all hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105"
               >
                 <Facebook className="h-4 w-4" />
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="The English Club on Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-foreground/5 border border-secondary-foreground/10 transition-all hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105"
+              >
+                <Instagram className="h-4 w-4" />
               </a>
               <a
                 href={WHATSAPP_URL}
