@@ -27,7 +27,10 @@ export function generateLevelCertificate(d: LevelCertificateData) {
   doc.setFillColor(...RED); doc.rect(14, 14, w - 28, 3, "F");
   // Corner ornaments
   doc.setFillColor(...NAVY);
-  [[18, 22], [w - 26, 22], [18, h - 26], [w - 26, h - 26]].forEach(([x, y]) => { doc.rect(x, y, 8, 1.2, "F"); doc.rect(x + (x < c ? 0 : 6.8), y, 1.2, 8 * (y < h / 2 ? 1 : -1) + (y < h / 2 ? 0 : 1.2), "F"); });
+  doc.setDrawColor(...NAVY); doc.setLineWidth(1);
+  ([[20, 22, 1, 1], [w - 20, 22, -1, 1], [20, h - 20, 1, -1], [w - 20, h - 20, -1, -1]] as const).forEach(([x, y, dx, dy]) => {
+    doc.line(x, y, x + 10 * dx, y); doc.line(x, y, x, y + 10 * dy);
+  });
   // Faint watermark level
   doc.setTextColor(236, 231, 220); doc.setFont("times", "bold"); doc.setFontSize(190);
   doc.text(d.levelCode, c, 150, { align: "center" });
