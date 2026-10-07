@@ -34,7 +34,7 @@ export default function Menu() {
     setItems((data as Item[]) || []);
     setLoading(false);
   };
-  useEffect(() => { load(); document.title = "Menu — The English Club"; }, []);
+  useEffect(() => { load(); }, []);
 
   const save = async () => {
     if (!form.name.trim()) return;
