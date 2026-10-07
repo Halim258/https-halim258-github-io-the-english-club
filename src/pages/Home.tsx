@@ -297,8 +297,10 @@ export default function Home() {
               <Button asChild size="lg" variant="editorial" className="h-12 w-full justify-center bg-destructive px-6 shadow-md transition-shadow hover:bg-destructive/90 hover:shadow-lg sm:w-auto sm:px-8">
                 <Link to="/courses">View Courses</Link>
               </Button>
-              <Button asChild size="lg" variant="ghost-ink" className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8">
-                <Link to="/book-tutor">Online Classes</Link>
+              <Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center bg-foreground px-6 text-background shadow-md transition-all hover:bg-foreground/90 hover:shadow-lg sm:w-auto sm:px-8">
+                <Link to="/book-tutor">
+                  Online Classes <Video className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Button>
             </div>
 
