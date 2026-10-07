@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronUp, ClipboardCheck, Flame, Loader2, MessageCircle, Search, TrendingUp, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -121,20 +122,10 @@ export default function TeacherStudentProgress() {
         })}
       </div>}
 
-      <section className="space-y-3 border-l-4 border-l-destructive bg-muted/20 p-4">
-        <div><h2 className="font-serif text-xl font-bold">Final exams — teacher part</h2><p className="mt-1 text-sm text-muted-foreground">These students passed the website part. After you finish the second part with them, enter their grade (60% or more passes and unlocks the certificate).</p></div>
-        {finalsToGrade.length === 0 ? <p className="text-sm text-muted-foreground">No final exams are waiting for a grade.</p> : finalsToGrade.map((a) => (
-          <div key={a.id} className="border bg-card p-4">
-            <p className="font-semibold">{a.student_name} · {examLabel(a.level_id)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Website part {Math.round((a.score / a.total_questions) * 100)}% ({a.score}/{a.total_questions}) · {new Date(a.completed_at).toLocaleDateString()}</p>
-            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-              <Input type="number" min={0} max={100} inputMode="numeric" className="sm:w-32" placeholder="Grade %" value={grades[a.id] || ""} onChange={(e) => setGrades((c) => ({ ...c, [a.id]: e.target.value }))} />
-              <Input placeholder="Optional note for the student" value={notes[a.id] || ""} onChange={(e) => setNotes((c) => ({ ...c, [a.id]: e.target.value }))} />
-              <Button onClick={() => void gradeFinal(a)} disabled={reviewing === a.id} className="shrink-0 gap-2">{reviewing === a.id && <Loader2 className="h-4 w-4 animate-spin" />}Save grade</Button>
-            </div>
-          </div>
-        ))}
-      </section>
+      <Link to="/teacher/final-exams" className="flex items-center justify-between gap-3 border border-l-4 border-l-destructive bg-muted/20 p-4 hover:bg-muted/40">
+        <div><h2 className="font-serif text-lg font-bold">Final exams — teacher grading</h2><p className="text-sm text-muted-foreground">{finalsToGrade.length} student{finalsToGrade.length === 1 ? "" : "s"} waiting for your grade</p></div>
+        <span className="text-sm font-semibold text-destructive">Open →</span>
+      </Link>
       <section className="space-y-3"><div><h2 className="text-xl font-bold">Level tests to finish with students</h2><p className="mt-1 text-sm text-muted-foreground">Review the result with the student, then mark the teacher step complete.</p></div>{assessments.length === 0 ? <div className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">No level tests have been submitted yet.</div> : <div className="space-y-2">{assessments.map((assessment) => <div key={assessment.id} className="rounded-xl border bg-card p-4"><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold">{assessment.student_name} · {examLabel(assessment.level_id)}</p><p className="mt-1 text-xs text-muted-foreground">Score {assessment.score}/{assessment.total_questions} · {assessment.passed ? "Passed" : "Needs practice"}{assessment.teacher_score != null ? ` · Teacher ${assessment.teacher_score}%` : ""} · {new Date(assessment.completed_at).toLocaleDateString()}</p></div><span className={`inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${assessment.teacher_reviewed ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/10 text-amber-700 dark:text-amber-400"}`}>{assessment.teacher_reviewed ? <CheckCircle2 className="h-3.5 w-3.5" /> : <MessageCircle className="h-3.5 w-3.5" />}{assessment.teacher_reviewed ? "Finished" : "Finish with student"}</span></div>{!assessment.teacher_reviewed && !isFinal(assessment) && <div className="mt-3 flex flex-col gap-2 sm:flex-row"><Input value={notes[assessment.id] || ""} onChange={(event) => setNotes((current) => ({ ...current, [assessment.id]: event.target.value }))} placeholder="Optional teacher note" /><Button onClick={() => void finishReview(assessment)} disabled={reviewing === assessment.id} className="shrink-0 gap-2">{reviewing === assessment.id && <Loader2 className="h-4 w-4 animate-spin" />}Complete review</Button></div>}{assessment.teacher_reviewed && assessment.teacher_note && <p className="mt-3 rounded-lg bg-muted/50 px-3 py-2 text-sm text-muted-foreground">{assessment.teacher_note}</p>}</div>)}</div>}</section>
     </div>
   );
