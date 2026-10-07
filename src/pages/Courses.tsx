@@ -17,6 +17,8 @@ import CourseProgress from "@/components/CourseProgress";
 import { notifyAdmins } from "@/lib/notifications";
 import { customerServiceModules } from "@/data/customer-service-workplace";
 import { getLevelAssessment } from "@/data/level-assessments";
+import { getExamParts, hasLevelExams, stageStatus, type ExamResult } from "@/lib/level-exams";
+import { generateCourseCertificate } from "@/lib/generate-course-certificate";
 
 function CardProgress({
   p,
@@ -319,6 +321,46 @@ const SUB_LEVEL_GROUPS: Record<string, { code: string; title: string; from: numb
   ],
 };
 
+function ExamCard({ part, levelId, levelLabel, result, locked, studentName }: { part: ReturnType<typeof getExamParts>[number]; levelId: string; levelLabel: string; result?: ExamResult; locked: boolean; studentName: string }) {
+  const status = stageStatus(result, part.stage);
+  const isFinal = part.stage === 3;
+  const pct = result ? Math.round((result.score / result.total_questions) * 100) : null;
+  const statusText = {
+    "not-taken": isFinal ? "Part 1 on the website, part 2 with your teacher. 60% needed in both." : `Covers lessons ${part.from}–${part.to}. Pass with 60% to open the next part.`,
+    failed: `Your score: ${pct}%. You need 60% — review and try again.`,
+    passed: isFinal ? `Website ${pct}% · Teacher ${result?.teacher_score}% — level complete!` : `Passed with ${pct}%. Next part unlocked.`,
+    "awaiting-teacher": `Website part passed (${pct}%). Now finish part 2 with your teacher — they will enter your grade.`,
+    "teacher-failed": `Website ${pct}% · Teacher ${result?.teacher_score}%. You need 60% in the teacher part — speak to your teacher.`,
+  }[status];
+  const done = status === "passed";
+  return (
+    <div className={`mt-3 border-l-4 p-4 sm:p-5 ${done ? "border-l-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/20" : "border-l-destructive bg-muted/40"} border`}>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-primary border">
+            {done ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : locked ? <Lock className="h-4 w-4" /> : <GraduationCap className="h-5 w-5" />}
+          </div>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-destructive">{isFinal ? "Final exam · certificate" : `End of month ${part.stage}`}</p>
+            <h3 className="font-serif text-base font-bold">{part.title}</h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">{locked ? `Pass the Month ${part.stage - 1} exam first.` : statusText}</p>
+            {result?.teacher_note && <p className="mt-1 text-xs italic text-muted-foreground">Teacher: “{result.teacher_note}”</p>}
+          </div>
+        </div>
+        {!locked && (done && isFinal ? (
+          <Button className="shrink-0 gap-2" onClick={() => generateCourseCertificate({ courseName: `${levelLabel} Level`, studentName, lessonsCompleted: part.to, totalLessons: part.to, date: new Date().toLocaleDateString("en-GB") })}>
+            <Download className="h-4 w-4" /> Download certificate
+          </Button>
+        ) : (status === "not-taken" || status === "failed") ? (
+          <Button asChild className="shrink-0 gap-2">
+            <Link to={`/courses/${levelId}/exam/${part.stage}`}>{status === "failed" ? "Retake exam" : isFinal ? "Start part 1" : "Start exam"} <ArrowRight className="h-4 w-4" /></Link>
+          </Button>
+        ) : null)}
+      </div>
+    </div>
+  );
+}
+
 function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: string }) {
   const lessonKeys = Object.keys(lessons).filter((k) => k.startsWith(`${levelId}-`)).sort((a, b) => {
     const aNum = parseInt(a.split("-").pop() || "0");
@@ -328,8 +370,28 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
   const slideProgressMap = useSlideProgressMap(lessonKeys);
 
   // Fetch completed lessons for prerequisite locking & certificate
-  const { user } = useAuth();
+  const { user, role } = useAuth();
   const [completedLessons, setCompletedLessons] = useState<Set<number>>(new Set());
+  const examParts = useMemo(() => getExamParts(levelId), [levelId]);
+  const [examResults, setExamResults] = useState<Record<string, ExamResult>>({});
+  const isStaff = role === "admin" || role === "teacher" || role === "secretary";
+  useEffect(() => {
+    if (!user || examParts.length === 0) return;
+    supabase
+      .from("level_assessment_results")
+      .select("level_id, score, total_questions, passed, teacher_score, teacher_note")
+      .eq("user_id", user.id)
+      .in("level_id", examParts.map((p) => p.examId))
+      .then(({ data }) => {
+        const map: Record<string, ExamResult> = {};
+        (data || []).forEach((r) => { map[r.level_id] = r as ExamResult; });
+        setExamResults(map);
+      });
+  }, [user, examParts]);
+  const stagePassed = (stage: number) => {
+    const part = examParts.find((p) => p.stage === stage);
+    return part ? stageStatus(examResults[part.examId], part.stage) === "passed" : true;
+  };
   const schoolTrack = egyptianSchoolTracks.find((track) => track.levelId === levelId);
   const [selectedMinistryStage, setSelectedMinistryStage] = useState("");
   const selectedMinistryBook = schoolTrack?.ministryBooks.find((book) => book.stage === selectedMinistryStage) ?? schoolTrack?.ministryBooks[0];
@@ -608,7 +670,9 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
             ? "bg-amber-500/15 text-amber-700 dark:text-amber-400" 
             : "bg-red-500/15 text-red-700 dark:text-red-400";
           const isCompleted = completedLessons.has(l.lessonNumber);
-          const isLocked = false; // All lessons are accessible
+          const lessonPart = examParts.find((p) => l.lessonNumber >= p.from && l.lessonNumber <= p.to);
+          const isLocked = !isStaff && !!lessonPart && lessonPart.stage > 1 && !stagePassed(lessonPart.stage - 1);
+          const partEndExam = examParts.find((p) => p.to === l.lessonNumber);
           const isMilestone = l.lessonNumber === 5 || l.lessonNumber === 10 || l.lessonNumber === 15;
           const slideProg = slideProgressMap[key];
           const slidePercent = slideProg && slideProg.total > 0
@@ -652,7 +716,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                           {difficulty}
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">Complete previous lesson to unlock</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{lessonPart ? `Pass the Month ${lessonPart.stage - 1} exam (60%) to unlock` : "Complete previous lesson to unlock"}</p>
                     </div>
                   </div>
                   <Lock className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -708,11 +772,12 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                   <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
                 </Link>
               )}
+              {partEndExam && <ExamCard part={partEndExam} levelId={levelId} levelLabel={levelLabel} result={examResults[partEndExam.examId]} locked={!isStaff && partEndExam.stage > 1 && !stagePassed(partEndExam.stage - 1)} studentName={(user?.user_metadata?.full_name as string) || user?.email || "Student"} />}
             </motion.div>
           );
         })}
         </motion.div>
-        {allCompleted && getLevelAssessment(levelId) && (
+        {!hasLevelExams(levelId) && allCompleted && getLevelAssessment(levelId) && (
           <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">

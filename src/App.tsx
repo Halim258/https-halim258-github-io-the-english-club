@@ -27,6 +27,7 @@ const Groups = lazyWithRetry(() => import("./pages/Groups"));
 const PlacementTest = lazyWithRetry(() => import("./pages/PlacementTest"));
 const PhonicsDiagnostic = lazyWithRetry(() => import("./pages/PhonicsDiagnostic"));
 const LevelAssessment = lazyWithRetry(() => import("./pages/LevelAssessment"));
+const LevelExam = lazyWithRetry(() => import("./pages/LevelExam"));
 
 const StudentDashboard = lazyWithRetry(() => import("./pages/StudentDashboard"));
 const AdminDashboard = lazyWithRetry(() => import("./pages/AdminDashboard"));
@@ -130,6 +131,7 @@ const App = () => (
               <Route path="/courses/it-english/:lessonId/slides" element={<ProtectedRoute requireMember minimumLevel="b1"><SlideLesson /></ProtectedRoute>} />
               <Route path="/courses/it-english/:lessonId" element={<ProtectedRoute requireMember minimumLevel="b1"><LessonPage /></ProtectedRoute>} />
               <Route path="/courses/:levelId/:lessonId/slides" element={<ProtectedRoute requireMember><SlideLesson /></ProtectedRoute>} />
+              <Route path="/courses/:levelId/exam/:stage" element={<ProtectedRoute requireMember><LevelExam /></ProtectedRoute>} />
               <Route path="/courses/:levelId/test" element={<ProtectedRoute requireMember><LevelAssessment /></ProtectedRoute>} />
               <Route path="/courses/:levelId/certificate" element={<ProtectedRoute requireMember><CapstoneCertificate /></ProtectedRoute>} />
               <Route path="/courses/:levelId/:lessonId" element={<ProtectedRoute requireMember><LessonPage /></ProtectedRoute>} />
