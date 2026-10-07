@@ -256,41 +256,44 @@ export default function AdminStudentProgress() {
         </div>
       </div>
 
-      <div className="flex items-center gap-4 rounded-2xl border bg-card p-5 shadow-soft">
-        {profile?.avatar_url ? (
-          <img src={profile.avatar_url} alt="" className="h-16 w-16 rounded-full object-cover" />
-        ) : (
-          <div className="h-16 w-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xl">
-            {(displayName).slice(0, 2).toUpperCase()}
+      <div className="rounded-2xl border bg-card p-5 shadow-sm">
+        <div className="flex items-center gap-4">
+          {profile?.avatar_url ? (
+            <img src={profile.avatar_url} alt="" className="h-16 w-16 rounded-full object-cover ring-1 ring-border" />
+          ) : (
+            <div className="h-16 w-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-serif font-bold text-xl">
+              {(displayName).slice(0, 2).toUpperCase()}
+            </div>
+          )}
+          <div className="min-w-0">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium">Student progress</p>
+            <h1 className="text-xl font-serif font-bold truncate text-foreground">{displayName}</h1>
+            {email && <p className="text-sm text-muted-foreground truncate">{email}</p>}
+            <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+              <Calendar className="h-3 w-3" /> Last active: {xp?.last_activity_date || "Never"}
+            </p>
           </div>
-        )}
-        <div className="min-w-0">
-          <h1 className="text-xl font-bold font-display truncate">{displayName}</h1>
-          {email && <p className="text-sm text-muted-foreground truncate">{email}</p>}
-          <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-            <Calendar className="h-3 w-3" /> Last active: {xp?.last_activity_date || "Never"}
-          </p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {kpis.map(k => (
-          <div key={k.label} className="rounded-2xl border bg-card p-4 shadow-soft">
-            <k.icon className={`h-5 w-5 mb-2 ${k.color}`} />
-            <p className="text-2xl font-bold font-display">{k.value}</p>
-            <p className="text-[11px] text-muted-foreground font-medium">{k.label}</p>
+          <div key={k.label} className="rounded-xl border bg-card p-4 shadow-sm">
+            <k.icon className="h-4 w-4 mb-2 text-primary" />
+            <p className="font-serif text-2xl font-bold text-foreground leading-tight">{k.value}</p>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground font-medium mt-0.5">{k.label}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-2xl border bg-card p-5 shadow-soft">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold flex items-center gap-2">
+      <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
+        <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20">
+          <h2 className="font-serif text-sm font-bold text-foreground flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-primary" /> Weekly cadence
           </h2>
           <span className="text-[11px] text-muted-foreground">Lessons completed · last 12 weeks</span>
         </div>
-        <div className="flex items-end gap-1.5 h-24">
+        <div className="flex items-end gap-1.5 h-24 p-4">
           {weeklyCadence.buckets.map((v, i) => {
             const h = Math.max(2, Math.round((v / weeklyCadence.max) * 100));
             const isCurrent = i === weeklyCadence.buckets.length - 1;
@@ -310,13 +313,13 @@ export default function AdminStudentProgress() {
       <StudentProgressExtras userId={userId} />
 
       {badges.length > 0 && (
-        <div className="rounded-2xl border bg-card p-5 shadow-soft">
-          <h2 className="text-sm font-semibold mb-3 flex items-center gap-2">
-            <Award className="h-4 w-4 text-amber-500" /> Badges ({badges.length})
+        <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
+          <h2 className="font-serif text-sm font-bold text-foreground px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 flex items-center gap-2">
+            <Award className="h-4 w-4 text-accent" /> Badges ({badges.length})
           </h2>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 p-4">
             {badges.map(b => (
-              <span key={b.badge_key} className="rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs px-3 py-1 font-medium">
+              <span key={b.badge_key} className="rounded-full bg-accent/15 text-accent text-xs px-3 py-1 font-medium">
                 {b.badge_key.replace(/_/g, " ")}
               </span>
             ))}
