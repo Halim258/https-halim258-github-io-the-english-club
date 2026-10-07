@@ -50,7 +50,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
 const WHATSAPP_URL = getWhatsAppUrl();
-const TEACHER_APPLY_URL = getWhatsAppUrl({ message: "Hello, I would like to apply as a teacher at The English Club. My name is: " });
 const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
 /* ── Animated Counter ── */
