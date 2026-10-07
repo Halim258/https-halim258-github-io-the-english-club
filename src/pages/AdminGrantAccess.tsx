@@ -668,13 +668,20 @@ export default function AdminGrantAccess() {
           <ul className="divide-y">
             {filteredMembers.map((m) => (
               <li key={m.id} className="py-3 flex items-center gap-3 flex-wrap sm:flex-nowrap">
-                <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
-                  {(m.name || m.email || "?").slice(0, 2).toUpperCase()}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium truncate">{m.name || "Unnamed"}</p>
-                  <p className="text-xs text-muted-foreground truncate">{m.email || "no email"}</p>
-                </div>
+                <Link
+                  to={m.user_id ? `/admin/students/${m.user_id}/progress` : "#"}
+                  onClick={(e) => { if (!m.user_id) e.preventDefault(); }}
+                  title={m.user_id ? "Open full student details" : "No website account linked"}
+                  className="flex min-w-0 flex-1 items-center gap-3 rounded-md hover:bg-muted/50 -m-1 p-1"
+                >
+                  <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                    {(m.name || m.email || "?").slice(0, 2).toUpperCase()}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium truncate hover:underline">{m.name || "Unnamed"}</p>
+                    <p className="text-xs text-muted-foreground truncate">{m.email || "no email"}{!m.user_id && " · no website account"}</p>
+                  </div>
+                </Link>
                 {(() => {
                   const label = expiryLabel(m.access_expires_at);
                   return label ? (
