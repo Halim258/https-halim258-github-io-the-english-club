@@ -58,7 +58,7 @@ export default function StudentProgressExtras({ userId }: { userId: string }) {
     <>
       <div className={card}>
         <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 flex-wrap gap-2">
-          <h2 className={header.replace("px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20", "")}><Clock className="h-4 w-4 text-primary" /> Weekly study time</h2>
+          <h2 className="font-serif text-sm font-bold text-foreground flex items-center gap-2"><Clock className="h-4 w-4 text-primary" /> Weekly study time</h2>
           <span className="text-[11px] text-muted-foreground">{fmt(weeks.total)} · {weeks.days} active days · last 12 weeks</span>
         </div>
         <div className="flex items-end gap-1.5 h-28 p-4">
