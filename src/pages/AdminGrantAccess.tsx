@@ -61,6 +61,7 @@ const emptyAccessStats: AccessStats = {
 
 export default function AdminGrantAccess() {
   const { toast } = useToast();
+  const [detailId, setDetailId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [saving, setSaving] = useState(false);
@@ -787,6 +788,7 @@ export default function AdminGrantAccess() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <StudentRecordSheet studentId={detailId} onClose={() => setDetailId(null)} />
     </div>
   );
 }
