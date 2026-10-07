@@ -764,6 +764,7 @@ export type Database = {
           teacher_id: string | null
           teacher_note: string | null
           teacher_reviewed: boolean
+          teacher_score: number | null
           total_questions: number
           updated_at: string
           user_id: string
@@ -778,6 +779,7 @@ export type Database = {
           teacher_id?: string | null
           teacher_note?: string | null
           teacher_reviewed?: boolean
+          teacher_score?: number | null
           total_questions: number
           updated_at?: string
           user_id: string
@@ -792,6 +794,7 @@ export type Database = {
           teacher_id?: string | null
           teacher_note?: string | null
           teacher_reviewed?: boolean
+          teacher_score?: number | null
           total_questions?: number
           updated_at?: string
           user_id?: string
@@ -2272,6 +2275,7 @@ export type Database = {
           student_name: string
           teacher_note: string
           teacher_reviewed: boolean
+          teacher_score: number
           total_questions: number
           user_id: string
         }[]
@@ -2333,6 +2337,10 @@ export type Database = {
           student_count: number
           video_url: string
         }[]
+      }
+      grade_final_exam: {
+        Args: { _note?: string; _result_id: string; _teacher_score: number }
+        Returns: boolean
       }
       has_role: {
         Args: {

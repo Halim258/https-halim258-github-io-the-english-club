@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791399926587,
+      "tag": "0000_level_exams_teacher_grade",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791399950043,
+      "tag": "0001_lock_assessment_writes",
+      "breakpoints": true
+    }
+  ]
+}

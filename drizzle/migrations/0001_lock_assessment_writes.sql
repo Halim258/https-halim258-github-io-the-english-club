@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Students can create their assessment results" ON public.level_assessment_results;
+DROP POLICY IF EXISTS "Students can update their assessment results" ON public.level_assessment_results;
