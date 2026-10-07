@@ -67,6 +67,7 @@ const GrammarReference = lazyWithRetry(() => import("./pages/GrammarReference"))
 const IdiomsPhrasalVerbs = lazyWithRetry(() => import("./pages/IdiomsPhrasalVerbs"));
 const PlatformBlog = lazyWithRetry(() => import("./pages/PlatformBlog"));
 const Contact = lazyWithRetry(() => import("./pages/Contact"));
+const ApplyTeacher = lazyWithRetry(() => import("./pages/ApplyTeacher"));
 const CurriculumPlan = lazyWithRetry(() => import("./pages/CurriculumPlan"));
 const Messages = lazyWithRetry(() => import("./pages/Messages"));
 const CapstoneCertificate = lazyWithRetry(() => import("./pages/CapstoneCertificate"));
@@ -181,6 +182,7 @@ const App = () => (
               <Route path="/idioms" element={<ProtectedRoute><IdiomsPhrasalVerbs /></ProtectedRoute>} />
               <Route path="/blog" element={<PlatformBlog />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/apply-teacher" element={<ApplyTeacher />} />
               <Route path="/library" element={<ProtectedRoute><Library /></ProtectedRoute>} />
               <Route path="/dashboard" element={
                 <ProtectedRoute>

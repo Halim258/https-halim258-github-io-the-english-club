@@ -27,6 +27,7 @@ import AdminTeacherHours from "@/components/admin/AdminTeacherHours";
 import AdminUnpaidStudents from "@/components/admin/AdminUnpaidStudents";
 import AdminRoles from "@/components/admin/AdminRoles";
 import AdminOnlineUsers from "@/components/admin/AdminOnlineUsers";
+import AdminTeacherApplications from "@/components/admin/AdminTeacherApplications";
 import AdminNotifications from "@/components/admin/AdminNotifications";
 
 import AdminStudentReports from "@/components/admin/AdminStudentReports";
@@ -44,7 +45,7 @@ import AdminTutors from "@/components/admin/AdminTutors";
 import AdminTutorPayments from "@/components/admin/AdminTutorPayments";
 import AdminStudyLeaderboard from "@/components/admin/AdminStudyLeaderboard";
 import { Wallet } from "lucide-react";
-type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log" | "study-time";
+type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log" | "study-time" | "teacher-applications";
 
 const LEVEL_COLORS: Record<string, string> = {
   A1: "bg-emerald-500", A2: "bg-teal-500", B1: "bg-blue-500",
@@ -161,6 +162,7 @@ export default function AdminDashboard() {
     { id: "club-events", label: "Club Events", icon: CalendarDays },
     { id: "tutors", label: "Tutors", icon: GraduationCap },
     { id: "tutor-payments", label: "Tutor Payments", icon: Wallet },
+    { id: "teacher-applications", label: "Teacher Applications", icon: Wallet },
     { id: "attendance", label: "Attendance", icon: ClipboardCheck },
     { id: "teacher-hours", label: "Teacher Hours", icon: Timer },
     { id: "unpaid", label: "Unpaid", icon: AlertCircle },
@@ -189,7 +191,7 @@ export default function AdminDashboard() {
   const GROUPS: { title: string; ids: Tab[] }[] = [
     { title: "Daily", ids: ["command-center", "overview", "new-signups", "grant-access", "notifications"] },
     { title: "People", ids: ["school-students", "employees", "groups", "newcomers", "online-students", "roles"] },
-    { title: "Classes", ids: ["sessions", "club-events", "tutors", "tutor-payments", "attendance", "schedule", "teacher-hours", "tests", "reports"] },
+    { title: "Classes", ids: ["sessions", "club-events", "tutors", "tutor-payments", "teacher-applications", "attendance", "schedule", "teacher-hours", "tests", "reports"] },
     { title: "Money", ids: ["receipts", "unpaid", "finance", "products", "revenue-charts"] },
     { title: "Insights", ids: ["study-time", "analytics", "cohorts", "export", "audit-log"] },
   ];
@@ -381,6 +383,12 @@ export default function AdminDashboard() {
       {tab === "study-time" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <AdminStudyLeaderboard />
+        </motion.div>
+      )}
+
+      {tab === "teacher-applications" && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <AdminTeacherApplications />
         </motion.div>
       )}
 
