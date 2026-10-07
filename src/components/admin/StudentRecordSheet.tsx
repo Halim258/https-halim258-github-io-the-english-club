@@ -16,10 +16,9 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
     if (!studentId) return;
     setLoading(true); setS(null); setReceipts([]);
     (async () => {
-      const [{ data: st }, { data: rc }] = await Promise.all([
-        supabase.from("school_students").select("*, school_groups(name, level, days, start_time)").eq("id", studentId).maybeSingle(),
-        supabase.from("school_receipts").select("id, receipt_number, item_label, paid_fees, fees, remaining_fees, status, created_at, given_by_name").eq("student_record_id", studentId).order("created_at", { ascending: false }),
-      ]);
+      const { data: st } = await supabase.from("school_students").select("*, school_groups(name, level, days, start_time)").eq("id", studentId).maybeSingle();
+      const filter = [`student_record_id.eq.${studentId}`, st?.user_id && `user_id.eq.${st.user_id}`, st?.student_id_legacy && `student_id_legacy.eq.${st.student_id_legacy}`].filter(Boolean).join(",");
+      const { data: rc } = await supabase.from("school_receipts").select("id, receipt_number, item_label, paid_fees, fees, remaining_fees, status, created_at, given_by_name").or(filter).order("created_at", { ascending: false });
       setS(st); setReceipts(rc || []); setLoading(false);
     })();
   }, [studentId]);
