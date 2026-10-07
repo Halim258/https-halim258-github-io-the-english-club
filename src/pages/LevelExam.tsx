@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import ExamResults from "@/components/ExamResults";
+import { createExamReview } from "@/lib/exam-review";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { buildExamQuestions, getExamParts, PASS_MARK, type ExamStage } from "@/lib/level-exams";
@@ -54,7 +55,7 @@ export default function LevelExam() {
     const score = all.reduce((t, a, i) => t + (questions[i].correct === a ? 1 : 0), 0);
     setSaving(true);
     const { error } = await supabase.rpc("submit_level_assessment", {
-      _level_id: part.examId, _score: score, _total_questions: questions.length, _answers: all,
+      _level_id: part.examId, _score: score, _total_questions: questions.length, _answers: createExamReview(questions, all),
     });
     setSaving(false);
     if (error) { toast({ title: "Could not save your exam", description: error.message, variant: "destructive" }); return; }

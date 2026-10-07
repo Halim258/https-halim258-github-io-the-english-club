@@ -17,6 +17,7 @@ type Props = {
   questions: ExamQuestion[];
   answers: number[];
   onRetry: () => void;
+  teacherScore?: number | null;
 };
 
 export default function ExamResults(props: Props) {
@@ -55,12 +56,13 @@ export default function ExamResults(props: Props) {
         </div>
         <div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm"><span><strong>{props.score}</strong> correct answers</span><span><strong>{mistakes}</strong> to review</span><span><strong>{props.questions.length}</strong> questions</span></div>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{passed ? props.isFinal ? "Website part complete. Your teacher’s grade is still required for your level certificate." : "Well done. The next part of your course is now open." : `You need ${PASS_MARK}% to pass. Review your answers below before your next attempt.`}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{passed ? props.isFinal ? props.teacherScore == null ? "Website part complete. Your teacher’s grade is still required for your level certificate." : props.teacherScore >= PASS_MARK ? `Teacher grade: ${props.teacherScore}%. Your level certificate is ready in the student portal.` : `Teacher grade: ${props.teacherScore}%. Speak to your teacher about completing part 2 again.` : "Well done. The next part of your course is now open." : `You need ${PASS_MARK}% to pass. Review your answers below before your next attempt.`}</p>
           {passed && props.isFinal && <p className="mt-3 flex items-start gap-2 text-sm text-primary"><UserCheck className="h-5 w-5 shrink-0" />Both the website and teacher parts must reach {PASS_MARK}% for certification.</p>}
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Button onClick={download} disabled={downloading} className="min-h-11 gap-2">{downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}{downloading ? "Preparing report…" : "Download result PDF"}</Button>
             {!passed && <Button variant="outline" onClick={props.onRetry} className="min-h-11 gap-2"><RotateCcw className="h-4 w-4" />Try again</Button>}
             <Button variant="ghost" asChild className="min-h-11"><Link to={`/courses/${props.levelId}`}>Back to the course</Link></Button>
+            <Button variant="outline" asChild className="min-h-11"><Link to="/student-portal?tab=exams">Student Portal</Link></Button>
           </div>
         </div>
       </section>

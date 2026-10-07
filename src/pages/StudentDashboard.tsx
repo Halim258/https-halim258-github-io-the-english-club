@@ -259,6 +259,10 @@ export default function StudentDashboard() {
   return (
     <div className="container mx-auto px-4 py-6 md:py-10 pb-24 md:pb-10">
       <OnboardingWelcome />
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-y py-5">
+        <h2 className="font-serif text-xl font-bold">Student Portal</h2>
+        <Button asChild className="gap-2"><Link to="/student-portal">Open my lessons & exams<ArrowRight className="h-4 w-4" /></Link></Button>
+      </div>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>

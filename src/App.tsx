@@ -32,6 +32,7 @@ const LevelCertificate = lazyWithRetry(() => import("./pages/LevelCertificate"))
 const FinalExamGrading = lazyWithRetry(() => import("./pages/FinalExamGrading"));
 
 const StudentDashboard = lazyWithRetry(() => import("./pages/StudentDashboard"));
+const StudentPortal = lazyWithRetry(() => import("./pages/StudentPortal"));
 const AdminDashboard = lazyWithRetry(() => import("./pages/AdminDashboard"));
 const AdminStudentProgress = lazyWithRetry(() => import("./pages/AdminStudentProgress"));
 const AdminStudentActivity = lazyWithRetry(() => import("./pages/AdminStudentActivity"));
@@ -173,6 +174,7 @@ const App = () => (
               <Route path="/vocab-quiz" element={<ProtectedRoute><VocabQuiz /></ProtectedRoute>} />
               <Route path="/writing" element={<ProtectedRoute><WritingPractice /></ProtectedRoute>} />
               <Route path="/progress" element={<ProtectedRoute><CourseProgress /></ProtectedRoute>} />
+              <Route path="/student-portal" element={<ProtectedRoute><StudentPortal /></ProtectedRoute>} />
               <Route path="/notifications" element={<ProtectedRoute><NotificationCenter /></ProtectedRoute>} />
               <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
               <Route path="/messages/:conversationId" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
