@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
+import StudentProgressExtras from "@/components/admin/StudentProgressExtras";
 import ActivityFeed, { useActivityFeed } from "@/components/progress/ActivityFeed";
 
 interface LessonRow {
@@ -306,6 +307,8 @@ export default function AdminStudentProgress() {
         </div>
       </div>
 
+      <StudentProgressExtras userId={userId} />
+
       {badges.length > 0 && (
         <div className="rounded-2xl border bg-card p-5 shadow-soft">
           <h2 className="text-sm font-semibold mb-3 flex items-center gap-2">
@@ -382,7 +385,7 @@ export default function AdminStudentProgress() {
                 <div>
                   <h3 className="font-semibold">{levelLabel(group.level)}</h3>
                   <p className="text-xs text-muted-foreground">
-                    {group.completed}/{group.total} lessons · avg accuracy {group.avgAccuracy}%
+                    {group.completed}/{group.total} lessons · avg accuracy {group.avgAccuracy}% · reached lesson {Math.max(...group.rows.map(r => r.lesson_number))}
                   </p>
                 </div>
                 <div className="w-40">
