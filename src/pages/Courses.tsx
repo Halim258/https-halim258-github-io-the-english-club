@@ -348,8 +348,7 @@ function ExamCard({ part, levelId, levelLabel, result, locked, studentName }: { 
           </div>
         </div>
         {!locked && (done && isFinal ? (
-          <Button className="shrink-0 gap-2" onClick={() => generateCourseCertificate({ courseName: `${levelLabel} Level`, studentName, lessonsCompleted: part.to, totalLessons: part.to, date: new Date().toLocaleDateString("en-GB") })}>
-            <Download className="h-4 w-4" /> Download certificate
+          <Button asChild className="shrink-0 gap-2"><Link to={`/courses/${levelId}/level-certificate`}><Download className="h-4 w-4" /> View certificate</Link>
           </Button>
         ) : (status === "not-taken" || status === "failed") ? (
           <Button asChild className="shrink-0 gap-2">

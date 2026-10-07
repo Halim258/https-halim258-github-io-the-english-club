@@ -28,6 +28,8 @@ const PlacementTest = lazyWithRetry(() => import("./pages/PlacementTest"));
 const PhonicsDiagnostic = lazyWithRetry(() => import("./pages/PhonicsDiagnostic"));
 const LevelAssessment = lazyWithRetry(() => import("./pages/LevelAssessment"));
 const LevelExam = lazyWithRetry(() => import("./pages/LevelExam"));
+const LevelCertificate = lazyWithRetry(() => import("./pages/LevelCertificate"));
+const FinalExamGrading = lazyWithRetry(() => import("./pages/FinalExamGrading"));
 
 const StudentDashboard = lazyWithRetry(() => import("./pages/StudentDashboard"));
 const AdminDashboard = lazyWithRetry(() => import("./pages/AdminDashboard"));
@@ -132,6 +134,7 @@ const App = () => (
               <Route path="/courses/it-english/:lessonId" element={<ProtectedRoute requireMember minimumLevel="b1"><LessonPage /></ProtectedRoute>} />
               <Route path="/courses/:levelId/:lessonId/slides" element={<ProtectedRoute requireMember><SlideLesson /></ProtectedRoute>} />
               <Route path="/courses/:levelId/exam/:stage" element={<ProtectedRoute requireMember><LevelExam /></ProtectedRoute>} />
+              <Route path="/courses/:levelId/level-certificate" element={<ProtectedRoute><LevelCertificate /></ProtectedRoute>} />
               <Route path="/courses/:levelId/test" element={<ProtectedRoute requireMember><LevelAssessment /></ProtectedRoute>} />
               <Route path="/courses/:levelId/certificate" element={<ProtectedRoute requireMember><CapstoneCertificate /></ProtectedRoute>} />
               <Route path="/courses/:levelId/:lessonId" element={<ProtectedRoute requireMember><LessonPage /></ProtectedRoute>} />
@@ -209,6 +212,7 @@ const App = () => (
                   <AdminGrantAccess />
                 </ProtectedRoute>
               } />
+              <Route path="/teacher/final-exams" element={<ProtectedRoute requiredRole="teacher"><FinalExamGrading /></ProtectedRoute>} />
               <Route path="/teacher-dashboard" element={
                 <ProtectedRoute requiredRole="teacher">
                   <TeacherDashboard />
