@@ -2406,6 +2406,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      invite_tutor: { Args: { _user_id: string }; Returns: undefined }
       is_conversation_member: {
         Args: { _conv: string; _user: string }
         Returns: boolean
