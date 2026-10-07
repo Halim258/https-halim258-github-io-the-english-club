@@ -111,6 +111,7 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
                       </div>
                     ))}
                   </div>
+                  <p className="text-[11px] text-muted-foreground -mt-2">Tutor classes attended: <span className="font-semibold text-foreground">{study.attended}</span></p>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">Courses</p>
                     {study.courses.length === 0 ? <p className="text-xs text-muted-foreground">No courses started yet.</p> : study.courses.map(([id, c]: any) => (
