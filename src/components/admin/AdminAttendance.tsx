@@ -181,8 +181,30 @@ export default function AdminAttendance({ sessions }: Props) {
       </div>
 
       {/* Table */}
+      <div className="space-y-3 md:hidden">
+        {paged.map(r => (
+          <article key={r.id} className="mobile-data-card rounded-md">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="break-words font-display text-base font-bold">{r.student_name}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{getSessionName(r.session_id)}</p>
+              </div>
+              <span className={`shrink-0 rounded-full px-2 py-1 text-xs font-bold ${statusBadge(r.status)}`}>{r.status}</span>
+            </div>
+            <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
+              <div><dt className="text-muted-foreground">Check in</dt><dd className="mt-1 font-medium">{r.check_in ? new Date(r.check_in).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</dd></div>
+              <div><dt className="text-muted-foreground">Check out</dt><dd className="mt-1 font-medium">{r.check_out ? new Date(r.check_out).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</dd></div>
+            </dl>
+            {r.notes && <p className="mt-3 border-t pt-3 text-xs text-muted-foreground">{r.notes}</p>}
+            <div className="mt-3 flex justify-end gap-2 border-t pt-3">
+              {!r.check_out && r.status !== "absent" && <Button variant="outline" size="sm" onClick={() => handleCheckOut(r.id)}><LogOut className="h-4 w-4" /> Check out</Button>}
+              <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" aria-label={`Delete attendance for ${r.student_name}`} onClick={() => handleDelete(r.id)}><Trash2 className="h-4 w-4" /></Button>
+            </div>
+          </article>
+        ))}
+      </div>
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="hidden w-full text-sm md:table">
           <thead>
             <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               <th className="p-3 text-left">Student</th>

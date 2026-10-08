@@ -481,8 +481,38 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
         </div>
       )}
 
+      <div className="space-y-3 md:hidden">
+        {paged.map((s, i) => {
+          const studentMoney = money.get(s.id);
+          return (
+            <article key={s.id} className="mobile-data-card rounded-md" onClick={() => setSelectedStudent(s)}>
+              <div className="flex items-start gap-3">
+                <input type="checkbox" aria-label={`Select ${s.name}`} className="mt-1 h-5 w-5 shrink-0 accent-primary" checked={selectedIds.includes(s.id)} onClick={e => e.stopPropagation()} onChange={() => toggleOne(s.id)} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <div><p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Student {page * perPage + i + 1}</p><h3 className="mt-1 break-words font-display text-base font-bold text-primary">{s.name}</h3></div>
+                    <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusColors[s.status || "active"] || "bg-muted"}`}>{s.status || "active"}</span>
+                  </div>
+                  <p className="mt-1 break-all font-mono text-xs text-muted-foreground">{s.phone_number || "No phone"}</p>
+                </div>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 gap-3 border-y py-3 text-xs">
+                <div><dt className="text-muted-foreground">Group</dt><dd className="mt-1 font-medium">{groupShortLabel(groups.find(g => g.id === s.school_group_id))}</dd></div>
+                <div><dt className="text-muted-foreground">Level</dt><dd className="mt-1 font-medium">{s.placement_test_result || "—"}</dd></div>
+                <div><dt className="text-muted-foreground">Paid</dt><dd className="mt-1 font-mono font-semibold text-success">{(studentMoney?.paid ?? s.paid_fees ?? 0).toLocaleString()}</dd></div>
+                <div><dt className="text-muted-foreground">Remaining</dt><dd className="mt-1 font-mono font-semibold text-destructive">{(studentMoney ? studentMoney.owed : s.remaining_fees ?? 0).toLocaleString()}</dd></div>
+              </dl>
+              <div className="mt-3 flex justify-end gap-2" onClick={e => e.stopPropagation()}>
+                <Button variant="outline" size="sm" onClick={() => openEdit(s)}><Pencil className="h-4 w-4" /> Edit</Button>
+                <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" aria-label={`Delete ${s.name}`} onClick={() => handleDelete(s.id)}><Trash2 className="h-4 w-4" /></Button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="hidden w-full text-sm md:table">
           <thead>
             <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               <th className="p-3">
