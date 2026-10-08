@@ -20,3 +20,7 @@
 - [x] Verify saved exam review and portal navigation with a signed-in account
 - [x] Improve public-page search metadata, crawler guidance and sitemap; verify titles and private-page exclusion
 - [x] Add the Capacitor native shell, device behavior, and local iPhone/Android handoff guide
+- [ ] Apply the Academic Heritage responsive foundation to shared controls, dialogs, navigation, and safe areas
+- [ ] Polish and verify all public and student workflows at iPhone and Android sizes
+- [ ] Polish and verify all teacher, secretary, and admin workflows at phone and tablet sizes
+- [ ] Complete authenticated responsive regression checks across student, teacher, and admin roles
