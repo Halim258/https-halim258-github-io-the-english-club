@@ -1430,12 +1430,13 @@ export default function LessonPage() {
   useEffect(() => {
     if (!lesson) return;
     const handler = (e: KeyboardEvent) => {
+      if (levelId === "exam-prep-six-week" && e.target instanceof HTMLElement && (e.target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName))) return;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); setCardIndex(i => Math.min(i + 1, 999)); }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); setCardIndex(i => Math.max(i - 1, 0)); }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [lesson]);
+  }, [lesson, levelId]);
 
   if (!lesson) {
     return (
@@ -1974,8 +1975,8 @@ export default function LessonPage() {
       {/* Card area — swipe enabled */}
       <div
         className={`flex flex-1 flex-col min-h-0 ${isPhonics ? "kid-type" : ""}`}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
+        onTouchStart={levelId === "exam-prep-six-week" ? undefined : onTouchStart}
+        onTouchEnd={levelId === "exam-prep-six-week" ? undefined : onTouchEnd}
       >
 
         {cards[cardIndex]}
