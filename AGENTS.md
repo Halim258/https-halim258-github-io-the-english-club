@@ -5,3 +5,4 @@
 - Centralize indexable public-page metadata in the SEO registry, render route heads with Helmet, and keep the sitemap limited to that registry; private and unknown routes default to noindex to avoid indexing account pages.
 - Keep revised exam-preparation lessons under a distinct course ID with authored weekly skill metadata and a dedicated task practice view, so legacy progress stays intact and exam tasks are not replaced by generic generated activities.
 - Keep Capacitor as a thin native wrapper around the shared React application, so web, iPhone, and Android use one interface and the same live backend.
+- Keep browser home-screen installation manifest-only unless offline use is explicitly requested, avoiding service-worker cache conflicts with live updates.
