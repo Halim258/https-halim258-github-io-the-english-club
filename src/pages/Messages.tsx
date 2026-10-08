@@ -178,9 +178,9 @@ export default function Messages() {
   if (!user) return null;
 
   return (
-    <div className="container mx-auto px-0 md:px-4 py-0 md:py-6 pb-20 md:pb-6 max-w-6xl">
+    <div className="container mx-auto max-w-6xl px-0 py-0 pb-20 md:px-4 md:py-6 md:pb-6">
       <div className="md:rounded-2xl md:border md:shadow-soft overflow-hidden bg-card">
-        <div className="grid md:grid-cols-[320px_1fr] min-h-[calc(100vh-8rem)] md:min-h-[70vh]">
+        <div className="grid min-h-[calc(100dvh-9rem-env(safe-area-inset-bottom,0px))] md:min-h-[70vh] md:grid-cols-[320px_1fr]">
           {/* Sidebar */}
           <aside className={`border-r bg-card ${conversationId ? "hidden md:block" : "block"}`}>
             <div className="flex items-center justify-between p-4 border-b">
@@ -197,7 +197,7 @@ export default function Messages() {
                 />
               </Dialog>
             </div>
-            <div className="overflow-y-auto max-h-[calc(100vh-14rem)]">
+            <div className="max-h-[calc(100dvh-15rem-env(safe-area-inset-bottom,0px))] overflow-y-auto md:max-h-[calc(100vh-14rem)]">
               {loading ? (
                 <p className="p-6 text-sm text-muted-foreground text-center">Loading…</p>
               ) : conversations.length === 0 ? (

@@ -289,7 +289,7 @@ export default function AdminDashboard() {
             {visibleGroups.map((g) => (
               <div key={g.title}>
                 <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{g.title}</p>
-                <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3 lg:grid-cols-1">
+                <div className="grid grid-cols-1 gap-px bg-border min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-1">
                   {g.items.map((t) => (
                     <button
                       key={t.id}
@@ -301,7 +301,7 @@ export default function AdminDashboard() {
                       }`}
                     >
                       <t.icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate">{t.label}</span>
+                      <span className="min-w-0 break-words leading-tight">{t.label}</span>
                     </button>
                   ))}
                 </div>

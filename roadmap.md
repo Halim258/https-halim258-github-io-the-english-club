@@ -9,9 +9,9 @@
 - [ ] Add a teacher completion step after each level test
 - [x] Create a distinct, lesson-specific reading passage and comprehension questions for every lesson
 - [x] Improve homepage and navigation UX with British Heritage styling and clearer mobile interactions
-- [ ] Verify and fix shared layouts across phone, tablet, laptop, and wide desktop sizes
+- [x] Verify and fix shared layouts across phone, tablet, laptop, and wide desktop sizes
 - [ ] Simplify notification controls and automatically clear unread indicators when notifications are viewed
-- [ ] Validate navigation, notifications, and representative pages with responsive browser checks
+- [x] Validate navigation, notifications, and representative pages with responsive browser checks
 - [x] Add a bilingual, screenshot-friendly monthly club schedule with staff-managed events and automatically synced group classes
 - [x] Modernise the admin dashboard: grouped section navigation, cleaner header, automatic monthly money totals and payment chart
 - [x] Tutor booking at /book-tutor (InstaPay/Vodafone Cash, manual confirm)
@@ -20,3 +20,7 @@
 - [x] Verify saved exam review and portal navigation with a signed-in account
 - [x] Improve public-page search metadata, crawler guidance and sitemap; verify titles and private-page exclusion
 - [x] Add the Capacitor native shell, device behavior, and local iPhone/Android handoff guide
+- [x] Apply the Academic Heritage responsive foundation to shared controls, dialogs, navigation, and safe areas
+- [x] Polish and verify public and student workflows at iPhone and Android sizes
+- [x] Polish and verify teacher, secretary, and admin workflows at phone and tablet sizes
+- [x] Complete authenticated responsive regression checks across student, teacher, and admin routes

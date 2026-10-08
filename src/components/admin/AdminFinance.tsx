@@ -145,8 +145,16 @@ export default function AdminFinance({ income, outcome, onRefresh }: Props) {
 
   const renderTable = (data: any[], type: "income" | "expense", pageNum: number, setPageNum: (fn: (p: number) => number) => void, totalPages: number) => (
     <div className="rounded-2xl border bg-card shadow-soft overflow-hidden">
+      <div className="space-y-3 p-3 md:hidden">
+        {data.slice(pageNum * perPage, (pageNum + 1) * perPage).map(r => (
+          <article key={r.id} className="mobile-data-card rounded-md">
+            <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h4 className="break-words font-semibold">{r.reason || "No reason"}</h4><p className="mt-1 text-xs text-muted-foreground">{r.category || "Uncategorised"} · {r.date ? new Date(r.date).toLocaleDateString("en-GB") : "No date"}</p></div><strong className={`shrink-0 font-mono ${type === "income" ? "text-success" : "text-destructive"}`}>{r.amount.toLocaleString()}</strong></div>
+            <div className="mt-3 flex justify-end gap-2 border-t pt-3"><Button variant="outline" size="sm" onClick={() => openEditRow(type, r)}><Pencil className="h-4 w-4" /> Edit</Button><Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" aria-label="Delete transaction" onClick={() => handleDeleteRow(type, r.id)}><Trash2 className="h-4 w-4" /></Button></div>
+          </article>
+        ))}
+      </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="hidden w-full text-sm md:table">
           <thead><tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase"><th className="p-3">Date</th><th className="p-3">Amount</th><th className="p-3">Reason</th><th className="p-3">Category</th><th className="p-3 text-center">Actions</th></tr></thead>
           <tbody>
             {data.slice(pageNum * perPage, (pageNum + 1) * perPage).map(r => (

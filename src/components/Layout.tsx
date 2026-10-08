@@ -45,7 +45,7 @@ export default function Layout() {
   const showBreadcrumbs = pathname !== "/" && pathname !== "/login" && pathname !== "/signup";
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh min-w-0 flex-col overflow-x-clip">
       <ScrollToTopOnNavigate />
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -54,7 +54,7 @@ export default function Layout() {
       <GlobalSearch />
       <PhonePrompt />
       {showBreadcrumbs && <Breadcrumbs />}
-      <main id="main-content" className="flex-1 pb-mobile-nav md:pb-0">
+      <main id="main-content" className="min-w-0 flex-1 pb-mobile-nav md:pb-0">
         {/* Enter-only transition: an exit animation ("wait" mode) can stall and
             leave the old page on screen, so links looked like they did nothing. */}
         <PageTransition key={pathname}>

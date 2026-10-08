@@ -290,9 +290,31 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
       </Dialog>
 
       {/* Table */}
+      <div className="space-y-3 md:hidden">
+        {paged.map((r: any) => (
+          <article key={r.id} className={`mobile-data-card rounded-md ${r.status === "faulty" ? "opacity-60" : ""}`} onClick={() => setSelectedReceipt(r)}>
+            <div className="flex items-start gap-3">
+              <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-primary" checked={selectedIds.includes(r.id)} onClick={e => e.stopPropagation()} onChange={() => toggleOne(r.id)} aria-label={`Select receipt ${r.receipt_number || "without number"}`} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2"><h3 className="break-words font-display font-bold text-primary">{r.student_name || "Unnamed student"}</h3><span className="shrink-0 font-editorial-mono text-xs">#{r.receipt_number || "—"}</span></div>
+                <p className="mt-1 text-xs text-muted-foreground">{receiptItemLabel(r.item_key, r.item_label)}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{r.reservation_date ? new Date(r.reservation_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "No date"}</p>
+              </div>
+            </div>
+            <dl className="mt-4 grid grid-cols-3 gap-2 border-y py-3 text-center text-xs"><div><dt className="text-muted-foreground">Fees</dt><dd className="mt-1 font-mono font-bold">{(r.fees || 0).toLocaleString()}</dd></div><div><dt className="text-muted-foreground">Paid</dt><dd className="mt-1 font-mono font-bold text-success">{(r.paid_fees || 0).toLocaleString()}</dd></div><div><dt className="text-muted-foreground">Remaining</dt><dd className="mt-1 font-mono font-bold text-destructive">{(r.remaining_fees || 0).toLocaleString()}</dd></div></dl>
+            <div className="mt-3 flex flex-wrap justify-end gap-2" onClick={e => e.stopPropagation()}>
+              {r.public_token && <Button variant="outline" size="icon" aria-label="Show QR code" onClick={() => showQr(r)}><QrCode className="h-4 w-4" /></Button>}
+              <Button variant="outline" size="icon" aria-label="Download receipt PDF" onClick={() => downloadReceiptPdf(r)}><Download className="h-4 w-4" /></Button>
+              <Button variant="outline" size="icon" aria-label={r.status === "faulty" ? "Restore receipt" : "Mark receipt faulty"} onClick={() => setStatus(r, r.status === "faulty" ? "issued" : "faulty")}><Ban className="h-4 w-4" /></Button>
+              <Button variant="outline" size="icon" aria-label="Edit receipt" onClick={() => openEdit(r)}><Pencil className="h-4 w-4" /></Button>
+              <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" aria-label="Delete receipt" onClick={() => handleDelete(r.id)}><Trash2 className="h-4 w-4" /></Button>
+            </div>
+          </article>
+        ))}
+      </div>
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="hidden w-full text-sm md:table">
             <thead>
               <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 <th className="p-3 text-left">Sel</th>

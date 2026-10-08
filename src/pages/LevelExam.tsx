@@ -90,7 +90,7 @@ export default function LevelExam() {
           <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">Section · {current.section}</span>
         </div>
         {current.passage && (
-          <div className="mb-5 max-h-72 overflow-y-auto border-l-4 border-l-primary bg-muted/30 p-4">
+          <div className="mb-5 max-h-[min(42dvh,24rem)] overflow-y-auto overscroll-contain border-l-4 border-l-primary bg-muted/30 p-4 sm:max-h-96">
             {current.passageTitle && <p className="mb-2 font-serif text-sm font-bold">{current.passageTitle}</p>}
             <p className="whitespace-pre-line text-sm leading-relaxed">{current.passage}</p>
           </div>
