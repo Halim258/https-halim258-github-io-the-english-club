@@ -1422,7 +1422,7 @@ export default function LessonPage() {
 
   const handleCompleteLesson = async () => {
     if (!levelId || !lesson) return;
-    await markComplete(levelId.toUpperCase(), lesson.lessonNumber);
+    await markComplete(levelId === "exam-prep-six-week" ? levelId : levelId.toUpperCase(), lesson.lessonNumber);
     setLessonDone(true);
   };
 
