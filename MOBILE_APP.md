@@ -38,6 +38,14 @@ The project is prepared as a Capacitor app for iPhone and Android. It loads the 
    npx cap sync
    ```
 
+If the iOS or Android project already exists, start every update by pulling the latest project, then run:
+
+```bash
+npm install
+npm run build
+npx cap sync
+```
+
 ## Run on a device or emulator
 
 For Android, install Android Studio and run:
