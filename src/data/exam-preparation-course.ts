@@ -1779,7 +1779,7 @@ export const sixWeekExamLessons: Record<string, LessonData> = Object.fromEntries
       return { question: `In academic English, what does “${word.word}” mean?`, options: shuffled, correct: shuffled.indexOf(word.meaning) };
     });
     const lesson: LessonData = {
-      levelId: "exam-prep", levelLabel: `IELTS & TOEFL · Week ${unit.week}`, lessonNumber,
+      levelId: "exam-prep-six-week", levelLabel: `IELTS & TOEFL · Week ${unit.week}`, lessonNumber,
       title: unit.title, description: `${unit.exam} · ${unit.skill} · Week ${unit.week}. ${unit.teach}`,
       heroImage: examImage, vocabulary,
       dialogue: [{ speaker: "Task", text: unit.task }, { speaker: "Model / review", text: unit.model }],
@@ -1791,6 +1791,6 @@ export const sixWeekExamLessons: Record<string, LessonData> = Object.fromEntries
       listening: { transcript: unit.text, questions: contextualQuestions },
       writingPrompt: unit.task, speakingPrompt: unit.task,
     };
-    return [`exam-prep-${lessonNumber}`, lesson];
+    return [`exam-prep-six-week-${lessonNumber}`, lesson];
   }),
 );
