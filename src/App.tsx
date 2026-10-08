@@ -13,6 +13,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import Library from "./pages/Library";
 import RouteSeo from "./components/RouteSeo";
+import NativeAppBridge from "./components/NativeAppBridge";
 
 // Lazy-loaded pages for better performance
 const Courses = lazyWithRetry(() => import("./pages/Courses"));
@@ -114,6 +115,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <NativeAppBridge />
         <RouteSeo />
         <SoundProvider />
         <Suspense fallback={<PageLoader />}>

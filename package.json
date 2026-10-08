@@ -9,6 +9,9 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
+    "mobile:sync": "cap sync",
+    "mobile:ios": "cap run ios",
+    "mobile:android": "cap run android",
     "test": "vitest run",
     "test:watch": "vitest"
   },

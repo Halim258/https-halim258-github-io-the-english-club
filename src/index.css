@@ -252,8 +252,16 @@
     @apply bg-background text-foreground font-sans antialiased;
     overflow-x: hidden;
     max-width: 100vw;
+    min-height: 100dvh;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+  }
+
+  html.native-app,
+  html.native-app body,
+  html.native-app #root {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -488,6 +496,14 @@
   /* Bottom nav safe area spacing */
   .pb-mobile-nav {
     padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .native-keyboard-open .pb-mobile-nav {
+    padding-bottom: 0;
+  }
+
+  .native-keyboard-open nav[aria-label="Primary"] {
+    display: none;
   }
 
   .scrollbar-hide {
