@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { notifyAdmins } from "@/lib/notifications";
+import { AUTH_REFRESH_EVENT } from "@/lib/native-auth";
 
 interface AuthState {
   user: User | null;
@@ -87,8 +88,17 @@ export function useAuth(): AuthState {
       }
     );
 
+    const refresh = async () => {
+      const { data: { user: refreshedUser } } = await supabase.auth.getUser();
+      if (cancelled) return;
+      if (refreshedUser) roleCache.delete(refreshedUser.id);
+      handleSession(refreshedUser ?? null);
+    };
+    window.addEventListener(AUTH_REFRESH_EVENT, refresh);
+
     return () => {
       cancelled = true;
+      window.removeEventListener(AUTH_REFRESH_EVENT, refresh);
       subscription.unsubscribe();
     };
   }, []);

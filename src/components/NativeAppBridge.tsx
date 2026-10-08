@@ -4,6 +4,8 @@ import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { Keyboard } from "@capacitor/keyboard";
 import { StatusBar, Style } from "@capacitor/status-bar";
+import { supabase } from "@/integrations/supabase/client";
+import { requestAuthRefresh, sanitizeAppPath } from "@/lib/native-auth";
 
 export default function NativeAppBridge() {
   const navigate = useNavigate();
@@ -18,6 +20,15 @@ export default function NativeAppBridge() {
     void StatusBar.setStyle({ style: Style.Dark });
     void StatusBar.setBackgroundColor({ color: "#F7F5EF" });
 
+    const refreshSession = async () => {
+      const { data } = await supabase.auth.getSession();
+      if (data.session) await supabase.auth.refreshSession();
+      requestAuthRefresh();
+    };
+
+    const handleOnline = () => { void refreshSession(); };
+    window.addEventListener("online", handleOnline);
+
     const listeners = [
       App.addListener("backButton", ({ canGoBack }) => {
         if (canGoBack && pathname !== "/") {
@@ -27,13 +38,11 @@ export default function NativeAppBridge() {
         void App.minimizeApp();
       }),
       App.addListener("appUrlOpen", ({ url }) => {
-        try {
-          const openedUrl = new URL(url);
-          const nextPath = `${openedUrl.pathname}${openedUrl.search}${openedUrl.hash}`;
-          navigate(nextPath || "/", { replace: true });
-        } catch {
-          // Ignore malformed links instead of interrupting the active screen.
-        }
+        const nextPath = sanitizeAppPath(url);
+        if (nextPath) navigate(nextPath, { replace: true });
+      }),
+      App.addListener("appStateChange", ({ isActive }) => {
+        if (isActive) void refreshSession();
       }),
       Keyboard.addListener("keyboardWillShow", () => {
         document.documentElement.classList.add("native-keyboard-open");
@@ -45,6 +54,7 @@ export default function NativeAppBridge() {
 
     return () => {
       document.documentElement.classList.remove("native-app", "native-keyboard-open");
+      window.removeEventListener("online", handleOnline);
       void Promise.all(listeners.map(async (listener) => (await listener).remove()));
     };
   }, [navigate, pathname]);

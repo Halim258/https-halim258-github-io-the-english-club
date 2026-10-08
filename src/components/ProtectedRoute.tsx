@@ -1,4 +1,4 @@
-import { Navigate, Link } from "react-router-dom";
+import { Navigate, Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ function MinimumLevelNotice({ requiredLevel }: { requiredLevel: string }) {
 
 
 export default function ProtectedRoute({ children, requiredRole, requireMember, minimumLevel }: Props) {
+  const location = useLocation();
   const { user, role, loading } = useAuth();
   const { isMember, loading: memberLoading } = useMembership();
   const [levelAllowed, setLevelAllowed] = useState<boolean | null>(minimumLevel ? null : true);
@@ -77,7 +78,8 @@ export default function ProtectedRoute({ children, requiredRole, requireMember, 
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    const intendedPath = `${location.pathname}${location.search}`;
+    return <Navigate to={`/login?redirect=${encodeURIComponent(intendedPath)}`} replace />;
   }
 
   if (requiredRole === "admin" && role !== "admin" && role !== "secretary") {
