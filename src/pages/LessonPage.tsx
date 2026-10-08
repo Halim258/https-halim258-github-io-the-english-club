@@ -24,6 +24,8 @@ import { getLessonPosition, setLessonPosition } from "@/lib/lesson-position";
 import type { RolePlayScenario } from "@/data/industry-course-builder";
 import { getCustomerServiceToolkit } from "@/data/customer-service-workplace";
 import WorkplaceToolkitCard from "@/components/lesson/WorkplaceToolkitCard";
+import ExamPreparationPractice from "@/components/lesson/ExamPreparationPractice";
+import { getExamPrepUnit } from "@/data/exam-preparation-course";
 
 /* ───── Fullscreen no-scroll shell ───── */
 const Shell = ({ children }: { children: React.ReactNode }) => (
@@ -1584,6 +1586,10 @@ export default function LessonPage() {
         return cards;
       }
       case "activity": {
+        if (lesson.levelId === "exam-prep-six-week") {
+          const unit = getExamPrepUnit(lesson.lessonNumber);
+          if (unit) return [<ExamPreparationPractice key={key} unit={unit} lessonKey={key} userId={user?.id} speak={speak} stop={stop} speaking={speaking} />];
+        }
         const lid = lesson.levelId || "";
         const isCustomerService = lid === "customer-service";
         const isEs = lid.startsWith("es-");

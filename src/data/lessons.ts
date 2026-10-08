@@ -58,6 +58,7 @@ export interface LessonData {
 }
 
 import { readingLessons } from "./reading-lessons";
+import { sixWeekExamLessons } from "./exam-preparation-course";
 import { a1Lessons } from "./a1-lessons";
 import { a2Lessons } from "./a2-lessons";
 import { b1Lessons } from "./b1-lessons";
@@ -896,6 +897,7 @@ export const lessons: Record<string, LessonData> = {
   ...safetyEnglishLessons,
   ...egyptianSchoolLessons,
   ...phonicsLessons,
+  ...sixWeekExamLessons,
 };
 
 // Add structured workplace role-plays to every industry lesson.
