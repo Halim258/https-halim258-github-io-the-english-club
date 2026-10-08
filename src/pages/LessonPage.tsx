@@ -1589,7 +1589,7 @@ export default function LessonPage() {
       case "activity": {
         if (lesson.levelId === "exam-prep-six-week") {
           const unit = getExamPrepUnit(lesson.lessonNumber);
-          if (unit) return [<ExamPreparationPractice key={key} unit={unit} lessonKey={key} userId={user?.id} speak={speak} stop={stop} speaking={speaking} />];
+          if (unit) return [<ExamPreparationPractice key={`${key}:${user?.id ?? "guest"}`} unit={unit} lessonKey={key} userId={user?.id} speak={speak} stop={stop} speaking={speaking} />];
         }
         const lid = lesson.levelId || "";
         const isCustomerService = lid === "customer-service";
