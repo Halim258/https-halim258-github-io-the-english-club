@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "mobile:sync": "cap sync",
+    "mobile:assets": "capacitor-assets generate",
     "mobile:ios": "cap run ios",
     "mobile:android": "cap run android",
     "test": "vitest run",

@@ -25,7 +25,13 @@ The project is prepared as a Capacitor app for iPhone and Android. It uses the s
    npx cap update android
    ```
 
-5. Build and sync the shared app:
+5. Generate the English Club app icons and launch screens:
+
+   ```bash
+   npm run mobile:assets
+   ```
+
+6. Build and sync the shared app:
 
    ```bash
    npm run build
