@@ -82,7 +82,7 @@ export default function AppDownloadDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <button
         onClick={handleDownload}
-        className="group relative flex h-12 items-center justify-center gap-3 border border-primary bg-primary px-6 text-primary-foreground shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-accent hover:shadow-xl active:translate-y-0 active:shadow-inner w-full sm:w-auto sm:px-8 cursor-pointer"
+        className="group relative flex h-12 items-center justify-center gap-3 border border-secondary bg-secondary px-6 text-secondary-foreground shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:shadow-xl active:translate-y-0 active:shadow-inner w-full sm:w-auto sm:px-8 cursor-pointer"
       >
         <span className="pointer-events-none absolute inset-0.5 border border-accent/20 sm:group-hover:border-primary-foreground/20" />
         <span className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-0 bg-accent opacity-30 transition-all duration-500 group-hover:w-full" />
