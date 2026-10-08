@@ -80,15 +80,21 @@ export default function AppDownloadDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <Button
-        size="lg"
-        variant="outline"
-        className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8"
+      <button
         onClick={handleDownload}
+        className="group relative flex h-12 items-center justify-center gap-3 border border-secondary bg-secondary px-6 text-secondary-foreground shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:shadow-xl active:translate-y-0 active:shadow-inner w-full sm:w-auto sm:px-8 cursor-pointer"
       >
-        {installed ? <CheckCircle2 className="h-4 w-4" /> : <Download className="h-4 w-4" />}
-        {installed ? "Application Installed" : "Download Application"}
-      </Button>
+        <span className="pointer-events-none absolute inset-0.5 border border-accent/20 sm:group-hover:border-primary-foreground/20" />
+        <span className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-0 bg-accent opacity-30 transition-all duration-500 group-hover:w-full" />
+        {installed ? (
+          <CheckCircle2 className="h-5 w-5 transition-transform duration-300" />
+        ) : (
+          <Download className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5" />
+        )}
+        <span className="text-sm font-semibold uppercase tracking-wide">
+          {installed ? "Application Installed" : "Download Application"}
+        </span>
+      </button>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">
