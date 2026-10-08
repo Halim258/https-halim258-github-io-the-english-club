@@ -1422,7 +1422,7 @@ export default function LessonPage() {
 
   const handleCompleteLesson = async () => {
     if (!levelId || !lesson) return;
-    await markComplete(levelId.toUpperCase(), lesson.lessonNumber);
+    await markComplete(levelId === "exam-prep-six-week" ? levelId : levelId.toUpperCase(), lesson.lessonNumber);
     setLessonDone(true);
   };
 
@@ -1430,12 +1430,13 @@ export default function LessonPage() {
   useEffect(() => {
     if (!lesson) return;
     const handler = (e: KeyboardEvent) => {
+      if (levelId === "exam-prep-six-week" && e.target instanceof HTMLElement && (e.target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName))) return;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); setCardIndex(i => Math.min(i + 1, 999)); }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); setCardIndex(i => Math.max(i - 1, 0)); }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [lesson]);
+  }, [lesson, levelId]);
 
   if (!lesson) {
     return (
@@ -1588,7 +1589,7 @@ export default function LessonPage() {
       case "activity": {
         if (lesson.levelId === "exam-prep-six-week") {
           const unit = getExamPrepUnit(lesson.lessonNumber);
-          if (unit) return [<ExamPreparationPractice key={key} unit={unit} lessonKey={key} userId={user?.id} speak={speak} stop={stop} speaking={speaking} />];
+          if (unit) return [<ExamPreparationPractice key={`${key}:${user?.id ?? "guest"}`} unit={unit} lessonKey={key} userId={user?.id} speak={speak} stop={stop} speaking={speaking} />];
         }
         const lid = lesson.levelId || "";
         const isCustomerService = lid === "customer-service";
@@ -1974,8 +1975,8 @@ export default function LessonPage() {
       {/* Card area — swipe enabled */}
       <div
         className={`flex flex-1 flex-col min-h-0 ${isPhonics ? "kid-type" : ""}`}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
+        onTouchStart={levelId === "exam-prep-six-week" ? undefined : onTouchStart}
+        onTouchEnd={levelId === "exam-prep-six-week" ? undefined : onTouchEnd}
       >
 
         {cards[cardIndex]}

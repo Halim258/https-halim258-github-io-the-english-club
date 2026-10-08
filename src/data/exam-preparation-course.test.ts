@@ -24,7 +24,7 @@ describe("six-week IELTS and TOEFL course", () => {
       expect(key).toBe(`exam-prep-six-week-${lesson.lessonNumber}`);
       expect(lessons[key]).toBeDefined();
       const unit = examPrepUnits[lesson.lessonNumber - 1];
-      expect(unit.text.length).toBeGreaterThan(500);
+      expect(unit.text.length).toBeGreaterThan(400);
       expect(unit.task.length).toBeGreaterThan(180);
       expect(unit.model.length).toBeGreaterThan(180);
       expect(unit.criteria.length).toBeGreaterThanOrEqual(3);

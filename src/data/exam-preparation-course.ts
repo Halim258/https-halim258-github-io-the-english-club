@@ -35,7 +35,7 @@ export const examPrepUnits: ExamPrepUnit[] = [
     "exam": "Both",
     "title": "IELTS & TOEFL — diagnostic and target setting",
     "teach": "IELTS reports bands 0–9; TOEFL iBT tests taken from 21 January 2026 report 1–6 in half-band steps, with a comparable overall 0–120 score during the transition. Neither exam has a universal pass mark: check the receiving institution’s overall AND section requirements. This course prepares IELTS Academic, includes General Training differences, and uses the updated TOEFL tasks. A short practice score is not an official band prediction.",
-    "text": "Mariam wants to apply to two universities. University A accepts IELTS Academic with an overall band of 6.5, but requires at least 6.0 in every skill. University B accepts TOEFL and lists its current section requirements on its admissions page. Mariam’s practice IELTS profile is Listening 7.0, Reading 7.0, Writing 5.5 and Speaking 6.5. Her average is 6.5, but the writing result falls below University A’s minimum.\n\nShe has six weeks to prepare. Instead of repeating her strongest skill every day, she allocates extra time to writing, keeps two reading and listening sessions each week, and records speaking responses. Her teacher reviews one essay and one recording weekly. She records the reason for each mistake, not just the answer. Before booking a test, she checks which test version each university accepts and how long its score remains acceptable.",
+    "text": "Mariam wants to apply to two universities. University A accepts IELTS Academic with an overall band of 6.5, but requires at least 6.0 in every skill. University B accepts TOEFL and lists its current section requirements on its admissions page. Mariam’s practice IELTS profile is Listening 7.0, Reading 7.0, Writing 5.5 and Speaking 6.5. Her mean is 6.75, which rounds to overall band 7.0, but the writing result falls below University A’s minimum.\n\nShe has six weeks to prepare. Instead of repeating her strongest skill every day, she allocates extra time to writing, keeps two reading and listening sessions each week, and records speaking responses. Her teacher reviews one essay and one recording weekly. She records the reason for each mistake, not just the answer. Before booking a test, she checks which test version each university accepts and how long its score remains acceptable.",
     "questions": [
       {
         "question": "Why is Mariam not yet meeting University A’s requirement?",
@@ -189,7 +189,7 @@ export const examPrepUnits: ExamPrepUnit[] = [
       }
     ],
     "task": "Listen once without the transcript. Complete these notes with NO MORE THAN TWO WORDS AND/OR A NUMBER: Surname; start time; first-class date; equipment to bring. Replay and identify each correction before checking the answers.",
-    "model": "Haines; 5:30; 12 June; a towel. The old leaflet and the caller’s initial suggestion are distractors. Write the corrected details, not the first number you hear.",
+    "model": "Haines; 5:30; 12 June; a towel. The old leaflet and the caller’s initial suggestion are distractors. Write the corrected details, not the first number you hear. A common error is writing 10 June from the outdated leaflet. Replay the correction and check that the final answer stays within the word limit.",
     "criteria": [
       "Respect the stated word limit",
       "Recognize corrected details",
@@ -303,7 +303,7 @@ export const examPrepUnits: ExamPrepUnit[] = [
       }
     ],
     "task": "Record answers of 20–30 seconds each: What do you study or do for work? What do you like about your area? Do you enjoy reading? Has your free time changed recently? Use a reason and an example, then repeat one answer without memorizing it.",
-    "model": "I enjoy reading non-fiction because I like understanding how things work. Recently I read a short book about renewable energy, which connected well with my university course.",
+    "model": "I enjoy reading non-fiction because I like understanding how things work. Recently I read a short book about renewable energy, which connected well with my university course. The answer gives a preference, a reason and a recent example. Add one detail about what you learned, but avoid an unrelated long summary of the book.",
     "criteria": [
       "Answer the actual question",
       "Develop with relevant reasons and examples",
@@ -358,7 +358,7 @@ export const examPrepUnits: ExamPrepUnit[] = [
       }
     ],
     "task": "In 10 minutes, match headings to all three paragraphs. Complete: Volunteers inspect the ___ regularly (ONE WORD). Write one matching-features question using “volunteers” and “organisers”, then answer it from the passage.",
-    "model": "A: social connection. B: reducing water use. C: soil safety. Completion: tanks. A heading must cover the whole paragraph rather than repeat one striking word.",
+    "model": "A: social connection. B: reducing water use. C: soil safety. Completion: tanks. A heading must cover the whole paragraph rather than repeat one striking word. For paragraph C, the soil-testing precaution is the main issue. Raised beds are a supporting solution, not a description of the entire paragraph.",
     "criteria": [
       "Separate main ideas from supporting details",
       "Track paragraph locations",
@@ -472,7 +472,7 @@ export const examPrepUnits: ExamPrepUnit[] = [
       }
     ],
     "task": "Draw a south entrance, central reception and north exhibition hall. Listen without the transcript and label cafe, shop, workshop, toilets and garden. Match each facility to its opening or booking rule. Replay to check the changed shop location.",
-    "model": "Cafe: west of reception. Shop: east of reception. Workshop: east of the hall. Toilets: west of the hall. Garden: behind the hall. The old shop location is a distractor.",
+    "model": "Cafe: west of reception. Shop: east of reception. Workshop: east of the hall. Toilets: west of the hall. Garden: behind the hall. The old shop location is a distractor. Check the map from the fixed south entrance. The workshop needs booking; the exhibition stays open later than the cafe and does not require booking.",
     "criteria": [
       "Follow directions from a fixed starting point",
       "Recognize changes and contrasts",
@@ -529,7 +529,7 @@ export const examPrepUnits: ExamPrepUnit[] = [
       }
     ],
     "task": "Listen once. Give suitable spoken replies to: “Would you mind closing the window?”; “Why don’t we meet after class?”; “I’m afraid the room is already booked.” Then write the temporary stop location and what remains unchanged.",
-    "model": "“Not at all, I’ll close it.” “That sounds good; what time?” “Is there another room available?” Temporary stop: beside the sports hall. The route and price are unchanged.",
+    "model": "“Not at all, I’ll close it.” “That sounds good; what time?” “Is there another room available?” Temporary stop: beside the sports hall. The route and price are unchanged. Each reply responds to intention rather than a repeated word. A request invites action, a suggestion invites agreement, and a problem may invite an alternative.",
     "criteria": [
       "Respond to communicative intention",
       "Identify the announcement’s purpose",
