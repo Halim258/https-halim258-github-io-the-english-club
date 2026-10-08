@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, MoreVertical, Share2, Smartphone } from "lucide-react";
+import { CheckCircle2, Download, MoreVertical, Share2, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -7,7 +7,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 
 interface InstallPromptEvent extends Event {
@@ -15,11 +14,32 @@ interface InstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
+type Device = "ios" | "android" | "other";
+
+function detectDevice(): Device {
+  const agent = window.navigator.userAgent.toLowerCase();
+  const isIPad = window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+  if (/iphone|ipad|ipod/.test(agent) || isIPad) return "ios";
+  if (agent.includes("android")) return "android";
+  return "other";
+}
+
+function isInstalled() {
+  const navigatorWithStandalone = window.navigator as Navigator & { standalone?: boolean };
+  return window.matchMedia("(display-mode: standalone)").matches || navigatorWithStandalone.standalone === true;
+}
+
 export default function AppDownloadDialog() {
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [open, setOpen] = useState(false);
+  const [device, setDevice] = useState<Device>("other");
+  const [installed, setInstalled] = useState(false);
   const [instructions, setInstructions] = useState<"ios" | "android" | null>(null);
 
   useEffect(() => {
+    setDevice(detectDevice());
+    setInstalled(isInstalled());
+
     const capturePrompt = (event: Event) => {
       event.preventDefault();
       setInstallPrompt(event as InstallPromptEvent);
@@ -29,63 +49,105 @@ export default function AppDownloadDialog() {
     return () => window.removeEventListener("beforeinstallprompt", capturePrompt);
   }, []);
 
-  const installOnAndroid = async () => {
+  const requestInstall = async () => {
     if (!installPrompt) {
-      setInstructions("android");
+      setInstructions(device === "ios" ? "ios" : "android");
+      setOpen(true);
       return;
     }
 
     await installPrompt.prompt();
     const choice = await installPrompt.userChoice;
-    if (choice.outcome === "accepted") setInstallPrompt(null);
+    if (choice.outcome === "accepted") {
+      setInstallPrompt(null);
+      setInstalled(true);
+      setOpen(true);
+    }
+  };
+
+  const handleDownload = () => {
+    if (installed) {
+      setOpen(true);
+      return;
+    }
+    if (installPrompt) {
+      void requestInstall();
+      return;
+    }
+    setInstructions(device === "ios" ? "ios" : device === "android" ? "android" : null);
+    setOpen(true);
   };
 
   return (
-    <Dialog onOpenChange={(open) => !open && setInstructions(null)}>
-      <DialogTrigger asChild>
-        <Button size="lg" variant="outline" className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8">
-          <Download className="h-4 w-4" /> Download Application
-        </Button>
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <Button
+        size="lg"
+        variant="outline"
+        className="h-12 w-full justify-center px-6 sm:w-auto sm:px-8"
+        onClick={handleDownload}
+      >
+        {installed ? <CheckCircle2 className="h-4 w-4" /> : <Download className="h-4 w-4" />}
+        {installed ? "Application Installed" : "Download Application"}
+      </Button>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl">Download The English Club</DialogTitle>
-          <DialogDescription>Choose your phone to add the application to your home screen.</DialogDescription>
+          <DialogTitle className="font-display text-2xl">
+            {installed ? "The English Club is installed" : "Get The English Club Application"}
+          </DialogTitle>
+          <DialogDescription>
+            {installed
+              ? "Open it from your phone's home screen."
+              : device === "ios"
+                ? "Add it to your iPhone or iPad home screen."
+                : device === "android"
+                  ? "Install it on your Android home screen."
+                  : "Add it to your phone's home screen for quick access."}
+          </DialogDescription>
         </DialogHeader>
 
-        <div className="grid gap-3 pt-2 sm:grid-cols-2">
-          <Button
-            variant="outline"
-            className="h-auto min-h-24 flex-col gap-2 border-foreground/15 py-4"
-            onClick={() => setInstructions("ios")}
-          >
-            <Smartphone className="h-7 w-7" />
-            <span>iOS</span>
-            <span className="text-xs font-normal text-muted-foreground">iPhone &amp; iPad</span>
-          </Button>
-          <Button
-            variant="editorial"
-            className="h-auto min-h-24 flex-col gap-2 py-4"
-            onClick={installOnAndroid}
-          >
-            <Download className="h-7 w-7" />
-            <span>Android</span>
-            <span className="text-xs font-normal opacity-80">Install application</span>
-          </Button>
-        </div>
-
-        {instructions === "ios" && (
-          <div className="border-l-4 border-primary bg-muted/60 p-4 text-sm leading-6">
-            <p className="font-semibold">On Safari:</p>
-            <p className="mt-1 flex items-center gap-2"><Share2 className="h-4 w-4 shrink-0" /> Tap Share, then choose “Add to Home Screen”.</p>
+        {installed && (
+          <div className="flex items-center gap-3 border-l-4 border-primary bg-muted/60 p-4 text-sm">
+            <CheckCircle2 className="h-6 w-6 shrink-0 text-primary" />
+            <p>The application is ready on this device.</p>
           </div>
         )}
 
-        {instructions === "android" && (
-          <div className="border-l-4 border-primary bg-muted/60 p-4 text-sm leading-6">
-            <p className="font-semibold">On Chrome:</p>
-            <p className="mt-1 flex items-center gap-2"><MoreVertical className="h-4 w-4 shrink-0" /> Open the browser menu, then choose “Install app” or “Add to Home screen”.</p>
+        {!installed && instructions === "ios" && (
+          <div className="space-y-3 border-l-4 border-primary bg-muted/60 p-4 text-sm leading-6">
+            <p className="font-semibold">Two quick steps in Safari</p>
+            <p className="flex items-center gap-3"><span className="font-semibold">1</span><Share2 className="h-5 w-5 shrink-0" /> Tap the Share button.</p>
+            <p className="flex items-center gap-3"><span className="font-semibold">2</span><Smartphone className="h-5 w-5 shrink-0" /> Tap “Add to Home Screen”, then “Add”.</p>
           </div>
+        )}
+
+        {!installed && instructions === "android" && (
+          <div className="space-y-3 border-l-4 border-primary bg-muted/60 p-4 text-sm leading-6">
+            <p className="font-semibold">Install from Chrome</p>
+            <p className="flex items-center gap-3"><MoreVertical className="h-5 w-5 shrink-0" /> Tap the menu, then “Install app”.</p>
+          </div>
+        )}
+
+        {!installed && device === "other" && instructions === null && (
+          <div className="grid gap-3 pt-1 sm:grid-cols-2">
+            <Button variant="outline" className="h-14" onClick={() => setInstructions("ios")}>
+              <Smartphone className="h-5 w-5" /> iPhone or iPad
+            </Button>
+            <Button variant="editorial" className="h-14" onClick={requestInstall}>
+              <Download className="h-5 w-5" /> Android
+            </Button>
+          </div>
+        )}
+
+        {!installed && device === "android" && installPrompt && (
+          <Button variant="editorial" className="h-12 w-full" onClick={requestInstall}>
+            <Download className="h-5 w-5" /> Install now
+          </Button>
+        )}
+
+        {!installed && instructions !== null && device === "other" && (
+          <Button variant="ghost" className="w-full" onClick={() => setInstructions(null)}>
+            Choose another device
+          </Button>
         )}
       </DialogContent>
     </Dialog>
