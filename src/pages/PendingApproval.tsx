@@ -36,10 +36,10 @@ export default function PendingApproval() {
       <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
         <Clock className="h-8 w-8 text-primary" />
       </div>
-      <h1 className="mb-3 font-display text-2xl font-semibold">Membership pending approval</h1>
+      <h1 className="mb-3 font-display text-2xl font-semibold">Access pending approval</h1>
       <p className="mb-6 text-sm text-muted-foreground">
-        Thanks for signing up! To unlock the courses, you need to become a member of
-        The English Club. Contact us on WhatsApp to complete your enrollment — an admin
+         Thanks for signing up! To unlock the courses, contact The English Club on
+         WhatsApp to complete your enrollment — an admin
         will approve your account right after payment is confirmed.
       </p>
       <div className="flex flex-col gap-3 sm:flex-row">
