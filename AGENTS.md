@@ -6,3 +6,4 @@
 - Keep revised exam-preparation lessons under a distinct course ID with authored weekly skill metadata and a dedicated task practice view, so legacy progress stays intact and exam tasks are not replaced by generic generated activities.
 - Keep Capacitor as a thin native wrapper around the shared React application, so web, iPhone, and Android use one interface and the same live backend.
 - Keep browser home-screen installation manifest-only unless offline use is explicitly requested, avoiding service-worker cache conflicts with live updates.
+- Keep responsive behavior in shared UI primitives and app-shell utilities first, then use compact cards instead of wide tables for essential staff workflows on phones, so all roles inherit accessible touch targets and safe-area handling.
