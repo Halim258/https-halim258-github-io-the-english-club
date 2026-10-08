@@ -1,3 +1,4 @@
+- [ ] Expand Exam Preparation into a complete six-week IELTS/TOEFL curriculum and verify real lesson content
 - [x] Improve lesson content so each lesson is level-appropriate (A1-C2 depth calibration)
 - [x] Add Hospitality English and IT English industry courses with clear CEFR prerequisites and complete lesson maps
 - [x] Add real role-play scenarios and model dialogues to Customer Service lessons and render them in the lesson player
