@@ -46,6 +46,7 @@ import ScrollToTopButton from "@/components/ScrollToTopButton";
 import LearningGuide from "@/components/home/LearningGuide";
 import OnboardingTour from "@/components/OnboardingTour";
 import WordOfTheDay from "@/components/home/WordOfTheDay";
+import AppDownloadDialog from "@/components/AppDownloadDialog";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -303,6 +304,7 @@ export default function Home() {
                   Online Classes <Video className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
+              <AppDownloadDialog />
             </div>
 
             <div className="grid grid-cols-3 gap-3 border-t border-foreground/15 pt-6 sm:gap-6 md:pt-8">
