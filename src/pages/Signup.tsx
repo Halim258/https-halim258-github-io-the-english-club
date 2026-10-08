@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { z } from "zod";
+import { getAuthReturnUrl } from "@/lib/native-auth";
 
 type Role = "student" | "teacher";
 
@@ -99,7 +100,7 @@ export default function Signup() {
       email: email.trim(),
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/login`,
+        emailRedirectTo: getAuthReturnUrl("/login"),
         data: { full_name: name.trim(), phone: cleanPhone, role, youtube_intro_url: role === "teacher" ? youtubeUrl.trim() : undefined },
       },
     });

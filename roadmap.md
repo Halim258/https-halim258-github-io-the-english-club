@@ -24,3 +24,4 @@
 - [x] Polish and verify public and student workflows at iPhone and Android sizes
 - [x] Polish and verify teacher, secretary, and admin workflows at phone and tablet sizes
 - [x] Complete authenticated responsive regression checks across student, teacher, and admin routes
+- [x] Align iOS and Android activation, approval, paid access, role routing, password recovery, and session resume with the live website

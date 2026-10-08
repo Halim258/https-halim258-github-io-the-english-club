@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,15 +40,21 @@ export default function Login() {
   const [capsLock, setCapsLock] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
   const { user, role, loading: authLoading } = useAuth();
 
   useEffect(() => {
     if (authLoading || !user) return;
+    const redirect = new URLSearchParams(location.search).get("redirect");
+    if (redirect?.startsWith("/") && !redirect.startsWith("//")) {
+      navigate(redirect, { replace: true });
+      return;
+    }
     if (role === "admin" || role === "secretary") navigate("/admin", { replace: true });
     else if (role === "teacher") navigate("/teacher-dashboard", { replace: true });
     else navigate("/courses", { replace: true });
-  }, [user, role, authLoading, navigate]);
+  }, [user, role, authLoading, navigate, location.search]);
 
   useEffect(() => {
     const saved = localStorage.getItem("remembered_email");

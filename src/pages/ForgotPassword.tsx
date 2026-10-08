@@ -7,6 +7,7 @@ import { GraduationCap, Loader2, ArrowLeft, Mail, AlertCircle, ShieldCheck } fro
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { z } from "zod";
+import { getAuthReturnUrl } from "@/lib/native-auth";
 
 const emailSchema = z.string().trim().email("Please enter a valid email address").max(255);
 
@@ -32,7 +33,7 @@ export default function ForgotPassword() {
     // enumeration. Supabase issues a single-use link that expires (default
     // 1 hour) server-side.
     await supabase.auth.resetPasswordForEmail(parsed.data, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: getAuthReturnUrl("/reset-password"),
     });
     setLoading(false);
     setSent(true);

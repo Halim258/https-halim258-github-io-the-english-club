@@ -1,9 +1,31 @@
-import { Link } from "react-router-dom";
-import { Clock, MessageCircle, LogOut } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Clock, MessageCircle, LogOut, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import { requestAuthRefresh } from "@/lib/native-auth";
 
 export default function PendingApproval() {
+  const navigate = useNavigate();
+  const [checking, setChecking] = useState(false);
+
+  const checkAccess = async () => {
+    setChecking(true);
+    const { data, error } = await supabase.rpc("is_current_user_member");
+    setChecking(false);
+    if (!error && data === true) {
+      requestAuthRefresh();
+      navigate("/courses", { replace: true });
+    }
+  };
+
+  useEffect(() => {
+    const timer = window.setInterval(() => { void checkAccess(); }, 30000);
+    const onVisible = () => { if (document.visibilityState === "visible") void checkAccess(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+  }, []);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     window.location.href = "/";
@@ -30,6 +52,10 @@ export default function PendingApproval() {
         <Button asChild variant="outline" size="lg" className="rounded-full">
           <Link to="/">Back to home</Link>
         </Button>
+        <Button variant="outline" size="lg" className="rounded-full" onClick={() => void checkAccess()} disabled={checking}>
+          <RefreshCw className={`mr-2 h-4 w-4 ${checking ? "animate-spin" : ""}`} />
+          Check access
+        </Button>
       </div>
       <button
         onClick={handleLogout}
@@ -38,7 +64,7 @@ export default function PendingApproval() {
         <LogOut className="h-3 w-3" /> Sign out
       </button>
       <p className="mt-6 text-xs text-muted-foreground/70">
-        Already approved? Refresh the page after the admin confirms your membership.
+        This page checks automatically after staff confirms your access.
       </p>
     </div>
   );

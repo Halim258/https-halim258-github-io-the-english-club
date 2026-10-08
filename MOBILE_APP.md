@@ -1,6 +1,6 @@
 # The English Club mobile app
 
-The project is prepared as a Capacitor app for iPhone and Android. It uses the same hosted English Club experience and backend as the website, so users keep the same accounts, courses, progress, bookings, and messages.
+The project is prepared as a Capacitor app for iPhone and Android. It loads the live `englishclubwebsite.com` application and uses the same backend as the website, so users keep the same accounts, approvals, paid access, roles, courses, progress, bookings, and messages.
 
 ## First-time setup
 
@@ -53,6 +53,14 @@ npx cap run ios
 ```
 
 After every future `git pull`, run `npm install` when dependencies changed, then run `npm run build` and `npx cap sync` before opening the native project.
+
+## Activation and access
+
+- Confirmation and password-reset emails return to `https://englishclubwebsite.com`, never the Lovable sandbox.
+- The app refreshes the signed-in session and access decision whenever it returns to the foreground or reconnects.
+- Students waiting for staff approval can leave the waiting screen open; it checks automatically and also includes a **Check access** button.
+- Course access is never granted by the phone itself. The live account role, approval, and paid-access status remain authoritative.
+- Add `https://englishclubwebsite.com` as an Associated Domain / App Link in the final signed iOS and Android projects if email links should open the installed app directly. Without that optional store configuration, the link safely opens the website and the student can return to the app and sign in.
 
 ## Store publishing
 

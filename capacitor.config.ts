@@ -5,8 +5,13 @@ const config: CapacitorConfig = {
   appName: 'the-english-club',
   webDir: 'dist',
   server: {
-    url: 'https://f5e26bd0-bb06-4389-b12a-029b2738b94e.lovableproject.com?forceHideBadge=true',
-    cleartext: true,
+    url: 'https://englishclubwebsite.com',
+    cleartext: false,
+    allowNavigation: [
+      'englishclubwebsite.com',
+      '*.englishclubwebsite.com',
+      'the-english-club.lovable.app',
+    ],
   },
   backgroundColor: '#F7F5EF',
   ios: {

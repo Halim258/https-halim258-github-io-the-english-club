@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
+import { AUTH_REFRESH_EVENT } from "@/lib/native-auth";
 
 const cache = new Map<string, boolean>();
 
@@ -8,6 +9,16 @@ export function useMembership() {
   const { user, role, loading: authLoading } = useAuth();
   const [isMember, setIsMember] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (user) cache.delete(user.id);
+      setRefreshKey((key) => key + 1);
+    };
+    window.addEventListener(AUTH_REFRESH_EVENT, refresh);
+    return () => window.removeEventListener(AUTH_REFRESH_EVENT, refresh);
+  }, [user]);
 
   useEffect(() => {
     let cancelled = false;
@@ -17,6 +28,7 @@ export function useMembership() {
     if (role === "admin" || role === "secretary" || role === "teacher") {
       setIsMember(true); setLoading(false); return;
     }
+    setLoading(true);
     const cached = cache.get(user.id);
     if (cached !== undefined) { setIsMember(cached); setLoading(false); return; }
 
@@ -35,7 +47,7 @@ export function useMembership() {
       .finally(() => { clearTimeout(fallback); if (!cancelled) setLoading(false); });
 
     return () => { cancelled = true; clearTimeout(fallback); };
-  }, [user, role, authLoading]);
+  }, [user, role, authLoading, refreshKey]);
 
   return { isMember: isMember ?? false, loading: loading || authLoading };
 }
