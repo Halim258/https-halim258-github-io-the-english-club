@@ -38,13 +38,13 @@ export default function AttendanceHeatmap({ sessions }: Props) {
   };
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-soft">
+    <div className="rounded-lg border bg-card p-4 shadow-soft sm:p-5">
       <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
         <Calendar className="h-4 w-4 text-primary" /> Session Heatmap
         <span className="ml-auto text-[10px] font-normal text-muted-foreground">By day & hour</span>
       </h3>
       <div className="overflow-x-auto">
-        <div className="min-w-[500px]">
+        <div className="min-w-[30rem] sm:min-w-[31.25rem]">
           {/* Hour headers */}
           <div className="flex gap-1 mb-1 ml-10">
             {HOURS.map(h => (

@@ -257,6 +257,31 @@
     text-rendering: optimizeLegibility;
   }
 
+  #root {
+    min-width: 0;
+    min-height: 100dvh;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  main,
+  section,
+  article,
+  aside,
+  header,
+  footer,
+  nav,
+  form,
+  fieldset,
+  div {
+    min-width: 0;
+  }
+
   html.native-app,
   html.native-app body,
   html.native-app #root {
@@ -282,6 +307,26 @@
   a, button, [role="button"] {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+  }
+
+  @media (max-width: 767px) {
+    button,
+    a[role="button"],
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    select {
+      min-height: 44px;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    p, span, a, button, label, th, td {
+      overflow-wrap: anywhere;
+    }
+
+    [data-radix-popper-content-wrapper] {
+      max-width: calc(100vw - 1rem) !important;
+    }
   }
 
   /* Consistent, visible keyboard focus everywhere */
@@ -495,7 +540,38 @@
 
   /* Bottom nav safe area spacing */
   .pb-mobile-nav {
-    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-page-shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .mobile-scroll-row {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-scroll-row::-webkit-scrollbar { display: none; }
+
+  .mobile-data-card {
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    padding: 1rem;
+    box-shadow: var(--shadow-xs);
+  }
+
+  @media (max-width: 359px) {
+    .mobile-compact-label {
+      font-size: 0.5625rem;
+      letter-spacing: 0;
+    }
   }
 
   .native-keyboard-open .pb-mobile-nav {

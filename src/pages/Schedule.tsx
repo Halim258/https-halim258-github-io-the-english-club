@@ -77,13 +77,13 @@ export default function Schedule() {
 
       <section className="schedule-poster overflow-hidden border border-foreground bg-card shadow-elevated">
         <header className="border-b border-foreground bg-secondary px-5 py-7 text-secondary-foreground sm:px-9 sm:py-9">
-          <div className="flex items-start justify-between gap-6">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
             <div>
               <p className="font-editorial-mono text-[10px] font-semibold uppercase tracking-[0.2em] opacity-75">The English Club · Alexandria</p>
               <h1 className="mt-2 text-3xl sm:text-5xl">{monthEn}</h1>
               <p className="mt-2 text-sm opacity-75">Monthly programme · Learn, play, meet</p>
             </div>
-            <div dir="rtl" className="text-right">
+            <div dir="rtl" className="border-t border-primary-foreground/20 pt-4 text-right sm:border-0 sm:pt-0">
               <p className="text-sm opacity-75">ذا إنجلش كلوب · الإسكندرية</p>
               <p className="mt-2 text-2xl font-bold sm:text-4xl">{monthAr}</p>
               <p className="mt-2 text-sm opacity-75">برنامج الشهر · نتعلم ونلعب ونتعرف</p>
@@ -109,7 +109,7 @@ export default function Schedule() {
           ) : entries.map((entry) => {
             const date = new Date(`${entry.date}T12:00:00`);
             return (
-              <article key={entry.id} className="grid grid-cols-[4.25rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
+              <article key={entry.id} className="grid grid-cols-[3.75rem_minmax(0,1fr)] min-[360px]:grid-cols-[4.25rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="flex flex-col items-center justify-center border-r border-border bg-primary px-2 py-5 text-primary-foreground">
                   <span className="font-editorial-mono text-[10px] font-semibold uppercase">{date.toLocaleDateString("en-GB", { weekday: "short" })}</span>
                   <strong className="font-display text-3xl leading-none sm:text-4xl">{date.getDate()}</strong>

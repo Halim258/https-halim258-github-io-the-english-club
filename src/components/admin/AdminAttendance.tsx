@@ -132,15 +132,15 @@ export default function AdminAttendance({ sessions }: Props) {
       </div>
 
       {/* Controls */}
-      <div className="flex flex-wrap gap-3 mb-4">
-        <div className="relative flex-1 min-w-[200px] max-w-sm">
+      <div className="mb-4 grid gap-3 sm:flex sm:flex-wrap">
+        <div className="relative min-w-0 flex-1 sm:max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input placeholder="Search student..." value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} className="pl-9" />
         </div>
         <select
           value={sessionFilter}
           onChange={e => { setSessionFilter(e.target.value); setPage(0); }}
-          className="rounded-md border bg-background px-3 py-2 text-sm"
+          className="min-h-11 w-full rounded-md border bg-background px-3 py-2 text-sm sm:w-auto"
         >
           <option value="all">All Sessions</option>
           {recentSessions.map(s => (
@@ -149,7 +149,7 @@ export default function AdminAttendance({ sessions }: Props) {
         </select>
         <Dialog open={addOpen} onOpenChange={setAddOpen}>
           <DialogTrigger asChild>
-            <Button size="sm"><Plus className="h-4 w-4 mr-1" /> Check In</Button>
+            <Button size="sm" className="w-full sm:w-auto"><Plus className="h-4 w-4 mr-1" /> Check In</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader><DialogTitle>Record Attendance</DialogTitle></DialogHeader>

@@ -26,10 +26,10 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-foreground/15 bg-background/98 backdrop-blur-xl md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-foreground/15 bg-secondary text-secondary-foreground shadow-2xl md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      <div className="grid h-16 grid-cols-5 items-stretch px-2">
+      <div className="mx-auto grid h-[4.5rem] max-w-lg grid-cols-5 items-stretch px-1 min-[360px]:px-2">
         {items.map(item => {
           const isActive = pathname === item.to || (item.to !== "/" && pathname.startsWith(item.to));
           return (
@@ -37,13 +37,13 @@ export default function MobileBottomNav() {
               key={item.to}
               to={item.to}
               aria-current={isActive ? "page" : undefined}
-              className={`relative flex min-h-14 min-w-0 touch-manipulation flex-col items-center justify-center gap-1 px-1 py-2 transition-colors active:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
-                isActive ? "text-primary" : "text-foreground/60"
+              className={`relative flex min-h-14 min-w-0 touch-manipulation flex-col items-center justify-center gap-1 px-0.5 py-2 transition-colors active:bg-secondary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+                isActive ? "text-primary" : "text-secondary-foreground/55"
               }`}
             >
               <item.icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.2 : 1.6} />
               <span
-                 className="max-w-full truncate font-editorial-mono text-[10px] font-semibold uppercase tracking-[0.04em]"
+                 className="mobile-compact-label max-w-full truncate font-editorial-mono text-[10px] font-semibold uppercase tracking-[0.04em]"
               >
                 {item.label}
               </span>
@@ -51,7 +51,7 @@ export default function MobileBottomNav() {
               {isActive && (
                 <motion.div
                   layoutId="mobile-nav-indicator"
-                  className="absolute -top-px left-1/2 -translate-x-1/2 h-[2px] w-8 bg-primary"
+                  className="absolute left-1/2 top-1 -translate-x-1/2 h-[3px] w-8 bg-primary"
                   transition={{ type: "spring", stiffness: 500, damping: 40 }}
                 />
               )}
