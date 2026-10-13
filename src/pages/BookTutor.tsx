@@ -264,7 +264,8 @@ export default function BookTutor() {
                   <p className="text-sm text-muted-foreground">60 minutes{user && left > 0 ? ` · ${left} classes left` : ""}</p>
                   {!user ? <Button asChild variant="outline" className="w-full min-h-11"><Link to="/login">Sign in to book</Link></Button>
                     : left > 0 ? <Button className="w-full min-h-11" onClick={() => setPicked(s)}>Book this class</Button>
-                    : <Button variant="outline" className="w-full min-h-11" onClick={() => t && setPkgFor(t)}>Get the {PACKAGE_CLASSES}-class package first</Button>}
+                    : myPkgs.some((p) => p.teacher_id === s.teacher_id && p.status === "pending") ? <Button variant="outline" disabled className="w-full min-h-11">Payment being checked — booking opens soon</Button>
+                    : <Button variant="outline" className="w-full min-h-11" onClick={() => t && setPkgFor(t)}>Pay {PACKAGE_PRICE.toLocaleString()} EGP first to book</Button>}
                 </article>
               );
             })}
