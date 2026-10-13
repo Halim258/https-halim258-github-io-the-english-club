@@ -173,7 +173,14 @@ export default function BookTutor() {
         </Collapsible>
       )}
 
-      <div className="rounded-sm border-l-4 border-primary bg-secondary text-secondary-foreground p-5 flex flex-wrap items-center justify-between gap-4">
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Buy the 8-class package"
+        onClick={() => { const t = shown.find((x) => x.id === activeId) ?? shown[0]; if (t) startPackage(t); else toast("No tutors available right now"); }}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); (e.currentTarget as HTMLDivElement).click(); } }}
+        className="cursor-pointer transition-transform hover:-translate-y-0.5 rounded-sm border-l-4 border-primary bg-secondary text-secondary-foreground p-5 flex flex-wrap items-center justify-between gap-4"
+      >
         <div className="flex items-center gap-3">
           <CalendarClock className="h-6 w-6 opacity-80" />
           <div>
