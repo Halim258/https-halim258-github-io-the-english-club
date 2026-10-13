@@ -8,6 +8,7 @@ import Breadcrumbs from "./Breadcrumbs";
 import GlobalSearch from "./GlobalSearch";
 import MobileBottomNav from "./MobileBottomNav";
 import PhonePrompt from "./PhonePrompt";
+import TeacherProfilePrompt from "./TeacherProfilePrompt";
 import PageErrorBoundary from "./PageErrorBoundary";
 import { Suspense } from "react";
 
@@ -53,6 +54,7 @@ export default function Layout() {
       <Navbar />
       <GlobalSearch />
       <PhonePrompt />
+      <TeacherProfilePrompt />
       {showBreadcrumbs && <Breadcrumbs />}
       <main id="main-content" className="min-w-0 flex-1 pb-mobile-nav md:pb-0">
         {/* Enter-only transition: an exit animation ("wait" mode) can stall and
