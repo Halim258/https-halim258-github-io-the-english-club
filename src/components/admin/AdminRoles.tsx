@@ -70,15 +70,22 @@ export default function AdminRoles() {
     // Remove any existing role for this user first (one role per user)
     await supabase.from("user_roles").delete().eq("user_id", selectedUserId);
 
-    const { error } = await supabase.from("user_roles").insert({
-      user_id: selectedUserId,
-      role: selectedRole as any,
-    });
+    const { error } = selectedRole === "teacher"
+      ? await supabase.rpc("invite_tutor", { _user_id: selectedUserId })
+      : await supabase.from("user_roles").insert({
+          user_id: selectedUserId,
+          role: selectedRole as any,
+        });
 
     if (error) {
       toast({ title: "Error assigning role", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: `Role assigned: ${selectedRole}`, description: `User: ${profiles[selectedUserId] || "Unknown"}` });
+      toast({
+        title: `Role assigned: ${selectedRole}`,
+        description: selectedRole === "teacher"
+          ? `${profiles[selectedUserId] || "User"} was notified to complete their teacher profile.`
+          : `User: ${profiles[selectedUserId] || "Unknown"}`,
+      });
       setSelectedUserId("");
       await loadRoles();
     }
