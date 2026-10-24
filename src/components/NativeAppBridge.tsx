@@ -21,8 +21,8 @@ export default function NativeAppBridge() {
     void StatusBar.setBackgroundColor({ color: "#F7F5EF" });
 
     const refreshSession = async () => {
-      const { data } = await supabase.auth.getSession();
-      if (data.session) await supabase.auth.refreshSession();
+      // getSession renews the token only when it is actually close to expiry.
+      await supabase.auth.getSession();
       requestAuthRefresh();
     };
 
