@@ -155,7 +155,7 @@ export default function HomeStudyReminder() {
 
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                 Daily goal
               </span>
               {GOAL_OPTIONS.map((option) => (
@@ -192,10 +192,10 @@ export default function HomeStudyReminder() {
                 { icon: Sparkles, label: "XP", value: xp.toLocaleString() },
               ].map((item) => (
                 <div key={item.label}>
-                  <dt className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                     <item.icon className="h-3.5 w-3.5 text-primary" /> {item.label}
                   </dt>
-                  <dd className="mt-0.5 font-display text-lg font-bold text-foreground">{item.value}</dd>
+                  <dd className="mt-0.5 font-display text-xl font-bold text-foreground">{item.value}</dd>
                 </div>
               ))}
             </dl>
@@ -246,11 +246,11 @@ export default function HomeStudyReminder() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="flex items-center gap-2 font-display text-base font-bold text-foreground">
                 <Target className="h-4 w-4 shrink-0 text-primary" />
-                {dream ? dream : "Write your dream — it keeps you studying."}
+                <span className={dream ? "italic" : "text-muted-foreground"}>{dream ? `“${dream}”` : "Write your dream — it keeps you studying."}</span>
               </p>
               <div className="flex items-center gap-2">
                 {saved && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-700">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-success">
                     <Check className="h-3.5 w-3.5" /> Saved
                   </span>
                 )}
