@@ -92,12 +92,15 @@ export default function HomeStudyReminder() {
 
   if (!isStudent) return null;
 
+  const done = progress >= 100;
   const tone =
     message.tone === "done"
-      ? "border-l-emerald-600"
+      ? "border-l-success"
       : message.tone === "progress"
         ? "border-l-primary"
         : "border-l-secondary";
+  const R = 34;
+  const C = 2 * Math.PI * R;
 
   return (
     <motion.section
@@ -107,33 +110,52 @@ export default function HomeStudyReminder() {
       className="relative z-20 mx-auto mb-4 max-w-7xl px-4 sm:px-6 lg:px-8"
       aria-label="Study reminder"
     >
-      <div className={`border border-border border-l-4 bg-card ${tone} shadow-sm`}>
-        <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-12 lg:gap-8">
+      <div className={`border border-border border-l-4 bg-card ${tone} shadow-md`}>
+        <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-12 lg:gap-8">
           {/* Message + daily goal */}
           <div className="lg:col-span-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Study reminder</p>
-            <h2 className="mt-1.5 font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
-              {message.title}
-            </h2>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{message.note}</p>
-
-            <div className="mt-4">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                <span>
-                  Today · {today} min of {goal} min
-                </span>
-                <span>{progress}%</span>
+            <div className="flex items-start gap-4 sm:gap-5">
+              <div className="relative h-20 w-20 shrink-0" role="img" aria-label={`${progress}% of today's goal`}>
+                <svg viewBox="0 0 80 80" className="h-full w-full -rotate-90">
+                  <circle cx="40" cy="40" r={R} fill="none" strokeWidth="6" className="stroke-border" />
+                  <circle
+                    cx="40" cy="40" r={R} fill="none" strokeWidth="6" strokeLinecap="round"
+                    strokeDasharray={C}
+                    strokeDashoffset={C - (C * progress) / 100}
+                    className={`transition-all duration-700 ${done ? "stroke-success" : "stroke-primary"}`}
+                  />
+                </svg>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  {done ? (
+                    <Check className="h-7 w-7 text-success" />
+                  ) : (
+                    <>
+                      <span className="font-display text-lg font-bold leading-none text-foreground">{today}</span>
+                      <span className="mt-0.5 text-[10px] font-semibold text-muted-foreground">/ {goal} min</span>
+                    </>
+                  )}
+                </div>
               </div>
-              <div className="mt-2 h-2 w-full overflow-hidden bg-border">
-                <div
-                  className={`h-full transition-all duration-700 ${progress >= 100 ? "bg-emerald-600" : "bg-primary"}`}
-                  style={{ width: `${progress}%` }}
-                />
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Study reminder</p>
+                <h2 className="mt-1 font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
+                  {message.title}
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{message.note}</p>
+                {!done && (
+                  <Link
+                    to="/courses"
+                    className="mt-3 inline-flex min-h-[44px] items-center gap-2 bg-primary px-5 text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary/90 active:scale-95"
+                  >
+                    Study now <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
               </div>
             </div>
 
+
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                 Daily goal
               </span>
               {GOAL_OPTIONS.map((option) => (
@@ -170,10 +192,10 @@ export default function HomeStudyReminder() {
                 { icon: Sparkles, label: "XP", value: xp.toLocaleString() },
               ].map((item) => (
                 <div key={item.label}>
-                  <dt className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                     <item.icon className="h-3.5 w-3.5 text-primary" /> {item.label}
                   </dt>
-                  <dd className="mt-0.5 font-display text-lg font-bold text-foreground">{item.value}</dd>
+                  <dd className="mt-0.5 font-display text-xl font-bold text-foreground">{item.value}</dd>
                 </div>
               ))}
             </dl>
@@ -224,11 +246,11 @@ export default function HomeStudyReminder() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="flex items-center gap-2 font-display text-base font-bold text-foreground">
                 <Target className="h-4 w-4 shrink-0 text-primary" />
-                {dream ? dream : "Write your dream — it keeps you studying."}
+                <span className={dream ? "italic" : "text-muted-foreground"}>{dream ? `“${dream}”` : "Write your dream — it keeps you studying."}</span>
               </p>
               <div className="flex items-center gap-2">
                 {saved && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-700">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-success">
                     <Check className="h-3.5 w-3.5" /> Saved
                   </span>
                 )}
