@@ -77,6 +77,7 @@ const CapstoneCertificate = lazyWithRetry(() => import("./pages/CapstoneCertific
 const PendingApproval = lazyWithRetry(() => import("./pages/PendingApproval"));
 const ReceiptView = lazyWithRetry(() => import("./pages/ReceiptView"));
 const Schedule = lazyWithRetry(() => import("./pages/Schedule"));
+const Gallery = lazyWithRetry(() => import("./pages/Gallery"));
 const BookTutor = lazyWithRetry(() => import("./pages/BookTutor"));
 const TutorProfile = lazyWithRetry(() => import("./pages/TutorProfile"));
 const MyClasses = lazyWithRetry(() => import("./pages/MyClasses"));
@@ -162,6 +163,7 @@ const App = () => (
               <Route path="/teachers" element={<Teachers />} />
               <Route path="/groups" element={<Groups />} />
               <Route path="/schedule" element={<Schedule />} />
+              <Route path="/gallery" element={<Gallery />} />
               <Route path="/book-tutor" element={<BookTutor />} />
               <Route path="/tutors/:id" element={<TutorProfile />} />
               <Route path="/my-classes" element={<ProtectedRoute><MyClasses /></ProtectedRoute>} />
