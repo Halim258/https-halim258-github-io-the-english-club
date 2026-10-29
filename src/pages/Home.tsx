@@ -39,6 +39,7 @@ import LocationSection from "@/components/home/LocationSection";
 import CoursesSection from "@/components/home/CoursesSection";
 import ContinueLearning from "@/components/ContinueLearning";
 import HomeStudyReminder from "@/components/HomeStudyReminder";
+import FacebookFeed from "@/components/FacebookFeed";
 import RadioBanner from "@/components/RadioBanner";
 import { getWhatsAppUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -382,6 +383,8 @@ export default function Home() {
       <HomeStudyReminder />
 
       <RadioBanner />
+
+      <FacebookFeed />
 
       {/* ═══════════════ WORD OF THE DAY + LEARNING GUIDE ═══════════════ */}
        <section className="border-b bg-card py-10 md:py-14">

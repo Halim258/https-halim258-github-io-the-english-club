@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import FacebookFeed from "@/components/FacebookFeed";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import {
@@ -138,6 +139,7 @@ export default function Schedule() {
           <span dir="rtl" className="text-muted-foreground">نلتقي لنتعلم ونستمتع معًا</span>
         </footer>
       </section>
+      <div className="print:hidden"><FacebookFeed title="Event photos" titleAr="صور فعالياتنا" compact /></div>
     </div>
   );
 }
