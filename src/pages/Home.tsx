@@ -38,7 +38,7 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import LocationSection from "@/components/home/LocationSection";
 import CoursesSection from "@/components/home/CoursesSection";
 import ContinueLearning from "@/components/ContinueLearning";
-import StudyReminder from "@/components/StudyReminder";
+import HomeStudyReminder from "@/components/HomeStudyReminder";
 import RadioBanner from "@/components/RadioBanner";
 import { getWhatsAppUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -379,7 +379,7 @@ export default function Home() {
       <ContinueLearning />
 
       {/* ═══════════════ STUDY REMINDER (students) ═══════════════ */}
-      <StudyReminder />
+      <HomeStudyReminder />
 
       <RadioBanner />
 
