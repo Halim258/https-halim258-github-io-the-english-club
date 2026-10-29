@@ -43,6 +43,13 @@
       "when": 1791405239390,
       "tag": "0005_invite_tutor",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793272836500,
+      "tag": "0006_add_student_dream_and_daily_goal",
+      "breakpoints": true
     }
   ]
 }

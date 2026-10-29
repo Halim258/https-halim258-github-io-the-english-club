@@ -8,3 +8,4 @@
 - Keep browser home-screen installation manifest-only unless offline use is explicitly requested, avoiding service-worker cache conflicts with live updates.
 - Keep responsive behavior in shared UI primitives and app-shell utilities first, then use compact cards instead of wide tables for essential staff workflows on phones, so all roles inherit accessible touch targets and safe-area handling.
 - Keep native releases pointed at the live custom domain and refresh auth, roles, and paid access on app resume, so iOS and Android enforce the backend as the single source of truth.
+- Keep the navbar study-reminder dialog and the home-page study panel as separate components with distinct names, so changing one never replaces the other.
