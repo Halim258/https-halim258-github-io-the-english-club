@@ -1,246 +1,273 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock, Flame, Pencil, Sparkles, Target, Trophy } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Bell, BellOff, Clock, Flame, Target, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
-import { formatDuration, useStudyTime } from "@/hooks/useStudyTime";
+import { createNotification } from "@/lib/notifications";
 import {
-  GOAL_OPTIONS,
-  goalMinutes,
-  goalProgress,
-  minutesOf,
-  reminderMessage,
-} from "@/lib/study-reminder";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useStudyTime, formatDuration } from "@/hooks/useStudyTime";
 
-/**
- * Home-page study reminder for signed-in students: what they have studied
- * today, how much in total, and the dream they are working toward.
- */
+const STORAGE_KEY = "study-reminder";
+
+interface ReminderSettings {
+  enabled: boolean;
+  hour: number;
+  minute: number;
+  goalMinutes: number;
+}
+
+const DEFAULTS: ReminderSettings = { enabled: false, hour: 18, minute: 0, goalMinutes: 20 };
+const GOALS = [10, 15, 20, 30, 45, 60];
+
+const formatTime = (h: number, m: number) => {
+  const ampm = h >= 12 ? "PM" : "AM";
+  return `${h % 12 || 12}:${m.toString().padStart(2, "0")} ${ampm}`;
+};
+
+const dayLabel = (iso: string) =>
+  new Date(iso + "T00:00:00").toLocaleDateString(undefined, { weekday: "short" });
+
 export default function StudyReminder() {
-  const { user, role } = useAuth();
-  const { stats, loading } = useStudyTime();
-
-  const [streak, setStreak] = useState(0);
-  const [xp, setXp] = useState(0);
-  const [storedGoal, setStoredGoal] = useState<number | null>(null);
-  const [dream, setDream] = useState<string | null>(null);
-  const [editingDream, setEditingDream] = useState(false);
-  const [draft, setDraft] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
-
-  const isStudent = !!user && role === "student";
+  const [settings, setSettings] = useState<ReminderSettings>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? { ...DEFAULTS, ...JSON.parse(saved) } : DEFAULTS;
+    } catch {
+      return DEFAULTS;
+    }
+  });
+  const [open, setOpen] = useState(false);
+  const { user } = useAuth();
+  const { stats, refresh } = useStudyTime({ track: true });
 
   useEffect(() => {
-    if (!isStudent || !user) return;
-    let cancelled = false;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  }, [settings]);
 
-    void (async () => {
-      const [xpRes, profileRes] = await Promise.all([
-        supabase
-          .from("user_xp")
-          .select("total_xp, current_streak")
-          .eq("user_id", user.id)
-          .maybeSingle(),
-        supabase
-          .from("profiles")
-          .select("dream, daily_goal_minutes")
-          .eq("id", user.id)
-          .maybeSingle(),
-      ]);
-      if (cancelled) return;
-      setXp(xpRes.data?.total_xp ?? 0);
-      setStreak(xpRes.data?.current_streak ?? 0);
-      setDream(profileRes.data?.dream ?? null);
-      setStoredGoal(profileRes.data?.daily_goal_minutes ?? null);
-    })();
+  useEffect(() => {
+    if (open) void refresh();
+  }, [open, refresh]);
 
-    return () => {
-      cancelled = true;
+  const goalSeconds = settings.goalMinutes * 60;
+  const todayPct = Math.min(100, Math.round((stats.todaySeconds / goalSeconds) * 100));
+  const goalReached = stats.todaySeconds >= goalSeconds;
+
+  const last7 = useMemo(() => {
+    const map = new Map(stats.perDay.map((d) => [d.date, d.seconds]));
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(Date.now() - (6 - i) * 86400000).toISOString().slice(0, 10);
+      return { date: d, seconds: map.get(d) ?? 0 };
+    });
+  }, [stats.perDay]);
+
+  const bestDaySeconds = Math.max(1, ...last7.map((d) => d.seconds));
+  const dailyAverage = stats.daysStudied ? Math.round(stats.totalSeconds / stats.daysStudied) : 0;
+
+  // Daily reminder: only nags when today's goal is not reached yet.
+  useEffect(() => {
+    if (!settings.enabled) return;
+    const check = () => {
+      const now = new Date();
+      if (now.getHours() !== settings.hour || now.getMinutes() !== settings.minute) return;
+      const doneMins = Math.round(stats.todaySeconds / 60);
+      const remaining = Math.max(0, settings.goalMinutes - doneMins);
+      const title = goalReached ? "🎉 Daily goal reached!" : "📚 Time to study";
+      const body = goalReached
+        ? `You have studied ${formatDuration(stats.todaySeconds)} today. Great work — keep the streak alive tomorrow!`
+        : doneMins > 0
+          ? `You studied ${doneMins} min today. Just ${remaining} more min to hit your ${settings.goalMinutes}-min goal.`
+          : `You have not studied yet today. ${settings.goalMinutes} minutes is all it takes to keep your streak. 🔥`;
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body, icon: "/placeholder.svg" });
+      }
+      toast({ title, description: body });
+      if (user?.id) {
+        createNotification({ userId: user.id, title, message: body, type: "tip", link: "/courses" });
+      }
     };
-  }, [isStudent, user]);
+    const interval = setInterval(check, 60000);
+    return () => clearInterval(interval);
+  }, [settings, user, stats.todaySeconds, goalReached]);
 
-  const goal = goalMinutes(storedGoal);
-  const today = minutesOf(stats.todaySeconds);
-  const progress = goalProgress(stats.todaySeconds, goal);
-  const message = useMemo(
-    () => reminderMessage({ todaySeconds: stats.todaySeconds, goal, streak, daysStudied: stats.daysStudied }),
-    [stats.todaySeconds, goal, streak, stats.daysStudied],
-  );
-
-  const save = useCallback(
-    async (patch: { dream?: string | null; daily_goal_minutes?: number | null }) => {
-      if (!user) return;
-      setSaving(true);
-      setSaved(false);
-      const { error } = await supabase.from("profiles").update(patch).eq("id", user.id);
-      setSaving(false);
-      if (error) return;
-      setSaved(true);
-      window.setTimeout(() => setSaved(false), 2200);
-    },
-    [user],
-  );
-
-  if (!isStudent) return null;
-
-  const tone =
-    message.tone === "done"
-      ? "border-l-emerald-600"
-      : message.tone === "progress"
-        ? "border-l-primary"
-        : "border-l-secondary";
+  const enableNotifications = async () => {
+    if (!("Notification" in window)) {
+      toast({ title: "Not supported", description: "Browser notifications are not supported", variant: "destructive" });
+      return;
+    }
+    if (window.top !== window.self) {
+      setSettings((s) => ({ ...s, enabled: true }));
+      toast({
+        title: "Reminders on inside the app",
+        description: "For pop-up reminders outside the app, open the site in its own browser tab.",
+      });
+      return;
+    }
+    const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+    if (perm === "granted") {
+      setSettings((s) => ({ ...s, enabled: true }));
+      toast({ title: "Reminders enabled 🔔", description: `Daily at ${formatTime(settings.hour, settings.minute)}` });
+    } else {
+      toast({ title: "Permission denied", description: "Please allow notifications in your browser settings", variant: "destructive" });
+    }
+  };
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`relative z-20 mx-auto -mt-3 mb-4 max-w-7xl px-4 sm:px-6 lg:px-8`}
-    >
-      <div className={`border border-border border-l-4 bg-card ${tone} shadow-sm`}>
-        <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-12 lg:gap-8">
-          {/* Message + goal bar */}
-          <div className="lg:col-span-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Study reminder</p>
-            <h2 className="mt-1.5 font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
-              {message.title}
-            </h2>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{message.note}</p>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="ghost" size="icon" className="rounded-full relative" aria-label="Study time and reminders">
+          {settings.enabled ? (
+            <>
+              <Bell className="h-4 w-4" />
+              <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-primary" />
+            </>
+          ) : (
+            <BellOff className="h-4 w-4 text-muted-foreground" />
+          )}
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">Study time & reminders</DialogTitle>
+        </DialogHeader>
 
-            <div className="mt-4">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                <span>Today · {today} min of {goal} min</span>
-                <span>{progress}%</span>
+        <div className="space-y-5">
+          {/* Today vs goal */}
+          <div className="border border-border p-4">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Today</p>
+                <p className="font-display text-3xl font-bold leading-none">
+                  {formatDuration(stats.todaySeconds)}
+                </p>
               </div>
-              <div className="mt-2 h-2 w-full overflow-hidden bg-border">
-                <div
-                  className={`h-full transition-all duration-700 ${progress >= 100 ? "bg-emerald-600" : "bg-primary"}`}
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
+              <p className="text-sm text-muted-foreground">
+                Goal {settings.goalMinutes} min · {todayPct}%
+              </p>
             </div>
-
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-                Daily goal
-              </span>
-              {GOAL_OPTIONS.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  disabled={saving}
-                  onClick={() => {
-                    setStoredGoal(option);
-                    void save({ daily_goal_minutes: option });
-                  }}
-                  className={`min-h-[36px] border px-3 text-xs font-semibold transition-colors ${
-                    goal === option
-                      ? "border-secondary bg-secondary text-secondary-foreground"
-                      : "border-border bg-background text-foreground hover:border-primary hover:text-primary"
-                  }`}
-                >
-                  {option} min
-                </button>
-              ))}
+            <div className="mt-3 h-2 w-full bg-muted">
+              <div
+                className="h-2 bg-primary transition-all duration-500"
+                style={{ width: `${todayPct}%` }}
+              />
             </div>
+            <p className="mt-2 text-sm font-medium">
+              {goalReached
+                ? "🎉 Daily goal reached — nice work!"
+                : `${Math.max(1, settings.goalMinutes - Math.round(stats.todaySeconds / 60))} min left to reach your goal.`}
+            </p>
           </div>
 
           {/* Totals */}
-          <div className="lg:col-span-5 lg:border-l lg:border-border lg:pl-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">How much you studied</p>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
-              {[
-                { icon: Clock, label: "This week", value: loading ? "—" : formatDuration(stats.weekSeconds) },
-                { icon: Trophy, label: "All time", value: loading ? "—" : formatDuration(stats.totalSeconds) },
-                { icon: Flame, label: "Streak", value: `${streak} day${streak === 1 ? "" : "s"}` },
-                { icon: Sparkles, label: "XP", value: xp.toLocaleString() },
-              ].map((item) => (
-                <div key={item.label}>
-                  <dt className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    <item.icon className="h-3.5 w-3.5 text-primary" /> {item.label}
-                  </dt>
-                  <dd className="mt-0.5 font-display text-lg font-bold text-foreground">{item.value}</dd>
+          <div className="grid grid-cols-3 gap-px border border-border bg-border">
+            <div className="bg-card p-3">
+              <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <TrendingUp className="h-3 w-3" /> 7 days
+              </p>
+              <p className="mt-1 font-display text-lg font-bold">{formatDuration(stats.weekSeconds)}</p>
+            </div>
+            <div className="bg-card p-3">
+              <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <Flame className="h-3 w-3" /> All time
+              </p>
+              <p className="mt-1 font-display text-lg font-bold">{formatDuration(stats.totalSeconds)}</p>
+            </div>
+            <div className="bg-card p-3">
+              <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <Target className="h-3 w-3" /> Average
+              </p>
+              <p className="mt-1 font-display text-lg font-bold">{formatDuration(dailyAverage)}</p>
+            </div>
+          </div>
+
+          {/* Last 7 days */}
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Last 7 days</p>
+            <div className="flex h-24 items-end gap-2">
+              {last7.map((d) => (
+                <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
+                  <div
+                    className={`w-full ${d.seconds > 0 ? "bg-primary" : "bg-muted"}`}
+                    style={{ height: `${Math.max(4, (d.seconds / bestDaySeconds) * 72)}px` }}
+                    title={`${dayLabel(d.date)}: ${formatDuration(d.seconds)}`}
+                  />
+                  <span className="text-[10px] text-muted-foreground">{dayLabel(d.date)}</span>
                 </div>
               ))}
-            </dl>
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              {loading ? "Counting your study time…" : `${stats.daysStudied} days studied so far`}
-            </p>
+            </div>
+          </div>
+
+          {/* Settings */}
+          <div className="space-y-3 border-t border-border pt-4">
+            <div className="flex items-center gap-3">
+              <Clock className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <Select value={`${settings.hour}`} onValueChange={(v) => setSettings((s) => ({ ...s, hour: parseInt(v) }))}>
+                <SelectTrigger className="w-24"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 24 }, (_, i) => (
+                    <SelectItem key={i} value={`${i}`}>{i % 12 || 12} {i >= 12 ? "PM" : "AM"}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <span className="text-sm font-bold">:</span>
+              <Select value={`${settings.minute}`} onValueChange={(v) => setSettings((s) => ({ ...s, minute: parseInt(v) }))}>
+                <SelectTrigger className="w-20"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {[0, 15, 30, 45].map((m) => (
+                    <SelectItem key={m} value={`${m}`}>{m.toString().padStart(2, "0")}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Target className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <Select
+                value={`${settings.goalMinutes}`}
+                onValueChange={(v) => setSettings((s) => ({ ...s, goalMinutes: parseInt(v) }))}
+              >
+                <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {GOALS.map((g) => (
+                    <SelectItem key={g} value={`${g}`}>{g} min a day</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {settings.enabled ? (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-primary">
+                  Reminders active at {formatTime(settings.hour, settings.minute)}
+                </p>
+                <Button
+                  variant="outline"
+                  className="w-full rounded-none"
+                  onClick={() => { setSettings((s) => ({ ...s, enabled: false })); toast({ title: "Reminders disabled" }); }}
+                >
+                  Turn off reminders
+                </Button>
+              </div>
+            ) : (
+              <Button className="w-full rounded-none" onClick={enableNotifications}>
+                Turn on daily reminders
+              </Button>
+            )}
+            {!user && (
+              <p className="text-xs text-muted-foreground">
+                Sign in to save your study time across devices.
+              </p>
+            )}
           </div>
         </div>
-
-        {/* Dream */}
-        <div className="border-t border-border bg-secondary/[0.04] px-4 py-4 sm:px-5">
-          {editingDream ? (
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                maxLength={120}
-                placeholder="My dream: speak English at work, pass IELTS 7, study abroad…"
-                className="min-h-[44px] w-full border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary"
-              />
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={async () => {
-                    const value = draft.trim();
-                    setDream(value || null);
-                    setEditingDream(false);
-                    await save({ dream: value || null });
-                  }}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 border border-primary bg-primary px-4 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
-                >
-                  <Check className="h-3.5 w-3.5" /> Save
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDraft(dream ?? "");
-                    setEditingDream(false);
-                  }}
-                  className="min-h-[44px] border border-border px-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground hover:border-foreground hover:text-foreground"
-                >
-                  Cancel
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="flex items-center gap-2 font-display text-base font-bold text-foreground">
-                <Target className="h-4 w-4 shrink-0 text-primary" />
-                {dream ? dream : "Write your dream — it keeps you studying."}
-              </p>
-              <div className="flex items-center gap-2">
-                {saved && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-700">
-                    <Check className="h-3.5 w-3.5" /> Saved
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDraft(dream ?? "");
-                    setEditingDream(true);
-                  }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 border border-border px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                >
-                  <Pencil className="h-3.5 w-3.5" /> {dream ? "Edit dream" : "Add dream"}
-                </button>
-                <Link
-                  to="/progress"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 border border-secondary bg-secondary px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary-foreground transition-colors hover:bg-secondary/90"
-                >
-                  My progress <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </motion.section>
+      </DialogContent>
+    </Dialog>
   );
 }
