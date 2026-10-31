@@ -116,6 +116,7 @@ function PhotoStrip({ photos, onOpen }: { photos: GalleryPhoto[]; onOpen: (p: Ga
     <div className="relative">
       <div
         ref={trackRef}
+        data-gallery-strip
         className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2"
       >
         {photos.map((p, i) => (
