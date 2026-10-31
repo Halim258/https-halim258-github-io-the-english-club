@@ -1,6 +1,8 @@
-import { Facebook } from "lucide-react";
-import PhotoGallery from "@/components/PhotoGallery";
+import { useEffect, useState } from "react";
+import { Facebook, ThumbsUp, MessageCircle, Share2 } from "lucide-react";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { FACEBOOK_URL } from "@/lib/social";
+import { fetchGalleryPhotos, type GalleryPhoto } from "@/lib/gallery";
 
 interface Props {
   title?: string;
@@ -9,35 +11,111 @@ interface Props {
 }
 
 /**
- * Club photos section: a follow-us card for the Facebook page plus the staff-managed
- * photo gallery shown as one swipeable row. (Facebook blocks its timeline embed for
- * logged-out visitors, so the photos themselves come from the gallery that staff keep
- * up to date.)
+ * A Facebook-page-style window: page header + follow button, and a scrollable feed of
+ * staff-managed posts (gallery_photos). Facebook blocks its own timeline embed for
+ * logged-out visitors, so posts are uploaded by staff from the admin Photo Gallery.
  */
 export default function FacebookFeed({
   title = "Latest from our Facebook",
-  titleAr = "أحدث الصور من صفحتنا على فيسبوك",
+  titleAr = "أحدث منشورات صفحتنا على فيسبوك",
   compact = false,
 }: Props) {
+  const [posts, setPosts] = useState<GalleryPhoto[] | null>(null);
+  const [open, setOpen] = useState<GalleryPhoto | null>(null);
+
+  useEffect(() => {
+    fetchGalleryPhotos(10).then(setPosts).catch(() => setPosts([]));
+  }, []);
+
   return (
     <section className={compact ? "py-6" : "border-b bg-background py-10 md:py-14"}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-2xl font-bold text-foreground md:text-3xl">{title}</h2>
-            <p dir="rtl" className="mt-1 text-sm text-muted-foreground">{titleAr}</p>
-          </div>
-          <a
-            href={FACEBOOK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
-            <Facebook className="h-4 w-4" /> Follow us · تابعنا
-          </a>
+        <div className="mb-5 text-center">
+          <h2 className="font-serif text-2xl font-bold text-foreground md:text-3xl">{title}</h2>
+          <p dir="rtl" className="mt-1 text-sm text-muted-foreground">{titleAr}</p>
         </div>
-        <PhotoGallery limit={10} variant="strip" />
+
+        <div className="mx-auto max-w-[520px] overflow-hidden rounded-lg border bg-card shadow-sm">
+          {/* Page header */}
+          <div className="flex items-center gap-3 border-b bg-secondary p-3 text-secondary-foreground">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-secondary-foreground/40 bg-primary font-serif text-lg font-bold text-primary-foreground">
+              EC
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-semibold">The English Club Alexandria</p>
+              <p className="text-xs opacity-80">facebook.com/TheEnglishClubAlex</p>
+            </div>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              <Facebook className="h-4 w-4" /> Follow · تابعنا
+            </a>
+          </div>
+
+          {/* Scrollable feed */}
+          <div className="h-[520px] overflow-y-auto overscroll-contain bg-muted/40 p-3">
+            {posts === null ? (
+              <div className="space-y-3">
+                {[0, 1].map((i) => (
+                  <div key={i} className="h-72 animate-pulse rounded-md bg-muted" />
+                ))}
+              </div>
+            ) : posts.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-muted-foreground">
+                <Facebook className="h-8 w-8" />
+                <p>Posts coming soon</p>
+                <p dir="rtl">المنشورات قادمة قريباً</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {posts.map((p) => (
+                  <article key={p.id} className="overflow-hidden rounded-md border bg-card">
+                    <div className="flex items-center gap-2 p-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">EC</div>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">The English Club Alexandria</p>
+                        {p.created_at && (
+                          <p className="text-xs text-muted-foreground">
+                            {new Date(p.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    {p.caption && <p className="whitespace-pre-line px-3 pb-2 text-sm text-foreground">{p.caption}</p>}
+                    {p.caption_ar && <p dir="rtl" className="whitespace-pre-line px-3 pb-2 text-sm text-foreground">{p.caption_ar}</p>}
+                    <button type="button" onClick={() => setOpen(p)} className="block w-full">
+                      <img src={p.image_url} alt={p.caption || "Club post"} loading="lazy" decoding="async" className="max-h-[420px] w-full object-cover" />
+                    </button>
+                    <div className="grid grid-cols-3 border-t text-xs text-muted-foreground">
+                      {[
+                        { icon: ThumbsUp, label: "Like" },
+                        { icon: MessageCircle, label: "Comment" },
+                        { icon: Share2, label: "Share" },
+                      ].map(({ icon: Icon, label }) => (
+                        <a key={label} href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center justify-center gap-1.5 hover:bg-muted">
+                          <Icon className="h-4 w-4" /> {label}
+                        </a>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+                <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="block rounded-md border bg-card p-3 text-center text-sm font-semibold text-primary hover:bg-muted">
+                  See more on Facebook · شوف المزيد على فيسبوك
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
+
+      <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
+        <DialogContent className="max-w-4xl p-2">
+          {open && <img src={open.image_url} alt={open.caption || "Club post"} className="max-h-[80vh] w-full rounded object-contain" />}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
