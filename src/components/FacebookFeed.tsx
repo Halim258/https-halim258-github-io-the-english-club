@@ -1,47 +1,23 @@
-import { useEffect, useRef, useState } from "react";
 import { Facebook } from "lucide-react";
+import PhotoGallery from "@/components/PhotoGallery";
 import { FACEBOOK_URL } from "@/lib/social";
 
 interface Props {
   title?: string;
   titleAr?: string;
-  height?: number;
   compact?: boolean;
 }
 
-/** Live Facebook Page timeline (official Page Plugin) — shows latest posts & photos automatically. */
+/**
+ * Club photos section: a follow-us card for the Facebook page plus the staff-managed
+ * photo gallery. (Facebook blocks its timeline embed for logged-out visitors, so the
+ * photos themselves come from the gallery that staff keep up to date.)
+ */
 export default function FacebookFeed({
   title = "Latest from our Facebook",
   titleAr = "أحدث الصور من صفحتنا على فيسبوك",
-  height = 600,
   compact = false,
 }: Props) {
-  const box = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(500);
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const update = () => setWidth(Math.max(180, Math.min(500, Math.floor(el.clientWidth))));
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const src =
-    "https://www.facebook.com/plugins/page.php?" +
-    new URLSearchParams({
-      href: FACEBOOK_URL,
-      tabs: "timeline",
-      width: String(width),
-      height: String(height),
-      small_header: "false",
-      adapt_container_width: "true",
-      hide_cover: "false",
-      show_facepile: "true",
-    }).toString();
-
   return (
     <section className={compact ? "py-6" : "border-b bg-background py-10 md:py-14"}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -59,20 +35,7 @@ export default function FacebookFeed({
             <Facebook className="h-4 w-4" /> Follow us · تابعنا
           </a>
         </div>
-        <div ref={box} className="mx-auto flex max-w-[500px] justify-center overflow-hidden rounded-lg border bg-card">
-          <iframe
-            key={width}
-            title="The English Club on Facebook"
-            src={src}
-            width={width}
-            height={height}
-            style={{ border: "none", overflow: "hidden" }}
-            scrolling="no"
-            frameBorder={0}
-            allow="encrypted-media; clipboard-write; picture-in-picture; web-share"
-            loading="lazy"
-          />
-        </div>
+        <PhotoGallery limit={compact ? 6 : 12} columns={compact ? 3 : 4} />
       </div>
     </section>
   );
