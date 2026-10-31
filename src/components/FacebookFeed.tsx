@@ -2,7 +2,20 @@ import { useEffect, useState } from "react";
 import { Facebook, ThumbsUp, MessageCircle, Share2 } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { FACEBOOK_URL } from "@/lib/social";
-import { fetchGalleryPhotos, type GalleryPhoto } from "@/lib/gallery";
+import { fetchGalleryPhotos } from "@/lib/gallery";
+import { supabase } from "@/integrations/supabase/client";
+
+interface Post { id: string; text: string | null; textAr: string | null; image: string | null; url: string; created_at?: string }
+
+async function loadPosts(): Promise<Post[]> {
+  try {
+    const { data } = await supabase.functions.invoke("facebook-posts");
+    const fb = (data?.posts || []) as { id: string; message: string | null; image: string | null; url: string; created_at: string }[];
+    if (fb.length) return fb.map((p) => ({ id: p.id, text: p.message, textAr: null, image: p.image, url: p.url, created_at: p.created_at }));
+  } catch { /* fall back to gallery */ }
+  const photos = await fetchGalleryPhotos(10);
+  return photos.map((p) => ({ id: p.id, text: p.caption, textAr: p.caption_ar, image: p.image_url, url: FACEBOOK_URL, created_at: p.created_at }));
+}
 
 interface Props {
   title?: string;
@@ -20,11 +33,11 @@ export default function FacebookFeed({
   titleAr = "أحدث منشورات صفحتنا على فيسبوك",
   compact = false,
 }: Props) {
-  const [posts, setPosts] = useState<GalleryPhoto[] | null>(null);
-  const [open, setOpen] = useState<GalleryPhoto | null>(null);
+  const [posts, setPosts] = useState<Post[] | null>(null);
+  const [open, setOpen] = useState<Post | null>(null);
 
   useEffect(() => {
-    fetchGalleryPhotos(10).then(setPosts).catch(() => setPosts([]));
+    loadPosts().then(setPosts).catch(() => setPosts([]));
   }, []);
 
   return (
@@ -84,18 +97,18 @@ export default function FacebookFeed({
                         )}
                       </div>
                     </div>
-                    {p.caption && <p className="whitespace-pre-line px-3 pb-2 text-sm text-foreground">{p.caption}</p>}
-                    {p.caption_ar && <p dir="rtl" className="whitespace-pre-line px-3 pb-2 text-sm text-foreground">{p.caption_ar}</p>}
-                    <button type="button" onClick={() => setOpen(p)} className="block w-full">
-                      <img src={p.image_url} alt={p.caption || "Club post"} loading="lazy" decoding="async" className="max-h-[420px] w-full object-cover" />
-                    </button>
+                    {p.text && <p dir="auto" className="whitespace-pre-line px-3 pb-2 text-sm text-foreground">{p.text}</p>}
+                    {p.textAr && <p dir="rtl" className="whitespace-pre-line px-3 pb-2 text-sm text-foreground">{p.textAr}</p>}
+                    {p.image && <button type="button" onClick={() => setOpen(p)} className="block w-full">
+                      <img src={p.image} alt={p.text || "Club post"} loading="lazy" decoding="async" className="max-h-[420px] w-full object-cover" />
+                    </button>}
                     <div className="grid grid-cols-3 border-t text-xs text-muted-foreground">
                       {[
                         { icon: ThumbsUp, label: "Like" },
                         { icon: MessageCircle, label: "Comment" },
                         { icon: Share2, label: "Share" },
                       ].map(({ icon: Icon, label }) => (
-                        <a key={label} href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center justify-center gap-1.5 hover:bg-muted">
+                        <a key={label} href={p.url} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center justify-center gap-1.5 hover:bg-muted">
                           <Icon className="h-4 w-4" /> {label}
                         </a>
                       ))}
@@ -113,7 +126,7 @@ export default function FacebookFeed({
 
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
         <DialogContent className="max-w-4xl p-2">
-          {open && <img src={open.image_url} alt={open.caption || "Club post"} className="max-h-[80vh] w-full rounded object-contain" />}
+          {open?.image && <img src={open.image} alt={open.text || "Club post"} className="max-h-[80vh] w-full rounded object-contain" />}
         </DialogContent>
       </Dialog>
     </section>
