@@ -10,8 +10,9 @@ interface Props {
 
 /**
  * Club photos section: a follow-us card for the Facebook page plus the staff-managed
- * photo gallery. (Facebook blocks its timeline embed for logged-out visitors, so the
- * photos themselves come from the gallery that staff keep up to date.)
+ * photo gallery shown as one swipeable row. (Facebook blocks its timeline embed for
+ * logged-out visitors, so the photos themselves come from the gallery that staff keep
+ * up to date.)
  */
 export default function FacebookFeed({
   title = "Latest from our Facebook",
@@ -35,7 +36,7 @@ export default function FacebookFeed({
             <Facebook className="h-4 w-4" /> Follow us · تابعنا
           </a>
         </div>
-        <PhotoGallery limit={compact ? 6 : 12} columns={compact ? 3 : 4} />
+        <PhotoGallery limit={10} variant="strip" />
       </div>
     </section>
   );
