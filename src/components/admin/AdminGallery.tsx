@@ -4,6 +4,7 @@ import { ImagePlus, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { fetchGalleryPhotos, type GalleryPhoto } from "@/lib/gallery";
 
 const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
@@ -78,8 +79,8 @@ export default function AdminGallery() {
 
       <div className="rounded-lg border bg-card p-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <Input placeholder="Caption (English, optional)" value={caption} onChange={(e) => setCaption(e.target.value)} />
-          <Input dir="rtl" placeholder="وصف الصورة (عربي، اختياري)" value={captionAr} onChange={(e) => setCaptionAr(e.target.value)} />
+          <Textarea rows={3} placeholder="Post text (English, optional)" value={caption} onChange={(e) => setCaption(e.target.value)} />
+          <Textarea rows={3} dir="rtl" placeholder="كلام البوست (عربي، اختياري)" value={captionAr} onChange={(e) => setCaptionAr(e.target.value)} />
         </div>
         <div className="mt-3 flex items-center gap-3">
           <input
