@@ -40,6 +40,9 @@ export default function FacebookFeed({
     loadPosts().then(setPosts).catch(() => setPosts([]));
   }, []);
 
+  // No posts yet (and no Facebook key wired up): render nothing instead of an empty window.
+  if (posts !== null && posts.length === 0) return null;
+
   return (
     <section className={compact ? "py-6" : "border-b bg-background py-10 md:py-14"}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
