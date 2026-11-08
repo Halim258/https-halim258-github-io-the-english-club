@@ -26,3 +26,4 @@
 - [x] Complete authenticated responsive regression checks across student, teacher, and admin routes
 - [x] Align iOS and Android activation, approval, paid access, role routing, password recovery, and session resume with the live website
 - [x] Add a home-page study reminder for students: daily goal, today/week/all-time study time, streak, XP and a saved dream line
+- [x] Polish the lesson player, vocabulary reveal, section navigation and touch controls; verify signed-in lesson interactions and phone layout
