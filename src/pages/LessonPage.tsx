@@ -1623,14 +1623,15 @@ export default function LessonPage() {
               />
             ))
           );
-          lesson.reading.questions.forEach((q, i) =>
+          const readingData = lesson.reading;
+          readingData.questions.forEach((q, i) =>
             cards.push(
               <MCQCard
                 key={`rq-${i}-${retryCount}`}
                 item={q}
                 onAnswer={makeOnAnswer(vocabScore)}
-                label={`Reading question ${i + 1} of ${lesson.reading.questions.length}`}
-                passage={{ title: lesson.reading.title, text: lesson.reading.text }}
+                label={`Reading question ${i + 1} of ${readingData.questions.length}`}
+                passage={{ title: readingData.title, text: readingData.text }}
               />
             )
           );
