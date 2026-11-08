@@ -35,7 +35,7 @@ export default function MyClasses() {
     const [b, p, t] = await Promise.all([
       supabase.from("lesson_bookings" as never).select("*").eq("student_id", user.id),
       supabase.from("tutor_packages" as never).select("*").eq("student_id", user.id).order("created_at", { ascending: false }),
-      supabase.rpc("get_tutors" as never),
+      fetchTutors(),
     ]);
     const bookings = (b.data as Booking[]) || [];
     const ids = bookings.map((x) => x.slot_id);

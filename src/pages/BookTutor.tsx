@@ -50,7 +50,7 @@ export default function BookTutor() {
 
   const load = useCallback(async () => {
     const [t, s, b] = await Promise.all([
-      supabase.rpc("get_tutors" as never),
+      fetchTutors(),
       supabase.from("tutor_slots" as never).select("*").gte("start_at", new Date().toISOString()).order("start_at"),
       supabase.rpc("booked_slot_ids" as never),
     ]);

@@ -52,7 +52,7 @@ export default function AdminTutors() {
   const incomplete = (t: Tutor) => !t.avatar_url || !t.headline || !t.bio;
 
   const load = useCallback(async () => {
-    const { data, error } = await supabase.rpc("get_tutors" as never);
+    const { data, error } = await fetchTutors();
     if (error) toast.error(error.message);
     setTutors((data as Tutor[]) || []);
   }, []);

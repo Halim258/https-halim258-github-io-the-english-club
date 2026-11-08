@@ -24,7 +24,7 @@ export default function TutorProfile() {
     if (!id) return;
     (async () => {
       const [all, r, s, b] = await Promise.all([
-        supabase.rpc("get_tutors" as never),
+        fetchTutors(),
         supabase.rpc("get_tutor_reviews" as never, { _teacher_id: id } as never),
         supabase.from("tutor_slots" as never).select("*").eq("teacher_id", id).gte("start_at", new Date().toISOString()).order("start_at"),
         supabase.rpc("booked_slot_ids" as never),

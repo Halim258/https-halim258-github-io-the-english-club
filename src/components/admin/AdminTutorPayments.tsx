@@ -25,7 +25,7 @@ export default function AdminTutorPayments() {
     setLoading(true);
     const [p, t] = await Promise.all([
       supabase.from("tutor_packages" as never).select("*").order("created_at", { ascending: false }).limit(1000),
-      supabase.rpc("get_tutors" as never),
+      fetchTutors(),
     ]);
     if (p.error) toast.error(p.error.message);
     const list = ((p.data as Pkg[]) || []);
