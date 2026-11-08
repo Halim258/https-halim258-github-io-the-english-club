@@ -1,7 +1,7 @@
 import { forwardRef, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useParams, Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Volume2, VolumeX, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle2, XCircle, RotateCcw, Presentation, Play, Trophy, MessageCircle, Save, Loader2, Sparkles, Lightbulb, PencilLine, Search } from "lucide-react";
+import { Volume2, VolumeX, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle2, XCircle, RotateCcw, BookOpen, Play, Trophy, MessageCircle, Save, Loader2, Sparkles, Lightbulb, PencilLine, Search } from "lucide-react";
 import { lessons, MCQItem, VocabWord, DialogueLine } from "@/data/lessons";
 import { useTTS } from "@/hooks/useTTS";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
@@ -29,7 +29,7 @@ import { getExamPrepUnit } from "@/data/exam-preparation-course";
 
 /* ───── Fullscreen no-scroll shell ───── */
 const Shell = ({ children }: { children: React.ReactNode }) => (
-  <div className="fixed inset-0 flex flex-col bg-background overflow-hidden">
+  <div className="fixed inset-0 flex flex-col bg-background overflow-hidden pt-[env(safe-area-inset-top)]">
     {children}
   </div>
 );
@@ -52,6 +52,7 @@ const NavFooter = ({
   canNext,
   current,
   total,
+  nextLabel,
 }: {
   onPrev: () => void;
   onNext: () => void;
@@ -59,22 +60,21 @@ const NavFooter = ({
   canNext: boolean;
   current: number;
   total: number;
+  nextLabel: string;
 }) => {
   const pct = ((current + 1) / total) * 100;
   return (
-    <div className="flex items-center justify-between border-t border-border/60 bg-card px-4 sm:px-6 py-3 sm:py-4 safe-area-bottom">
-      <button
+    <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-card px-4 sm:px-6 py-3 safe-area-bottom">
+      <Button
+        variant="outline"
         onClick={onPrev}
         disabled={!canPrev}
-        className={`group flex items-center gap-2 border px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] font-semibold uppercase tracking-[0.18em] font-sans transition-colors min-h-[44px] touch-manipulation ${
-          canPrev
-            ? "border-border text-foreground/70 hover:bg-muted hover:text-foreground"
-            : "border-border/40 text-muted-foreground/40 cursor-not-allowed"
-        }`}
+        aria-label="Previous card"
+        className="group min-h-11 px-3 sm:px-5 touch-manipulation"
       >
         <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-        <span className="hidden sm:inline">Back</span>
-      </button>
+        <span className="hidden sm:inline">Previous</span>
+      </Button>
 
       <div className="flex flex-col items-center gap-1.5 min-w-0">
         <span className="text-[13px] font-bold text-foreground font-sans tabular-nums">
@@ -88,18 +88,15 @@ const NavFooter = ({
         </div>
       </div>
 
-      <button
+      <Button
         onClick={onNext}
         disabled={!canNext}
-        className={`group flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 text-[11px] font-semibold uppercase tracking-[0.18em] font-sans transition-transform min-h-[44px] touch-manipulation ${
-          canNext
-            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/90 active:scale-[0.97]"
-            : "bg-muted text-muted-foreground/50 cursor-not-allowed"
-        }`}
+        aria-label={nextLabel}
+        className="group min-h-11 px-4 sm:px-6 touch-manipulation"
       >
-        <span className="hidden sm:inline">Next</span>
+        <span>{nextLabel}</span>
         <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-      </button>
+      </Button>
     </div>
   );
 };
@@ -107,14 +104,17 @@ const NavFooter = ({
 /* ───── Audio Button ───── */
 const AudioButton = forwardRef<HTMLButtonElement, { text: string; speak: (t: string) => void; speaking: boolean }>(function AudioButton({ text, speak, speaking }, ref) {
   return (
-    <button
+    <Button
       ref={ref}
+      variant="ghost"
+      size="icon"
       onClick={(e) => { e.stopPropagation(); speak(text); }}
-      className="flex items-center justify-center rounded-full h-9 w-9 bg-primary/10 hover:bg-primary/20 text-primary transition-colors shrink-0"
+      className="rounded-full h-11 w-11 min-h-11 bg-primary/10 hover:bg-primary/20 hover:text-primary text-primary shrink-0"
       aria-label="Listen"
+      title="Listen to pronunciation"
     >
       {speaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-    </button>
+    </Button>
   );
 });
 
@@ -124,16 +124,16 @@ function DifficultyBadge({ lessonNumber }: { lessonNumber: number }) {
   let color: string;
   if (lessonNumber <= 7) {
     label = "Easy";
-    color = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400";
+    color = "bg-success/10 text-success";
   } else if (lessonNumber <= 14) {
     label = "Medium";
-    color = "bg-amber-500/15 text-amber-700 dark:text-amber-400";
+    color = "bg-secondary/10 text-secondary";
   } else {
     label = "Hard";
-    color = "bg-red-500/15 text-red-700 dark:text-red-400";
+    color = "bg-primary/10 text-primary";
   }
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${color}`}>
+    <span className={`hidden md:inline-flex rounded-md px-2 py-1 text-xs font-semibold ${color}`}>
       {label}
     </span>
   );
@@ -142,58 +142,30 @@ function DifficultyBadge({ lessonNumber }: { lessonNumber: number }) {
 /* ───── Flip Card for Vocabulary ───── */
 function VocabCard({ item, showArabic, speak, speaking, onFlip }: { item: VocabWord; showArabic: boolean; speak: (t: string) => void; speaking: boolean; onFlip?: (word: string) => void }) {
   const [flipped, setFlipped] = useState(false);
-
+  const toggle = () => {
+    setFlipped(!flipped);
+    if (!flipped) onFlip?.(item.word);
+  };
   return (
-    <div className="flex flex-1 items-center justify-center px-3 sm:px-4 py-2">
-      <div
-        className="relative w-full max-w-xs aspect-[4/5] max-h-[min(70vh,420px)] cursor-pointer group"
-        style={{ perspective: "800px" }}
-        onClick={() => {
-          setFlipped(!flipped);
-          if (!flipped) onFlip?.(item.word);
-        }}
-      >
-        <div
-          className="absolute inset-0 transition-transform duration-600 ease-out"
-          style={{
-            transformStyle: "preserve-3d",
-            transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-          }}
-        >
-          {/* Front */}
-          <div
-            className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-primary/20 bg-card shadow-lg p-4 group-hover:border-primary/40 group-hover:shadow-xl transition-all duration-300"
-            style={{ backfaceVisibility: "hidden" }}
-          >
-            <span className="text-5xl mb-3 group-hover:scale-110 transition-transform duration-300">{item.emoji}</span>
-            <h2 className="text-2xl font-bold text-foreground text-center px-2">{item.word}</h2>
-            <div className="mt-3">
-              <AudioButton text={item.word} speak={speak} speaking={speaking} />
-            </div>
-            <p className="mt-2 text-xs text-muted-foreground font-sans">Tap to flip — flipping unlocks its exercise</p>
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1">
-              <div className={`h-1.5 w-6 rounded-full transition-colors ${!flipped ? "bg-primary" : "bg-muted"}`} />
-              <div className={`h-1.5 w-6 rounded-full transition-colors ${flipped ? "bg-primary" : "bg-muted"}`} />
-            </div>
-          </div>
-          {/* Back */}
-          <div
-            className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-accent/30 bg-card shadow-lg p-4 overflow-y-auto"
-            style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-          >
-            <p className="text-base font-semibold text-foreground text-center font-sans">{item.meaning}</p>
-            <p className="mt-2 text-xs text-muted-foreground italic text-center font-sans">"{item.example}"</p>
-            <div className="mt-2">
-              <AudioButton text={item.example} speak={speak} speaking={speaking} />
-            </div>
-            {showArabic && (
-              <p className="mt-3 text-lg font-bold text-primary" dir="rtl">{item.arabic}</p>
-            )}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1">
-              <div className={`h-1.5 w-6 rounded-full transition-colors ${!flipped ? "bg-primary" : "bg-muted"}`} />
-              <div className={`h-1.5 w-6 rounded-full transition-colors ${flipped ? "bg-primary" : "bg-muted"}`} />
-            </div>
-          </div>
+    <div className="flex flex-1 items-center justify-center px-4 py-4 sm:px-6">
+      <div className="flex w-full max-w-lg min-h-[300px] flex-col overflow-hidden rounded-lg border border-border bg-card shadow-lg" onClick={toggle}>
+        <div className="flex items-center justify-between border-b border-border/50 px-5 py-3">
+          <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><BookOpen className="h-4 w-4" /> {flipped ? "Meaning & example" : "Vocabulary"}</span>
+          <AudioButton text={flipped ? item.example : item.word} speak={speak} speaking={speaking} />
+        </div>
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-6 sm:px-8 text-center" aria-live="polite">
+          <h2 className="max-w-full break-words text-3xl sm:text-4xl font-display font-bold leading-snug">{item.word}</h2>
+          {flipped && <>
+            <p className="text-base font-medium leading-relaxed">{item.meaning}</p>
+            <p className="text-base italic leading-relaxed text-muted-foreground">“{item.example}”</p>
+            {showArabic && <p className="text-lg font-semibold text-primary" dir="rtl">{item.arabic}</p>}
+          </>}
+        </div>
+        <div className="flex items-center justify-between gap-3 border-t border-border/50 px-5 py-3">
+          <span className="text-xs text-muted-foreground">{flipped ? "02 / Meaning" : "01 / Word"}</span>
+          <Button variant="ghost" className="text-primary hover:bg-primary/10 hover:text-primary" onClick={(e) => { e.stopPropagation(); toggle(); }} aria-expanded={flipped}>
+            <RotateCcw className="h-4 w-4" /> {flipped ? "Show word" : "Reveal meaning"}
+          </Button>
         </div>
       </div>
     </div>
