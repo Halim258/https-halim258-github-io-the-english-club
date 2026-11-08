@@ -698,7 +698,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
               {isMilestone && (
                 <div className="flex items-center gap-2 mb-2 mt-4 px-1">
                   <div className="h-px flex-1 bg-primary/20" />
-                  <span className="text-[10px] font-bold text-primary uppercase tracking-wider">📝 Checkpoint — Lesson {l.lessonNumber}</span>
+                  <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Checkpoint — Lesson {l.lessonNumber}</span>
                   <div className="h-px flex-1 bg-primary/20" />
                 </div>
               )}
@@ -723,52 +723,61 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
               ) : (
                 <Link
                   to={`/courses/${l.levelId}/${l.lessonNumber}`}
-                  className={`group flex items-center justify-between rounded-xl border p-4 shadow-soft hover:shadow-card hover:border-primary/20 transition-all duration-300 ${isCompleted ? 'bg-emerald-50/50 dark:bg-emerald-950/10 border-emerald-200 dark:border-emerald-900' : 'bg-card'}`}
+                  aria-label={`${showSlideBar ? "Resume" : isCompleted ? "Review" : "Start"} lesson ${l.lessonNumber}: ${l.title}`}
+                  className={`group relative flex min-h-[72px] items-center gap-4 overflow-hidden rounded-xl border p-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card active:scale-[0.99] ${isCompleted ? 'bg-emerald-50/50 dark:bg-emerald-950/10 border-emerald-200 dark:border-emerald-900' : showSlideBar ? 'bg-card border-accent/40 ring-1 ring-accent/15' : 'bg-card hover:border-primary/25'}`}
                 >
-                  <div className="flex items-center gap-4">
-                    <div className={`flex h-10 w-10 items-center justify-center rounded-lg text-sm font-bold shrink-0 ${isCompleted ? 'bg-emerald-500 text-white' : 'bg-gradient-to-br from-primary/15 to-primary/5 text-primary'}`}>
+                  {showSlideBar && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-accent" />}
+                  <div className="relative h-12 w-12 shrink-0">
+                    {showSlideBar && (
+                      <svg viewBox="0 0 48 48" className="absolute inset-0 h-12 w-12 -rotate-90" aria-hidden>
+                        <circle cx="24" cy="24" r="21" fill="none" strokeWidth="3" className="stroke-muted" />
+                        <circle cx="24" cy="24" r="21" fill="none" strokeWidth="3" strokeLinecap="round" className="stroke-accent transition-all duration-700" strokeDasharray={`${(slidePercent / 100) * 131.9} 131.9`} />
+                      </svg>
+                    )}
+                    <div className={`absolute flex items-center justify-center rounded-full font-serif text-base font-bold ${showSlideBar ? 'inset-[5px] bg-accent/10 text-accent' : isCompleted ? 'inset-0 bg-emerald-500 text-white' : 'inset-0 bg-primary/10 text-primary'}`}>
                       {isCompleted ? <CheckCircle2 className="h-5 w-5" /> : l.lessonNumber}
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">{l.title}</h3>
-                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${diffColor}`}>
-                          {difficulty}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="font-serif font-bold text-[15px] leading-snug text-foreground group-hover:text-primary transition-colors">{l.title}</h3>
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${diffColor}`}>
+                        {difficulty}
+                      </span>
+                      <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                        <Clock className="h-3 w-3" /> {estTime}
+                      </span>
+                      {isCompleted && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                          <CheckCircle2 className="h-3 w-3" /> Done
                         </span>
-                        <span className="flex items-center gap-0.5 text-[9px] text-muted-foreground">
-                          <Clock className="h-2.5 w-2.5" /> {estTime}
-                        </span>
-                        {isCompleted && (
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700 dark:text-emerald-400">
-                            <CheckCircle2 className="h-2.5 w-2.5" /> Done
-                          </span>
-                        )}
-                        {showSlideBar && (
-                          <span className="inline-flex items-center rounded-full bg-primary/10 px-1.5 py-0.5 text-[9px] font-bold text-primary tabular-nums">
-                            In progress · {slidePercent}%
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">{l.description}</p>
-                      {showSlideBar && (
-                        <div className="mt-2 max-w-xs">
-                          <div className="mb-1 flex items-center justify-between text-[10px] text-muted-foreground">
-                            <span className="font-medium">
-                              Slide {slideProg!.reached + 1} / {slideProg!.total}
-                            </span>
-                            <span className="font-semibold text-primary">Resume →</span>
-                          </div>
-                          <div className="h-1 rounded-full bg-muted overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
-                              style={{ width: `${slidePercent}%` }}
-                            />
-                          </div>
-                        </div>
                       )}
                     </div>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{l.description}</p>
+                    {showSlideBar && (
+                      <div className="mt-2.5 flex items-center gap-3">
+                        <div className="h-1.5 max-w-xs flex-1 overflow-hidden rounded-full bg-muted">
+                          <div
+                            className="h-full rounded-full bg-accent transition-all duration-500"
+                            style={{ width: `${slidePercent}%` }}
+                          />
+                        </div>
+                        <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
+                          {slidePercent}% · slide {slideProg!.reached + 1}/{slideProg!.total}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                  {showSlideBar ? (
+                    <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-accent px-3.5 py-2 text-xs font-bold text-accent-foreground shadow-sm transition-transform group-hover:translate-x-0.5 sm:inline-flex">
+                      Resume <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  ) : (
+                    <span className="hidden shrink-0 text-xs font-semibold text-muted-foreground group-hover:text-primary sm:inline">
+                      {isCompleted ? "Review" : "Start"}
+                    </span>
+                  )}
+                  <ChevronRight className={`h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary ${showSlideBar ? 'sm:hidden text-accent' : ''}`} />
                 </Link>
               )}
               {partEndExam && <ExamCard part={partEndExam} levelId={levelId} levelLabel={levelLabel} result={examResults[partEndExam.examId]} locked={!isStaff && partEndExam.stage > 1 && !stagePassed(partEndExam.stage - 1)} studentName={(user?.user_metadata?.full_name as string) || user?.email || "Student"} />}
