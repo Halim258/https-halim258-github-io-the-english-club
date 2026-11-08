@@ -2219,6 +2219,17 @@ export type Database = {
           user_id: string
         }[]
       }
+      get_gallery_photos: {
+        Args: { _limit?: number }
+        Returns: {
+          caption: string
+          caption_ar: string
+          created_at: string
+          id: string
+          image_url: string
+          sort_order: number
+        }[]
+      }
       get_leaderboard_xp: {
         Args: { _limit?: number }
         Returns: {
@@ -2446,6 +2457,7 @@ export type Database = {
       }
       is_current_user_member: { Args: never; Returns: boolean }
       is_group_teacher: { Args: { _group_id: string }; Returns: boolean }
+      is_listed_tutor: { Args: { _teacher_id: string }; Returns: boolean }
       is_public_group: { Args: { _group_id: string }; Returns: boolean }
       log_course_seconds: {
         Args: { _level_id: string; _seconds: number }

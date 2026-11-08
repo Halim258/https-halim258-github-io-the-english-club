@@ -57,6 +57,13 @@
       "when": 1793274244672,
       "tag": "0007_gallery_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794133356331,
+      "tag": "0008_security_hardening_xp_time_slots_gallery",
+      "breakpoints": true
     }
   ]
 }
