@@ -79,12 +79,6 @@ export default function FacebookFeed({
                   <div key={i} className="h-72 animate-pulse rounded-md bg-muted" />
                 ))}
               </div>
-            ) : posts.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-muted-foreground">
-                <Facebook className="h-8 w-8" />
-                <p>Posts coming soon</p>
-                <p dir="rtl">المنشورات قادمة قريباً</p>
-              </div>
             ) : (
               <div className="space-y-3">
                 {posts.map((p) => (
