@@ -1,7 +1,7 @@
 import { forwardRef, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useParams, Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Volume2, VolumeX, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle2, XCircle, RotateCcw, BookOpen, Play, Trophy, MessageCircle, Save, Loader2, Sparkles, Lightbulb, PencilLine, Search } from "lucide-react";
+import { Volume2, VolumeX, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle2, XCircle, RotateCcw, BookOpen, Play, Trophy, MessageCircle, Save, Loader2, Sparkles, Lightbulb, PencilLine, Search, Briefcase, Target, Mic, PenLine, MessagesSquare, Puzzle, Link2, FileCheck } from "lucide-react";
 import { lessons, MCQItem, VocabWord, DialogueLine } from "@/data/lessons";
 import { useTTS } from "@/hooks/useTTS";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
@@ -1827,6 +1827,7 @@ export default function LessonPage() {
       handleCompleteLesson();
     }
   };
+  goNextRef.current = goNext;
   const goPrev = () => { stop(); setCardIndex((i) => Math.max(i - 1, 0)); };
 
 
