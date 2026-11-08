@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tutor, TutorPackage, fmtSlot } from "@/lib/tutors";
+import { Tutor, TutorPackage, fmtSlot, fetchTutors } from "@/lib/tutors";
 
 type Booking = { id: string; slot_id: string; teacher_id: string; mode: string; status: string; meeting_link: string | null; package_id: string | null };
 type Item = Booking & { start: Date };
@@ -35,7 +35,7 @@ export default function MyClasses() {
     const [b, p, t] = await Promise.all([
       supabase.from("lesson_bookings" as never).select("*").eq("student_id", user.id),
       supabase.from("tutor_packages" as never).select("*").eq("student_id", user.id).order("created_at", { ascending: false }),
-      supabase.rpc("get_tutors" as never),
+      fetchTutors(),
     ]);
     const bookings = (b.data as Booking[]) || [];
     const ids = bookings.map((x) => x.slot_id);

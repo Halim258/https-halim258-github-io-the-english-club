@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { CalendarClock, Trash2, Video, MapPin, Search, UserPlus, ChevronDown } from "lucide-react";
 import { PackageDialog, Stars, TutorCard, TutorVideo, useMessageTutor } from "@/components/tutors/TutorBits";
-import { PACKAGE_CLASSES, PACKAGE_PRICE, PACKAGE_REGULAR_PRICE, Slot, Tutor, TutorPackage, fmtSlot, timeOfDay } from "@/lib/tutors";
+import { PACKAGE_CLASSES, PACKAGE_PRICE, PACKAGE_REGULAR_PRICE, Slot, Tutor, TutorPackage, fmtSlot, timeOfDay, fetchTutors, toMediaRef } from "@/lib/tutors";
 
 type Booking = {
   id: string; slot_id: string; student_id: string; teacher_id: string; mode: string;
@@ -50,7 +50,7 @@ export default function BookTutor() {
 
   const load = useCallback(async () => {
     const [t, s, b] = await Promise.all([
-      supabase.rpc("get_tutors" as never),
+      fetchTutors(),
       supabase.from("tutor_slots" as never).select("*").gte("start_at", new Date().toISOString()).order("start_at"),
       supabase.rpc("booked_slot_ids" as never),
     ]);
@@ -78,9 +78,9 @@ export default function BookTutor() {
     const row: Record<string, unknown> = {
       teacher_id: user.id, bio: form.bio.trim().slice(0, 1000) || null, specialties: form.spec.trim().slice(0, 200) || null,
       headline: form.headline.trim().slice(0, 120) || null, languages: form.languages.trim().slice(0, 150) || null,
-      video_url: form.video.trim().slice(0, 300) || null, updated_at: new Date().toISOString(),
+      video_url: toMediaRef(form.video.trim().slice(0, 300)) || null, updated_at: new Date().toISOString(),
     };
-    if (photo_url) row.photo_url = photo_url;
+    if (photo_url) row.photo_url = toMediaRef(photo_url);
     const { error } = await supabase.from("tutor_profiles" as never).upsert(row as never);
     if (error) return toast.error(error.message);
     toast.success("Profile saved"); load();
@@ -92,7 +92,7 @@ export default function BookTutor() {
     const path = `${user.id}/photo-${Date.now()}`;
     const up = await supabase.storage.from("tutor-photos").upload(path, file, { upsert: true, contentType: file.type });
     if (up.error) { setUploading(false); return toast.error(up.error.message); }
-    const signed = await supabase.storage.from("tutor-photos").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+    const signed = await supabase.storage.from("tutor-photos").createSignedUrl(path, 60 * 60);
     setUploading(false);
     if (signed.data?.signedUrl) saveProfile(signed.data.signedUrl);
   };
