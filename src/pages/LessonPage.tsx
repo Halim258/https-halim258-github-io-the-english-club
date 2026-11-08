@@ -269,10 +269,12 @@ function GrammarPointCard({
 
 
 /* ───── MCQ Card ───── */
-function MCQCard({ item, onAnswer }: { item: MCQItem; onAnswer?: (correct: boolean) => { xp: number; combo: number } | void }) {
+function MCQCard({ item, onAnswer, label, passage }: { item: MCQItem; onAnswer?: (correct: boolean) => { xp: number; combo: number } | void; label?: string; passage?: { title?: string; text: string } }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [reward, setReward] = useState<{ correct: boolean; xp: number; combo: number } | null>(null);
+  const [showPassage, setShowPassage] = useState(false);
   const answered = selected !== null;
+  const isRight = selected === item.correct;
 
   const handleSelect = (i: number) => {
     if (answered) return;
@@ -284,51 +286,76 @@ function MCQCard({ item, onAnswer }: { item: MCQItem; onAnswer?: (correct: boole
   };
 
   return (
-    <div className="relative flex flex-1 items-center justify-center px-4">
+    <div className="relative flex flex-1 items-center justify-center overflow-y-auto px-4 py-6">
       {reward && <AnswerReward correct={reward.correct} combo={reward.combo} xp={reward.xp} />}
-      <div className="w-full max-w-sm">
-        <p className="mb-5 text-lg font-semibold text-foreground text-center font-sans leading-relaxed">{item.question}</p>
-        <div className="grid gap-2.5">
+      <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{label ?? "Choose the answer"}</span>
+          {passage && (
+            <button
+              type="button"
+              onClick={() => setShowPassage((v) => !v)}
+              aria-expanded={showPassage}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-semibold text-primary transition-colors hover:bg-muted"
+            >
+              <BookOpen className="h-3.5 w-3.5" /> {showPassage ? "Hide text" : "Read again"}
+            </button>
+          )}
+        </div>
+        {passage && showPassage && (
+          <div className="mb-5 max-h-48 overflow-y-auto rounded-xl border border-border bg-muted/50 p-4 text-sm leading-relaxed text-foreground">
+            {passage.title && <p className="mb-1.5 font-serif font-bold">{passage.title}</p>}
+            <p className="whitespace-pre-line">{passage.text}</p>
+          </div>
+        )}
+        <h3 className="mb-5 font-serif text-xl font-bold leading-snug text-foreground sm:text-2xl">{item.question}</h3>
+        <div className="grid gap-2.5" role="radiogroup" aria-label={item.question}>
           {item.options.map((opt, i) => {
-            let cls = "rounded-xl border-2 px-4 py-3.5 text-sm text-left transition-all duration-300 font-sans ";
-            if (!answered) cls += "hover:bg-muted hover:border-primary/40 hover:scale-[1.02] cursor-pointer border-border active:scale-[0.98]";
-            else if (i === item.correct) cls += "border-accent bg-accent/10 text-accent-foreground scale-[1.02] shadow-sm";
-            else if (i === selected) cls += "border-destructive bg-destructive/10 scale-[0.98] opacity-80";
-            else cls += "opacity-30 border-border scale-[0.97]";
+            const isCorrectOpt = i === item.correct;
+            const isPicked = i === selected;
+            let cls = "group/opt min-h-[52px] rounded-xl border-2 px-4 py-3 text-left text-[15px] transition-all duration-300 ";
+            if (!answered) cls += "cursor-pointer border-border bg-background hover:border-primary/50 hover:bg-primary/5 active:scale-[0.98]";
+            else if (isCorrectOpt) cls += "border-emerald-500 bg-emerald-500/10 text-foreground shadow-sm";
+            else if (isPicked) cls += "border-destructive bg-destructive/10 text-foreground";
+            else cls += "border-border opacity-40";
             return (
               <button
                 key={i}
+                type="button"
+                role="radio"
+                aria-checked={isPicked}
                 className={cls}
                 onClick={() => handleSelect(i)}
                 disabled={answered}
               >
                 <span className="flex items-center gap-3">
-                  <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold shrink-0 transition-colors duration-300 ${
-                    answered && i === item.correct ? "bg-accent text-accent-foreground" :
-                    answered && i === selected ? "bg-destructive text-destructive-foreground" :
-                    "bg-muted text-muted-foreground"
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-300 ${
+                    answered && isCorrectOpt ? "bg-emerald-500 text-white" :
+                    answered && isPicked ? "bg-destructive text-destructive-foreground" :
+                    "bg-muted text-muted-foreground group-hover/opt:bg-primary group-hover/opt:text-primary-foreground"
                   }`}>
-                    {String.fromCharCode(65 + i)}
+                    {answered && isCorrectOpt ? <CheckCircle2 className="h-4 w-4" /> : answered && isPicked ? <XCircle className="h-4 w-4" /> : String.fromCharCode(65 + i)}
                   </span>
-                  <span>{opt}</span>
+                  <span className="flex-1">{opt}</span>
                 </span>
               </button>
             );
           })}
         </div>
-        {answered && (
-          <div className={`mt-4 text-sm font-medium font-sans flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 transition-all duration-300 ${
-            selected === item.correct 
-              ? "text-accent bg-accent/10 border border-accent/20" 
-              : "text-destructive bg-destructive/10 border border-destructive/20"
-          }`}>
-            {selected === item.correct ? (
-              <><CheckCircle2 className="h-4 w-4" /> Correct! 🎉</>
-            ) : (
-              <><XCircle className="h-4 w-4" /> Answer: {item.options[item.correct]}</>
-            )}
-          </div>
-        )}
+        <div aria-live="polite">
+          {answered && (
+            <div className={`mt-4 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
+              isRight ? "border-emerald-500/30 bg-emerald-500/10" : "border-destructive/25 bg-destructive/10"
+            }`}>
+              {isRight ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />}
+              <div>
+                <p className="font-semibold text-foreground">{isRight ? "Correct, well done." : "Not quite."}</p>
+                {!isRight && <p className="mt-0.5 text-muted-foreground">The answer is <span className="font-semibold text-foreground">{item.options[item.correct]}</span>.</p>}
+                <p className="mt-1 text-xs text-muted-foreground">Tap Next to continue.</p>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -1598,7 +1625,13 @@ export default function LessonPage() {
           );
           lesson.reading.questions.forEach((q, i) =>
             cards.push(
-              <MCQCard key={`rq-${i}-${retryCount}`} item={q} onAnswer={makeOnAnswer(vocabScore)} />
+              <MCQCard
+                key={`rq-${i}-${retryCount}`}
+                item={q}
+                onAnswer={makeOnAnswer(vocabScore)}
+                label={`Reading question ${i + 1} of ${lesson.reading.questions.length}`}
+                passage={{ title: lesson.reading.title, text: lesson.reading.text }}
+              />
             )
           );
         }
