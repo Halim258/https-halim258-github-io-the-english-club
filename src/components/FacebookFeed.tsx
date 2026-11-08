@@ -40,6 +40,9 @@ export default function FacebookFeed({
     loadPosts().then(setPosts).catch(() => setPosts([]));
   }, []);
 
+  // No posts yet (and no Facebook key wired up): render nothing instead of an empty window.
+  if (posts !== null && posts.length === 0) return null;
+
   return (
     <section className={compact ? "py-6" : "border-b bg-background py-10 md:py-14"}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -75,12 +78,6 @@ export default function FacebookFeed({
                 {[0, 1].map((i) => (
                   <div key={i} className="h-72 animate-pulse rounded-md bg-muted" />
                 ))}
-              </div>
-            ) : posts.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-muted-foreground">
-                <Facebook className="h-8 w-8" />
-                <p>Posts coming soon</p>
-                <p dir="rtl">المنشورات قادمة قريباً</p>
               </div>
             ) : (
               <div className="space-y-3">
