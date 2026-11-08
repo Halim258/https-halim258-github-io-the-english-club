@@ -1813,59 +1813,28 @@ export default function LessonPage() {
       {/* Global progress hairline — top edge */}
       <ProgressBar current={cardIndex} total={totalCards} />
 
-      {/* Header — utility bar */}
-      <div className="flex items-center justify-between border-b border-border/60 bg-card px-3 sm:px-6 py-3">
-        {/* Left: combined Exit · Slides ink pill */}
-        <div className="flex items-center rounded-full bg-foreground text-background shadow-sm overflow-hidden">
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={exitLesson}
-            className="h-auto min-h-[36px] gap-1 rounded-none bg-transparent pl-3.5 pr-2 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-background opacity-80 hover:bg-transparent hover:text-background hover:opacity-100 font-sans touch-manipulation"
-          >
-            <ChevronLeft className="h-3 w-3" /> Exit
-          </Button>
-          <span className="w-px h-3 bg-background/30" />
-          <button
-            onClick={() => navigate(`/courses/${levelId}/${lessonId}/slides`)}
-            className="flex items-center gap-1 pl-2 pr-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] font-sans opacity-80 hover:opacity-100 transition-opacity min-h-[36px] touch-manipulation"
-          >
-            <Presentation className="h-3 w-3" /> <span className="hidden sm:inline">Slides</span>
-          </button>
-        </div>
-
-        {/* Center: lesson meta */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <div className="min-w-0 text-center">
-            <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-primary font-sans">{lesson.levelLabel}</p>
-            <p className="text-[13px] font-semibold text-foreground font-display leading-tight truncate max-w-[140px] sm:max-w-[280px]">
-              {lesson.title}
-            </p>
+      <header className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border/60 bg-card px-3 py-3 sm:px-6">
+        <Button variant="outline" onClick={exitLesson} aria-label="Exit lesson" className="min-h-11 px-3 sm:px-4">
+          <ChevronLeft className="h-4 w-4" /><span className="hidden sm:inline">Exit</span>
+        </Button>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-primary">{lesson.levelLabel} · Lesson {lesson.lessonNumber}</p>
+          <div className="mt-1 flex items-center gap-3">
+            <h1 className="min-w-0 text-sm sm:text-base font-display font-bold leading-snug">{lesson.title}</h1>
+            <DifficultyBadge lessonNumber={lesson.lessonNumber} />
           </div>
-          <DifficultyBadge lessonNumber={lesson.lessonNumber} />
         </div>
-
-        {/* Right: Arabic toggle */}
         <div className="flex items-center gap-2">
-        <XPBadge xp={lessonXp} combo={combo} />
-        <button
-          onClick={() => setShowArabic(!showArabic)}
-          className={`flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] font-sans transition-colors min-h-[36px] touch-manipulation ${
-            showArabic
-              ? "border-primary/40 bg-primary/10 text-primary"
-              : "border-border text-muted-foreground hover:text-foreground hover:border-border"
-          }`}
-          aria-label="Toggle Arabic translations"
-        >
-          {showArabic ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-          <span className="hidden sm:inline">عربي</span>
-        </button>
+          <div className="hidden sm:block"><XPBadge xp={lessonXp} combo={combo} /></div>
+          <Button variant="outline" size="icon" onClick={() => setShowArabic(!showArabic)} aria-label="Toggle Arabic translations" aria-pressed={showArabic} title="Arabic translations" className={`min-h-11 h-11 w-11 ${showArabic ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}>
+            {showArabic ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </Button>
         </div>
-      </div>
+      </header>
 
       {/* Section navigation — playful chunky pills for phonics, editorial tabs elsewhere */}
-      <div className={`border-b border-border/60 px-3 sm:px-6 ${isPhonics ? "bg-gradient-to-r from-sky-500/10 via-fuchsia-500/10 to-amber-500/10 py-3" : "bg-card pt-2"}`}>
-        <nav className={`flex overflow-x-auto scrollbar-none ${isPhonics ? "gap-2 sm:gap-3" : "gap-4 sm:gap-6"}`} style={{ WebkitOverflowScrolling: 'touch' }}>
+      <div className={`border-b border-border/60 px-3 sm:px-6 ${isPhonics ? "bg-gradient-to-r from-sky-500/10 via-fuchsia-500/10 to-amber-500/10 py-3" : "bg-card"}`}>
+        <nav aria-label="Lesson sections" className={`flex overflow-x-auto scrollbar-none ${isPhonics ? "gap-2 sm:gap-3" : "gap-1 sm:gap-2"}`} style={{ WebkitOverflowScrolling: 'touch' }}>
           {TABS.filter((tab) => tabIsVisible(tab, lesson)).map((tab) => {
           const isCommunication = isCommunicationCourse(lesson.levelId);
           const kid = isPhonics ? PHONICS_TABS[tab.id] : undefined;
@@ -1875,12 +1844,6 @@ export default function LessonPage() {
             ? tab.altLabel
             : tab.label;
           const isActive = activeTab === tab.id;
-          // Per-tab progress dots (3 pips): filled = current tab's progress ratio
-          const dotCount = 3;
-          const filledDots = isActive
-            ? Math.max(1, Math.min(dotCount, Math.ceil((cardIndex + 1) / totalCards * dotCount)))
-            : 0;
-
           if (kid) {
             return (
               <button
@@ -1899,33 +1862,16 @@ export default function LessonPage() {
           }
 
           return (
-            <button
+            <Button
               key={tab.id}
+              variant="ghost"
               onClick={() => switchTab(tab.id)}
-              className={`group flex flex-col items-center gap-1.5 shrink-0 whitespace-nowrap transition-opacity touch-manipulation ${
-                isActive ? "opacity-100" : "opacity-45 hover:opacity-80"
-              }`}
+              aria-current={isActive ? "step" : undefined}
+              ref={(node) => { if (node && isActive) node.scrollIntoView({ block: "nearest", inline: "nearest" }); }}
+              className={`h-12 min-h-12 shrink-0 rounded-none border-b-2 px-3 text-sm font-medium hover:bg-muted/40 hover:text-foreground ${isActive ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
             >
-              <span
-                className={`pb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] font-sans border-b-2 transition-colors ${
-                  isActive
-                    ? "text-primary border-primary"
-                    : "text-foreground border-transparent group-hover:border-border"
-                }`}
-              >
-                {displayLabel}
-              </span>
-              <div className="flex gap-1 pb-1.5">
-                {Array.from({ length: dotCount }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={`h-1 w-1 rounded-full transition-colors ${
-                      i < filledDots ? "bg-primary" : "bg-border"
-                    }`}
-                  />
-                ))}
-              </div>
-            </button>
+              {displayLabel}
+            </Button>
           );
         })}
         </nav>
@@ -1934,19 +1880,17 @@ export default function LessonPage() {
 
       {/* Jump to Exercises button — visible in vocab tab when viewing vocab cards */}
       {activeTab === "vocabulary" && cardIndex < exerciseStartIndex && (
-        <div className="flex justify-center py-1.5 bg-muted/20 border-b border-border/40">
-          <button
-            onClick={() => setCardIndex(exerciseStartIndex)}
-            className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary hover:text-primary/80 transition-colors font-sans"
-          >
-            Skip to Exercises ({lesson.vocabExercises.length}) <ChevronRight className="h-3 w-3" />
-          </button>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/40 bg-background px-4 sm:px-6 py-1">
+          <span className="text-xs text-muted-foreground">{lesson.vocabulary.length} words</span>
+          <Button variant="ghost" onClick={() => setCardIndex(exerciseStartIndex)} className="text-primary text-xs hover:bg-primary/5 hover:text-primary">
+            Practice exercises <ChevronRight className="h-4 w-4" />
+          </Button>
         </div>
       )}
 
       {/* Card area — swipe enabled */}
       <div
-        className={`flex flex-1 flex-col min-h-0 ${isPhonics ? "kid-type" : ""}`}
+        className={`flex flex-1 flex-col min-h-0 overflow-y-auto overscroll-contain ${isPhonics ? "kid-type" : ""}`}
         onTouchStart={levelId === "exam-prep-six-week" ? undefined : onTouchStart}
         onTouchEnd={levelId === "exam-prep-six-week" ? undefined : onTouchEnd}
       >
@@ -1962,6 +1906,7 @@ export default function LessonPage() {
         canNext={true}
         current={cardIndex}
         total={totalCards}
+        nextLabel={cardIndex < totalCards - 1 ? "Next" : visibleTabs.indexOf(activeTab) < visibleTabs.length - 1 ? "Next section" : "Finish"}
       />
 
       {/* Complete lesson button — show on last card */}
