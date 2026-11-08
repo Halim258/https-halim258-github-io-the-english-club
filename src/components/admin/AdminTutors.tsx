@@ -13,13 +13,13 @@ import { Tutor, fmtSlot } from "@/lib/tutors";
 
 type Form = { id: string | null; name: string; headline: string; spec: string; languages: string; bio: string; photo: string; video: string; listed: boolean; hasAccount: boolean };
 const empty: Form = { id: null, name: "", headline: "", spec: "", languages: "Arabic (Native), English", bio: "", photo: "", video: "", listed: true, hasAccount: false };
-const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
+const PREVIEW_TTL = 60 * 60;
 
 async function upload(bucket: string, folder: string, file: File) {
   const path = `${folder}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
   const up = await supabase.storage.from(bucket).upload(path, file, { upsert: true, contentType: file.type });
   if (up.error) throw up.error;
-  const s = await supabase.storage.from(bucket).createSignedUrl(path, TEN_YEARS);
+  const s = await supabase.storage.from(bucket).createSignedUrl(path, PREVIEW_TTL);
   if (!s.data?.signedUrl) throw new Error("Upload failed");
   return s.data.signedUrl;
 }
@@ -84,7 +84,7 @@ export default function AdminTutors() {
       teacher_id: form.id || crypto.randomUUID(), display_name: form.name.trim().slice(0, 100),
       headline: form.headline.trim().slice(0, 120) || null, specialties: form.spec.trim().slice(0, 200) || null,
       languages: form.languages.trim().slice(0, 150) || null, bio: form.bio.trim().slice(0, 1000) || null,
-      photo_url: form.photo || null, video_url: form.video.trim() || null, is_listed: form.listed,
+      photo_url: toMediaRef(form.photo) || null, video_url: toMediaRef(form.video.trim()) || null, is_listed: form.listed,
       ...(form.id ? {} : { standalone: true }), updated_at: new Date().toISOString(),
     };
     const { error } = await supabase.from("tutor_profiles" as never).upsert(row as never);

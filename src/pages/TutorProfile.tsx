@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { EgyptFlag, PackageDialog, Stars, TutorPhoto, TutorVideo, useMessageTutor } from "@/components/tutors/TutorBits";
 import { TutorInbox } from "@/components/tutors/TutorInbox";
-import { PACKAGE_CLASSES, PACKAGE_PRICE, Slot, Tutor, fmtSlot } from "@/lib/tutors";
+import { PACKAGE_CLASSES, PACKAGE_PRICE, Slot, Tutor, fmtSlot, fetchTutors } from "@/lib/tutors";
 
 type Review = { id: string; rating: number; comment: string | null; student_name: string; created_at: string };
 

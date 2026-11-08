@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tutor, TutorPackage, fmtSlot } from "@/lib/tutors";
+import { Tutor, TutorPackage, fmtSlot, fetchTutors } from "@/lib/tutors";
 
 type Booking = { id: string; slot_id: string; teacher_id: string; mode: string; status: string; meeting_link: string | null; package_id: string | null };
 type Item = Booking & { start: Date };
