@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TutorPhoto, TutorVideo } from "@/components/tutors/TutorBits";
-import { Tutor, fmtSlot } from "@/lib/tutors";
+import { Tutor, fmtSlot, fetchTutors, toMediaRef } from "@/lib/tutors";
 
 type Form = { id: string | null; name: string; headline: string; spec: string; languages: string; bio: string; photo: string; video: string; listed: boolean; hasAccount: boolean };
 const empty: Form = { id: null, name: "", headline: "", spec: "", languages: "Arabic (Native), English", bio: "", photo: "", video: "", listed: true, hasAccount: false };
