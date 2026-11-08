@@ -1386,7 +1386,8 @@ export default function LessonPage() {
 
   const [searchParams] = useSearchParams();
   const slideKey = lesson ? `${lesson.levelId}-${lesson.lessonNumber}` : null;
-  const savedPos = slideKey ? getLessonPosition(slideKey) : null;
+  const startFresh = searchParams.get("start") === "1";
+  const savedPos = slideKey && !startFresh ? getLessonPosition(slideKey) : null;
   const tabParam = searchParams.get("tab");
   const cardParam = Number(searchParams.get("card"));
 
@@ -1409,6 +1410,13 @@ export default function LessonPage() {
   useEffect(() => {
     if (!slideKey || resumedRef.current === slideKey) return;
     resumedRef.current = slideKey;
+    if (startFresh) {
+      // Opened from the lesson row: begin at the first slide, then drop the flag so refresh keeps progress.
+      const url = new URL(window.location.href);
+      url.searchParams.delete("start");
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+      return;
+    }
     if (savedPos || tabParam) return; // local/explicit position wins
     const prior = getSlideProgress(slideKey);
     if (prior && prior.reached > 0) setCardIndex(prior.reached);
