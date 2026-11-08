@@ -154,6 +154,15 @@ function VocabCard({ item, showArabic, speak, speaking, onFlip }: { item: VocabW
           <AudioButton text={flipped ? item.example : item.word} speak={speak} speaking={speaking} />
         </div>
         <div className="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-6 sm:px-8 text-center" aria-live="polite">
+          {item.emoji && (
+            <span
+              role="img"
+              aria-label={`Picture hint for ${item.word}`}
+              className={`flex items-center justify-center rounded-full bg-muted leading-none transition-all duration-300 ${flipped ? "h-16 w-16 text-4xl" : "h-24 w-24 text-6xl sm:h-28 sm:w-28 sm:text-7xl"}`}
+            >
+              {item.emoji}
+            </span>
+          )}
           <h2 className="max-w-full break-words text-3xl sm:text-4xl font-display font-bold leading-snug">{item.word}</h2>
           {flipped && <>
             <p className="text-base font-medium leading-relaxed">{item.meaning}</p>
