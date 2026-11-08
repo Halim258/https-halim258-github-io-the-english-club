@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ChevronRight, ChevronLeft, BookOpen, ArrowRight, GraduationCap, Phone, CheckCircle2, Sparkles, Lock, Clock, Award, Download, Brain, Mic2, Target, BookMarked, PenLine, Search, X, School, BriefcaseBusiness } from "lucide-react";
 import { motion } from "framer-motion";
 import { useMemo, useState, useEffect } from "react";
@@ -361,6 +361,7 @@ function ExamCard({ part, levelId, levelLabel, result, locked, studentName }: { 
 }
 
 function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: string }) {
+  const navigate = useNavigate();
   const lessonKeys = Object.keys(lessons).filter((k) => k.startsWith(`${levelId}-`)).sort((a, b) => {
     const aNum = parseInt(a.split("-").pop() || "0");
     const bNum = parseInt(b.split("-").pop() || "0");
@@ -722,8 +723,8 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                 </div>
               ) : (
                 <Link
-                  to={`/courses/${l.levelId}/${l.lessonNumber}`}
-                  aria-label={`${showSlideBar ? "Resume" : isCompleted ? "Review" : "Start"} lesson ${l.lessonNumber}: ${l.title}`}
+                  to={`/courses/${l.levelId}/${l.lessonNumber}?start=1`}
+                  aria-label={`${showSlideBar ? "Start from the beginning" : isCompleted ? "Review" : "Start"} lesson ${l.lessonNumber}: ${l.title}`}
                   className={`group relative flex min-h-[72px] items-center gap-4 overflow-hidden rounded-xl border p-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card active:scale-[0.99] ${isCompleted ? 'bg-emerald-50/50 dark:bg-emerald-950/10 border-emerald-200 dark:border-emerald-900' : showSlideBar ? 'bg-card border-accent/40 ring-1 ring-accent/15' : 'bg-card hover:border-primary/25'}`}
                 >
                   {showSlideBar && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-accent" />}
@@ -769,15 +770,20 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                     )}
                   </div>
                   {showSlideBar ? (
-                    <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-accent px-3.5 py-2 text-xs font-bold text-accent-foreground shadow-sm transition-transform group-hover:translate-x-0.5 sm:inline-flex">
+                    <button
+                      type="button"
+                      aria-label={`Resume lesson ${l.lessonNumber} from slide ${slideProg!.reached + 1}`}
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate(`/courses/${l.levelId}/${l.lessonNumber}`); }}
+                      className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg bg-accent px-3.5 text-xs font-bold text-accent-foreground shadow-sm transition-transform hover:translate-x-0.5 active:scale-95"
+                    >
                       Resume <ChevronRight className="h-3.5 w-3.5" />
-                    </span>
+                    </button>
                   ) : (
                     <span className="hidden shrink-0 text-xs font-semibold text-muted-foreground group-hover:text-primary sm:inline">
                       {isCompleted ? "Review" : "Start"}
                     </span>
                   )}
-                  <ChevronRight className={`h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary ${showSlideBar ? 'sm:hidden text-accent' : ''}`} />
+                  <ChevronRight className={`h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary ${showSlideBar ? 'hidden' : ''}`} />
                 </Link>
               )}
               {partEndExam && <ExamCard part={partEndExam} levelId={levelId} levelLabel={levelLabel} result={examResults[partEndExam.examId]} locked={!isStaff && partEndExam.stage > 1 && !stagePassed(partEndExam.stage - 1)} studentName={(user?.user_metadata?.full_name as string) || user?.email || "Student"} />}
