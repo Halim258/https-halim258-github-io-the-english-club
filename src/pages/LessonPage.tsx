@@ -1,7 +1,7 @@
 import { forwardRef, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useParams, Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Volume2, VolumeX, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle2, XCircle, RotateCcw, BookOpen, Play, Trophy, MessageCircle, Save, Loader2, Sparkles, Lightbulb, PencilLine, Search } from "lucide-react";
+import { Volume2, VolumeX, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle2, XCircle, RotateCcw, BookOpen, Play, Trophy, MessageCircle, Save, Loader2, Sparkles, Lightbulb, PencilLine, Search, Briefcase, Target, Mic, PenLine, MessagesSquare, Puzzle, Link2, FileCheck } from "lucide-react";
 import { lessons, MCQItem, VocabWord, DialogueLine } from "@/data/lessons";
 import { useTTS } from "@/hooks/useTTS";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
@@ -738,15 +738,57 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
 
 /* ───── Section title card ───── */
 
+const SECTION_ICONS: Record<string, { Icon: typeof BookOpen; label: string }> = {
+  "📖": { Icon: BookOpen, label: "Reading" },
+  "💼": { Icon: Briefcase, label: "Activity" },
+  "🎯": { Icon: Target, label: "Activity" },
+  "🗣️": { Icon: Mic, label: "Speaking" },
+  "✏️": { Icon: PenLine, label: "Practice" },
+  "💬": { Icon: MessagesSquare, label: "Conversation" },
+  "✓": { Icon: CheckCircle2, label: "Grammar" },
+  "🧩": { Icon: Puzzle, label: "Grammar" },
+  "🔗": { Icon: Link2, label: "Vocabulary" },
+  "📝": { Icon: FileCheck, label: "Exam" },
+};
+
+function defaultNote(title: string): string {
+  const t = title.toLowerCase();
+  if (t.includes("reading")) return "Read the text carefully, then answer the questions.";
+  if (t.includes("exam")) return "Answer every question on your own. Take your time.";
+  if (t.includes("speaking") || t.includes("discussion")) return "Say your answers out loud. Speak in full sentences.";
+  if (t.includes("conversation")) return "Listen to the dialogue, then practise both roles.";
+  if (t.includes("practice") || t.includes("exercise")) return "Check your answer after each question.";
+  return "Work through each card, then tap Next to continue.";
+}
+
 function SectionTitleCard({ title, icon, note }: { title: string; icon: string; note?: string }) {
+  const meta = SECTION_ICONS[icon] ?? { Icon: Sparkles, label: "Section" };
+  const { Icon } = meta;
+  const count = title.match(/\((\d+)[^)]*\)/)?.[1];
+  const cleanTitle = title.replace(/\s*\([^)]*\)\s*$/, "");
   return (
-    <div className="flex flex-1 items-center justify-center px-4">
-      <div className="text-center max-w-xs">
-        <span className="text-5xl mb-4 block">{icon}</span>
-        <h2 className="text-2xl font-bold text-foreground">{title}</h2>
-        {note && (
-          <p className="mt-3 text-xs text-muted-foreground font-sans leading-relaxed">{note}</p>
+    <div className="flex flex-1 items-center justify-center px-4 py-6">
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card px-6 py-8 text-center shadow-sm sm:px-10 sm:py-10">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-accent" />
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-accent/20 sm:h-20 sm:w-20">
+          <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.6} />
+        </div>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{meta.label}</p>
+        <h2 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">{cleanTitle}</h2>
+        <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">{note ?? defaultNote(title)}</p>
+        {count && (
+          <div className="mt-4 flex justify-center">
+            <span className="rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
+              {count} items · about {Math.max(2, Math.round(Number(count) * 0.75))} min
+            </span>
+          </div>
         )}
+        <Button
+          className="mt-6 h-11 min-w-[9rem] bg-accent text-accent-foreground hover:bg-accent/90"
+          onClick={() => window.dispatchEvent(new Event("lesson:next"))}
+        >
+          Start <ChevronRight className="ml-1 h-4 w-4" />
+        </Button>
       </div>
     </div>
   );
@@ -1764,6 +1806,12 @@ export default function LessonPage() {
   const safeIndex = Math.min(cardIndex, totalCards - 1);
   if (safeIndex !== cardIndex) setCardIndex(safeIndex);
 
+  const goNextRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    const h = () => goNextRef.current();
+    window.addEventListener("lesson:next", h);
+    return () => window.removeEventListener("lesson:next", h);
+  }, []);
   const goNext = () => {
     stop();
     if (cardIndex < totalCards - 1) {
@@ -1779,6 +1827,7 @@ export default function LessonPage() {
       handleCompleteLesson();
     }
   };
+  goNextRef.current = goNext;
   const goPrev = () => { stop(); setCardIndex((i) => Math.max(i - 1, 0)); };
 
 
