@@ -1404,44 +1404,44 @@ export default function Courses() {
             viewport={{ once: true, amount: 0.05 }}
             className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {filteredCefrLevels.map((lvl, idx) => (
-              <motion.div key={lvl.id} variants={staggerItem}>
-                <Link
-                  to={`/courses/${lvl.id}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-none border border-border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-elevated"
+            {filteredCefrLevels.map((lvl) => (
+              <motion.div key={lvl.id} variants={staggerItem} className="h-full">
+                <article
+                  className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-elevated"
                 >
                   {/* Image */}
-                  <div className="relative h-40 overflow-hidden bg-muted">
-                    <img src={lvl.image} alt={`${lvl.label} ${lvl.sublabel}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 flex items-end gap-3 p-4">
-                      <span className="flex h-11 w-11 items-center justify-center bg-primary font-display text-base font-bold text-primary-foreground">
-                        {lvl.label}
-                      </span>
-                      <span className="pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-background/90">
-                        {lvl.sublabel}
-                      </span>
-                    </div>
-                    <span className="absolute right-3 top-3 border border-background/40 bg-background/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground">
-                      {lvl.lessons} lessons
+                  <Link to={`/courses/${lvl.id}`} aria-label={`Explore ${lvl.label} ${lvl.sublabel}`} className="relative block aspect-[16/9] overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                    <img src={lvl.image} alt={`${lvl.label} ${lvl.sublabel}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                    <span className="absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card font-display text-xl font-bold text-card-foreground shadow-sm">
+                      {lvl.label}
                     </span>
-                  </div>
+                  </Link>
                   {/* Content */}
-                  <div className="flex flex-1 flex-col border-t border-border p-5">
-                    <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
+                  <div className="flex flex-1 flex-col border-t border-border p-5 sm:p-6">
+                    <div className="mb-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{lvl.lessons} lessons</span>
+                      <span className="ml-auto text-secondary">CEFR {lvl.label}</span>
+                    </div>
+                    <h3 className="mb-3 font-display text-xl font-bold leading-snug">
+                      <Link to={`/courses/${lvl.id}`} className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{lvl.sublabel}</Link>
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
                       {lvl.description}
                     </p>
+                    <div className="mt-auto pt-5">
                     {progress[lvl.id] && progress[lvl.id].total > 0 && progress[lvl.id].completed > 0 ? (
                       <CardProgress p={progress[lvl.id]} />
-                    ) : (
-                      <div className="mt-auto pt-4">
-                        <div className="flex items-center gap-1.5 border-l-2 border-primary pl-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-                          Start learning <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                        </div>
-                      </div>
-                    )}
+                    ) : null}
+                    <Button asChild variant={progress[lvl.id]?.completed > 0 ? "default" : "secondary"} className="mt-4 min-h-11 w-full justify-between gap-2">
+                      <Link to={`/courses/${lvl.id}`} aria-label={`Open ${lvl.label} ${lvl.sublabel}`}>
+                        {progress[lvl.id]?.percentage === 100 ? "Review lessons" : progress[lvl.id]?.completed > 0 ? "Continue learning" : "Start learning"}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                    </div>
                   </div>
-                </Link>
+                </article>
               </motion.div>
             ))}
 
