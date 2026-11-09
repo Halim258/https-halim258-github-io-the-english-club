@@ -337,7 +337,7 @@ export default function Home() {
 
             <div className="relative aspect-[4/5] overflow-hidden bg-muted shadow-2xl min-[420px]:aspect-[5/4] sm:aspect-[16/11] lg:aspect-[16/10]">
               <HeroSlideshow />
-              <div className="absolute inset-0 bg-gradient-to-tr from-secondary/45 via-transparent to-transparent" aria-hidden="true" />
+              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-secondary/50 via-transparent to-secondary/20" aria-hidden="true" />
 
               <div className="absolute left-4 right-4 top-4 flex justify-center sm:left-8 sm:right-8 sm:top-6">
                 <div className="bg-primary px-4 py-2 text-center text-[9px] font-bold uppercase tracking-[0.18em] text-primary-foreground shadow-lg sm:px-6 sm:text-[10px]">
