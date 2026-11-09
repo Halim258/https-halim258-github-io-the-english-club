@@ -20,16 +20,22 @@ export default function HeroSlideshow({ interval = 4500 }: { interval?: number }
   return (
     <>
       {SLIDES.map((src, i) => (
-        <img
+        <div
           key={src}
-          src={src}
-          alt={`The English Club Alexandria photo ${i + 1}`}
-          className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1500ms] ease-in-out ${
-            i === index ? "opacity-100 scale-105" : "opacity-0 scale-100"
-          }`}
-          loading={i === 0 ? "eager" : "lazy"}
+          className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`}
           aria-hidden={i !== index}
-        />
+        >
+          {/* Blurred fill so every photo shows whole, whatever its shape */}
+          <img src={src} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75" loading={i === 0 ? "eager" : "lazy"} />
+          <img
+            src={src}
+            alt={`The English Club Alexandria photo ${i + 1}`}
+            className={`absolute inset-0 h-full w-full object-contain transition-transform duration-[6000ms] ease-out ${
+              i === index ? "scale-[1.04]" : "scale-100"
+            }`}
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        </div>
       ))}
       <div className="absolute bottom-28 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 sm:bottom-44">
         {SLIDES.map((_, i) => (
