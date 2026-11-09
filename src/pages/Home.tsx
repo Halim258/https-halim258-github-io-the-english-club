@@ -25,6 +25,7 @@ import lessonSpeaking from "@/assets/lesson-speaking.png";
 import lessonExam from "@/assets/lesson-exam.png";
 import lessonHomework from "@/assets/lesson-homework.png";
 import heroBg from "@/assets/hero-bg.jpg";
+import HeroSlideshow from "@/components/HeroSlideshow";
 import studentsLearning from "@/assets/hero-students-new.png";
 import pccPresentation from "@/assets/pcc-presentation.jpg";
 import pccAwards from "@/assets/pcc-awards.jpg";
@@ -335,12 +336,7 @@ export default function Home() {
              <div className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-28 border border-foreground/15 sm:-bottom-4 sm:-left-4 sm:h-36 sm:w-40" aria-hidden="true" />
 
             <div className="relative aspect-[4/5] overflow-hidden bg-muted shadow-2xl min-[420px]:aspect-[5/4] sm:aspect-[16/11] lg:aspect-[16/10]">
-              <img
-                src={studentsLearning}
-                alt="Students learning English together at The English Club Alexandria"
-                className="h-full w-full object-cover transition-transform duration-1000 hover:scale-[1.025]"
-                loading="eager"
-              />
+              <HeroSlideshow />
               <div className="absolute inset-0 bg-gradient-to-tr from-secondary/45 via-transparent to-transparent" aria-hidden="true" />
 
               <div className="absolute left-4 right-4 top-4 flex justify-center sm:left-8 sm:right-8 sm:top-6">
