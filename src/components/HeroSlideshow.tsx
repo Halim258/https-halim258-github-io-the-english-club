@@ -30,9 +30,8 @@ export default function HeroSlideshow({ interval = 4500 }: { interval?: number }
           <img
             src={src}
             alt={`The English Club Alexandria photo ${i + 1}`}
-            className={`absolute inset-0 h-full w-full object-contain transition-transform duration-[6000ms] ease-out ${
-              i === index ? "scale-[1.04]" : "scale-100"
-            }`}
+            className={`absolute inset-0 h-full w-full object-contain [image-rendering:high-quality]`}
+            decoding="async"
             loading={i === 0 ? "eager" : "lazy"}
           />
         </div>
