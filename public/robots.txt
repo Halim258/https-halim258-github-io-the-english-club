@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Only public pages are listed; account pages carry noindex after rendering.
-Sitemap: https://the-english-club.lovable.app/sitemap.xml
+Sitemap: https://englishclubwebsite.com/sitemap.xml

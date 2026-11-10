@@ -1,4 +1,4 @@
-export const SITE_URL = "https://the-english-club.lovable.app";
+export const SITE_URL = "https://englishclubwebsite.com";
 
 export const PUBLIC_PAGE_SEO: Record<string, { title: string; description: string }> = {
   "/": {
@@ -44,6 +44,10 @@ export const PUBLIC_PAGE_SEO: Record<string, { title: string; description: strin
   "/movies": {
     title: "English Movie Club | The English Club Alexandria",
     description: "Explore films with vocabulary and reading activities at The English Club Alexandria’s English movie club.",
+  },
+  "/gallery": {
+    title: "Club Photos & Events | The English Club Alexandria — صور النادي",
+    description: "See photos from classes, movie nights, chess and darts tournaments at The English Club in Agamy, Alexandria. صور أنشطة ذا انجلش كلوب.",
   },
   "/fm": {
     title: "English Radio Listening | The English Club Alexandria",
