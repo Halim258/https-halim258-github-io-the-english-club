@@ -1075,6 +1075,8 @@ function ReadingPassageCard({
   totalParts,
   speak,
   speaking,
+  vocabulary = [],
+  showArabic = false,
 }: {
   title: string;
   text: string;
@@ -1082,23 +1084,117 @@ function ReadingPassageCard({
   totalParts?: number;
   speak: (t: string) => void;
   speaking: boolean;
+  vocabulary?: VocabWord[];
+  showArabic?: boolean;
 }) {
+  const [size, setSize] = useState(1);
+  const [active, setActive] = useState<VocabWord | null>(null);
+  const [focusPara, setFocusPara] = useState<number | null>(null);
+  const paragraphs = useMemo(() => text.split(/\n{2,}|\n/).map((x) => x.trim()).filter(Boolean), [text]);
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / 130));
+  const found = useMemo(
+    () => vocabulary.filter((v) => v.word && new RegExp(`\\b${v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i").test(text)),
+    [vocabulary, text]
+  );
+  const pattern = useMemo(() => {
+    if (!found.length) return null;
+    const alts = [...found].sort((x, y) => y.word.length - x.word.length).map((v) => v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    return new RegExp(`\\b(${alts.join("|")})\\w*`, "gi");
+  }, [found]);
+  const sizes = ["text-base sm:text-lg leading-7 sm:leading-8", "text-lg sm:text-xl leading-8 sm:leading-9", "text-xl sm:text-2xl leading-9 sm:leading-10"];
+
+  const renderPara = (para: string) => {
+    if (!pattern) return para;
+    const out: React.ReactNode[] = [];
+    let last = 0;
+    para.replace(pattern, (m, _g, idx: number) => {
+      if (idx > last) out.push(para.slice(last, idx));
+      const v = found.find((f) => m.toLowerCase().startsWith(f.word.toLowerCase()));
+      out.push(
+        <button
+          key={idx}
+          type="button"
+          onClick={() => v && setActive(v)}
+          className="rounded-sm border-b-2 border-accent/70 bg-accent/10 px-0.5 font-semibold text-foreground hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {m}
+        </button>
+      );
+      last = idx + m.length;
+      return m;
+    });
+    if (last < para.length) out.push(para.slice(last));
+    return out;
+  };
+
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-3">
-      <div className="w-full max-w-2xl rounded-2xl border-2 border-primary/20 bg-card p-5 sm:p-7 shadow-lg overflow-y-auto max-h-full">
-        <div className="flex items-start justify-between gap-3 mb-4">
-          <div className="min-w-0">
-            {totalParts && totalParts > 1 && part ? (
-              <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary font-sans">
-                Reading {part} / {totalParts}
+    <div className="flex flex-1 items-start sm:items-center justify-center px-3 py-3 min-h-0">
+      <article className="w-full max-w-3xl rounded-2xl border border-border bg-card shadow-lg overflow-hidden flex flex-col max-h-full">
+        <div className="h-1.5 bg-primary" />
+        <header className="px-5 sm:px-8 pt-5 pb-3 border-b border-border">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent font-sans">
+                <BookOpen className="h-3.5 w-3.5" />
+                {totalParts && totalParts > 1 && part ? `Reading · Part ${part} of ${totalParts}` : "Reading"}
               </p>
-            ) : null}
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">{title}</h3>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-tight">{title}</h3>
+              <p className="mt-1 text-xs text-muted-foreground font-sans">
+                {words} words · about {minutes} min{found.length ? ` · ${found.length} lesson words highlighted` : ""}
+              </p>
+            </div>
+            <AudioButton text={text} speak={speak} speaking={speaking} />
           </div>
-          <AudioButton text={text} speak={speak} speaking={speaking} />
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs text-muted-foreground font-sans">Text size</span>
+            {["A", "A", "A"].map((l, i) => (
+              <Button key={i} type="button" size="sm" variant={size === i ? "default" : "outline"} aria-pressed={size === i}
+                className={`h-9 w-9 p-0 ${["text-xs", "text-sm", "text-base"][i]}`} onClick={() => setSize(i)} aria-label={`Text size ${i + 1}`}>
+                {l}
+              </Button>
+            ))}
+            {found.length > 0 && <span className="ml-auto text-xs text-muted-foreground font-sans">Tap a highlighted word for its meaning</span>}
+          </div>
+        </header>
+
+        <div className="overflow-y-auto px-5 sm:px-8 py-5 space-y-4">
+          {paragraphs.map((para, i) => (
+            <div key={i} className={`group relative flex gap-3 rounded-lg transition-opacity ${focusPara !== null && focusPara !== i ? "opacity-40" : ""}`}>
+              <button type="button" onClick={() => setFocusPara(focusPara === i ? null : i)}
+                className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-xs font-bold text-muted-foreground font-sans hover:border-primary hover:text-primary"
+                aria-label={`Focus paragraph ${i + 1}`}>
+                {i + 1}
+              </button>
+              <div className="min-w-0 flex-1">
+                <p className={`${sizes[size]} text-foreground font-sans ${i === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:leading-none first-letter:text-primary" : ""}`}>
+                  {renderPara(para)}
+                </p>
+                <button type="button" onClick={() => speak(para)}
+                  className="mt-1 inline-flex min-h-[32px] items-center gap-1 text-xs font-semibold text-primary font-sans hover:underline">
+                  <Volume2 className="h-3.5 w-3.5" /> Listen to this paragraph
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
-        <p className="text-lg sm:text-xl text-foreground leading-8 sm:leading-9 font-sans whitespace-pre-line">{text}</p>
-      </div>
+
+        {active && (
+          <div className="border-t border-border bg-secondary/60 px-5 sm:px-8 py-3 flex items-start gap-3" role="status">
+            {active.emoji && <span className="text-3xl leading-none">{active.emoji}</span>}
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-lg font-bold text-foreground">
+                {active.word}
+                {showArabic && active.arabic && <span className="ms-2 text-base font-sans text-muted-foreground" dir="rtl">{active.arabic}</span>}
+              </p>
+              <p className="text-sm text-foreground font-sans">{active.meaning}</p>
+              {active.example && <p className="text-sm italic text-muted-foreground font-sans">“{active.example}”</p>}
+            </div>
+            <Button type="button" size="icon" variant="ghost" aria-label="Listen" onClick={() => speak(active.word)}><Volume2 className="h-4 w-4" /></Button>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setActive(null)}>Close</Button>
+          </div>
+        )}
+      </article>
     </div>
   );
 }
@@ -1629,6 +1725,8 @@ export default function LessonPage() {
                 totalParts={readingParts.length}
                 speak={speak}
                 speaking={speaking}
+                vocabulary={lesson.vocabulary}
+                showArabic={showArabic}
               />
             ))
           );
