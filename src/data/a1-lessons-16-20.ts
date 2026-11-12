@@ -173,6 +173,28 @@ export const a1Lessons16to20: Record<string, LessonData> = {
     levelId: "a1", levelLabel: "A1 — Beginner", lessonNumber: 18,
     title: "Transport & Getting Around",
     description: "Talk about different types of transport and give simple directions.",
+    reading: {
+      title: "My Day in the City",
+      text: `My name is Adam. I live in a big city. Every morning, I go to work by bus. The bus stop is near my house. The bus is cheap, but sometimes it is slow.
+
+Today, I am going to the city centre. I take a taxi because I am late. The taxi driver is friendly. He takes me to the train station.
+
+At the station, I meet my friend Sam. We want to visit a museum. We take the metro because it is fast and easy. We get off at the next station and walk to the museum.
+
+In the evening, I go home on foot. I like walking because it is healthy and free.`,
+      questions: [
+        { question: "What is the story mainly about?", options: ["Adam's day travelling around the city", "Sam's job at a museum", "A taxi driver's family", "Buying a new house"], correct: 0 },
+        { question: "How does Adam usually go to work?", options: ["By taxi", "By bus", "By metro", "On foot"], correct: 1 },
+        { question: "Where is the bus stop?", options: ["Inside the museum", "Next to Sam's work", "Near Adam's house", "Outside the city"], correct: 2 },
+        { question: "Why does Adam take a taxi today?", options: ["He does not like buses", "He is late", "The taxi is free", "Sam is the driver"], correct: 1 },
+        { question: "Who does Adam meet at the train station?", options: ["His teacher", "His brother", "His taxi driver", "His friend Sam"], correct: 3 },
+        { question: "Why do Adam and Sam take the metro?", options: ["It is fast and easy", "It goes to Adam's house", "It is slow and cheap", "They want to meet the driver"], correct: 0 },
+        { question: "True or false? Adam and Sam walk to the museum after getting off the metro.", options: ["True", "False"], correct: 0 },
+        { question: "How does Adam go home in the evening?", options: ["By train", "By taxi", "On foot", "By bus"], correct: 2 },
+        { question: "What does 'on foot' mean in the story?", options: ["Travelling by bus", "Walking", "Waiting at a station", "Driving a car"], correct: 1 },
+        { question: "Why does Adam like walking?", options: ["It is healthy and free", "It is faster than the metro", "He is always late", "He works at the museum"], correct: 0 },
+      ],
+    },
     vocabulary: [
       { word: "Bus", meaning: "A large vehicle for passengers", example: "I take the bus to school.", emoji: "🚌", arabic: "حافلة" },
       { word: "Train", meaning: "A vehicle on railway tracks", example: "The train arrives at 9 AM.", emoji: "🚂", arabic: "قطار" },
