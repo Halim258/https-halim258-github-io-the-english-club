@@ -33,6 +33,10 @@ import classroomAerial from "@/assets/classroom-aerial.jpg";
 
 import { Button } from "@/components/ui/button";
 import { PetalTopRight, PetalBottomLeft } from "@/components/PetalDecoration";
+import SplitText from "@/components/motion/SplitText";
+import Magnet from "@/components/motion/Magnet";
+import ScrollVelocity from "@/components/motion/ScrollVelocity";
+import Parallax from "@/components/motion/Parallax";
 import { FadeInUp, FadeIn, ScaleIn, staggerContainer, staggerItem } from "@/components/AnimatedSection";
 import FAQSection from "@/components/home/FAQSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
@@ -285,8 +289,8 @@ export default function Home() {
 
             <div className="space-y-4">
                <h1 className="font-display text-5xl leading-[1.07] sm:text-6xl md:text-7xl lg:text-[4.25rem]">
-                The English<br />
-                <em className="text-primary">Club.</em>
+                <SplitText text="The English" /><br />
+                <em className="text-primary"><SplitText text="Club." delay={0.4} /></em>
               </h1>
               <p className="max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
                 Build confident, natural English through structured A1–C2 courses, expert teaching, and a learning community rooted in Alexandria.
@@ -294,19 +298,19 @@ export default function Home() {
             </div>
 
              <div className="relative z-20 grid gap-3 sm:flex sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center px-6 shadow-md transition-shadow hover:shadow-lg sm:w-auto sm:px-8">
+              <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center px-6 shadow-md transition-shadow hover:shadow-lg sm:w-auto sm:px-8">
                 <Link to="/placement-test">
                   Start Placement Test <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-              </Button>
-              <Button asChild size="lg" variant="editorial" className="h-12 w-full justify-center bg-destructive px-6 shadow-md transition-shadow hover:bg-destructive/90 hover:shadow-lg sm:w-auto sm:px-8">
+              </Button></Magnet>
+              <Magnet><Button asChild size="lg" variant="editorial" className="h-12 w-full justify-center bg-destructive px-6 shadow-md transition-shadow hover:bg-destructive/90 hover:shadow-lg sm:w-auto sm:px-8">
                 <Link to="/courses">View Courses</Link>
-              </Button>
-              <Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center bg-foreground px-6 text-background shadow-md transition-all hover:bg-foreground/90 hover:shadow-lg sm:w-auto sm:px-8">
+              </Button></Magnet>
+              <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center bg-foreground px-6 text-background shadow-md transition-all hover:bg-foreground/90 hover:shadow-lg sm:w-auto sm:px-8">
                 <Link to="/book-tutor">
                   Online Classes <Video className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-              </Button>
+              </Button></Magnet>
               <AppDownloadDialog />
             </div>
 
@@ -336,7 +340,7 @@ export default function Home() {
              <div className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-28 border border-foreground/15 sm:-bottom-4 sm:-left-4 sm:h-36 sm:w-40" aria-hidden="true" />
 
             <div className="relative aspect-[4/5] overflow-hidden bg-muted shadow-2xl min-[420px]:aspect-[5/4] sm:aspect-[16/11] lg:aspect-[16/10]">
-              <HeroSlideshow />
+              <Parallax amount={50} className="absolute -inset-y-8 inset-x-0"><HeroSlideshow /></Parallax>
               <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-secondary/50 via-transparent to-secondary/20" aria-hidden="true" />
 
               <div className="absolute left-4 right-4 top-4 flex justify-center sm:left-8 sm:right-8 sm:top-6">
@@ -435,8 +439,9 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-4 md:gap-6"
+            
           >
+            <ScrollVelocity>
             {[
               { icon: Shield, text: "Cambridge Aligned" },
               { icon: Clock, text: "7+ Years Experience" },
@@ -455,6 +460,7 @@ export default function Home() {
                 <span className="text-xs md:text-sm font-semibold whitespace-nowrap">{badge.text}</span>
               </motion.div>
             ))}
+            </ScrollVelocity>
           </motion.div>
         </div>
       </section>

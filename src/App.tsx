@@ -4,6 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollProgress from "@/components/motion/ScrollProgress";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import SoundProvider from "@/components/SoundProvider";
 import { Suspense } from "react";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
@@ -119,6 +121,8 @@ const App = () => (
       <BrowserRouter>
         <NativeAppBridge />
         <SmoothScroll />
+        <ScrollProgress />
+        <ScrollReveal />
         <RouteSeo />
         <SoundProvider />
         <Suspense fallback={<PageLoader />}>

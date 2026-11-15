@@ -13,3 +13,4 @@
 - Club photos come from the staff-managed `gallery_photos` table + private `gallery` storage bucket (10-year signed URLs), never from the Facebook Page Plugin timeline embed — Facebook blocks it for logged-out visitors. `FacebookFeed.tsx` renders the follow card + `PhotoGallery`.
 - Apply core reading overrides before universal lesson enrichment and preserve the inline user-authored reading, so enrichment cannot replace authored passages or their answer sets.
 - Smooth scrolling is a single Lenis instance in `SmoothScroll.tsx` driven by the GSAP ticker; it stays off for /courses/*, native apps and reduced motion so fullscreen players and native scrolling are untouched.
+- Scroll/motion effects live in `src/components/motion/` (GSAP-based, React Bits-style), each skipping reduced-motion users and /courses/* so animations never block reading or lesson players.
