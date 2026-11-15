@@ -11,3 +11,4 @@
 - Keep native releases pointed at the live custom domain and refresh auth, roles, and paid access on app resume, so iOS and Android enforce the backend as the single source of truth.
 - Keep the navbar study-reminder dialog and the home-page study panel as separate components with distinct names, so changing one never replaces the other.
 - Club photos come from the staff-managed `gallery_photos` table + private `gallery` storage bucket (10-year signed URLs), never from the Facebook Page Plugin timeline embed — Facebook blocks it for logged-out visitors. `FacebookFeed.tsx` renders the follow card + `PhotoGallery`.
+- Apply core reading overrides before universal lesson enrichment and preserve the inline user-authored reading, so enrichment cannot replace authored passages or their answer sets.
