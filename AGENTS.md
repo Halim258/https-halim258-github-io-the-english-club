@@ -12,3 +12,4 @@
 - Keep the navbar study-reminder dialog and the home-page study panel as separate components with distinct names, so changing one never replaces the other.
 - Club photos come from the staff-managed `gallery_photos` table + private `gallery` storage bucket (10-year signed URLs), never from the Facebook Page Plugin timeline embed — Facebook blocks it for logged-out visitors. `FacebookFeed.tsx` renders the follow card + `PhotoGallery`.
 - Apply core reading overrides before universal lesson enrichment and preserve the inline user-authored reading, so enrichment cannot replace authored passages or their answer sets.
+- Smooth scrolling is a single Lenis instance in `SmoothScroll.tsx` driven by the GSAP ticker; it stays off for /courses/*, native apps and reduced motion so fullscreen players and native scrolling are untouched.

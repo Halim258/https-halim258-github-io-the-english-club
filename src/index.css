@@ -635,3 +635,8 @@
   .kid-type .text-2xl { font-size: 2rem; }
   .kid-type button { letter-spacing: 0.01em; }
 }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
