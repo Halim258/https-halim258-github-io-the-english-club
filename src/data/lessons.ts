@@ -57,6 +57,11 @@ export interface LessonData {
   speakingPrompt?: string;
 }
 
+import { a1Readings } from "./core-readings/a1";
+import { a2Readings } from "./core-readings/a2";
+import { b1Readings } from "./core-readings/b1";
+import { b2Readings } from "./core-readings/b2";
+import { c1Readings } from "./core-readings/c1";
 import { readingLessons } from "./reading-lessons";
 import { sixWeekExamLessons } from "./exam-preparation-course";
 import { a1Lessons } from "./a1-lessons";
@@ -899,6 +904,11 @@ export const lessons: Record<string, LessonData> = {
   ...phonicsLessons,
   ...sixWeekExamLessons,
 };
+
+// Story-style readings for core A1–C1 lessons (an inline authored reading like a1-18 is kept).
+for (const [key, reading] of Object.entries({ ...a1Readings, ...a2Readings, ...b1Readings, ...b2Readings, ...c1Readings })) {
+  if (lessons[key] && key !== "a1-18") lessons[key] = { ...lessons[key], reading };
+}
 
 // Add structured workplace role-plays to every industry lesson.
 import { applyIndustryRolePlays } from "./industry-roleplays";
