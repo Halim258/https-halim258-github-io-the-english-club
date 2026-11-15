@@ -1977,5 +1977,107 @@ export const b2Readings: Record<string, ReadingSection> = {
         "correct": 2
       }
     ]
+  },
+  "b2-20": {
+    "title": "Hypothetical Situations",
+    "text": "Tarek sat at an outdoor café on the bustling Corniche in Alexandria, watching the grey waves crash against the ancient Citadel of Qaitbay. As the sea breeze rustled the blueprints on his table, he began to ponder his life's unexpected trajectory. Imagine if human beings possessed the power to preview their future before deciding their careers. He leaned back and asked himself: What if he had stayed on the secure path his parents had envisioned? If he had pursued civil engineering instead of coastal archaeology, his bank account would be considerably larger today.\n\nYet, Tarek felt no bitter regret about his non-traditional vocation. Five years ago, a prominent firm in Cairo had offered him a lucrative corporate consultancy. If he had accepted that contract, he would have spent the last half-decade stuck in metropolitan traffic jams rather than diving among sunken Greco-Roman ruins. The immediate consequence of refusing that corporate post was financial uncertainty, but it had granted him creative freedom. Still, late at night, he occasionally wondered how things might have unfolded if he hadn't declined the offer so abruptly.\n\nNow, he faced another major dilemma regarding an endangered historical villa along the Alexandrian shoreline. The municipal council had presented him with a purely hypothetical proposal. Suppose someone offered you complete autonomy over the city’s heritage sites; what would you tackle first? If Tarek were in charge of the entire urban heritage committee, he would ban coastal demolitions immediately and preserve Alexandria's architectural soul. Unfortunately, an official appointment of that magnitude seemed highly unlikely under current bureaucratic realities.\n\nA foreign cultural foundation had recently promised to fund his preservation project, provided that he secured matching governmental permits by the end of the month. He had to act swiftly; otherwise, the grant would be transferred to another initiative in Luxor. If the local authorities approved his architectural plans tomorrow, construction would commence before the winter storms arrived. Tarek knew that if his team had submitted their environmental assessment earlier, they would not be facing this stressful deadline today.\n\nFolding his damp blueprints, Tarek finished his strong Turkish coffee with a slight smile. He used to wish that life were predictable, but he now treasured the element of chance. If every outcome were predetermined, existence would lose its wonder. As he stood up to face the ministry officials, he realized that every past choice had prepared him for this exact challenge.",
+    "questions": [
+      {
+        "question": "What is the primary focus of the text?",
+        "options": [
+          "The technical process of diving for ancient ruins in Egypt",
+          "A professional reflecting on past choices and considering present possibilities",
+          "The political rivalry between heritage developers in Cairo and Alexandria",
+          "The environmental causes of coastal erosion near historic monuments"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "According to the text, what would have been an outcome if Tarek had accepted the corporate job in Cairo?",
+        "options": [
+          "He would have discovered more Greco-Roman antiquities.",
+          "He would have completed his engineering degree much faster.",
+          "He would have spent years caught in heavy city traffic.",
+          "He would have avoided dealing with governmental paperwork."
+        ],
+        "correct": 2
+      },
+      {
+        "question": "Under what condition will the foreign foundation finance Tarek's preservation project?",
+        "options": [
+          "Provided that he obtains the necessary governmental permits in time",
+          "Provided that he agrees to relocate the historical villa inland",
+          "Provided that he accepts a permanent seat on the heritage committee",
+          "Provided that he matches their funding with his private savings"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "What can be inferred about Tarek's attitude toward his career?",
+        "options": [
+          "He is eager to abandon archaeology for a corporate engineering post.",
+          "He deeply regrets disappointing his parents' original expectations.",
+          "He prefers dealing with routine bureaucracy over unexpected challenges.",
+          "He values personal passion and autonomy over wealth."
+        ],
+        "correct": 3
+      },
+      {
+        "question": "Why is Tarek's team dealing with a stressful deadline at present?",
+        "options": [
+          "A winter storm destroyed their initial restoration work.",
+          "The foreign cultural foundation cancelled their original agreement.",
+          "They did not turn in their environmental assessment sooner.",
+          "The local municipality rejected their architectural blueprints."
+        ],
+        "correct": 2
+      },
+      {
+        "question": "Tarek chose to study coastal archaeology rather than civil engineering.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Tarek has already obtained all the municipal permits required for his current project.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "In paragraph 3, the word 'hypothetical' most nearly means:",
+        "options": [
+          "imagined or theoretical",
+          "strictly regulated",
+          "financially profitable",
+          "historically accurate"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "What would Tarek do if he were given authority over the city's heritage committee?",
+        "options": [
+          "Demolish unstable villas along the shoreline",
+          "Halt coastal building demolitions right away",
+          "Reallocate all municipal preservation funds to Luxor",
+          "Resign to pursue full-time underwater excavation"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "What will happen if Tarek fails to obtain the permits before the deadline?",
+        "options": [
+          "He will be barred from future archaeological work.",
+          "The historical villa will be sold to a Cairo firm.",
+          "His team will be forced to pay a substantial penalty.",
+          "The funding will be given to a different project in Luxor."
+        ],
+        "correct": 3
+      }
+    ]
   }
 };
