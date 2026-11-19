@@ -42,11 +42,12 @@ import AdminGrantAccess from "@/pages/AdminGrantAccess";
 import AdminCommandCenter from "@/components/admin/AdminCommandCenter";
 import AdminClubEvents from "@/components/admin/AdminClubEvents";
 import AdminGallery from "@/components/admin/AdminGallery";
+import AdminCowork from "@/components/admin/cowork/AdminCowork";
 import AdminTutors from "@/components/admin/AdminTutors";
 import AdminTutorPayments from "@/components/admin/AdminTutorPayments";
 import AdminStudyLeaderboard from "@/components/admin/AdminStudyLeaderboard";
 import { Wallet } from "lucide-react";
-type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "gallery" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log" | "study-time" | "teacher-applications";
+type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "gallery" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log" | "study-time" | "teacher-applications" | "coworking";
 
 const LEVEL_COLORS: Record<string, string> = {
   A1: "bg-emerald-500", A2: "bg-teal-500", B1: "bg-blue-500",
@@ -162,6 +163,7 @@ export default function AdminDashboard() {
     { id: "sessions", label: "Sessions", icon: Calendar },
     { id: "club-events", label: "Club Events", icon: CalendarDays },
     { id: "gallery", label: "Photo Gallery", icon: Images },
+    { id: "coworking", label: "Coworking", icon: Timer },
     { id: "tutors", label: "Tutors", icon: GraduationCap },
     { id: "tutor-payments", label: "Tutor Payments", icon: Wallet },
     { id: "teacher-applications", label: "Teacher Applications", icon: Wallet },
@@ -191,7 +193,7 @@ export default function AdminDashboard() {
     : allTabs;
 
   const GROUPS: { title: string; ids: Tab[] }[] = [
-    { title: "Daily", ids: ["command-center", "overview", "new-signups", "grant-access", "notifications"] },
+    { title: "Daily", ids: ["command-center", "coworking", "overview", "new-signups", "grant-access", "notifications"] },
     { title: "People", ids: ["school-students", "employees", "groups", "newcomers", "online-students", "roles"] },
     { title: "Classes", ids: ["sessions", "club-events", "gallery", "tutors", "tutor-payments", "teacher-applications", "attendance", "schedule", "teacher-hours", "tests", "reports"] },
     { title: "Money", ids: ["receipts", "unpaid", "finance", "products", "revenue-charts"] },
@@ -379,6 +381,12 @@ export default function AdminDashboard() {
       {tab === "gallery" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <AdminGallery />
+        </motion.div>
+      )}
+
+      {tab === "coworking" && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <AdminCowork />
         </motion.div>
       )}
 

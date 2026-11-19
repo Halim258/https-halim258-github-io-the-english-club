@@ -64,6 +64,13 @@
       "when": 1794133356331,
       "tag": "0008_security_hardening_xp_time_slots_gallery",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795084612963,
+      "tag": "0009_coworking_space",
+      "breakpoints": true
     }
   ]
 }

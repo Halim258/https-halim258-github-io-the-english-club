@@ -7,11 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.5"
-  }
   public: {
     Tables: {
       achievements: {
@@ -362,6 +357,155 @@ export type Database = {
           study_date?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      cowork_session_items: {
+        Row: {
+          created_at: string
+          id: string
+          menu_item_id: string | null
+          name: string
+          quantity: number
+          session_id: string
+          unit_price: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          menu_item_id?: string | null
+          name: string
+          quantity: number
+          session_id: string
+          unit_price: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          menu_item_id?: string | null
+          name?: string
+          quantity?: number
+          session_id?: string
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cowork_session_items_menu_item_id_fkey"
+            columns: ["menu_item_id"]
+            isOneToOne: false
+            referencedRelation: "menu_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cowork_session_items_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "cowork_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cowork_sessions: {
+        Row: {
+          check_in: string
+          check_out: string | null
+          created_at: string
+          created_by: string | null
+          drinks_total: number | null
+          hourly_rate: number
+          id: string
+          minutes: number | null
+          paid_at: string | null
+          payment_method: string | null
+          receipt_no: number | null
+          status: string
+          time_cost: number | null
+          total: number | null
+          visitor_id: string
+        }
+        Insert: {
+          check_in?: string
+          check_out?: string | null
+          created_at?: string
+          created_by?: string | null
+          drinks_total?: number | null
+          hourly_rate: number
+          id?: string
+          minutes?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          receipt_no?: number | null
+          status?: string
+          time_cost?: number | null
+          total?: number | null
+          visitor_id: string
+        }
+        Update: {
+          check_in?: string
+          check_out?: string | null
+          created_at?: string
+          created_by?: string | null
+          drinks_total?: number | null
+          hourly_rate?: number
+          id?: string
+          minutes?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          receipt_no?: number | null
+          status?: string
+          time_cost?: number | null
+          total?: number | null
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cowork_sessions_visitor_id_fkey"
+            columns: ["visitor_id"]
+            isOneToOne: false
+            referencedRelation: "cowork_visitors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cowork_settings: {
+        Row: {
+          hourly_rate: number
+          id: number
+          updated_at: string
+        }
+        Insert: {
+          hourly_rate?: number
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          hourly_rate?: number
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cowork_visitors: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          notes: string | null
+          phone: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          notes?: string | null
+          phone: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          phone?: string
         }
         Relationships: []
       }
@@ -2130,6 +2274,16 @@ export type Database = {
         Args: { _note?: string; _result_id: string }
         Returns: boolean
       }
+      cowork_add_item: {
+        Args: { _menu_item: string; _qty: number; _session: string }
+        Returns: undefined
+      }
+      cowork_check_in: { Args: { _visitor: string }; Returns: string }
+      cowork_checkout: { Args: { _session: string }; Returns: undefined }
+      cowork_mark_paid: {
+        Args: { _method: string; _paid?: boolean; _session: string }
+        Returns: undefined
+      }
       create_group_conversation: {
         Args: { _member_ids: string[]; _title: string }
         Returns: string
@@ -2683,3 +2837,4 @@ export const Constants = {
     },
   },
 } as const
+
