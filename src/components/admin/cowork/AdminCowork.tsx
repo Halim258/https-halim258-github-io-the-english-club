@@ -75,7 +75,7 @@ export default function AdminCowork() {
 
   const run = async (fn: () => Promise<{ error: any }>, ok: string) => {
     setBusy(true); const { error } = await fn(); setBusy(false);
-    if (error) return fail("Something went wrong", error);
+    if (error) { fail("Something went wrong", error); return; }
     toast({ title: ok }); await load();
   };
 
@@ -199,7 +199,7 @@ export default function AdminCowork() {
 
 function SessionDialog({ s, visitor, its, menu, now, busy, onClose, run, onReceipt }: {
   s: Session; visitor?: Visitor; its: Item[]; menu: MenuItem[]; now: number; busy: boolean; onClose: () => void;
-  run: (fn: () => Promise<{ error: any }>, ok: string) => Promise<void>; onReceipt: () => void;
+  run: (fn: () => Promise<{ error: any }>, ok: string) => Promise<unknown>; onReceipt: () => void;
 }) {
   const [itemId, setItemId] = useState(""); const [qty, setQty] = useState(1);
   const live = s.status === "open";
