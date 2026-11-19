@@ -19,7 +19,18 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (disabled) return;
     document.documentElement.style.scrollBehavior = "auto";
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: { offset: -80 } });
+    const lenis = new Lenis({
+      duration: 1.1,
+      smoothWheel: true,
+      anchors: { offset: -80 },
+      // Let inner scroll boxes (chat lists, panels) scroll natively with the wheel.
+      allowNestedScroll: true,
+      // Never hijack the wheel inside pop-ups, menus or Radix scroll areas.
+      prevent: (node: HTMLElement) =>
+        !!node.closest?.(
+          '[role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"],[data-radix-popper-content-wrapper],[data-radix-scroll-area-viewport],[data-lenis-prevent]',
+        ),
+    });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
