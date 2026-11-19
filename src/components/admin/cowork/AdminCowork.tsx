@@ -121,7 +121,7 @@ export default function AdminCowork() {
     <div className="space-y-4">
       <div><h2 className="font-heading text-2xl">Coworking Space</h2><p className="text-sm text-muted-foreground">Find or register, check in, add drinks, check out, take payment. {egp(rate)} per hour, by the minute.</p></div>
       <Tabs defaultValue="dashboard">
-        <TabsList className="flex flex-wrap h-auto">
+        <TabsList className="grid grid-cols-4 sm:flex w-full sm:w-auto h-auto">
           <TabsTrigger value="dashboard">Dashboard</TabsTrigger><TabsTrigger value="visitors">Visitors</TabsTrigger>
           <TabsTrigger value="reports">Reports</TabsTrigger><TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
@@ -133,13 +133,13 @@ export default function AdminCowork() {
             {stat(Coffee, "Drinks today", drinksToday)}
           </div>
           <div className="grid lg:grid-cols-2 gap-4">
-            <section className="space-y-2 rounded-xl border border-border p-4">
+            <section className="space-y-2 rounded-xl border border-border p-3 sm:p-4">
               <h3 className="font-semibold flex items-center gap-2"><Search className="h-4 w-4" />Find visitor</h3>
-              <Input placeholder="Name or phone" value={query} onChange={e => setQuery(e.target.value)} />
+              <Input className="h-11 text-base sm:text-sm" placeholder="Name or phone" value={query} onChange={e => setQuery(e.target.value)} />
               {matches.slice(0, 8).map(v => { const isIn = open.some(s => s.visitor_id === v.id); return (
                 <div key={v.id} className="flex items-center justify-between gap-2 rounded-lg border border-border p-2">
-                  <button className="text-left min-w-0" onClick={() => setHistoryFor(v.id)}><p className="font-medium truncate">{v.name}</p><p className="text-xs text-muted-foreground">{v.phone} · {sessions.filter(s => s.visitor_id === v.id).length} visits</p></button>
-                  {isIn ? <Badge>Inside</Badge> : <Button size="sm" disabled={busy} onClick={() => checkIn(v.id)}><LogIn className="h-4 w-4 mr-1" />Check in</Button>}
+                  <button className="text-left min-w-0 flex-1 min-h-[44px]" onClick={() => setHistoryFor(v.id)}><p className="font-medium truncate">{v.name}</p><p className="text-xs text-muted-foreground">{v.phone} · {sessions.filter(s => s.visitor_id === v.id).length} visits</p></button>
+                  {isIn ? <Badge>Inside</Badge> : <Button className="h-11 shrink-0" disabled={busy} onClick={() => checkIn(v.id)}><LogIn className="h-4 w-4 mr-1" />Check in</Button>}
                 </div>); })}
               {q && !matches.length && <p className="text-sm text-muted-foreground">No visitor found. Register below.</p>}
               <div className="pt-2 border-t border-border space-y-2">
@@ -149,10 +149,10 @@ export default function AdminCowork() {
                   <Input placeholder="Phone" inputMode="tel" maxLength={25} value={newV.phone} onChange={e => setNewV({ ...newV, phone: e.target.value })} />
                 </div>
                 <Input placeholder="Notes (optional)" maxLength={2000} value={newV.notes} onChange={e => setNewV({ ...newV, notes: e.target.value })} />
-                <Button disabled={busy} onClick={addVisitor} className="w-full">Register visitor</Button>
+                <Button disabled={busy} onClick={addVisitor} className="w-full h-11">Register visitor</Button>
               </div>
             </section>
-            <section className="space-y-2 rounded-xl border border-border p-4">
+            <section className="space-y-2 rounded-xl border border-border p-3 sm:p-4">
               <h3 className="font-semibold flex items-center gap-2"><Timer className="h-4 w-4" />Inside now ({open.length})</h3>
               {open.length ? open.map(sessionRow) : <p className="text-sm text-muted-foreground">Nobody is checked in.</p>}
               {unpaid.length > 0 && <><h3 className="font-semibold pt-3">Unpaid bills</h3>{unpaid.map(sessionRow)}</>}
@@ -161,11 +161,11 @@ export default function AdminCowork() {
         </TabsContent>
 
         <TabsContent value="visitors" className="space-y-3">
-          <Input placeholder="Search by name or phone" value={query} onChange={e => setQuery(e.target.value)} />
+          <Input className="h-11 text-base sm:text-sm" placeholder="Search by name or phone" value={query} onChange={e => setQuery(e.target.value)} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {(q ? matches : visitors).map(v => { const vs = sessions.filter(s => s.visitor_id === v.id && s.status !== "open"); return (
               <button key={v.id} onClick={() => setHistoryFor(v.id)} className="text-left rounded-lg border border-border bg-card p-3 hover:bg-muted/50 min-h-[44px]">
-                <p className="font-semibold">{v.name}</p><p className="text-xs text-muted-foreground">{v.phone}</p>
+                <p className="font-semibold truncate">{v.name}</p><p className="text-xs text-muted-foreground">{v.phone}</p>
                 <p className="text-xs mt-1">{vs.length} visits · {(vs.reduce((n, s) => n + (s.minutes || 0), 0) / 60).toFixed(1)} h · {egp(vs.filter(s => s.status === "paid").reduce((n, s) => n + Number(s.total), 0))} paid</p>
               </button>); })}
           </div>
@@ -209,8 +209,8 @@ function SessionDialog({ s, visitor, its, menu, now, busy, onClose, run, onRecei
   const total = live ? billTotal(mins, s.hourly_rate, its) : Number(s.total);
   return (
     <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="max-w-lg">
-        <DialogHeader><DialogTitle>{visitor?.name} <span className="text-sm font-normal text-muted-foreground">{visitor?.phone}</span></DialogTitle></DialogHeader>
+      <DialogContent className="max-w-lg w-[calc(100vw-1rem)] max-h-[90dvh] overflow-y-auto p-4 sm:p-6">
+        <DialogHeader><DialogTitle className="text-left pr-6"><span className="block truncate">{visitor?.name}</span><span className="block text-sm font-normal text-muted-foreground">{visitor?.phone}</span></DialogTitle></DialogHeader>
         <div className="space-y-3">
           <div className="rounded-lg bg-muted p-3 text-center">
             <p className="text-xs text-muted-foreground">{live ? "Time inside" : "Stayed"}</p>
@@ -218,26 +218,26 @@ function SessionDialog({ s, visitor, its, menu, now, busy, onClose, run, onRecei
             <p className="text-xs text-muted-foreground">In {new Date(s.check_in).toLocaleString()}{s.check_out ? ` · Out ${new Date(s.check_out).toLocaleTimeString()}` : ""}</p>
           </div>
           {live && (
-            <div className="flex gap-2">
-              <select aria-label="Drink" className="flex-1 h-11 rounded-md border border-input bg-background px-2 text-sm" value={itemId} onChange={e => setItemId(e.target.value)}>
+            <div className="grid grid-cols-[1fr_4.5rem] sm:flex gap-2">
+              <select aria-label="Drink" className="col-span-2 sm:flex-1 min-w-0 h-11 text-base sm:text-sm rounded-md border border-input bg-background px-2 text-sm" value={itemId} onChange={e => setItemId(e.target.value)}>
                 <option value="">Add a drink…</option>
                 {menu.map(m => <option key={m.id} value={m.id}>{m.name} · {egp(m.price)}</option>)}
               </select>
-              <Input aria-label="Quantity" type="number" min={1} max={100} className="w-20 h-11" value={qty} onChange={e => setQty(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} />
-              <Button className="h-11" disabled={!itemId || busy} onClick={async () => { await run(() => db.rpc("cowork_add_item", { _session: s.id, _menu_item: itemId, _qty: qty }), "Added"); setItemId(""); setQty(1); }}>Add</Button>
+              <Input aria-label="Quantity" type="number" min={1} max={100} className="sm:w-20 h-11 text-base sm:text-sm" value={qty} onChange={e => setQty(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} />
+              <Button className="h-11 w-full sm:w-auto" disabled={!itemId || busy} onClick={async () => { await run(() => db.rpc("cowork_add_item", { _session: s.id, _menu_item: itemId, _qty: qty }), "Added"); setItemId(""); setQty(1); }}>Add</Button>
             </div>
           )}
           <div className="text-sm divide-y divide-border rounded-lg border border-border">
-            <div className="flex justify-between p-2"><span>Time ({mins} min × {egp(s.hourly_rate)}/h)</span><span>{egp(tc)}</span></div>
+            <div className="flex justify-between gap-3 p-2"><span className="min-w-0">Time ({mins} min × {egp(s.hourly_rate)}/h)</span><span>{egp(tc)}</span></div>
             {its.map(i => (
-              <div key={i.id} className="flex justify-between items-center p-2"><span>{i.quantity} × {i.name}</span>
-                <span className="flex items-center gap-2">{egp(Number(i.unit_price) * i.quantity)}
-                  {live && <button aria-label={`Remove ${i.name}`} className="text-xs text-destructive underline" onClick={() => run(() => db.from("cowork_session_items").delete().eq("id", i.id), "Removed")}>remove</button>}</span></div>
+              <div key={i.id} className="flex justify-between items-center gap-2 p-2"><span className="min-w-0 break-words">{i.quantity} × {i.name}</span>
+                <span className="flex items-center gap-2 shrink-0">{egp(Number(i.unit_price) * i.quantity)}
+                  {live && <button aria-label={`Remove ${i.name}`} className="min-h-[44px] px-2 text-xs text-destructive underline" onClick={() => run(() => db.from("cowork_session_items").delete().eq("id", i.id), "Removed")}>remove</button>}</span></div>
             ))}
             <div className="flex justify-between p-2 text-muted-foreground"><span>Drinks</span><span>{egp(dt)}</span></div>
             <div className="flex justify-between p-2 font-semibold text-base"><span>{live ? "Total so far" : "Total"}</span><span>{egp(total)}</span></div>
           </div>
-          {live && <Button className="w-full h-11" variant="destructive" disabled={busy} onClick={() => run(() => db.rpc("cowork_checkout", { _session: s.id }), "Checked out, bill ready")}><LogOut className="h-4 w-4 mr-2" />Check out</Button>}
+          {live && <Button className="w-full h-12 text-base" variant="destructive" disabled={busy} onClick={() => run(() => db.rpc("cowork_checkout", { _session: s.id }), "Checked out, bill ready")}><LogOut className="h-4 w-4 mr-2" />Check out</Button>}
           {s.status === "unpaid" && (
             <div className="grid grid-cols-2 gap-2">
               <Button className="h-11" disabled={busy} onClick={() => run(() => db.rpc("cowork_mark_paid", { _session: s.id, _method: "cash", _paid: true }), "Paid in cash")}>Paid cash</Button>
@@ -245,7 +245,7 @@ function SessionDialog({ s, visitor, its, menu, now, busy, onClose, run, onRecei
             </div>
           )}
           {s.status === "paid" && (
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <Button className="flex-1 h-11" onClick={onReceipt}><Printer className="h-4 w-4 mr-2" />Receipt #{s.receipt_no}</Button>
               <Button className="h-11" variant="outline" disabled={busy} onClick={() => run(() => db.rpc("cowork_mark_paid", { _session: s.id, _method: "cash", _paid: false }), "Marked unpaid")}>Mark unpaid</Button>
             </div>
@@ -265,20 +265,20 @@ function HistoryDialog({ v, sessions, itemsBy, onClose, onOpen, onSaveNotes }: {
   const favs = [...fav.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
   return (
     <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="max-w-lg">
-        <DialogHeader><DialogTitle>{v.name} <span className="text-sm font-normal text-muted-foreground">{v.phone}</span></DialogTitle></DialogHeader>
+      <DialogContent className="max-w-lg w-[calc(100vw-1rem)] max-h-[90dvh] overflow-y-auto p-4 sm:p-6">
+        <DialogHeader><DialogTitle className="text-left pr-6"><span className="block truncate">{v.name}</span><span className="block text-sm font-normal text-muted-foreground">{v.phone}</span></DialogTitle></DialogHeader>
         <div className="grid grid-cols-3 gap-2 text-center text-sm">
           <div className="rounded-lg bg-muted p-2"><p className="text-xs text-muted-foreground">Visits</p><p className="font-semibold">{sessions.length}</p></div>
           <div className="rounded-lg bg-muted p-2"><p className="text-xs text-muted-foreground">Hours</p><p className="font-semibold">{(closed.reduce((n, s) => n + (s.minutes || 0), 0) / 60).toFixed(1)}</p></div>
           <div className="rounded-lg bg-muted p-2"><p className="text-xs text-muted-foreground">Paid</p><p className="font-semibold">{egp(closed.filter(s => s.status === "paid").reduce((n, s) => n + Number(s.total), 0))}</p></div>
         </div>
         <p className="text-sm"><span className="text-muted-foreground">Favourite drinks: </span>{favs.length ? favs.map(([n, c]) => `${n} (${c})`).join(", ") : "none yet"}</p>
-        <div className="space-y-1"><Label htmlFor="vnotes">Notes</Label><Textarea id="vnotes" maxLength={2000} value={notes} onChange={e => setNotes(e.target.value)} /><Button size="sm" variant="outline" onClick={() => onSaveNotes(notes.trim())}>Save notes</Button></div>
+        <div className="space-y-1"><Label htmlFor="vnotes">Notes</Label><Textarea id="vnotes" maxLength={2000} value={notes} onChange={e => setNotes(e.target.value)} /><Button className="h-11 w-full sm:w-auto" variant="outline" onClick={() => onSaveNotes(notes.trim())}>Save notes</Button></div>
         <div className="space-y-1">
           {sessions.map(s => (
-            <button key={s.id} onClick={() => onOpen(s.id)} className="w-full flex justify-between items-center text-sm rounded-md border border-border p-2 hover:bg-muted/50 min-h-[44px]">
-              <span>{new Date(s.check_in).toLocaleDateString()} · {s.status === "open" ? "inside now" : `${s.minutes} min`}</span>
-              <span className="flex items-center gap-2">{s.total != null && egp(s.total)}<Badge variant={s.status === "paid" ? "secondary" : s.status === "open" ? "default" : "destructive"}>{s.status}</Badge></span>
+            <button key={s.id} onClick={() => onOpen(s.id)} className="w-full flex justify-between items-center gap-2 text-sm text-left rounded-md border border-border p-3 hover:bg-muted/50 min-h-[48px]">
+              <span className="min-w-0">{new Date(s.check_in).toLocaleDateString()} · {s.status === "open" ? "inside now" : `${s.minutes} min`}</span>
+              <span className="flex items-center gap-2 shrink-0">{s.total != null && egp(s.total)}<Badge variant={s.status === "paid" ? "secondary" : s.status === "open" ? "default" : "destructive"}>{s.status}</Badge></span>
             </button>
           ))}
         </div>
