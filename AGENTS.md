@@ -16,3 +16,4 @@
 - Scroll/motion effects live in `src/components/motion/` (GSAP-based, React Bits-style), each skipping reduced-motion users and /courses/* so animations never block reading or lesson players.
 
 - Coworking billing (time by exact minute + drinks snapshot from café menu) is computed only in security-definer DB functions (cowork_checkout etc.); the client never writes totals, so bills cannot be altered from the browser.
+- Lesson pages resolve the lesson in `LessonPage` and render a `LessonPlayer` keyed by lesson; players never return early before their hooks, so switching to a missing or different lesson cannot crash or carry over state.

@@ -63,7 +63,6 @@ export default function SlideViewer({ slides, onBack, lessonKey }: SlideViewerPr
   }, [lessonKey, current, slides.length]);
 
   const slide = slides[current] ?? slides[0];
-  if (!slide) return null;
 
   const go = useCallback(
     (dir: number) => {
@@ -108,6 +107,8 @@ export default function SlideViewer({ slides, onBack, lessonKey }: SlideViewerPr
     }, 4500);
     return () => clearTimeout(t);
   }, []);
+
+  if (!slide) return null;
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] bg-background">

@@ -2,7 +2,7 @@ import { forwardRef, useState, useEffect, useCallback, useRef, useMemo } from "r
 import { useParams, Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Volume2, VolumeX, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle2, XCircle, RotateCcw, BookOpen, Play, Trophy, MessageCircle, Save, Loader2, Sparkles, Lightbulb, PencilLine, Search, Briefcase, Target, Mic, PenLine, MessagesSquare, Puzzle, Link2, FileCheck } from "lucide-react";
-import { lessons, MCQItem, VocabWord, DialogueLine } from "@/data/lessons";
+import { lessons, MCQItem, VocabWord, DialogueLine, type LessonData } from "@/data/lessons";
 import { useTTS } from "@/hooks/useTTS";
 import { useLessonProgress } from "@/hooks/useLessonProgress";
 import { getDiscussionPrompts, isCommunicationCourse, DiscussionPrompt } from "@/data/discussion-prompts";
@@ -1516,11 +1516,6 @@ export default function LessonPage() {
   const key = `${levelId}-${lessonId}`;
   const lesson = lessons[key];
 
-  const { speak, stop, speaking } = useTTS();
-  const { markComplete } = useLessonProgress();
-  const { user } = useAuth();
-  useStudyTimer(user?.id, levelId);
-
   // Music, drawing, and speech therapy courses use the slide-based template.
   useEffect(() => {
     if (
@@ -1530,6 +1525,35 @@ export default function LessonPage() {
       navigate(`/courses/${levelId}/${lessonId}/slides`, { replace: true });
     }
   }, [levelId, lessonId, navigate]);
+
+  if (!lesson) {
+    return (
+      <Shell>
+        <div className="flex flex-1 items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold">Lesson Not Found</h1>
+            <p className="mt-2 text-muted-foreground font-sans">This lesson hasn't been created yet.</p>
+            <Link to="/courses">
+              <Button className="mt-4">Back to Courses</Button>
+            </Link>
+          </div>
+        </div>
+      </Shell>
+    );
+  }
+
+  // Keyed by lesson so moving to another lesson starts with fresh state,
+  // and every hook in the player always runs in the same order.
+  return <LessonPlayer key={key} lesson={lesson} levelId={levelId} />;
+}
+
+function LessonPlayer({ lesson, levelId }: { lesson: LessonData; levelId: string | undefined }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { speak, stop, speaking } = useTTS();
+  const { markComplete } = useLessonProgress();
+  const { user } = useAuth();
+  useStudyTimer(user?.id, levelId);
 
   /**
    * Exit returns the student to the exact lesson list they came from
@@ -1627,22 +1651,6 @@ export default function LessonPage() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [lesson, levelId]);
-
-  if (!lesson) {
-    return (
-      <Shell>
-        <div className="flex flex-1 items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold">Lesson Not Found</h1>
-            <p className="mt-2 text-muted-foreground font-sans">This lesson hasn't been created yet.</p>
-            <Link to="/courses">
-              <Button className="mt-4">Back to Courses</Button>
-            </Link>
-          </div>
-        </div>
-      </Shell>
-    );
-  }
 
   // Helper to create onAnswer callback for a score ref
   const makeOnAnswer = (ref: React.MutableRefObject<{ correct: number; answered: number }>) => (correct: boolean) => {
