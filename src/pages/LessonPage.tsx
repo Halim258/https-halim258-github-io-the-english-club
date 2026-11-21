@@ -101,6 +101,40 @@ const NavFooter = ({
   );
 };
 
+/* ───── Say it aloud: listen to each correct sentence, then repeat ───── */
+function SayAloudCard({ sentences, speak, speaking }: { sentences: string[]; speak: (t: string) => void; speaking: boolean }) {
+  const [done, setDone] = useState<Set<number>>(new Set());
+  const toggle = (i: number) => setDone((d) => { const n = new Set(d); n.has(i) ? n.delete(i) : n.add(i); return n; });
+  return (
+    <div className="w-full max-w-2xl mx-auto rounded-2xl border bg-card p-5 sm:p-6 shadow-soft">
+      <div className="flex items-center gap-2 mb-1">
+        <Mic className="h-5 w-5 text-primary" />
+        <h3 className="font-display text-lg font-bold">Listen and repeat</h3>
+      </div>
+      <p className="text-sm text-muted-foreground mb-4">Tap the speaker, say the sentence out loud, then tick it. {done.size}/{sentences.length} done</p>
+      <ul className="space-y-2">
+        {sentences.map((s, i) => (
+          <li key={i} className={`flex items-center gap-3 rounded-xl border p-2 pl-3 transition-colors ${done.has(i) ? "border-primary/40 bg-primary/5" : ""}`}>
+            <span className="flex-1 text-sm sm:text-base">{s}</span>
+            <AudioButton text={s} speak={speak} speaking={speaking} />
+            <button
+              type="button"
+              onClick={() => toggle(i)}
+              aria-label={done.has(i) ? `Mark "${s}" as not said` : `Mark "${s}" as said`}
+              className="h-11 w-11 shrink-0 grid place-items-center rounded-full border hover:bg-muted"
+            >
+              <CheckCircle2 className={`h-5 w-5 ${done.has(i) ? "text-primary" : "text-muted-foreground/40"}`} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {done.size === sentences.length && sentences.length > 0 && (
+        <p className="mt-4 text-sm font-semibold text-primary">Great speaking! You said every sentence.</p>
+      )}
+    </div>
+  );
+}
+
 /* ───── Audio Button ───── */
 const AudioButton = forwardRef<HTMLButtonElement, { text: string; speak: (t: string) => void; speaking: boolean }>(function AudioButton({ text, speak, speaking }, ref) {
   return (
@@ -1636,8 +1670,9 @@ export default function LessonPage() {
     if (quiz.length > 0) {
       out.push(
         <SectionTitleCard key="spq-title" title={`Quick Practice (${quiz.length})`} icon="✏️" note="Choose the correct sentence, then say it out loud." />,
-        ...quiz.map((q, i) => <MCQCard key={`spq-${i}-${retryCount}`} item={q} onAnswer={makeOnAnswer(speakingScore)} />),
+        ...quiz.map((q, i) => <MCQCard key={`spq-${i}-${retryCount}`} item={q} onAnswer={makeOnAnswer(speakingScore)} label={`Speaking practice ${i + 1} of ${quiz.length}`} />),
         <ScoreSummaryCard key="spq-score" scoreRef={speakingScore} total={quiz.length} onRetry={handleRetry(speakingScore)} />,
+        <SayAloudCard key="spq-say" sentences={quiz.map((q) => q.options[q.correct])} speak={speak} speaking={speaking} />,
       );
     }
     if (scramble.length > 0) {
@@ -1868,7 +1903,7 @@ export default function LessonPage() {
         const convItems = lesson.conversationExercises.length > 0 ? lesson.conversationExercises : buildDialogueQuiz(lesson);
         const total = convItems.length;
         const exerciseCards = convItems.map((q, i) => (
-          <MCQCard key={`ce-${i}-${retryCount}`} item={q} onAnswer={makeOnAnswer(convScore)} />
+          <MCQCard key={`ce-${i}-${retryCount}`} item={q} onAnswer={makeOnAnswer(convScore)} label={`Conversation practice ${i + 1} of ${convItems.length}`} />
         ));
         return [
           <SectionTitleCard key="title" title="Conversation" icon="💬" />,

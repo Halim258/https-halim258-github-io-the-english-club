@@ -174,6 +174,23 @@ export function buildDialogueQuiz(lesson: LessonData, count = 5): MCQItem[] {
     const item = placeCorrect(target, picked, i + lesson.lessonNumber);
     out.push({ ...item, question: `Complete the conversation — ${line.speaker}: "${blanked}"` });
   });
+  // Mix in "Who says…?" questions when the dialogue has at least two speakers.
+  const speakers = uniqueBy(lesson.dialogue.map((l) => l.speaker), (x) => x);
+  if (speakers.length >= 2) {
+    const who: MCQItem[] = lesson.dialogue
+      .filter((l) => wordsIn(l.text).length >= 4)
+      .map((l, i) => {
+        const others = speakers.filter((x) => x !== l.speaker);
+        const item = placeCorrect(l.speaker, others, i);
+        return { ...item, question: `Who says this? — "${l.text}"` };
+      });
+    const mixed: MCQItem[] = [];
+    for (let i = 0; mixed.length < count && (i < out.length || i < who.length); i++) {
+      if (out[i]) mixed.push(out[i]);
+      if (i % 2 === 1 && who[i] && mixed.length < count) mixed.push(who[i]);
+    }
+    return mixed.slice(0, count);
+  }
   return out.slice(0, count);
 }
 

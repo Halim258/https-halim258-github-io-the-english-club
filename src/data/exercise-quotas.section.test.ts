@@ -8,7 +8,7 @@ describe("section practice builders", () => {
   it("dialogue quiz has 5 questions with the answer among the options", () => {
     const qs = buildDialogueQuiz(lesson);
     expect(qs).toHaveLength(5);
-    qs.forEach((q) => { expect(q.options.length).toBe(4); expect(q.options[q.correct]).toBeTruthy(); expect(new Set(q.options).size).toBe(4); });
+    qs.forEach((q) => { expect(q.options.length).toBeGreaterThanOrEqual(2); expect(q.options[q.correct]).toBeTruthy(); expect(new Set(q.options).size).toBe(q.options.length); });
   });
   it("speaking quiz has 5 questions whose correct option is a real lesson sentence", () => {
     const qs = buildSpeakingQuiz(lesson);
