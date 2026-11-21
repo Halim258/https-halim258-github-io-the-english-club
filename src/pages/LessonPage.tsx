@@ -8,7 +8,7 @@ import { useLessonProgress } from "@/hooks/useLessonProgress";
 import { getDiscussionPrompts, isCommunicationCourse, DiscussionPrompt } from "@/data/discussion-prompts";
 import { getSpeakingQuestions, type SpeakingQuestion } from "@/data/speaking-questions";
 import { getGrammarPoints, type GrammarPoint } from "@/data/grammar-points";
-import { buildMCQSet, buildMatchSets, buildSentenceScrambleSet, buildTrueFalseSet, buildWordScrambleSet } from "@/data/exercise-quotas";
+import { buildMCQSet, buildMatchSets, buildSentenceScrambleSet, buildTrueFalseSet, buildWordScrambleSet, buildDialogueQuiz, buildSpeakingQuiz } from "@/data/exercise-quotas";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useStudyTimer } from "@/lib/study-time";
@@ -1568,6 +1568,8 @@ export default function LessonPage() {
   const [lessonXp, setLessonXp] = useState(0);
   const convScore = useRef({ correct: 0, answered: 0 });
   const grammarScore = useRef({ correct: 0, answered: 0 });
+  const readingScore = useRef({ correct: 0, answered: 0 });
+  const speakingScore = useRef({ correct: 0, answered: 0 });
   const examScore = useRef({ correct: 0, answered: 0 });
   const homeworkScore = useRef({ correct: 0, answered: 0 });
 
@@ -1624,6 +1626,27 @@ export default function LessonPage() {
   const handleRetry = (ref: React.MutableRefObject<{ correct: number; answered: number }>) => () => {
     ref.current = { correct: 0, answered: 0 };
     setRetryCount(c => c + 1);
+  };
+
+  // Quick practice block at the end of the Speaking section.
+  const speakingPractice = (): React.ReactNode[] => {
+    const quiz = buildSpeakingQuiz(lesson);
+    const scramble = buildSentenceScrambleSet(lesson).slice(0, 3);
+    const out: React.ReactNode[] = [];
+    if (quiz.length > 0) {
+      out.push(
+        <SectionTitleCard key="spq-title" title={`Quick Practice (${quiz.length})`} icon="✏️" note="Choose the correct sentence, then say it out loud." />,
+        ...quiz.map((q, i) => <MCQCard key={`spq-${i}-${retryCount}`} item={q} onAnswer={makeOnAnswer(speakingScore)} />),
+        <ScoreSummaryCard key="spq-score" scoreRef={speakingScore} total={quiz.length} onRetry={handleRetry(speakingScore)} />,
+      );
+    }
+    if (scramble.length > 0) {
+      out.push(
+        <SectionTitleCard key="sps-title" title={`Build the Answer (${scramble.length})`} icon="🧩" note="Put the words in order, then read the sentence aloud." />,
+        ...scramble.map((x, i) => <SentenceScrambleCard key={`sps-${i}-${retryCount}`} sentence={x.sentence} hint={x.hint} />),
+      );
+    }
+    return out;
   };
 
   // Build cards for the active tab
@@ -1736,12 +1759,15 @@ export default function LessonPage() {
               <MCQCard
                 key={`rq-${i}-${retryCount}`}
                 item={q}
-                onAnswer={makeOnAnswer(vocabScore)}
+                onAnswer={makeOnAnswer(readingScore)}
                 label={`Reading question ${i + 1} of ${readingData.questions.length}`}
                 passage={{ title: readingData.title, text: readingData.text }}
               />
             )
           );
+          if (readingData.questions.length > 0) {
+            cards.push(<ScoreSummaryCard key="r-score" scoreRef={readingScore} total={readingData.questions.length} onRetry={handleRetry(readingScore)} />);
+          }
         }
         if (lesson.levelId === "customer-service") {
           const toolkit = getCustomerServiceToolkit(lesson.lessonNumber);
@@ -1839,8 +1865,9 @@ export default function LessonPage() {
         const dialogueCards = lesson.dialogue.map((line, i) => (
           <DialogueCard key={`d-${i}`} line={line} index={i} speak={speak} speaking={speaking} />
         ));
-        const total = lesson.conversationExercises.length;
-        const exerciseCards = lesson.conversationExercises.map((q, i) => (
+        const convItems = lesson.conversationExercises.length > 0 ? lesson.conversationExercises : buildDialogueQuiz(lesson);
+        const total = convItems.length;
+        const exerciseCards = convItems.map((q, i) => (
           <MCQCard key={`ce-${i}-${retryCount}`} item={q} onAnswer={makeOnAnswer(convScore)} />
         ));
         return [
@@ -1899,6 +1926,7 @@ export default function LessonPage() {
               speaking={speaking}
             />
           )),
+          ...speakingPractice(),
         ];
       }
       case "exam": {

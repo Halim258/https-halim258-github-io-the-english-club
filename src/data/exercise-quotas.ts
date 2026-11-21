@@ -141,3 +141,57 @@ export function buildWordScrambleSet(vocab: VocabWord[]): VocabWord[] {
   );
   return fill(pool, EXERCISE_QUOTA.wordScramble);
 }
+
+/** Put the correct answer at a fixed-but-varied position so options never move between visits. */
+function placeCorrect(correct: string, distractors: string[], seed: number): MCQItem {
+  const options = distractors.slice(0, 3);
+  const pos = seed % (options.length + 1);
+  options.splice(pos, 0, correct);
+  return { question: "", options, correct: pos };
+}
+
+const cleanWord = (w: string) => w.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, "");
+
+/** 5 "fill in the missing word" questions built from the lesson dialogue. */
+export function buildDialogueQuiz(lesson: LessonData, count = 5): MCQItem[] {
+  const vocab = new Set(lesson.vocabulary.map((v) => v.word.toLowerCase()));
+  const pool = uniqueBy(
+    lesson.dialogue.flatMap((l) => wordsIn(l.text).map(cleanWord)).filter((w) => w.length > 3),
+    (w) => w.toLowerCase(),
+  );
+  const out: MCQItem[] = [];
+  lesson.dialogue.forEach((line, i) => {
+    const words = wordsIn(line.text);
+    if (words.length < 4 || pool.length < 4) return;
+    const candidates = words.map(cleanWord).filter((w) => w.length > 3);
+    const target = candidates.find((w) => vocab.has(w.toLowerCase())) ?? candidates.sort((a, b) => b.length - a.length)[0];
+    if (!target) return;
+    const distractors = pool.filter((w) => w.toLowerCase() !== target.toLowerCase());
+    const start = (i * 3) % distractors.length;
+    const picked = [...distractors.slice(start), ...distractors.slice(0, start)].slice(0, 3);
+    if (picked.length < 3) return;
+    const blanked = line.text.replace(target, "___");
+    const item = placeCorrect(target, picked, i + lesson.lessonNumber);
+    out.push({ ...item, question: `Complete the conversation — ${line.speaker}: "${blanked}"` });
+  });
+  return out.slice(0, count);
+}
+
+/** 5 "choose the correct sentence" questions from lesson example sentences, to say aloud after answering. */
+export function buildSpeakingQuiz(lesson: LessonData, count = 5): MCQItem[] {
+  const sentences = uniqueBy(
+    lesson.vocabulary.map((v) => v.example).filter((s): s is string => Boolean(s && wordsIn(s).length >= 3)),
+    (s) => s,
+  );
+  const out: MCQItem[] = [];
+  sentences.forEach((s, i) => {
+    const wrong1 = breakSentence(s);
+    const w = wordsIn(s);
+    const wrong2 = w.length >= 4 ? [...w.slice(0, -2), w[w.length - 1], w[w.length - 2]].join(" ") : undefined;
+    const wrongs = uniqueBy([wrong1, wrong2].filter((x): x is string => Boolean(x && x !== s)), (x) => x);
+    if (wrongs.length < 2) return;
+    const item = placeCorrect(s, wrongs, i + lesson.lessonNumber);
+    out.push({ ...item, question: "Choose the correct sentence, then say it out loud." });
+  });
+  return out.slice(0, count);
+}
