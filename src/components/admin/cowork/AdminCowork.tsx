@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Coffee, LogIn, LogOut, Printer, Search, Settings, Timer, UserPlus, Users, Wallet, BarChart3, AlertCircle } from "lucide-react";
+import { Coffee, LogIn, LogOut, Printer, Search, Settings, Timer, UserPlus, Users, Wallet, BarChart3, AlertCircle, Hourglass, MessageCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -59,7 +59,14 @@ export default function AdminCowork() {
     setVisitors(v.data || []); setSessions(s.data || []); setItems([...(i.data || [])].reverse()); setMenu(m.data || []);
     if (st.data) { setRate(Number(st.data.hourly_rate)); setRateInput(String(st.data.hourly_rate)); }
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    // Keep the screen current when several staff use it: refresh every 30s and when the tab regains focus.
+    const t = setInterval(load, 30000);
+    const onFocus = () => load();
+    window.addEventListener("focus", onFocus);
+    return () => { clearInterval(t); window.removeEventListener("focus", onFocus); };
+  }, []);
 
   const vMap = useMemo(() => new Map(visitors.map(v => [v.id, v])), [visitors]);
   const itemsBy = useMemo(() => { const m = new Map<string, Item[]>(); items.forEach(i => m.set(i.session_id, [...(m.get(i.session_id) || []), i])); return m; }, [items]);
@@ -68,6 +75,12 @@ export default function AdminCowork() {
   const today = startOfDay().getTime();
   const todays = sessions.filter(s => new Date(s.check_in).getTime() >= today);
   const paidToday = sessions.filter(s => s.status === "paid" && s.paid_at && new Date(s.paid_at).getTime() >= today);
+  const runningNow = open.reduce((n, s) => n + billTotal(minutesSince(s.check_in, now), s.hourly_rate, itemsBy.get(s.id) || []), 0);
+  // Most-ordered drinks first, for one-tap adding
+  const popular = useMemo(() => {
+    const c = new Map<string, number>(); items.forEach(i => c.set(i.name, (c.get(i.name) || 0) + i.quantity));
+    return [...menu].sort((a, b) => (c.get(b.name) || 0) - (c.get(a.name) || 0)).slice(0, 6);
+  }, [items, menu]);
   const drinksToday = todays.flatMap(s => itemsBy.get(s.id) || []).reduce((n, i) => n + i.quantity, 0);
 
   const q = query.trim().toLowerCase(); const qp = normalizePhone(query);
@@ -79,13 +92,21 @@ export default function AdminCowork() {
     toast({ title: ok }); await load();
   };
 
-  const addVisitor = async () => {
+  const addVisitor = async (andCheckIn = false) => {
     const name = newV.name.trim(); const phone = normalizePhone(newV.phone);
     if (!name || name.length > 120) return toast({ title: "Enter a name", variant: "destructive" });
     if (!/^[0-9+]{6,20}$/.test(phone)) return toast({ title: "Enter a valid phone number", variant: "destructive" });
     const existing = visitors.find(v => v.phone === phone);
     if (existing) { setQuery(existing.phone); return toast({ title: `${existing.name} is already registered` }); }
-    await run(() => db.from("cowork_visitors").insert({ name, phone, notes: newV.notes.trim().slice(0, 2000) || null }), "Visitor registered");
+    if (andCheckIn) {
+      setBusy(true);
+      const ins = await db.from("cowork_visitors").insert({ name, phone, notes: newV.notes.trim().slice(0, 2000) || null }).select("id").single();
+      setBusy(false);
+      if (ins.error) return fail("Could not register visitor", ins.error);
+      await run(() => db.rpc("cowork_check_in", { _visitor: ins.data.id }), `${name} registered and checked in`);
+    } else {
+      await run(() => db.from("cowork_visitors").insert({ name, phone, notes: newV.notes.trim().slice(0, 2000) || null }), "Visitor registered");
+    }
     setNewV({ name: "", phone: "", notes: "" }); setQuery(phone);
   };
 
@@ -99,17 +120,34 @@ export default function AdminCowork() {
     const v = vMap.get(s.visitor_id); const its = itemsBy.get(s.id) || [];
     const live = s.status === "open";
     const total = live ? billTotal(minutesSince(s.check_in, now), s.hourly_rate, its) : Number(s.total);
+    const longStay = live && minutesSince(s.check_in, now) >= 240;
+    const waText = v && s.status === "unpaid" ? `https://wa.me/${v.phone.replace(/^\+/, "").replace(/^0/, "20")}?text=${encodeURIComponent(`Hello ${v.name}, this is The English Club. Your coworking bill of ${egp(s.total)} from ${new Date(s.check_in).toLocaleDateString()} is still open. Thank you!`)}` : null;
     return (
-      <button key={s.id} onClick={() => setActiveSession(s.id)} className="w-full text-left rounded-lg border border-border bg-card p-3 hover:bg-muted/50 transition min-h-[44px]">
+      <div key={s.id} className={`rounded-lg border bg-card transition ${longStay ? "border-accent" : "border-border"}`}>
+      <button onClick={() => setActiveSession(s.id)} className="w-full text-left p-3 hover:bg-muted/50 transition min-h-[44px]">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0"><p className="font-semibold truncate">{v?.name || "Visitor"}</p><p className="text-xs text-muted-foreground">{v?.phone} · in {new Date(s.check_in).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p></div>
           <div className="text-right shrink-0">
             {live ? <p className="font-mono text-lg tabular-nums text-primary">{formatDuration(now - new Date(s.check_in).getTime())}</p>
               : <Badge variant={s.status === "paid" ? "secondary" : "destructive"}>{s.status}</Badge>}
-            <p className="text-xs text-muted-foreground">{live ? "so far " : ""}{egp(total)}{its.length ? ` · ${its.reduce((n, i) => n + i.quantity, 0)} drinks` : ""}</p>
+            <p className="text-sm font-semibold tabular-nums">{egp(total)}</p>
+            <p className="text-xs text-muted-foreground">{live ? "so far" : ""}{its.length ? `${live ? " · " : ""}${its.reduce((n, i) => n + i.quantity, 0)} drinks` : ""}</p>
           </div>
         </div>
+        {longStay && <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><Hourglass className="h-3 w-3" />Inside over 4 hours</p>}
       </button>
+      {live && (
+        <div className="grid grid-cols-2 gap-1 border-t border-border p-1">
+          <Button size="sm" variant="ghost" className="h-10" onClick={() => setActiveSession(s.id)}><Coffee className="h-4 w-4 mr-1" />Add drink</Button>
+          <Button size="sm" variant="ghost" className="h-10 text-destructive" disabled={busy} onClick={() => { if (confirm(`Check out ${v?.name || "visitor"}? Total ${egp(total)}`)) run(() => db.rpc("cowork_checkout", { _session: s.id }), "Checked out, bill ready").then(() => setActiveSession(s.id)); }}><LogOut className="h-4 w-4 mr-1" />Check out</Button>
+        </div>
+      )}
+      {waText && (
+        <div className="border-t border-border p-1">
+          <Button asChild size="sm" variant="ghost" className="h-10 w-full"><a href={waText} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4 mr-1" />Send reminder on WhatsApp</a></Button>
+        </div>
+      )}
+      </div>
     );
   };
 
@@ -119,7 +157,10 @@ export default function AdminCowork() {
 
   return (
     <div className="space-y-4">
-      <div><h2 className="font-heading text-2xl">Coworking Space</h2><p className="text-sm text-muted-foreground">Find or register, check in, add drinks, check out, take payment. {egp(rate)} per hour, by the minute.</p></div>
+      <div className="flex items-start justify-between gap-3">
+        <div><h2 className="font-heading text-2xl">Coworking Space</h2><p className="text-sm text-muted-foreground">Find or register, check in, add drinks, check out, take payment. {egp(rate)} per hour, by the minute.</p></div>
+        <Button variant="outline" size="icon" className="h-11 w-11 shrink-0" aria-label="Refresh" onClick={load}><RefreshCw className="h-4 w-4" /></Button>
+      </div>
       <Tabs defaultValue="dashboard">
         <TabsList className="grid grid-cols-4 sm:flex w-full sm:w-auto h-auto">
           <TabsTrigger value="dashboard">Dashboard</TabsTrigger><TabsTrigger value="visitors">Visitors</TabsTrigger>
@@ -127,8 +168,8 @@ export default function AdminCowork() {
         </TabsList>
 
         <TabsContent value="dashboard" className="space-y-4">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-            {stat(Users, "Inside now", open.length)}{stat(Wallet, "Income today", egp(paidToday.reduce((n, s) => n + Number(s.total), 0)))}
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+            {stat(Users, "Inside now", open.length)}{stat(Timer, "Running bills", egp(runningNow))}{stat(Wallet, "Income today", egp(paidToday.reduce((n, s) => n + Number(s.total), 0)))}
             {stat(LogIn, "Visitors today", new Set(todays.map(s => s.visitor_id)).size)}{stat(AlertCircle, "Unpaid bills", `${unpaid.length} · ${egp(unpaid.reduce((n, s) => n + Number(s.total), 0))}`)}
             {stat(Coffee, "Drinks today", drinksToday)}
           </div>
@@ -149,12 +190,15 @@ export default function AdminCowork() {
                   <Input placeholder="Phone" inputMode="tel" maxLength={25} value={newV.phone} onChange={e => setNewV({ ...newV, phone: e.target.value })} />
                 </div>
                 <Input placeholder="Notes (optional)" maxLength={2000} value={newV.notes} onChange={e => setNewV({ ...newV, notes: e.target.value })} />
-                <Button disabled={busy} onClick={addVisitor} className="w-full h-11">Register visitor</Button>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  <Button disabled={busy} onClick={() => addVisitor(true)} className="h-11"><LogIn className="h-4 w-4 mr-1" />Register &amp; check in</Button>
+                  <Button disabled={busy} variant="outline" onClick={() => addVisitor(false)} className="h-11">Register only</Button>
+                </div>
               </div>
             </section>
             <section className="space-y-2 rounded-xl border border-border p-3 sm:p-4">
               <h3 className="font-semibold flex items-center gap-2"><Timer className="h-4 w-4" />Inside now ({open.length})</h3>
-              {open.length ? open.map(sessionRow) : <p className="text-sm text-muted-foreground">Nobody is checked in.</p>}
+              {open.length ? [...open].sort((a, b) => a.check_in.localeCompare(b.check_in)).map(sessionRow) : <p className="text-sm text-muted-foreground">Nobody is checked in.</p>}
               {unpaid.length > 0 && <><h3 className="font-semibold pt-3">Unpaid bills</h3>{unpaid.map(sessionRow)}</>}
             </section>
           </div>
@@ -185,7 +229,7 @@ export default function AdminCowork() {
       </Tabs>
 
       {activeSession && (() => { const s = sessions.find(x => x.id === activeSession); if (!s) return null; return (
-        <SessionDialog s={s} visitor={vMap.get(s.visitor_id)} its={itemsBy.get(s.id) || []} menu={menu} now={now} busy={busy}
+        <SessionDialog s={s} visitor={vMap.get(s.visitor_id)} its={itemsBy.get(s.id) || []} menu={menu} popular={popular} now={now} busy={busy}
           onClose={() => setActiveSession(null)} run={run} onReceipt={() => setReceiptFor(s.id)} />); })()}
       {historyFor && vMap.get(historyFor) && (
         <HistoryDialog v={vMap.get(historyFor)!} sessions={sessions.filter(s => s.visitor_id === historyFor)} itemsBy={itemsBy}
@@ -197,8 +241,8 @@ export default function AdminCowork() {
   );
 }
 
-function SessionDialog({ s, visitor, its, menu, now, busy, onClose, run, onReceipt }: {
-  s: Session; visitor?: Visitor; its: Item[]; menu: MenuItem[]; now: number; busy: boolean; onClose: () => void;
+function SessionDialog({ s, visitor, its, menu, popular, now, busy, onClose, run, onReceipt }: {
+  s: Session; visitor?: Visitor; its: Item[]; menu: MenuItem[]; popular: MenuItem[]; now: number; busy: boolean; onClose: () => void;
   run: (fn: () => Promise<{ error: any }>, ok: string) => Promise<unknown>; onReceipt: () => void;
 }) {
   const [itemId, setItemId] = useState(""); const [qty, setQty] = useState(1);
@@ -217,11 +261,26 @@ function SessionDialog({ s, visitor, its, menu, now, busy, onClose, run, onRecei
             <p className="font-mono text-3xl tabular-nums">{live ? formatDuration(now - new Date(s.check_in).getTime()) : `${Math.floor(mins / 60)}h ${mins % 60}m`}</p>
             <p className="text-xs text-muted-foreground">In {new Date(s.check_in).toLocaleString()}{s.check_out ? ` · Out ${new Date(s.check_out).toLocaleTimeString()}` : ""}</p>
           </div>
+          {live && popular.length > 0 && (
+            <div>
+              <p className="mb-1 text-xs text-muted-foreground">Quick add</p>
+              <div className="flex flex-wrap gap-2">
+                {popular.map(m => (
+                  <Button key={m.id} size="sm" variant="outline" className="h-11" disabled={busy}
+                    onClick={() => run(() => db.rpc("cowork_add_item", { _session: s.id, _menu_item: m.id, _qty: 1 }), `${m.name} added`)}>
+                    <Coffee className="h-3.5 w-3.5 mr-1" />{m.name} · {egp(m.price)}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
           {live && (
             <div className="grid grid-cols-[1fr_4.5rem] sm:flex gap-2">
               <select aria-label="Drink" className="col-span-2 sm:flex-1 min-w-0 h-11 text-base sm:text-sm rounded-md border border-input bg-background px-2 text-sm" value={itemId} onChange={e => setItemId(e.target.value)}>
                 <option value="">Add a drink…</option>
-                {menu.map(m => <option key={m.id} value={m.id}>{m.name} · {egp(m.price)}</option>)}
+                {[...new Set(menu.map(m => m.section))].map(sec => (
+                  <optgroup key={sec} label={sec}>{menu.filter(m => m.section === sec).map(m => <option key={m.id} value={m.id}>{m.name} · {egp(m.price)}</option>)}</optgroup>
+                ))}
               </select>
               <Input aria-label="Quantity" type="number" min={1} max={100} className="sm:w-20 h-11 text-base sm:text-sm" value={qty} onChange={e => setQty(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} />
               <Button className="h-11 w-full sm:w-auto" disabled={!itemId || busy} onClick={async () => { await run(() => db.rpc("cowork_add_item", { _session: s.id, _menu_item: itemId, _qty: qty }), "Added"); setItemId(""); setQty(1); }}>Add</Button>
@@ -237,7 +296,7 @@ function SessionDialog({ s, visitor, its, menu, now, busy, onClose, run, onRecei
             <div className="flex justify-between p-2 text-muted-foreground"><span>Drinks</span><span>{egp(dt)}</span></div>
             <div className="flex justify-between p-2 font-semibold text-base"><span>{live ? "Total so far" : "Total"}</span><span>{egp(total)}</span></div>
           </div>
-          {live && <Button className="w-full h-12 text-base" variant="destructive" disabled={busy} onClick={() => run(() => db.rpc("cowork_checkout", { _session: s.id }), "Checked out, bill ready")}><LogOut className="h-4 w-4 mr-2" />Check out</Button>}
+          {live && <Button className="w-full h-12 text-base" variant="destructive" disabled={busy} onClick={() => { if (confirm(`Check out ${visitor?.name || "visitor"}? Total ${egp(total)}`)) run(() => db.rpc("cowork_checkout", { _session: s.id }), "Checked out, bill ready"); }}><LogOut className="h-4 w-4 mr-2" />Check out</Button>}
           {s.status === "unpaid" && (
             <div className="grid grid-cols-2 gap-2">
               <Button className="h-11" disabled={busy} onClick={() => run(() => db.rpc("cowork_mark_paid", { _session: s.id, _method: "cash", _paid: true }), "Paid in cash")}>Paid cash</Button>
