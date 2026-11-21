@@ -1544,10 +1544,10 @@ export default function LessonPage() {
 
   // Keyed by lesson so moving to another lesson starts with fresh state,
   // and every hook in the player always runs in the same order.
-  return <LessonPlayer key={key} lesson={lesson} levelId={levelId} />;
+  return <LessonPlayer key={key} lessonKey={key} lesson={lesson} levelId={levelId} />;
 }
 
-function LessonPlayer({ lesson, levelId }: { lesson: LessonData; levelId: string | undefined }) {
+function LessonPlayer({ lesson, levelId, lessonKey }: { lesson: LessonData; levelId: string | undefined; lessonKey: string }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { speak, stop, speaking } = useTTS();
@@ -1821,7 +1821,7 @@ function LessonPlayer({ lesson, levelId }: { lesson: LessonData; levelId: string
       case "activity": {
         if (lesson.levelId === "exam-prep-six-week") {
           const unit = getExamPrepUnit(lesson.lessonNumber);
-          if (unit) return [<ExamPreparationPractice key={`${key}:${user?.id ?? "guest"}`} unit={unit} lessonKey={key} userId={user?.id} speak={speak} stop={stop} speaking={speaking} />];
+          if (unit) return [<ExamPreparationPractice key={`${lessonKey}:${user?.id ?? "guest"}`} unit={unit} lessonKey={lessonKey} userId={user?.id} speak={speak} stop={stop} speaking={speaking} />];
         }
         const lid = lesson.levelId || "";
         const isCustomerService = lid === "customer-service";
