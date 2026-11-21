@@ -28,4 +28,4 @@
 - [x] Add a home-page study reminder for students: daily goal, today/week/all-time study time, streak, XP and a saved dream line
 - [x] Polish the lesson player, vocabulary reveal, section navigation and touch controls; verify signed-in lesson interactions and phone layout
 - [x] Verify all 100 A1–C1 story readings and ten-question sets; signed-in representative lessons, passage navigation, answer feedback, and phone text-size checks passed
-- [ ] Connect Google Search Console (new workspace)
+- [ ] Connect Google Search Console (new workspace) — waiting: user skipped the connect card
