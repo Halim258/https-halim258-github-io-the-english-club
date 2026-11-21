@@ -51,12 +51,12 @@ export default function AdminCowork() {
     const [v, s, i, m, st] = await Promise.all([
       db.from("cowork_visitors").select("*").order("name"),
       db.from("cowork_sessions").select("*").order("check_in", { ascending: false }).limit(2000),
-      db.from("cowork_session_items").select("*").order("created_at").limit(5000),
+      db.from("cowork_session_items").select("*").order("created_at", { ascending: false }).limit(5000),
       db.from("menu_items").select("id,name,price,section").eq("active", true).order("sort_order").order("name"),
       db.from("cowork_settings").select("hourly_rate").eq("id", 1).maybeSingle(),
     ]);
     if (v.error) return fail("Could not load visitors", v.error);
-    setVisitors(v.data || []); setSessions(s.data || []); setItems(i.data || []); setMenu(m.data || []);
+    setVisitors(v.data || []); setSessions(s.data || []); setItems([...(i.data || [])].reverse()); setMenu(m.data || []);
     if (st.data) { setRate(Number(st.data.hourly_rate)); setRateInput(String(st.data.hourly_rate)); }
   };
   useEffect(() => { load(); }, []);
