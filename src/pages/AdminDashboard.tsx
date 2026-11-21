@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import DetailSheet from "@/components/admin/DetailSheet";
 import {
@@ -84,6 +85,13 @@ export default function AdminDashboard() {
     if (saved === "dark") document.documentElement.classList.add("dark");
     else if (saved === "light") document.documentElement.classList.remove("dark");
   }, []);
+
+  // Follow ?tab= links (e.g. the menu's Study Area shortcut) while already on /admin
+  const location = useLocation();
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(location.search).get("tab") as Tab | null;
+    if (fromUrl) setTab(fromUrl);
+  }, [location.key, location.search]);
 
   // Remember the last section opened
   useEffect(() => { localStorage.setItem("admin-tab", tab); }, [tab]);

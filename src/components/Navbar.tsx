@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Menu, X, Moon, Sun, User, LogOut, ChevronDown, Search, MessageCircle } from "lucide-react";
+import { Menu, X, Moon, Sun, User, LogOut, ChevronDown, Search, MessageCircle, Timer } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -45,6 +45,9 @@ const moreLinks = [
 
 const allNavLinks = [...primaryLinks, ...moreLinks];
 
+// Admin-only shortcut to the coworking (study area) billing calculator
+const STUDY_AREA_PATH = "/admin?tab=coworking";
+
 const homeSections = [
   { id: "gallery", label: "Gallery" },
   { id: "pcc", label: "PCC" },
@@ -71,6 +74,7 @@ export default function Navbar() {
   const { user, role, loading: authLoading } = useAuth();
   const { accent, setAccent, speak } = useTTS();
   const dashboardPath = role === "admin" || role === "secretary" ? "/admin" : role === "teacher" ? "/teacher-dashboard" : "/dashboard";
+  const showStudyArea = !!user && role === "admin";
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -213,6 +217,15 @@ export default function Navbar() {
                       {l.label}
                     </Link>
                   ))}
+                  {showStudyArea && (
+                    <Link
+                      to={STUDY_AREA_PATH}
+                      onClick={() => setMoreOpen(false)}
+                      className="col-span-2 flex min-h-11 items-center gap-2 border border-primary/20 bg-primary/5 px-3 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+                    >
+                      <Timer className="h-4 w-4" /> Study Area Calculator
+                    </Link>
+                  )}
                   <hr className="col-span-2 my-1 border-border/60" />
                   {homeSections.map((s) => (
                     <button
@@ -404,6 +417,15 @@ export default function Navbar() {
                   </Link>
                 </div>
               ))}
+              {showStudyArea && (
+                <Link
+                  to={STUDY_AREA_PATH}
+                  onClick={() => setOpen(false)}
+                  className="mt-1 flex min-h-12 items-center gap-2 border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10 active:bg-primary/15"
+                >
+                  <Timer className="h-4 w-4" /> Study Area Calculator
+                </Link>
+              )}
               <hr className="my-2 border-border/60" />
               <p className="px-4 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">Jump to</p>
               <div className="grid grid-cols-2 gap-1">
