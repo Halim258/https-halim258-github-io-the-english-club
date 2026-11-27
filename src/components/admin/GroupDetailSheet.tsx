@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { UserMinus, UserPlus, Users2, Receipt, Loader2, Search } from "lucide-react";
+import { UserMinus, UserPlus, Users2, Receipt, Loader2, Search, ChevronRight } from "lucide-react";
+import StudentRecordSheet from "./StudentRecordSheet";
 import { groupName } from "@/lib/group-label";
 import { receiptCoversMonth } from "@/data/receipt-items";
 import { buildStudentMoney, groupStage, STAGE_LABEL, type ReceiptLike } from "@/lib/receipt-stage";
@@ -51,6 +52,7 @@ interface Props {
 export default function GroupDetailSheet({ group, employees, students, receipts = [], onOpenChange, onRefresh }: Props) {
   const [busy, setBusy] = useState(false);
   const [addSearch, setAddSearch] = useState("");
+  const [studentId, setStudentId] = useState<string | null>(null);
   const { toast } = useToast();
 
   const teachers = employees.filter(e => e.position === "teacher");
@@ -126,7 +128,8 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
   };
 
   return (
-    <Sheet open={!!group} onOpenChange={onOpenChange}>
+    <>
+    <Sheet open={!!group} onOpenChange={(open) => { if (!open) setStudentId(null); onOpenChange(open); }}>
       <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
         <SheetHeader className="pb-4 border-b">
           <SheetTitle className="text-lg">{groupName(group)}</SheetTitle>
@@ -236,7 +239,10 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
             <div className="rounded-xl border divide-y overflow-hidden">
               {members.map(m => (
                 <div key={m.id} className="flex items-center justify-between gap-2 px-3 py-2">
-                  <div className="min-w-0">
+                  <Button variant="ghost" onClick={() => setStudentId(m.id)}
+                    aria-label={`Open student record for ${m.name}`}
+                    className="min-w-0 flex-1 h-auto min-h-11 justify-between gap-2 px-0 text-left whitespace-normal">
+                    <div className="min-w-0">
                     <p className="text-sm font-medium truncate">{m.name}</p>
                     <p className="text-[11px] text-muted-foreground">
                       {money.get(m.id)?.latestStage ? STAGE_LABEL[money.get(m.id)!.latestStage!] : (m.placement_test_result || "no level")} · {m.status || "active"}
@@ -244,7 +250,9 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
                         ? <span className="text-emerald-600"> · paid this month</span>
                         : <span className="font-semibold text-destructive"> · not paid this month</span>}
                     </p>
-                  </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-primary" />
+                  </Button>
                   <Button variant="ghost" size="sm" disabled={busy} className="h-7 text-xs text-destructive hover:text-destructive shrink-0"
                     onClick={() => removeStudent(m)}>
                     <UserMinus className="h-3.5 w-3.5 mr-1" /> Remove
@@ -256,5 +264,7 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
         </div>
       </SheetContent>
     </Sheet>
+    <StudentRecordSheet studentId={studentId} onClose={() => setStudentId(null)} />
+    </>
   );
 }

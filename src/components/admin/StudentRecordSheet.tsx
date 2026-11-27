@@ -14,14 +14,26 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
   const [receipts, setReceipts] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [study, setStudy] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!studentId) return;
-    setLoading(true); setS(null); setReceipts([]); setStudy(null);
+    let cancelled = false;
+    setLoading(true); setS(null); setReceipts([]); setStudy(null); setError(null);
     (async () => {
-      const { data: st } = await supabase.from("school_students").select("*, school_groups(name, level, days, start_time)").eq("id", studentId).maybeSingle();
+      try {
+      const { data: st, error: studentError } = await supabase.from("school_students").select("*, school_groups(name, level, days, start_time)").eq("id", studentId).maybeSingle();
+      if (studentError) throw studentError;
+      if (!st) throw new Error("Student record not found.");
       const filter = [`student_record_id.eq.${studentId}`, st?.user_id && `user_id.eq.${st.user_id}`, st?.student_id_legacy && `student_id_legacy.eq.${st.student_id_legacy}`].filter(Boolean).join(",");
-      const { data: rc } = await supabase.from("school_receipts").select("id, receipt_number, item_label, paid_fees, fees, remaining_fees, status, created_at, given_by_name").or(filter).order("created_at", { ascending: false });
+      const rc = [];
+      for (let offset = 0; ; offset += 500) {
+        const { data, error: receiptError } = await supabase.from("school_receipts").select("id, receipt_number, item_label, paid_fees, fees, remaining_fees, status, created_at, given_by_name").or(filter).order("created_at", { ascending: false }).order("id").range(offset, offset + 499);
+        if (receiptError) throw receiptError;
+        if (cancelled) return;
+        rc.push(...(data || []));
+        if (!data || data.length < 500) break;
+      }
       if (st?.user_id) {
         const uid = st.user_id;
         const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
@@ -39,6 +51,7 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
         (ct.data || []).forEach((r: any) => { const c = courses.get(r.level_id) || { sec: 0, done: 0, last: 0, scores: [] }; c.sec += r.seconds || 0; courses.set(r.level_id, c); });
         (lp.data || []).forEach((r: any) => { const c = courses.get(r.level_id) || { sec: 0, done: 0, last: 0, scores: [] }; if (r.completed) c.done++; c.last = Math.max(c.last, r.lesson_number); if (typeof r.score === "number") c.scores.push(r.score); courses.set(r.level_id, c); });
         const recent = all.filter((r) => r.study_date >= since);
+        if (cancelled) return;
         setStudy({
           total: all.reduce((a, r) => a + (r.seconds || 0), 0),
           month: recent.reduce((a, r) => a + (r.seconds || 0), 0),
@@ -50,8 +63,15 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
           courses: [...courses.entries()].sort((a, b) => b[1].sec - a[1].sec || b[1].done - a[1].done),
         });
       }
-      setS(st); setReceipts(rc || []); setLoading(false);
+      if (cancelled) return;
+      setS(st); setReceipts(rc);
+      } catch (err) {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Could not load this student’s record and receipts. Please reopen it to try again.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     })();
+    return () => { cancelled = true; };
   }, [studentId]);
 
   const g = s?.school_groups;
@@ -91,7 +111,9 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
             </div>
           )}
         </SheetHeader>
-        {loading || !s ? (
+        {error ? (
+          <p role="alert" className="py-8 text-sm text-destructive">{error}</p>
+        ) : loading || !s ? (
           <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
         ) : (
           <div className="mt-5 space-y-6 px-1">
