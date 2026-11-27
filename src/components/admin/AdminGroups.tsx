@@ -171,11 +171,12 @@ export default function AdminGroups({ groups, employees, students = [], receipts
     </div>
   );
 
+  const [waitMonth, setWaitMonth] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; });
   const paidNow = useMemo(() => {
     const set = new Set<string>();
-    receipts.forEach((r: any) => { if (r.student_record_id && receiptCoversMonth(r)) set.add(r.student_record_id); });
+    receipts.forEach((r: any) => { if (r.student_record_id && receiptCoversMonth(r, `${waitMonth}-01`)) set.add(r.student_record_id); });
     return set;
-  }, [receipts]);
+  }, [receipts, waitMonth]);
   const waiting = useMemo(() => students
     .filter(s => !s.school_group_id && (s.student_number ?? 0) >= 2501 && s.status !== "revoked" && paidNow.has(s.id))
     .sort((a, b) => (a.student_number ?? 0) - (b.student_number ?? 0)), [students, paidNow]);
@@ -301,10 +302,12 @@ export default function AdminGroups({ groups, employees, students = [], receipts
       <div className="mt-8">
         <p className="font-semibold flex items-center gap-2 mb-2">
           <Users className="h-4 w-4 text-primary" /> Waiting list ({waiting.length})
-          <span className="text-xs font-normal text-muted-foreground">students from receipt 2501 with no group</span>
+          <span className="text-xs font-normal text-muted-foreground">from receipt 2501, no group, paid for</span>
+          <input type="month" aria-label="Waiting list month" value={waitMonth} onChange={e => e.target.value && setWaitMonth(e.target.value)}
+            className="h-9 rounded-md border border-input bg-background px-2 text-sm font-normal" />
         </p>
         {waiting.length === 0 ? (
-          <p className="text-sm text-muted-foreground rounded-xl border p-4">Everyone is in a group.</p>
+          <p className="text-sm text-muted-foreground rounded-xl border p-4">No paid students without a group for this month.</p>
         ) : (
           <div className="rounded-xl border divide-y overflow-hidden">
             {waiting.map(s => (
@@ -313,7 +316,7 @@ export default function AdminGroups({ groups, employees, students = [], receipts
                   <p className="text-sm font-medium truncate">#{s.student_number} · {s.name}</p>
                   <p className="text-[11px] text-muted-foreground">
                     {s.phone_number || "—"} · {paidNow.has(s.id)
-                      ? <span className="text-emerald-600">paid this month</span>
+                      ? <span className="text-emerald-600">paid for this month</span>
                       : <span className="text-destructive">not paid this month</span>}
                   </p>
                 </div>
