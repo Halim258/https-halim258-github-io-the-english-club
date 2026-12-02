@@ -120,7 +120,7 @@ const features = [
 
 const howItWorks = [
   { step: "01", title: "Choose Your Level", desc: "Take a placement test or pick your CEFR level from A1 to C2.", icon: Target },
-  { step: "02", title: "Pick a Course", desc: "Browse 40+ courses — from general English to specialized professional tracks.", icon: BookOpen },
+  { step: "02", title: "Pick a Course", desc: "Explore course categories and choose a learning path that matches your goals.", icon: BookOpen },
   { step: "03", title: "Start Learning", desc: "Access structured lessons with vocabulary, grammar, speaking & homework.", icon: Play },
   { step: "04", title: "Track & Grow", desc: "Take exams, earn certificates, and watch your progress soar.", icon: Trophy },
 ];
