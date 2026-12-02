@@ -34,11 +34,11 @@ const tools = [
 
 const popularCourses = [
   { label: "IELTS & Exam Prep", to: "/courses/category/exam-prep" },
-  { label: "Egyptian Schools", to: "/courses/category/egyptian-schools" },
-  { label: "Speaking Courses", to: "/courses/category/communication" },
+  { label: "Communication Skills", to: "/courses/category/communication" },
+  { label: "Writing Skills", to: "/courses/category/writing" },
   { label: "Business English", to: "/courses/category/professional" },
-  { label: "Safety English", to: "/courses/safety" },
-  { label: "Engineering English", to: "/courses/engineering" },
+  { label: "Specialized English", to: "/courses/category/specialized" },
+  { label: "Professional English", to: "/courses/category/professional" },
 ];
 
 export default function Footer() {
@@ -189,12 +189,12 @@ export default function Footer() {
             </div>
             <div>
               <p className="text-sm font-semibold text-secondary-foreground/90">Ready to start learning?</p>
-              <p className="text-xs text-secondary-foreground/50">Join 500+ students already improving their English</p>
+              <p className="text-xs text-secondary-foreground/50">Explore our learning options or talk to us about the right course for you.</p>
             </div>
           </div>
           <Button asChild>
-            <Link to="/signup">
-              Get Started Free →
+            <Link to="/book-tutor">
+              Book a Class →
             </Link>
           </Button>
         </div>
