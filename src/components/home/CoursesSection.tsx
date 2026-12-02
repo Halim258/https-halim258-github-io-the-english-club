@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, GraduationCap, CheckCircle2, Lock } from "lucide-react";
+import { ArrowRight, GraduationCap, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeInUp, staggerContainer, staggerItem } from "@/components/AnimatedSection";
 import { categories } from "@/data/course-categories";
-import { useAuth } from "@/hooks/useAuth";
 
 export default function CoursesSection() {
-  const { user, loading } = useAuth();
-  const isLoggedIn = loading || !!user; // treat loading as logged-in to avoid flash of locks
 
   return (
     <section id="courses" className="py-20">
@@ -24,7 +21,7 @@ export default function CoursesSection() {
             Complete Course Catalog
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
-            From beginner basics to professional mastery — explore our full range of English courses designed for every goal and level.
+            Explore English and other language-learning pathways, from foundational skills to exam preparation and professional communication.
           </p>
         </FadeInUp>
 
@@ -70,11 +67,7 @@ export default function CoursesSection() {
                     )}
                   </ul>
                   <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                    {isLoggedIn ? (
-                      <>Explore courses <ArrowRight className="h-3.5 w-3.5" /></>
-                    ) : (
-                      <><Lock className="h-3 w-3" /> Sign up to access</>
-                    )}
+                    <>Explore courses <ArrowRight className="h-3.5 w-3.5" /></>
                   </div>
                 </div>
               </>
@@ -84,15 +77,9 @@ export default function CoursesSection() {
 
             return (
               <motion.div key={cat.title} variants={staggerItem}>
-                {isLoggedIn ? (
-                  <Link to={`/courses/category/${cat.slug}`} className={cardClass}>
-                    {CardContent}
-                  </Link>
-                ) : (
-                  <Link to="/signup" className={cardClass}>
-                    {CardContent}
-                  </Link>
-                )}
+                <Link to={`/courses/category/${cat.slug}`} className={cardClass}>
+                  {CardContent}
+                </Link>
               </motion.div>
             );
           })}
@@ -100,19 +87,11 @@ export default function CoursesSection() {
 
         <FadeInUp delay={0.2}>
           <div className="mt-10 flex justify-center">
-            {isLoggedIn ? (
-              <Link to="/courses">
-                <Button className="rounded-full px-8 font-semibold font-display">
-                  View Full Curriculum <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-            ) : (
-              <Link to="/signup">
-                <Button className="rounded-full px-8 font-semibold font-display">
-                  <Lock className="mr-2 h-4 w-4" /> Sign Up to Access Courses
-                </Button>
-              </Link>
-            )}
+            <Link to="/courses">
+              <Button className="rounded-full px-8 font-semibold font-display">
+                View Full Course Catalogue <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
         </FadeInUp>
       </div>
