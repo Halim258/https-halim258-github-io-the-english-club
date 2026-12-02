@@ -22,7 +22,13 @@ export default function ScrollToTopOnNavigate() {
   // Scroll before paint on every pathname change.
   useLayoutEffect(() => {
     if (hash) {
-      const el = document.querySelector(hash);
+      // Auth callbacks also use hashes; never interpret them as CSS selectors.
+      let el: HTMLElement | null = null;
+      try {
+        el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      } catch {
+        // Malformed URL encoding is not an anchor; fall back to the page top.
+      }
       if (el) {
         el.scrollIntoView({ behavior: "auto", block: "start" });
         return;

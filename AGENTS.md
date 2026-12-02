@@ -18,3 +18,4 @@
 - Coworking billing (time by exact minute + drinks snapshot from café menu) is computed only in security-definer DB functions (cowork_checkout etc.); the client never writes totals, so bills cannot be altered from the browser.
 - Lesson pages resolve the lesson in `LessonPage` and render a `LessonPlayer` keyed by lesson; players never return early before their hooks, so switching to a missing or different lesson cannot crash or carry over state.
 - Group roster student links reuse `StudentRecordSheet` with the school-student ID; paginate its receipt history so staff see every linked receipt without losing their group context.
+- Resolve scroll anchors by decoded element ID, never CSS selectors, because email-auth callback hashes contain non-selector parameters.
