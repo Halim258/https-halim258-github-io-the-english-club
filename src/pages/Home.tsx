@@ -90,10 +90,10 @@ const audiences = [
 ];
 
 const stats = [
-  { value: 500, suffix: "+", label: "Active Students", icon: Users },
-  { value: 200, suffix: "+", label: "Structured Lessons", icon: BookOpen },
-  { value: 40, suffix: "+", label: "Expert Courses", icon: GraduationCap },
-  { value: 7, suffix: "", label: "Years of Excellence", icon: Award },
+  { value: "English", label: "Structured language pathways", icon: BookOpen },
+  { value: "Italian", label: "Language courses", icon: Globe2 },
+  { value: "Live", label: "Teacher-led classes", icon: Users },
+  { value: "Online", label: "Learn from anywhere", icon: Video },
 ];
 
 const features = [
@@ -283,7 +283,7 @@ export default function Home() {
             <div className="inline-flex items-center gap-2 border border-foreground/10 bg-foreground/[0.035] px-3 py-2">
               <span className="h-2 w-2 bg-primary" aria-hidden="true" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground">
-                Agamy, Alexandria · Since 2019
+                Agamy, Alexandria · In-person & Online
               </span>
             </div>
 
@@ -293,22 +293,22 @@ export default function Home() {
                 <em className="text-primary"><SplitText text="Club." delay={0.4} /></em>
               </h1>
               <p className="max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-                Build confident, natural English through structured A1–C2 courses, expert teaching, and a learning community rooted in Alexandria.
+                Learn English, Italian and other languages through structured courses, guided self-study, and live lessons with teachers. Join us at our Alexandria centre or learn online from anywhere.
               </p>
             </div>
 
              <div className="relative z-20 grid gap-3 sm:flex sm:flex-row sm:flex-wrap">
               <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center px-6 shadow-md transition-shadow hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/placement-test">
-                  Start Placement Test <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <Link to="/book-tutor">
+                  Book a Class <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button></Magnet>
               <Magnet><Button asChild size="lg" variant="editorial" className="h-12 w-full justify-center bg-destructive px-6 shadow-md transition-shadow hover:bg-destructive/90 hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/courses">View Courses</Link>
+                <Link to="/placement-test">Find Your Level</Link>
               </Button></Magnet>
               <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center bg-foreground px-6 text-background shadow-md transition-all hover:bg-foreground/90 hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/book-tutor">
-                  Online Classes <Video className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <Link to="/signup">
+                  Create Your Account <Video className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button></Magnet>
               <AppDownloadDialog />
@@ -316,16 +316,16 @@ export default function Home() {
 
             <div className="grid grid-cols-3 gap-3 border-t border-foreground/15 pt-6 sm:gap-6 md:pt-8">
               <div>
-                <strong className="block font-display text-2xl text-foreground sm:text-3xl">500+</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Active students</span>
+                <strong className="block font-display text-xl text-foreground sm:text-2xl">English</strong>
+                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Structured learning</span>
               </div>
               <div>
-                <strong className="block font-display text-2xl text-foreground sm:text-3xl">40+</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Expert courses</span>
+                <strong className="block font-display text-xl text-foreground sm:text-2xl">Italian</strong>
+                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Language courses</span>
               </div>
               <div>
-                <strong className="block font-display text-2xl text-foreground sm:text-3xl">A1–C2</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">CEFR pathway</span>
+                <strong className="block font-display text-xl text-foreground sm:text-2xl">Online + Centre</strong>
+                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Flexible learning</span>
               </div>
             </div>
           </motion.div>
@@ -418,8 +418,8 @@ export default function Home() {
                  <div className="mb-3 inline-flex h-12 w-12 items-center justify-center border border-secondary-foreground/20 bg-secondary-foreground/5 transition-colors duration-300 group-hover:bg-primary md:mb-4">
                   <s.icon className="h-5 w-5 md:h-6 md:w-6 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
                 </div>
-                 <p className="font-display text-2xl font-bold text-secondary-foreground md:text-3xl lg:text-4xl xl:text-5xl">
-                  <AnimatedCounter target={s.value} suffix={s.suffix} />
+                 <p className="font-display text-xl font-bold text-secondary-foreground md:text-2xl lg:text-3xl">
+                  {s.value}
                 </p>
                  <p className="mt-1 text-xs font-medium text-secondary-foreground/70 md:text-sm">{s.label}</p>
                 {i < stats.length - 1 && (
