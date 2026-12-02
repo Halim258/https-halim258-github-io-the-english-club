@@ -8,41 +8,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
-const defaultTestimonials = [
-  {
-    id: "default-1",
-    display_name: "Sarah M.",
-    text: "The AI tutor helped me practice conversations anytime. My speaking improved dramatically in just 3 months!",
-    rating: 5,
-    is_mine: false,
-    created_at: "",
-  },
-  {
-    id: "default-2",
-    display_name: "Ahmed K.",
-    text: "The slide-based lessons are incredible. Each lesson feels like a mini-class with vocabulary, grammar, and practice all in one.",
-    rating: 5,
-    is_mine: false,
-    created_at: "",
-  },
-  {
-    id: "default-3",
-    display_name: "Fatima H.",
-    text: "Writing practice with AI feedback is a game-changer. I get instant corrections and tips that actually help me improve.",
-    rating: 5,
-    is_mine: false,
-    created_at: "",
-  },
-  {
-    id: "default-4",
-    display_name: "Omar R.",
-    text: "My kids love the game center! They learn English while having fun. The daily challenges keep them motivated every day.",
-    rating: 5,
-    is_mine: false,
-    created_at: "",
-  },
-];
-
 const avatarEmojis = ["👩‍💼", "👨‍🎓", "👩‍🏫", "👨‍👧‍👦", "🧑‍💻", "👩‍🎨", "👨‍🔬", "🧑‍🚀", "👩‍⚕️", "👨‍🍳"];
 
 function getAvatar(name: string) {
@@ -116,10 +81,10 @@ export default function TestimonialsSection() {
     }
   };
 
-  const allReviews = [...reviews, ...defaultTestimonials];
+  const allReviews = reviews;
 
   return (
-    <section className="py-16 md:py-28 relative overflow-hidden bg-background border-y border-foreground/10">
+    <section id="testimonials" className="py-16 md:py-28 relative overflow-hidden bg-background border-y border-foreground/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -134,7 +99,7 @@ export default function TestimonialsSection() {
             </h2>
           </div>
           <p className="text-sm md:text-base text-foreground/70 max-w-sm font-serif italic leading-relaxed">
-            Unedited voices from the cohort — collected in Alexandria, printed here in full.
+            Reviews shared by learners who have chosen to publish their experience.
           </p>
         </motion.div>
 
@@ -213,6 +178,13 @@ export default function TestimonialsSection() {
           )}
         </AnimatePresence>
 
+        {allReviews.length === 0 ? (
+          <div className="mx-auto max-w-xl rounded-2xl border border-dashed bg-muted/20 px-6 py-10 text-center">
+            <Quote className="mx-auto mb-3 h-6 w-6 text-primary/70" />
+            <p className="font-semibold text-foreground">Student reviews are coming soon.</p>
+            <p className="mt-2 text-sm text-muted-foreground">We only display reviews submitted by learners and approved for public viewing.</p>
+          </div>
+        ) : (
         <div className="-mr-5 flex gap-px overflow-x-auto bg-foreground/15 pr-10 snap-x snap-mandatory scrollbar-hide sm:-mr-8 sm:pr-16 md:mr-0 md:grid md:grid-cols-2 md:overflow-visible md:pr-0 lg:grid-cols-3">
           {allReviews.map((t, i) => (
             <motion.div
@@ -257,6 +229,7 @@ export default function TestimonialsSection() {
             </motion.div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );
