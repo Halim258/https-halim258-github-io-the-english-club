@@ -34,11 +34,11 @@ const tools = [
 
 const popularCourses = [
   { label: "IELTS & Exam Prep", to: "/courses/category/exam-prep" },
-  { label: "Communication Skills", to: "/courses/category/communication" },
-  { label: "Writing Skills", to: "/courses/category/writing" },
+  { label: "Egyptian Schools", to: "/courses/category/egyptian-schools" },
+  { label: "Speaking Courses", to: "/courses/category/communication" },
   { label: "Business English", to: "/courses/category/professional" },
-  { label: "Specialized English", to: "/courses/category/specialized" },
-  { label: "Professional English", to: "/courses/category/professional" },
+  { label: "Safety English", to: "/courses/category/safety" },
+  { label: "Engineering English", to: "/courses/category/engineering" },
 ];
 
 export default function Footer() {
