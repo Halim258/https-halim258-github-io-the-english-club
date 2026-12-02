@@ -130,8 +130,8 @@ const App = () => (
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
-              <Route path="/courses" element={<ProtectedRoute requireMember><Courses /></ProtectedRoute>} />
-              <Route path="/courses/category/:categorySlug" element={<ProtectedRoute requireMember><CategoryDetail /></ProtectedRoute>} />
+              <Route path="/courses" element={<Courses />} />
+              <Route path="/courses/category/:categorySlug" element={<CategoryDetail />} />
               <Route path="/curriculum/:categorySlug/:courseIndex" element={<ProtectedRoute requireMember><CurriculumPlan /></ProtectedRoute>} />
               <Route path="/courses/customer-service/certificate" element={<ProtectedRoute requireMember><CapstoneCertificate /></ProtectedRoute>} />
               <Route path="/courses/customer-service/:lessonId/slides" element={<ProtectedRoute requireMember minimumLevel="a2"><SlideLesson /></ProtectedRoute>} />
@@ -159,7 +159,7 @@ const App = () => (
               <Route path="/courses/documentary" element={<ProtectedRoute requireMember><DocumentaryCourse /></ProtectedRoute>} />
               <Route path="/courses/documentary/:lessonId/slides" element={<ProtectedRoute requireMember><DocumentarySlideLesson /></ProtectedRoute>} />
               <Route path="/kids/games" element={<ProtectedRoute requireMember><KidsGameCenter /></ProtectedRoute>} />
-              <Route path="/courses/:levelId" element={<ProtectedRoute requireMember><Courses /></ProtectedRoute>} />
+              <Route path="/courses/:levelId" element={<Courses />} />
               <Route path="/pending-approval" element={<ProtectedRoute><PendingApproval /></ProtectedRoute>} />
               <Route path="/r/:token" element={<ReceiptView />} />
               <Route path="/fm" element={<FMRadio />} />
