@@ -134,45 +134,6 @@ const lessonIncludes = [
   { image: lessonHomework, label: "Homework", desc: "Reinforce learning", to: "/writing" },
 ];
 
-const testimonials = [
-  {
-    quote: "It's not just a place to learn English, it's my second home.",
-    name: "May Magdy",
-    role: "Student",
-    color: "from-rose-400 to-pink-500",
-  },
-  {
-    quote: "I really love this place, everyone here is amazing. I'm lucky to have such a great family!",
-    name: "Nour Elanany",
-    role: "Student",
-    color: "from-violet-400 to-purple-500",
-  },
-  {
-    quote: "Without any compliments, I feel home in The English Club.",
-    name: "Ahmed Yousry",
-    role: "Student",
-    color: "from-sky-400 to-blue-500",
-  },
-  {
-    quote: "The teachers are so supportive and the atmosphere makes learning fun every single day.",
-    name: "Sara Mohamed",
-    role: "Student",
-    color: "from-emerald-400 to-green-500",
-  },
-  {
-    quote: "My English improved dramatically in just 3 months. The courses are well-structured and engaging.",
-    name: "Omar Hassan",
-    role: "Student",
-    color: "from-amber-400 to-orange-500",
-  },
-  {
-    quote: "PCC Competition changed my life. I went from shy to a confident public speaker!",
-    name: "Mariam Khalil",
-    role: "PCC Winner",
-    color: "from-teal-400 to-cyan-500",
-  },
-];
-
 export default function Home() {
   const location = useLocation();
   const { user, loading: authLoading } = useAuth();
@@ -420,11 +381,11 @@ export default function Home() {
           >
             <ScrollVelocity>
             {[
-              { icon: Shield, text: "Cambridge Aligned" },
-              { icon: Clock, text: "7+ Years Experience" },
-              { icon: Users, text: "500+ Graduates" },
+              { icon: BookOpen, text: "Structured Learning" },
+              { icon: Video, text: "Online Classes" },
+              { icon: Users, text: "Teacher-Led Lessons" },
               { icon: MapPin, text: "Alexandria, Egypt" },
-              { icon: Award, text: "Certified Teachers" },
+              { icon: Globe2, text: "Learn From Anywhere" },
             ].map((badge) => (
               <motion.div
                 key={badge.text}
@@ -798,69 +759,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════ TESTIMONIALS ═══════════════ */}
-      <section id="testimonials" dir="ltr" className="border-y bg-muted/20 py-20 md:py-28 relative overflow-hidden">
-        <div className="absolute top-10 right-10 text-[200px] text-primary/[0.03] font-serif select-none pointer-events-none leading-none">"</div>
-        <div className="container mx-auto px-4 relative z-10">
-          <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Heart className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Reviews</p>
-            </div>
-            <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display mb-3">
-              What Our Students Say
-            </h2>
-            <p className="mx-auto max-w-md text-center text-muted-foreground mb-14">
-              Real words from real students — our community speaks for itself.
-            </p>
-          </FadeInUp>
-
-          {/* Infinite scrolling marquee — pauses on hover */}
-          <div className="relative group/marquee">
-            {/* Fade edges */}
-            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-muted/20 to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-muted/20 to-transparent z-10 pointer-events-none" />
-            
-            <div
-              className="flex gap-5 overflow-hidden"
-            >
-              <div
-                className="flex gap-5 animate-marquee group-hover/marquee:[animation-play-state:paused]"
-                style={{ width: `${320 * testimonials.length * 2}px` }}
-              >
-                {[...testimonials, ...testimonials].map((t, i) => (
-                  <div
-                    key={`${t.name}-${i}`}
-                    className="w-[300px] shrink-0 rounded-2xl border bg-card p-6 shadow-soft hover:shadow-elevated transition-shadow duration-300 relative overflow-hidden group"
-                  >
-                    <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary to-accent rounded-l-2xl scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-500" />
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className={`h-10 w-10 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center shadow-sm`}>
-                        <span className="text-xs font-bold text-white">
-                          {t.name.split(" ").map((n) => n[0]).join("")}
-                        </span>
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold font-display">{t.name}</p>
-                        <p className="text-[11px] text-muted-foreground">{t.role}</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-0.5 mb-3">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Star key={s} className="h-3.5 w-3.5 fill-accent text-accent" />
-                      ))}
-                    </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed italic">
-                      "{t.quote}"
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      {/* Published reviews are displayed below from the reviews database. */}
       {/* ═══════════════ COURSES ═══════════════ */}
       <CoursesSection />
 
