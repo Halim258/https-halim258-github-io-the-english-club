@@ -816,6 +816,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
 
 export default function Courses() {
   const { levelId } = useParams();
+  const { user } = useAuth();
   const reduceMotion = useReducedMotion();
   const [courseSearch, setCourseSearch] = useState("");
   const [showEgyptianSchoolTracks, setShowEgyptianSchoolTracks] = useState(false);
@@ -998,6 +999,11 @@ export default function Courses() {
                 From your first words to your next qualification. Explore language levels,
                 school support and English for work.
               </p>
+              {!user && (
+                <p className="mt-4 max-w-xl rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-muted-foreground">
+                  You can explore courses and lesson outlines without signing in. To access lessons and save your progress, <Link to="/signup" className="font-semibold text-primary underline underline-offset-4">create an account</Link>. Some courses require membership approval.
+                </p>
+              )}
             </div>
 
             <dl className="grid grid-cols-3 divide-x divide-border border-y border-border py-3 lg:w-80 lg:shrink-0 lg:border-y-0">
