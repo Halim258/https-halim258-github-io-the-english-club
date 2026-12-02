@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   BookOpen, ArrowRight, Users, Award, GraduationCap,
   Headphones, PenLine, MessageCircle, BarChart3, Globe2, Star, CheckCircle2, Camera,
@@ -59,29 +59,6 @@ import { supabase } from "@/integrations/supabase/client";
 
 const WHATSAPP_URL = getWhatsAppUrl();
 const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
-
-/* ── Animated Counter ── */
-function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    const duration = 2000;
-    const start = Date.now();
-    const step = () => {
-      const elapsed = Date.now() - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.floor(eased * target));
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, [isInView, target]);
-
-  return <span ref={ref}>{display}{suffix}</span>;
-}
 
 const audiences = [
   { image: audienceSelfLearning, title: "ذاكر لوحدك", subtitle: "Self-Study", desc: "كورسات مجانية بنظامك ووقتك", to: "/courses", tag: "مجاني" },
