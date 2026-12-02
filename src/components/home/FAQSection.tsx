@@ -10,11 +10,11 @@ import { HelpCircle } from "lucide-react";
 const faqs = [
   {
     q: "What levels do you offer?",
-    a: "We offer all Cambridge-aligned levels from A1 (Beginner) through C2 (Mastery). Each level has 20 structured lessons covering grammar, vocabulary, speaking, and writing.",
+    a: "Our English learning pathway covers beginner to advanced levels, with course content and lesson counts varying by program.",
   },
   {
     q: "Can I learn online or do I need to visit in person?",
-    a: "Both! You can explore our full curriculum online for free, or book a teacher for personalized 1-on-1 lessons. We also offer in-person classes at our Alexandria, Egypt center.",
+    a: "Both. You can learn online from anywhere or attend in-person classes at our Alexandria centre. You can also request a teacher-led lesson tailored to your level and goals.",
   },
   {
     q: "What is the PCC Competition?",
@@ -22,11 +22,11 @@ const faqs = [
   },
   {
     q: "How do I book a teacher?",
-    a: "Visit our Teachers page to see available instructors, or tap the WhatsApp button to message us directly. We'll match you with the right teacher for your level and goals.",
+    a: "Use the Book a Class option or contact us on WhatsApp. Our team can help you choose a suitable teacher and learning plan.",
   },
   {
     q: "Is the platform free to use?",
-    a: "Yes! All self-study lessons and curriculum content are completely free. Teacher-guided private sessions are available at affordable rates.",
+    a: "Create an account to get started. Access to courses and learning features may depend on your account approval or membership. Contact us to ask about available plans and teacher-led sessions.",
   },
   {
     q: "What age groups do you teach?",
