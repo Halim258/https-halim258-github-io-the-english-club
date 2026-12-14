@@ -349,7 +349,7 @@ export default function AdminDashboard() {
       {tab === "command-center" && (
         <AdminCommandCenter
           profiles={profiles} schoolStudents={schoolStudents} income={income} outcome={outcome}
-          receipts={receipts} newcomers={newcomers} testResults={testResults} sessions={sessions}
+          receipts={receipts} newcomers={newcomers} testResults={testResults} sessions={sessions} groups={groups}
           onNavigate={(t) => setTab(t as Tab)} onRefresh={loadData}
         />
       )}

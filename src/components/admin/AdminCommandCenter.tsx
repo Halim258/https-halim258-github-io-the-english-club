@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import AdminTodayPanel from "./AdminTodayPanel";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +26,7 @@ interface Props {
   newcomers: any[];
   testResults: any[];
   sessions: any[];
+  groups?: any[];
   onNavigate: (tab: string) => void;
   onRefresh: () => void;
 }
@@ -68,7 +70,7 @@ function Trend({ current, previous }: { current: number; previous: number }) {
 }
 
 export default function AdminCommandCenter({
-  profiles, schoolStudents, income, outcome, receipts, newcomers, testResults, sessions,
+  profiles, schoolStudents, income, outcome, receipts, newcomers, testResults, sessions, groups = [],
   onNavigate, onRefresh,
 }: Props) {
   const [range, setRange] = useState<RangeKey>("7d");
@@ -303,6 +305,9 @@ export default function AdminCommandCenter({
       </div>
 
 
+
+      {/* Today: classes and this month's payments */}
+      <AdminTodayPanel groups={groups} schoolStudents={schoolStudents} sessions={sessions} receipts={receipts} onNavigate={onNavigate} />
 
       {/* KPIs */}
       <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
