@@ -6,6 +6,7 @@ import {
   ArrowRight, X, Sparkles, CheckCircle2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 
 const ONBOARDING_KEY = "onboarding_completed";
 
@@ -49,15 +50,18 @@ export default function OnboardingTour() {
   const [show, setShow] = useState(false);
   const [step, setStep] = useState(0);
   const navigate = useNavigate();
+  const { user } = useAuth();
 
+  // Only signed-in users see the tour, once; visitors never get it over the public home page.
   useEffect(() => {
+    if (!user) { setShow(false); return; }
     const completed = localStorage.getItem(ONBOARDING_KEY);
     if (!completed) {
       // Show after a brief delay so the page settles
       const timer = setTimeout(() => setShow(true), 1500);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [user]);
 
   const handleClose = () => {
     setShow(false);
