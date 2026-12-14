@@ -62,6 +62,7 @@ import { a2Readings } from "./core-readings/a2";
 import { b1Readings } from "./core-readings/b1";
 import { b2Readings } from "./core-readings/b2";
 import { c1Readings } from "./core-readings/c1";
+import { coreLessons } from "./core";
 import { readingLessons } from "./reading-lessons";
 import { sixWeekExamLessons } from "./exam-preparation-course";
 import { a1Lessons } from "./a1-lessons";
@@ -903,11 +904,13 @@ export const lessons: Record<string, LessonData> = {
   ...egyptianSchoolLessons,
   ...phonicsLessons,
   ...sixWeekExamLessons,
+  // Hand-written core course A1–C2 replaces the older core lessons with the same ids.
+  ...coreLessons,
 };
 
 // Story-style readings for core A1–C1 lessons (an inline authored reading like a1-18 is kept).
 for (const [key, reading] of Object.entries({ ...a1Readings, ...a2Readings, ...b1Readings, ...b2Readings, ...c1Readings })) {
-  if (lessons[key] && key !== "a1-18") lessons[key] = { ...lessons[key], reading };
+  if (lessons[key] && key !== "a1-18" && !coreLessons[key]) lessons[key] = { ...lessons[key], reading };
 }
 
 // Add structured workplace role-plays to every industry lesson.
