@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Users2, Calendar, Clock, CheckCircle2, Loader2, UserPlus } from "lucide-react";
+import WhatsAppBookingCard from "@/components/WhatsAppBookingCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -136,10 +137,11 @@ export default function Groups() {
       </div>
 
       {groups.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground">
-          <Users2 className="h-12 w-12 mx-auto mb-3 opacity-40" />
-          <p>No groups available right now. Check back soon!</p>
-        </div>
+        <WhatsAppBookingCard
+          title="Ask us about the next group on WhatsApp"
+          description="No groups are open for joining right now. Message us and we'll tell you when the next one starts."
+          message="Hi, I'd like to join the next English group"
+        />
       ) : (
         <div className="grid gap-5 sm:grid-cols-2">
           {groups.map((g) => (

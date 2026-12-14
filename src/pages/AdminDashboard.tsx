@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import DetailSheet from "@/components/admin/DetailSheet";
@@ -47,7 +47,8 @@ import AdminCowork from "@/components/admin/cowork/AdminCowork";
 import AdminTutors from "@/components/admin/AdminTutors";
 import AdminTutorPayments from "@/components/admin/AdminTutorPayments";
 import AdminStudyLeaderboard from "@/components/admin/AdminStudyLeaderboard";
-import { Wallet } from "lucide-react";
+import { Wallet, FileUser } from "lucide-react";
+import { fetchAllRows } from "@/lib/fetch-all";
 type Tab = "command-center" | "grant-access" | "overview" | "school-students" | "new-signups" | "employees" | "groups" | "sessions" | "club-events" | "gallery" | "tutors" | "tutor-payments" | "attendance" | "teacher-hours" | "unpaid" | "finance" | "newcomers" | "products" | "receipts" | "online-students" | "tests" | "roles" | "notifications" | "export" | "reports" | "schedule" | "revenue-charts" | "analytics" | "cohorts" | "audit-log" | "study-time" | "teacher-applications" | "coworking";
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -97,21 +98,23 @@ export default function AdminDashboard() {
   useEffect(() => { localStorage.setItem("admin-tab", tab); }, [tab]);
 
 
+  const loadedOnce = useRef(false);
+  const [refreshing, setRefreshing] = useState(false);
   const loadData = async () => {
-    setLoading(true);
+    if (!loadedOnce.current) setLoading(true); else setRefreshing(true);
     const [profilesRes, testsRes, progressRes, studentsRes, empRes, groupsRes, sessionsRes, incomeRes, outcomeRes, newcomersRes, productsRes, receiptsRes] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, avatar_url, phone, created_at").order("created_at", { ascending: false }),
-      supabase.from("placement_test_results").select("*").order("created_at", { ascending: false }),
-      supabase.from("lesson_progress").select("user_id, level_id, completed"),
-      supabase.from("school_students").select("*").order("created_at", { ascending: false }),
-      supabase.from("school_employees").select("*").order("name"),
-      supabase.from("school_groups").select("*").order("legacy_id", { ascending: true }),
-      supabase.from("school_sessions").select("*").order("session_date", { ascending: false }),
-      supabase.from("school_income").select("*").order("date", { ascending: false }),
-      supabase.from("school_outcome").select("*").order("date", { ascending: false }),
-      supabase.from("school_newcomers").select("*").order("the_date", { ascending: false }),
-      supabase.from("school_products").select("*").order("product"),
-      supabase.from("school_receipts").select("*").order("receipt_number", { ascending: false }),
+      fetchAllRows(() => supabase.from("profiles").select("id, full_name, avatar_url, phone, created_at").order("created_at", { ascending: false }).order("id")),
+      fetchAllRows(() => supabase.from("placement_test_results").select("*").order("created_at", { ascending: false }).order("id")),
+      fetchAllRows(() => supabase.from("lesson_progress").select("user_id, level_id, completed").order("id")),
+      fetchAllRows(() => supabase.from("school_students").select("*").order("created_at", { ascending: false }).order("id")),
+      fetchAllRows(() => supabase.from("school_employees").select("*").order("name").order("id")),
+      fetchAllRows(() => supabase.from("school_groups").select("*").order("legacy_id", { ascending: true }).order("id")),
+      fetchAllRows(() => supabase.from("school_sessions").select("*").order("session_date", { ascending: false }).order("id")),
+      fetchAllRows(() => supabase.from("school_income").select("*").order("date", { ascending: false }).order("id")),
+      fetchAllRows(() => supabase.from("school_outcome").select("*").order("date", { ascending: false }).order("id")),
+      fetchAllRows(() => supabase.from("school_newcomers").select("*").order("the_date", { ascending: false }).order("id")),
+      fetchAllRows(() => supabase.from("school_products").select("*").order("product").order("id")),
+      fetchAllRows(() => supabase.from("school_receipts").select("*").order("receipt_number", { ascending: false }).order("id")),
     ]);
     setProfiles(profilesRes.data || []);
     setTestResults(testsRes.data || []);
@@ -125,7 +128,9 @@ export default function AdminDashboard() {
     setNewcomers(newcomersRes.data || []);
     setProducts(productsRes.data || []);
     setReceipts(receiptsRes.data || []);
+    loadedOnce.current = true;
     setLoading(false);
+    setRefreshing(false);
   };
 
   useEffect(() => { loadData(); }, []);
@@ -136,20 +141,25 @@ export default function AdminDashboard() {
       "school_students", "school_income", "school_outcome",
       "school_newcomers", "school_receipts", "school_sessions", "school_attendance"
     ];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleReload = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => loadData(), 1500);
+    };
     const channel = supabase
       .channel("admin-realtime")
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_students" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_income" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_outcome" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_newcomers" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_receipts" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_sessions" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_attendance" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_groups" }, () => loadData())
-      .on("postgres_changes", { event: "*", schema: "public", table: "school_employees" }, () => loadData())
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_students" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_income" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_outcome" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_newcomers" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_receipts" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_sessions" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_attendance" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_groups" }, scheduleReload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "school_employees" }, scheduleReload)
       .subscribe();
 
-    return () => { supabase.removeChannel(channel); };
+    return () => { if (timer) clearTimeout(timer); supabase.removeChannel(channel); };
   }, []);
 
   // Tabs secretaries are allowed to see
@@ -174,7 +184,7 @@ export default function AdminDashboard() {
     { id: "coworking", label: "Coworking", icon: Timer },
     { id: "tutors", label: "Tutors", icon: GraduationCap },
     { id: "tutor-payments", label: "Tutor Payments", icon: Wallet },
-    { id: "teacher-applications", label: "Teacher Applications", icon: Wallet },
+    { id: "teacher-applications", label: "Teacher Applications", icon: FileUser },
     { id: "attendance", label: "Attendance", icon: ClipboardCheck },
     { id: "teacher-hours", label: "Teacher Hours", icon: Timer },
     { id: "unpaid", label: "Unpaid", icon: AlertCircle },
@@ -219,6 +229,11 @@ export default function AdminDashboard() {
       }),
   })).filter((g) => g.items.length > 0);
 
+  const tabAllowed = tabs.some((t) => t.id === tab);
+  useEffect(() => {
+    if (role && !tabAllowed) setTab("command-center");
+  }, [role, tabAllowed]);
+
   const activeLabel = tabs.find((t) => t.id === tab)?.label || "Dashboard";
 
   if (loading) {
@@ -255,8 +270,8 @@ export default function AdminDashboard() {
             onClick={loadData}
             className="flex h-10 items-center gap-2 border border-border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted"
           >
-            <RefreshCw className="h-4 w-4" />
-            <span className="hidden sm:inline">Refresh</span>
+            <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
+            <span className="hidden sm:inline">{refreshing ? "Updating…" : "Refresh"}</span>
           </button>
           <button
             onClick={() => {
@@ -334,7 +349,7 @@ export default function AdminDashboard() {
       {tab === "command-center" && (
         <AdminCommandCenter
           profiles={profiles} schoolStudents={schoolStudents} income={income} outcome={outcome}
-          receipts={receipts} newcomers={newcomers} testResults={testResults} sessions={sessions}
+          receipts={receipts} newcomers={newcomers} testResults={testResults} sessions={sessions} groups={groups}
           onNavigate={(t) => setTab(t as Tab)} onRefresh={loadData}
         />
       )}
@@ -478,7 +493,7 @@ export default function AdminDashboard() {
             </div>
             {testResults.slice(0, 50).map((t: any) => {
               const student = profiles.find((s: any) => s.id === t.user_id);
-              const pct = Math.round((t.score / t.total_questions) * 100);
+              const pct = (t.total_questions > 0 ? Math.round((t.score / t.total_questions) * 100) : 0);
               return (
                 <div key={t.id} className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 items-center p-4 border-b last:border-0 hover:bg-muted/20 transition-colors cursor-pointer" onClick={() => setSelectedTest({ ...t, student_name: student?.full_name })}>
                   <span className="text-sm font-medium truncate text-primary hover:underline">{student?.full_name || "Anonymous"}</span>
@@ -500,7 +515,7 @@ export default function AdminDashboard() {
             fields={selectedTest ? [
               { label: "Student", value: selectedTest.student_name },
               { label: "CEFR Level", value: selectedTest.cefr_level, type: "badge" as const },
-              { label: "Score", value: `${selectedTest.score}/${selectedTest.total_questions} (${Math.round((selectedTest.score / selectedTest.total_questions) * 100)}%)` },
+              { label: "Score", value: `${selectedTest.score}/${selectedTest.total_questions} (${(selectedTest.total_questions > 0 ? Math.round((selectedTest.score / selectedTest.total_questions) * 100) : 0)}%)` },
               { label: "Time Taken", value: selectedTest.time_taken_seconds ? `${Math.floor(selectedTest.time_taken_seconds / 60)}m ${selectedTest.time_taken_seconds % 60}s` : null },
               { label: "Date", value: selectedTest.created_at, type: "date" as const },
             ] : []}

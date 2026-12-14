@@ -1,3 +1,4 @@
+import { fetchAllRows } from "@/lib/fetch-all";
 import { useState, useEffect, useMemo } from "react";
 import { ClipboardCheck, Clock, Search, Plus, UserCheck, UserX, ChevronLeft, ChevronRight, LogIn, LogOut, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -45,11 +46,11 @@ export default function AdminAttendance({ sessions }: Props) {
 
   const loadAttendance = async () => {
     setLoading(true);
-    const { data, error } = await supabase
+    const { data, error } = await fetchAllRows(() => supabase
       .from("school_attendance")
       .select("*")
       .order("check_in", { ascending: false })
-      .limit(1000);
+      .order("id"));
     if (!error) setRecords((data as Attendance[]) || []);
     setLoading(false);
   };

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import AdminTutors from "@/components/admin/AdminTutors";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import WhatsAppBookingCard from "@/components/WhatsAppBookingCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +28,7 @@ export default function BookTutor() {
   const isStaff = role === "admin" || role === "secretary";
   const messageTutor = useMessageTutor();
   const [tutors, setTutors] = useState<Tutor[]>([]);
+  const [tutorsLoaded, setTutorsLoaded] = useState(false);
   const [slots, setSlots] = useState<Slot[]>([]);
   const [taken, setTaken] = useState<Set<string>>(new Set());
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -55,6 +57,7 @@ export default function BookTutor() {
       supabase.rpc("booked_slot_ids" as never),
     ]);
     setTutors((t.data as Tutor[]) || []);
+    setTutorsLoaded(true);
     setSlots((s.data as Slot[]) || []);
     setTaken(new Set(((b.data as unknown as string[]) || [])));
     if (user) {
@@ -106,6 +109,7 @@ export default function BookTutor() {
   const tutorName = (id: string) => tutors.find((t) => t.id === id)?.full_name || "Club tutor";
   const slotById = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
   const openSlots = slots.filter((s) => !taken.has(s.id));
+  const noTutors = tutorsLoaded && tutors.length === 0;
   const shown = tutors.filter((t) => {
     if (t.is_listed === false) return false;
     if (subject !== "all" && !(t.specialties || "").toLowerCase().includes(subject.toLowerCase().split(" ")[0])) return false;
@@ -224,7 +228,7 @@ export default function BookTutor() {
 
       <section className="space-y-4">
         <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">Tutors ideal for your goals and schedule</h2>
-        {shown.length === 0 ? <p className="rounded-lg border border-border bg-card p-6 text-muted-foreground">No tutors match. Try another filter.</p> : (
+        {noTutors ? <WhatsAppBookingCard /> : shown.length === 0 ? <p className="rounded-lg border border-border bg-card p-6 text-muted-foreground">No tutors match. Try another filter.</p> : (
           <div className="grid gap-5 lg:grid-cols-[1fr_22rem] items-start">
             <div className="space-y-4">
               {shown.map((t) => (
@@ -244,7 +248,7 @@ export default function BookTutor() {
         )}
       </section>
 
-      <section id="free-times" className="space-y-4 scroll-mt-24">
+      {!noTutors && <section id="free-times" className="space-y-4 scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-serif text-2xl font-bold text-foreground">{tutorFilter === "all" ? "Free times" : `Free times with ${tutorName(tutorFilter)}`}</h2>
           {tutorFilter !== "all" && <Button variant="ghost" onClick={() => setTutorFilter("all")}>Show all tutors</Button>}
@@ -271,7 +275,7 @@ export default function BookTutor() {
             })}
           </div>
         )}
-      </section>
+      </section>}
 
       {myPkgs.length > 0 && (
         <section className="space-y-3">

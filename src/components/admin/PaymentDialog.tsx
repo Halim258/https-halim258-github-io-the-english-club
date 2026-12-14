@@ -1,3 +1,4 @@
+import { fetchAllRows } from "@/lib/fetch-all";
 import { useEffect, useMemo, useState } from "react";
 import { Search, Loader2, UserRound, Check } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -56,7 +57,7 @@ export function monthLabel(key: string) {
 export async function loadPeople(): Promise<Person[]> {
   const [signupsRes, studentsRes] = await Promise.all([
     supabase.rpc("get_recent_signups", { _limit: 500 }),
-    supabase.from("school_students").select("id, name, email, phone_number, whatsapp, fees, user_id, status"),
+    fetchAllRows(() => supabase.from("school_students").select("id, name, email, phone_number, whatsapp, fees, user_id, status").order("id")),
   ]);
 
   const students = studentsRes.data || [];
