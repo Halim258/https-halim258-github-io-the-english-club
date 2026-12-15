@@ -14,8 +14,8 @@ import { lessonPhotoUrl } from "./lesson-image-library";
 type Lang = "en" | "it" | "de";
 
 function detectLang(levelId: string): Lang {
-  if (levelId.startsWith("it-")) return "it";
-  if (levelId.startsWith("de-")) return "de";
+  if (/^it-[abc][12]$/.test(levelId)) return "it";
+  if (/^de-[abc][12]$/.test(levelId)) return "de";
   return "en";
 }
 

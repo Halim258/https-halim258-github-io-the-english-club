@@ -418,7 +418,7 @@ export const businessEnglishLessons3: Record<string, LessonData> = {
       { question: "'Disrupt' means:", options: ["To follow trends", "To radically change", "To copy", "To comply"], correct: 1 },
       { question: "An 'incubator' is:", options: ["A hospital device", "A program supporting startups", "A bank", "A school"], correct: 1 },
       { question: "'Pitch deck' is used for:", options: ["Customers", "Investors", "Employees", "Students"], correct: 1 },
-      { question: "'We've ___ negotiating with partners.'", options: ["be", "been", "being", "being"], correct: 1 },
+      { question: "'We've ___ negotiating with partners.'", options: ["be", "been", "being", "to be"], correct: 1 },
     ],
     [
       { question: "Why launch an MVP first?", options: ["Save money", "Test the market quickly", "Avoid investors", "Skip development"], correct: 1 },

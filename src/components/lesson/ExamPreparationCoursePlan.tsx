@@ -59,6 +59,13 @@ export default function ExamPreparationCoursePlan() {
             </section>;
           })}
         </div>
+        <div className="border-t py-6">
+          <h3 className="font-display font-semibold">More exam lessons</h3>
+          <p className="mt-2 text-sm text-muted-foreground">30 extra lessons with strategies and model answers for IELTS, TOEFL and Cambridge exams.</p>
+          <Link to="/courses/exam-prep" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 min-h-11">
+            Open IELTS, TOEFL & Cambridge lessons <ArrowRight className="h-4 w-4 shrink-0" />
+          </Link>
+        </div>
         <div className="border-t pt-6 pb-4">
           <h3 className="font-display font-semibold">Official formats & full-length practice</h3>
           <div className="mt-3 space-y-3">{examPrepSources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="flex gap-2 items-center text-sm text-primary underline underline-offset-4">{source.name}<ArrowRight className="h-4 w-4 shrink-0" /></a>)}</div>
