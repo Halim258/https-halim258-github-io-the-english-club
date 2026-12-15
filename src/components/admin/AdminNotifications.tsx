@@ -280,7 +280,7 @@ export default function AdminNotifications() {
                     {!n.read && <div className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />}
                   </div>
                   <p className="text-[11px] text-muted-foreground line-clamp-1">{n.message}</p>
-                  <p className="text-[10px] text-muted-foreground/60 mt-0.5">
+                  <p className="text-xs text-muted-foreground/60 mt-0.5">
                     To: {getUserName(n.user_id)} · {new Date(n.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>

@@ -185,7 +185,7 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
       {/* Period, item and staff filters */}
       <div className="mb-4 rounded-xl border bg-card p-3 space-y-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-1">Period</span>
+          <span className="text-xs font-bold text-muted-foreground mr-1">Period</span>
           {([["all","All time"],["today","Today"],["week","Last 7 days"],["month","This month"],["last","Last month"],["year","This year"]] as const).map(([k,l]) => (
             <Button key={k} size="sm" variant="outline" className="h-8 text-xs" onClick={() => setPeriod(k)}>{l}</Button>
           ))}
@@ -316,7 +316,7 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
         <div className="overflow-x-auto">
           <table className="hidden w-full text-sm md:table">
             <thead>
-              <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground">
                 <th className="p-3 text-left">Sel</th>
                 <th className="p-3 text-left">#</th>
                 <th className="p-3 text-left">Student</th>
@@ -337,7 +337,7 @@ export default function AdminReceipts({ receipts, students = [], onRefresh }: Pr
                   </td>
                   <td className="p-3 text-muted-foreground">
                     {r.receipt_number || "—"}
-                    {r.status === "faulty" && <span className="ml-1 text-[10px] font-bold uppercase text-destructive">faulty</span>}
+                    {r.status === "faulty" && <span className="ml-1 text-xs font-bold text-destructive">faulty</span>}
                   </td>
                   <td className="p-3 font-medium text-primary hover:underline">{r.student_name || "—"}</td>
                   <td className="p-3 text-xs text-muted-foreground">{receiptItemLabel(r.item_key, r.item_label)}</td>

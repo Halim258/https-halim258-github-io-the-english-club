@@ -142,7 +142,7 @@ export default function AdminEmployees({ employees, groups = [], students = [], 
     <div className="space-y-4">
       {/* Basic Info */}
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">👤 Basic Info</p>
+        <p className="text-xs font-bold text-primary flex items-center gap-1">👤 Basic Info</p>
         <div><Label>Full Name *</Label><Input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Employee full name" autoFocus /></div>
         <div>
           <Label>Position *</Label>
@@ -160,7 +160,7 @@ export default function AdminEmployees({ employees, groups = [], students = [], 
 
       {/* Contact */}
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">📞 Contact</p>
+        <p className="text-xs font-bold text-primary flex items-center gap-1">📞 Contact</p>
         <div className="grid grid-cols-2 gap-3">
           <div><Label>Phone</Label><Input value={form.phone_number} onChange={e => setForm({...form, phone_number: e.target.value})} placeholder="01xxxxxxxxx" /></div>
           <div><Label>Phone 2</Label><Input value={form.phone_number_2} onChange={e => setForm({...form, phone_number_2: e.target.value})} placeholder="Optional" /></div>
@@ -240,7 +240,7 @@ export default function AdminEmployees({ employees, groups = [], students = [], 
                   onClick={e => e.stopPropagation()} onChange={() => toggleOne(emp.id)} aria-label="Select employee" />
                 {emp.name}
               </h4>
-              <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 ${positionColors[emp.position] || positionColors.staff}`}>
+              <span className={`text-xs font-bold rounded-full px-2 py-0.5 ${positionColors[emp.position] || positionColors.staff}`}>
                 {emp.position}
               </span>
             </div>
@@ -248,7 +248,7 @@ export default function AdminEmployees({ employees, groups = [], students = [], 
             {emp.phone_number_2 && <p className="text-xs text-muted-foreground font-mono">{emp.phone_number_2}</p>}
             {emp.position === "teacher" && (
               <div className="mt-3 space-y-1" onClick={e => e.stopPropagation()}>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Groups</p>
+                <p className="text-xs font-bold text-muted-foreground">Groups</p>
                 {groups.filter(g => g.teacher_employee_id === emp.id).length === 0 ? (
                   <p className="text-xs text-muted-foreground">No group assigned</p>
                 ) : (

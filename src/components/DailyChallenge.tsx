@@ -117,36 +117,34 @@ export default function DailyChallenge() {
 
   if (loading || !challenge) {
     return (
-      <div className="rounded-2xl border bg-card p-5 shadow-soft animate-pulse">
+      <div className="rounded-xl border bg-card p-5 animate-pulse">
         <div className="h-5 w-32 bg-muted rounded mb-3" />
         <div className="h-4 w-full bg-muted rounded mb-4" />
         <div className="grid grid-cols-2 gap-2">
-          {[1, 2, 3, 4].map(i => <div key={i} className="h-10 bg-muted rounded-xl" />)}
+          {[1, 2, 3, 4].map(i => <div key={i} className="h-10 bg-muted rounded-lg" />)}
         </div>
       </div>
     );
   }
 
-  const diffColor = challenge.difficulty === "easy" ? "text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400" :
-    challenge.difficulty === "hard" ? "text-rose-600 bg-rose-100 dark:bg-rose-900/30 dark:text-rose-400" :
-    "text-amber-600 bg-amber-100 dark:bg-amber-900/30 dark:text-amber-400";
+  const diffColor = "text-muted-foreground border";
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl border bg-gradient-to-br from-amber-500/5 via-card to-orange-500/5 p-5 shadow-soft"
+      className="rounded-xl border bg-card p-5"
     >
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold font-display flex items-center gap-2">
-          <Zap className="h-4 w-4 text-amber-500" />
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 className="text-base font-semibold flex items-center gap-2">
+          <Zap className="h-4 w-4 text-primary" />
           Daily Challenge
         </h2>
         <div className="flex items-center gap-2">
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${diffColor}`}>
+          <span className={`text-xs font-medium capitalize px-2 py-0.5 rounded-md ${diffColor}`}>
             {challenge.difficulty}
           </span>
-          <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-900/30 px-2 py-0.5 rounded-full">
+          <span className="text-xs font-medium text-muted-foreground border px-2 py-0.5 rounded-md">
             +{challenge.xp_reward} XP
           </span>
         </div>
@@ -162,7 +160,7 @@ export default function DailyChallenge() {
             let optStyle = "border-border bg-card hover:bg-muted/50 hover:border-primary/30";
 
             if (completed) {
-              if (isAnswer) optStyle = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300";
+              if (isAnswer) optStyle = "border-success bg-success/10 text-foreground";
               else if (isSelected && !isCorrect) optStyle = "border-destructive bg-destructive/10 text-destructive";
               else optStyle = "border-border bg-muted/30 opacity-50";
             }
@@ -175,10 +173,10 @@ export default function DailyChallenge() {
                 transition={{ delay: i * 0.05 }}
                 onClick={() => handleAnswer(opt)}
                 disabled={completed}
-                className={`rounded-xl border p-2.5 text-xs font-medium transition-all duration-200 text-left ${optStyle}`}
+                className={`min-h-10 rounded-lg border p-2.5 text-sm font-medium transition-colors text-start ${optStyle}`}
               >
                 <div className="flex items-center gap-2">
-                  {completed && isAnswer && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />}
+                  {completed && isAnswer && <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" />}
                   {completed && isSelected && !isCorrect && <XCircle className="h-3.5 w-3.5 text-destructive shrink-0" />}
                   <span>{opt}</span>
                 </div>
@@ -191,7 +189,7 @@ export default function DailyChallenge() {
       {!completed && challenge.hint && (
         <button
           onClick={() => setShowHint(!showHint)}
-          className="text-[10px] text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
+          className="min-h-10 text-sm text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
         >
           <Lightbulb className="h-3 w-3" /> {showHint ? challenge.hint : "Show hint"}
         </button>
@@ -201,9 +199,9 @@ export default function DailyChallenge() {
         <motion.div
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`rounded-xl p-3 text-center text-sm font-medium ${
+          className={`rounded-lg p-3 text-center text-sm font-medium ${
             isCorrect
-              ? "bg-emerald-50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+              ? "bg-highlight/20 text-foreground border border-highlight/60"
               : "bg-destructive/10 text-destructive border border-destructive/20"
           }`}
         >

@@ -19,6 +19,14 @@ export default {
   			ring: 'hsl(var(--ring))',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
+			highlight: {
+				DEFAULT: 'hsl(var(--highlight))',
+				foreground: 'hsl(var(--highlight-foreground))'
+			},
+			brand: {
+				DEFAULT: 'hsl(var(--brand))',
+				foreground: 'hsl(var(--brand-foreground))'
+			},
 			success: {
 				DEFAULT: 'hsl(var(--success))',
 				foreground: 'hsl(var(--success-foreground))'
@@ -91,8 +99,7 @@ export default {
   		},
   		fontFamily: {
   			sans: [
-				'IBM Plex Sans',
-				'Inter',
+				'Readex Pro',
   				'ui-sans-serif',
   				'system-ui',
   				'-apple-system',
@@ -102,6 +109,13 @@ export default {
   				'Helvetica Neue',
   				'Arial',
   				'Noto Sans',
+  				'sans-serif'
+  			],
+  			display: [
+				'Bricolage Grotesque',
+				'Readex Pro',
+  				'ui-sans-serif',
+  				'system-ui',
   				'sans-serif'
   			],
   			serif: [
@@ -115,8 +129,6 @@ export default {
   				'serif'
   			],
   			mono: [
-				'IBM Plex Mono',
-				'Space Mono',
   				'ui-monospace',
   				'SFMono-Regular',
   				'Menlo',

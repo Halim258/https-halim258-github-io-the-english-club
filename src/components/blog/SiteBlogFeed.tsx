@@ -172,7 +172,7 @@ export default function SiteBlogFeed() {
       <div className="container mx-auto px-4">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
           <div>
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+            <p className="flex items-center gap-2 text-xs font-semibold text-primary">
               <Megaphone className="h-4 w-4" /> Daily posts
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">The English Club journal</h2>
@@ -277,7 +277,7 @@ export default function SiteBlogFeed() {
                     className="mb-4 h-44 w-full border border-border object-cover"
                   />
                 )}
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
                   <span>{post.category}</span>
                   <span className="flex items-center gap-1 text-muted-foreground">
                     <CalendarDays className="h-3.5 w-3.5" />

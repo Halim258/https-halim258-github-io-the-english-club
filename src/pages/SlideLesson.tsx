@@ -34,15 +34,15 @@ export default function SlideLesson() {
 
   if (!lesson) {
     return (
-      <div className="flex flex-col items-center justify-center h-[60vh] text-center px-4">
-        <span className="text-5xl mb-4">📭</span>
-        <h1 className="text-xl font-bold font-display mb-2">Lesson Not Found</h1>
-        <p className="text-muted-foreground text-sm mb-6">
+      <div className="flex h-[60vh] flex-col items-center justify-center px-4 text-center">
+        <span className="mb-4 text-4xl">📭</span>
+        <h1 className="mb-2 text-2xl font-semibold">Lesson Not Found</h1>
+        <p className="mb-6 text-sm text-muted-foreground">
           The lesson "{key}" doesn't exist yet.
         </p>
         <button
           onClick={() => navigate(-1)}
-          className="text-sm text-primary hover:underline font-medium"
+          className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-4 text-sm font-medium text-primary hover:bg-muted"
         >
           ← Go Back
         </button>

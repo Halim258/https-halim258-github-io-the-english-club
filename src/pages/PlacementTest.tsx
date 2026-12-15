@@ -214,7 +214,7 @@ export default function PlacementTest() {
                   <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center border border-primary/20 bg-primary/5 text-primary">
                     <GraduationCap className="h-6 w-6" />
                   </div>
-                  <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">The English Club Assessment</p>
+                  <p className="mb-3 text-[10px] font-semibold text-primary">The English Club Assessment</p>
                   <h1 className="font-display text-3xl leading-tight text-foreground md:text-4xl">Adaptive Placement Test</h1>
                   <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
                     Answer 25 carefully selected questions. The test adjusts to your answers and identifies your English level from A1 to C2.
@@ -232,7 +232,7 @@ export default function PlacementTest() {
                   ].map((item) => (
                     <div key={item.label} className="flex min-h-32 flex-col items-center justify-center bg-card p-5 text-center md:min-h-36 md:p-6">
                       <item.icon className="mb-3 h-5 w-5 text-primary" />
-                      <span className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{item.label}</span>
+                      <span className="mb-1 text-[10px] font-semibold text-muted-foreground">{item.label}</span>
                       <span className="text-sm font-medium text-foreground">{item.sub}</span>
                     </div>
                   ))}
@@ -289,7 +289,7 @@ export default function PlacementTest() {
                     Question {answered.length + 1}
                     <span className="text-muted-foreground font-normal"> / {ADAPTIVE_CONFIG.totalQuestions}</span>
                   </span>
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm ${
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-sm ${
                     "border border-border bg-muted text-foreground"
                   }`}>
                     {currentQuestion.type}
@@ -349,7 +349,7 @@ export default function PlacementTest() {
                   {/* Reading passage */}
                   {currentQuestion.passage && (
                     <div className="mb-5 md:mb-6 p-4 rounded-sm bg-muted/50 border text-sm text-muted-foreground leading-relaxed italic">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 not-italic">Read the passage:</p>
+                      <p className="text-[10px] font-bold text-primary mb-2 not-italic">Read the passage:</p>
                       {currentQuestion.passage}
                     </div>
                   )}

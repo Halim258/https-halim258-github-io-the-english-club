@@ -18,10 +18,10 @@ type Row = {
 };
 
 const TYPE_META = {
-  book: { icon: BookOpen, label: "Books read", color: "from-amber-400 to-orange-500" },
-  audiobook: { icon: Headphones, label: "Audiobooks started", color: "from-rose-400 to-pink-500" },
-  article: { icon: Newspaper, label: "Articles viewed", color: "from-sky-400 to-blue-500" },
-  word: { icon: BookMarked, label: "Words looked up", color: "from-violet-400 to-purple-500" },
+  book: { icon: BookOpen, label: "Books read" },
+  audiobook: { icon: Headphones, label: "Audiobooks started" },
+  article: { icon: Newspaper, label: "Articles viewed" },
+  word: { icon: BookMarked, label: "Words looked up" },
 } as const;
 
 export default function LibraryProgressCard() {
@@ -54,17 +54,17 @@ export default function LibraryProgressCard() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border bg-card p-5 shadow-soft">
+      <div className="rounded-xl border bg-card p-5">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-semibold font-display flex items-center gap-2">
+          <h2 className="text-base font-semibold flex items-center gap-2">
             <LibraryIcon className="h-4 w-4 text-primary" />
             Library Progress
           </h2>
-          <Link to="/library" onClick={goLibrary} className="text-xs text-primary hover:underline inline-flex items-center gap-1">
-            Open Library <ArrowRight className="h-3 w-3" />
+          <Link to="/library" onClick={goLibrary} className="min-h-10 text-sm text-primary hover:underline inline-flex items-center gap-1">
+            Open Library <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </Link>
         </div>
-        <div className="h-16 rounded-xl bg-muted/40 animate-pulse" />
+        <div className="h-16 rounded-lg bg-muted/40 animate-pulse" />
       </div>
     );
   }
@@ -79,19 +79,19 @@ export default function LibraryProgressCard() {
   const recent = rows.slice(0, 3);
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-soft">
+    <div className="rounded-xl border bg-card p-5">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-semibold font-display flex items-center gap-2">
+        <h2 className="text-base font-semibold flex items-center gap-2">
           <LibraryIcon className="h-4 w-4 text-primary" />
           Library Progress
         </h2>
-        <Link to="/library" onClick={goLibrary} className="relative z-10 text-xs text-primary hover:underline inline-flex items-center gap-1">
-          Open Library <ArrowRight className="h-3 w-3" />
+        <Link to="/library" onClick={goLibrary} className="relative z-10 min-h-10 text-sm text-primary hover:underline inline-flex items-center gap-1">
+          Open Library <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
         </Link>
       </div>
 
       {totalViewed === 0 ? (
-        <div className="text-center py-6">
+        <div className="py-4">
           <p className="text-sm text-muted-foreground mb-3">You haven't opened anything from the Library yet.</p>
           <Link to="/library" onClick={goLibrary} className="relative z-10 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
             Browse free books, audiobooks & news <ArrowRight className="h-3.5 w-3.5" />
@@ -99,20 +99,20 @@ export default function LibraryProgressCard() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
             {counts.map(({ type, total, completed }) => {
               const meta = TYPE_META[type];
               const Icon = meta.icon;
               return (
-                <div key={type} className="rounded-xl border bg-background/50 p-3 text-center">
-                  <div className={`mx-auto h-8 w-8 rounded-lg bg-gradient-to-br ${meta.color} flex items-center justify-center mb-1.5`}>
-                    <Icon className="h-4 w-4 text-white" />
-                  </div>
-                  <p className="text-xl font-bold font-display leading-tight">{total}</p>
-                  <p className="text-[10px] text-muted-foreground leading-tight">{meta.label}</p>
+                <div key={type} className="rounded-lg border p-3">
+                  <p className="flex items-center gap-1.5 text-sm text-muted-foreground leading-tight">
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="min-w-0">{meta.label}</span>
+                  </p>
+                  <p className="mt-1 text-2xl font-semibold tabular-nums leading-tight">{total}</p>
                   {completed > 0 && (
-                    <Badge variant="secondary" className="text-[9px] mt-1 px-1.5 py-0 inline-flex items-center gap-0.5">
-                      <CheckCircle2 className="h-2.5 w-2.5" /> {completed} done
+                    <Badge variant="outline" className="text-xs mt-1 px-1.5 py-0 font-normal inline-flex items-center gap-1">
+                      <CheckCircle2 className="h-3 w-3" /> {completed} done
                     </Badge>
                   )}
                 </div>
@@ -121,8 +121,8 @@ export default function LibraryProgressCard() {
           </div>
 
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Recently opened</h3>
-            <span className="text-[10px] text-muted-foreground">{totalCompleted}/{totalViewed} completed</span>
+            <h3 className="text-sm font-medium">Recently opened</h3>
+            <span className="text-xs text-muted-foreground">{totalCompleted}/{totalViewed} completed</span>
           </div>
           <div className="space-y-1.5">
             {recent.map((r) => {
@@ -134,20 +134,20 @@ export default function LibraryProgressCard() {
                 <Wrapper
                   key={r.id}
                   {...props}
-                  className="flex items-center gap-2.5 rounded-lg border bg-background/40 px-2.5 py-2 hover:bg-background transition-colors"
+                  className="flex min-h-10 items-center gap-2.5 rounded-lg border px-2.5 py-2 hover:bg-muted/40 transition-colors"
                 >
                   {r.image_url ? (
                     <img src={r.image_url} alt="" className="h-8 w-8 rounded object-cover bg-muted shrink-0" />
                   ) : (
-                    <div className={`h-8 w-8 rounded bg-gradient-to-br ${meta.color} flex items-center justify-center shrink-0`}>
-                      <Icon className="h-4 w-4 text-white" />
+                    <div className="h-8 w-8 rounded bg-muted flex items-center justify-center shrink-0">
+                      <Icon className="h-4 w-4 text-muted-foreground" />
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold line-clamp-1">{r.title}</p>
-                    <p className="text-[10px] text-muted-foreground line-clamp-1">{r.subtitle || meta.label}</p>
+                    <p className="text-sm font-medium line-clamp-1">{r.title}</p>
+                    <p className="text-xs text-muted-foreground line-clamp-1">{r.subtitle || meta.label}</p>
                   </div>
-                  {r.completed && <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />}
+                  {r.completed && <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />}
                 </Wrapper>
               );
             })}

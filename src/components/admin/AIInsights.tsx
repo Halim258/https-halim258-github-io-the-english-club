@@ -65,7 +65,7 @@ export default function AIInsights({ schoolStudents, income, outcome, newcomers,
   }, [schoolStudents, income, outcome, newcomers, sessions, receipts]);
 
   return (
-    <div className="rounded-2xl border bg-gradient-to-br from-primary/5 via-card to-card p-5 shadow-soft">
+    <div className="rounded-xl border bg-card p-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-semibold font-display flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" /> AI Insights

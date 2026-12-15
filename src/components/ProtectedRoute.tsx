@@ -21,7 +21,7 @@ function MinimumLevelNotice({ requiredLevel }: { requiredLevel: string }) {
       <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
         <GraduationCap className="h-8 w-8 text-primary" />
       </div>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Entry requirement</p>
+      <p className="mb-2 text-xs font-semibold text-primary">Entry requirement</p>
       <h1 className="mb-3 font-display text-2xl font-semibold">{requiredLevel.toUpperCase()} English level is required</h1>
       <p className="mb-6 max-w-md text-sm leading-relaxed text-muted-foreground">
         Your latest placement result is below {requiredLevel.toUpperCase()}. Retake the placement test to unlock this course, or start with a lower level first.

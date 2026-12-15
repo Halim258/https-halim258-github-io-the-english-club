@@ -453,55 +453,55 @@ export default function AdminGrantAccess() {
   };
 
   return (
-    <div className="container max-w-4xl mx-auto px-4 py-8">
-      <Link to="/admin" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-3">
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to admin
+    <div className="container max-w-4xl mx-auto px-4 py-6 md:py-8 pb-24 md:pb-8">
+      <Link to="/admin" className="inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-1">
+        <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Back to admin
       </Link>
-      <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
+      <h1 className="text-2xl md:text-3xl font-semibold flex items-center gap-2">
         <KeyRound className="h-6 w-6 text-primary" /> Grant Access
       </h1>
       <p className="text-sm text-muted-foreground mt-1 mb-8">
         Add people to the English Club by name or email. Once added, they can sign up (or sign in) and get full access — no waiting for approval.
       </p>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-        <div className="rounded-xl border bg-card p-4 shadow-soft">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1"><UserX className="h-3.5 w-3.5" /> Waiting</div>
-          <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">{stats.pending}</div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        <div className="rounded-xl border bg-card p-4">
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground mb-1"><UserX className="h-3.5 w-3.5" /> Waiting</div>
+          <div className="text-2xl font-semibold tabular-nums">{stats.pending}</div>
         </div>
-        <div className="rounded-xl border bg-card p-4 shadow-soft">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1"><Sparkles className="h-3.5 w-3.5" /> New today</div>
-          <div className="text-2xl font-bold">{stats.newToday}</div>
+        <div className="rounded-xl border bg-card p-4">
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground mb-1"><Sparkles className="h-3.5 w-3.5" /> New today</div>
+          <div className="text-2xl font-semibold tabular-nums">{stats.newToday}</div>
         </div>
-        <div className="rounded-xl border bg-card p-4 shadow-soft">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1"><Clock className="h-3.5 w-3.5" /> This week</div>
-          <div className="text-2xl font-bold">{stats.newWeek}</div>
+        <div className="rounded-xl border bg-card p-4">
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground mb-1"><Clock className="h-3.5 w-3.5" /> This week</div>
+          <div className="text-2xl font-semibold tabular-nums">{stats.newWeek}</div>
         </div>
-        <div className="rounded-xl border bg-card p-4 shadow-soft">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1"><UserCheck className="h-3.5 w-3.5" /> With access</div>
-          <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{stats.total}</div>
+        <div className="rounded-xl border bg-card p-4">
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground mb-1"><UserCheck className="h-3.5 w-3.5" /> With access</div>
+          <div className="text-2xl font-semibold tabular-nums">{stats.total}</div>
         </div>
       </div>
 
-      <section className="mb-8 rounded-xl border bg-gradient-to-br from-primary/5 via-card to-card p-5 shadow-soft">
+      <section className="mb-6 rounded-xl border bg-card p-5">
         <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
-          <h2 className="font-semibold flex items-center gap-2">
+          <h2 className="text-base font-semibold flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" />
             Recent sign-ups waiting for access
-            <span className="text-xs bg-primary/10 text-primary rounded-full px-2 py-0.5">{pendingSignups.length}</span>
+            <span className="text-xs font-medium bg-muted text-muted-foreground rounded-md px-2 py-0.5 tabular-nums">{pendingSignups.length}</span>
           </h2>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search className="h-4 w-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="Search sign-ups…"
                 value={signupSearch}
                 onChange={(e) => setSignupSearch(e.target.value)}
-                className="pl-9 w-44 sm:w-56"
+                className="ps-9 w-44 sm:w-56"
               />
             </div>
             <Button variant="outline" size="sm" onClick={refreshAll} disabled={loadingSignups || loadingMembers}>
-              <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loadingSignups ? "animate-spin" : ""}`} /> Refresh
+              <RefreshCw className={`h-3.5 w-3.5 me-1 ${loadingSignups ? "animate-spin" : ""}`} /> Refresh
             </Button>
           </div>
         </div>
@@ -512,7 +512,7 @@ export default function AdminGrantAccess() {
               <button
                 key={f}
                 onClick={() => setSignupFilter(f)}
-                className={`text-xs px-3 py-1 rounded-md transition-colors ${signupFilter === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`min-h-9 text-sm px-3 py-1 rounded-md transition-colors ${signupFilter === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {f === "all" ? "All" : f === "today" ? "Today" : "This week"}
               </button>
@@ -520,7 +520,7 @@ export default function AdminGrantAccess() {
           </div>
           {pendingSignups.length > 0 && (
             <Button size="sm" variant="secondary" onClick={grantAllPending} disabled={grantingAll}>
-              {grantingAll ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : <Zap className="h-3.5 w-3.5 mr-1" />}
+              {grantingAll ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : <Zap className="h-3.5 w-3.5 me-1" />}
               Grant all ({pendingSignups.length})
             </Button>
           )}
@@ -539,7 +539,7 @@ export default function AdminGrantAccess() {
                 {s.avatar_url ? (
                   <img src={s.avatar_url} alt="" className="h-9 w-9 rounded-full object-cover shrink-0" />
                 ) : (
-                  <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="h-9 w-9 rounded-full bg-muted text-foreground flex items-center justify-center font-semibold text-xs shrink-0">
                     {(s.full_name || s.email || "?").slice(0, 2).toUpperCase()}
                   </div>
                 )}
@@ -547,7 +547,7 @@ export default function AdminGrantAccess() {
                   <p className="text-sm font-medium truncate">{s.full_name || "Unnamed"}</p>
                   <p className="text-xs text-muted-foreground truncate">{s.email || "no email"}{s.block_reason && BLOCK_LABEL[s.block_reason] ? ` · ${BLOCK_LABEL[s.block_reason]}` : ""}</p>
                 </div>
-                <span className="text-[10px] text-muted-foreground hidden sm:flex items-center gap-1 shrink-0">
+                <span className="text-xs text-muted-foreground hidden sm:flex items-center gap-1 shrink-0">
                   <Clock className="h-3 w-3" /> {timeAgo(s.created_at)}
                 </span>
                 <Button
@@ -557,9 +557,9 @@ export default function AdminGrantAccess() {
                   className="shrink-0"
                 >
                   {grantingId === s.id ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin me-1" />
                   ) : (
-                    <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                    <CheckCircle2 className="h-3.5 w-3.5 me-1" />
                   )}
                   Grant
                 </Button>
@@ -570,8 +570,8 @@ export default function AdminGrantAccess() {
       </section>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <section className="rounded-xl border bg-card p-5 shadow-soft">
-          <h2 className="font-semibold mb-4 flex items-center gap-2">
+        <section className="rounded-xl border bg-card p-5">
+          <h2 className="text-base font-semibold mb-4 flex items-center gap-2">
             <UserPlus className="h-4 w-4 text-primary" /> Add one person
           </h2>
           <div className="space-y-3">
@@ -584,14 +584,14 @@ export default function AdminGrantAccess() {
               <Input id="ga-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="student@example.com" />
             </div>
             <Button onClick={submitSingle} disabled={saving} className="w-full">
-              {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <CheckCircle2 className="h-4 w-4 mr-2" />}
+              {saving ? <Loader2 className="h-4 w-4 animate-spin me-2" /> : <CheckCircle2 className="h-4 w-4 me-2" />}
               Grant access
             </Button>
           </div>
         </section>
 
-        <section className="rounded-xl border bg-card p-5 shadow-soft">
-          <h2 className="font-semibold mb-4 flex items-center gap-2">
+        <section className="rounded-xl border bg-card p-5">
+          <h2 className="text-base font-semibold mb-4 flex items-center gap-2">
             <UserPlus className="h-4 w-4 text-primary" /> Add many at once
           </h2>
           <div className="space-y-3">
@@ -604,11 +604,11 @@ export default function AdminGrantAccess() {
               placeholder={`student@example.com\nAhmed Hassan, ahmed@example.com\nFatma Ali <fatma@example.com>`}
               className="font-mono text-xs"
             />
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Accepts <code>email</code>, <code>name, email</code>, or <code>Name &lt;email&gt;</code>.
             </p>
             <Button onClick={submitBulk} disabled={bulkSaving} className="w-full">
-              {bulkSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <CheckCircle2 className="h-4 w-4 mr-2" />}
+              {bulkSaving ? <Loader2 className="h-4 w-4 animate-spin me-2" /> : <CheckCircle2 className="h-4 w-4 me-2" />}
               Grant access to all
             </Button>
           </div>
@@ -616,17 +616,17 @@ export default function AdminGrantAccess() {
       </div>
 
       {results.length > 0 && (
-        <section className="mt-8 rounded-xl border bg-card p-5 shadow-soft">
-          <h2 className="font-semibold mb-3">Recent results</h2>
+        <section className="mt-8 rounded-xl border bg-card p-5">
+          <h2 className="text-base font-semibold mb-3">Recent results</h2>
           <ul className="divide-y">
             {results.map((r, i) => (
               <li key={i} className="py-2 flex items-center gap-3 text-sm">
-                {r.status === "granted" && <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />}
+                {r.status === "granted" && <CheckCircle2 className="h-4 w-4 text-success shrink-0" />}
                 {r.status === "already" && <CheckCircle2 className="h-4 w-4 text-muted-foreground shrink-0" />}
                 {r.status === "error" && <XCircle className="h-4 w-4 text-destructive shrink-0" />}
                 <span className="font-medium truncate flex-1">{r.identifier}</span>
                 <span className={
-                  r.status === "granted" ? "text-emerald-600 dark:text-emerald-400 text-xs" :
+                  r.status === "granted" ? "text-success text-xs" :
                   r.status === "already" ? "text-muted-foreground text-xs" :
                   "text-destructive text-xs"
                 }>
@@ -638,24 +638,24 @@ export default function AdminGrantAccess() {
         </section>
       )}
 
-      <section className="mt-8 rounded-xl border bg-card p-5 shadow-soft">
+      <section className="mt-8 rounded-xl border bg-card p-5">
         <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
-          <h2 className="font-semibold flex items-center gap-2">
+          <h2 className="text-base font-semibold flex items-center gap-2">
             <ShieldOff className="h-4 w-4 text-primary" /> People with access
-            <span className="text-xs bg-primary/10 text-primary rounded-full px-2 py-0.5">{stats.total}</span>
+            <span className="text-xs font-medium bg-muted text-muted-foreground rounded-md px-2 py-0.5 tabular-nums">{stats.total}</span>
           </h2>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search className="h-4 w-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="Search name or email…"
                 value={memberSearch}
                 onChange={(e) => setMemberSearch(e.target.value)}
-                className="pl-9 w-56"
+                className="ps-9 w-full sm:w-56"
               />
             </div>
             <Button variant="outline" size="sm" onClick={refreshAll} disabled={loadingMembers || loadingSignups}>
-              <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loadingMembers ? "animate-spin" : ""}`} /> Refresh
+              <RefreshCw className={`h-3.5 w-3.5 me-1 ${loadingMembers ? "animate-spin" : ""}`} /> Refresh
             </Button>
           </div>
         </div>
@@ -674,9 +674,9 @@ export default function AdminGrantAccess() {
                   type="button"
                   onClick={() => setDetailId(m.id)}
                   title="Show all details"
-                  className="flex min-w-0 flex-1 items-center gap-3 rounded-md hover:bg-muted/50 -m-1 p-1 text-left"
+                  className="flex min-w-0 flex-1 items-center gap-3 rounded-md hover:bg-muted/50 -m-1 p-1 text-start"
                 >
-                  <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="h-9 w-9 rounded-full bg-muted text-foreground flex items-center justify-center font-semibold text-xs shrink-0">
                     {(m.name || m.email || "?").slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -687,7 +687,7 @@ export default function AdminGrantAccess() {
                 {(() => {
                   const label = expiryLabel(m.access_expires_at);
                   return label ? (
-                    <span className={`text-[11px] hidden md:inline-flex items-center gap-1 ${label.tone}`}>
+                    <span className={`text-xs hidden md:inline-flex items-center gap-1 ${label.tone}`}>
                       <CalendarClock className="h-3 w-3" /> {label.text}
                     </span>
                   ) : null;
@@ -698,7 +698,7 @@ export default function AdminGrantAccess() {
                   onClick={() => openExpiry(m)}
                   title="Set access expiration"
                 >
-                  <CalendarClock className="h-3.5 w-3.5 mr-1" />
+                  <CalendarClock className="h-3.5 w-3.5 me-1" />
                   {m.access_expires_at ? "Edit expiry" : "Set expiry"}
                 </Button>
                 <Button
@@ -707,7 +707,7 @@ export default function AdminGrantAccess() {
                   onClick={() => setRevokeTarget(m)}
                   className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                 >
-                  <Trash2 className="h-3.5 w-3.5 mr-1" /> Revoke
+                  <Trash2 className="h-3.5 w-3.5 me-1" /> Revoke
                 </Button>
               </li>
             ))}
@@ -733,7 +733,7 @@ export default function AdminGrantAccess() {
               disabled={revoking}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {revoking ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Trash2 className="h-4 w-4 mr-2" />}
+              {revoking ? <Loader2 className="h-4 w-4 animate-spin me-2" /> : <Trash2 className="h-4 w-4 me-2" />}
               Revoke access
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -758,7 +758,7 @@ export default function AdminGrantAccess() {
               <Button type="button" size="sm" variant="secondary" onClick={() => applyExpiryPreset(90)}>+90 days</Button>
               <Button type="button" size="sm" variant="secondary" onClick={() => applyExpiryPreset(365)}>+1 year</Button>
               <Button type="button" size="sm" variant="outline" onClick={() => applyExpiryPreset(null)}>
-                <InfinityIcon className="h-3.5 w-3.5 mr-1" /> Permanent
+                <InfinityIcon className="h-3.5 w-3.5 me-1" /> Permanent
               </Button>
             </div>
 
@@ -782,7 +782,7 @@ export default function AdminGrantAccess() {
           <DialogFooter className="gap-2 sm:gap-0">
             <Button variant="outline" onClick={() => setExpiryTarget(null)} disabled={savingExpiry}>Cancel</Button>
             <Button onClick={saveExpiry} disabled={savingExpiry}>
-              {savingExpiry ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <CheckCircle2 className="h-4 w-4 mr-2" />}
+              {savingExpiry ? <Loader2 className="h-4 w-4 animate-spin me-2" /> : <CheckCircle2 className="h-4 w-4 me-2" />}
               Save
             </Button>
           </DialogFooter>

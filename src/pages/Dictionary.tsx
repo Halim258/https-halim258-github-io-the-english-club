@@ -169,7 +169,7 @@ export default function Dictionary() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs uppercase tracking-wide text-muted-foreground">Try</span>
+            <span className="text-xs text-muted-foreground">Try</span>
             {SUGGESTIONS.map((word) => (
               <button
                 key={word}
@@ -262,7 +262,7 @@ export default function Dictionary() {
               {senses.map((sense, index) => (
                 <div key={`${sense.partOfSpeech}-${index}`} className="border bg-card p-6">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold uppercase tracking-wide text-primary">
+                    <span className="text-sm font-semibold text-primary">
                       {sense.partOfSpeech}
                     </span>
                     {sense.level && (
@@ -297,7 +297,7 @@ export default function Dictionary() {
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
                       {sense.synonyms?.length ? (
                         <div>
-                          <p className="mb-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+                          <p className="mb-1.5 text-xs text-muted-foreground">
                             Similar words
                           </p>
                           <div className="flex flex-wrap gap-1.5">
@@ -319,7 +319,7 @@ export default function Dictionary() {
                       ) : null}
                       {sense.antonyms?.length ? (
                         <div>
-                          <p className="mb-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+                          <p className="mb-1.5 text-xs text-muted-foreground">
                             Opposites
                           </p>
                           <div className="flex flex-wrap gap-1.5">

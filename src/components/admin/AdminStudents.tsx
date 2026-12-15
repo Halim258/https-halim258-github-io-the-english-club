@@ -222,7 +222,7 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
     <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
       {/* Basic Info */}
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">👤 Basic Info</p>
+        <p className="text-xs font-bold text-primary flex items-center gap-1">👤 Basic Info</p>
         <div><Label>Name *</Label><Input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Student full name" autoFocus /></div>
         <div className="grid grid-cols-2 gap-3">
           <div><Label>Phone</Label><Input value={form.phone_number} onChange={e => setForm({...form, phone_number: e.target.value})} placeholder="01xxxxxxxxx" /></div>
@@ -237,7 +237,7 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
 
       {/* Academic */}
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">📚 Academic</p>
+        <p className="text-xs font-bold text-primary flex items-center gap-1">📚 Academic</p>
         <div className="grid grid-cols-3 gap-3">
           <div>
             <Label>Status</Label>
@@ -289,7 +289,7 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
 
       {/* Fees */}
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">💰 Fees</p>
+        <p className="text-xs font-bold text-primary flex items-center gap-1">💰 Fees</p>
         <div className="grid grid-cols-3 gap-3">
           <div><Label>Total Fees</Label><Input type="number" value={form.fees} onChange={e => setForm({...form, fees: e.target.value})} placeholder="0" /></div>
           <div><Label>Paid</Label><Input type="number" value={form.paid_fees} onChange={e => setForm({...form, paid_fees: e.target.value})} placeholder="0" /></div>
@@ -304,7 +304,7 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
 
       {/* Preferences */}
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">⭐ Preferences</p>
+        <p className="text-xs font-bold text-primary flex items-center gap-1">⭐ Preferences</p>
         <div className="grid grid-cols-2 gap-3">
           <div><Label>Preferred Time</Label><Input value={form.preferred_time} onChange={e => setForm({...form, preferred_time: e.target.value})} placeholder="Morning, Evening..." /></div>
           <div><Label>Preferred Activity</Label><Input value={form.preferred_activity} onChange={e => setForm({...form, preferred_activity: e.target.value})} placeholder="Speaking, Grammar..." /></div>
@@ -347,7 +347,7 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
               </div>
               <div>
                 <p className="text-lg font-bold font-display">{s.value}</p>
-                <p className="text-[10px] text-muted-foreground">{s.label}</p>
+                <p className="text-xs text-muted-foreground">{s.label}</p>
               </div>
             </div>
           </div>
@@ -490,8 +490,8 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
                 <input type="checkbox" aria-label={`Select ${s.name}`} className="mt-1 h-5 w-5 shrink-0 accent-primary" checked={selectedIds.includes(s.id)} onClick={e => e.stopPropagation()} onChange={() => toggleOne(s.id)} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <div><p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Student {page * perPage + i + 1}</p><h3 className="mt-1 break-words font-display text-base font-bold text-primary">{s.name}</h3></div>
-                    <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusColors[s.status || "active"] || "bg-muted"}`}>{s.status || "active"}</span>
+                    <div><p className="text-xs font-bold text-muted-foreground">Student {page * perPage + i + 1}</p><h3 className="mt-1 break-words font-display text-base font-bold text-primary">{s.name}</h3></div>
+                    <span className={`shrink-0 rounded-full px-2 py-1 text-xs font-bold ${statusColors[s.status || "active"] || "bg-muted"}`}>{s.status || "active"}</span>
                   </div>
                   <p className="mt-1 break-all font-mono text-xs text-muted-foreground">{s.phone_number || "No phone"}</p>
                 </div>
@@ -514,7 +514,7 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
         <table className="hidden w-full text-sm md:table">
           <thead>
-            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground">
               <th className="p-3">
                 <input type="checkbox" aria-label="Select all on this page" className="h-4 w-4 accent-primary cursor-pointer"
                   checked={pageSelected} ref={el => { if (el) el.indeterminate = !pageSelected && paged.some(s => selectedIds.includes(s.id)); }}
@@ -547,14 +547,14 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
                   {(() => { const m = money.get(s.id); return m?.latestStage
                     ? <span className="rounded-full bg-primary/10 text-primary px-2 py-0.5 font-semibold whitespace-nowrap">{STAGE_LABEL[m.latestStage]}</span>
                     : <span className="text-muted-foreground">—</span>; })()}
-                  {money.get(s.id) && <span className="block text-[10px] text-muted-foreground mt-0.5">{money.get(s.id)!.count} receipt{money.get(s.id)!.count === 1 ? "" : "s"}</span>}
+                  {money.get(s.id) && <span className="block text-xs text-muted-foreground mt-0.5">{money.get(s.id)!.count} receipt{money.get(s.id)!.count === 1 ? "" : "s"}</span>}
                 </td>
                 <td className="p-3 text-xs">{groupShortLabel(groups.find(g => g.id === s.school_group_id)) }</td>
                 <td className="p-3 font-mono">{s.fees?.toLocaleString() || 0}</td>
                 <td className="p-3 font-mono text-emerald-600">{(money.get(s.id)?.paid ?? s.paid_fees ?? 0).toLocaleString()}</td>
                 <td className="p-3 font-mono text-destructive">{(money.has(s.id) ? money.get(s.id)!.owed : s.remaining_fees ?? 0).toLocaleString()}</td>
                 <td className="p-3">
-                  <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 ${statusColors[s.status || "active"] || "bg-muted"}`}>
+                  <span className={`text-xs font-bold rounded-full px-2 py-0.5 ${statusColors[s.status || "active"] || "bg-muted"}`}>
                     {s.status || "active"}
                   </span>
                 </td>

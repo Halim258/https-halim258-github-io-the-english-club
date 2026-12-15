@@ -284,7 +284,7 @@ export default function BulkEnrollDialog({ signups, onComplete }: Props) {
                         </td>
                         <td className="p-2">
                           <div className="font-medium truncate max-w-[220px]">{r.email}</div>
-                          {r.matchedName && <div className="text-muted-foreground text-[10px]">→ {r.matchedName}</div>}
+                          {r.matchedName && <div className="text-muted-foreground text-xs">→ {r.matchedName}</div>}
                         </td>
                         <td className="p-2 truncate max-w-[140px]">{r.name}</td>
                         <td className="p-2">{r.fees}</td>

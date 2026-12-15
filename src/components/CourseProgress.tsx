@@ -42,10 +42,8 @@ type Props = {
   className?: string;
 };
 
-const barGradient = (accent: CourseProgressAccent) =>
-  accent === "amber"
-    ? "bg-gradient-to-r from-amber-500 to-orange-500"
-    : "bg-gradient-to-r from-primary to-accent";
+// Progress fill is always primary; accent kept for API compatibility.
+const barGradient = (_accent: CourseProgressAccent) => "bg-primary";
 
 function pct(d: CourseProgressData) {
   if (!d.total) return 0;
@@ -59,10 +57,10 @@ function state(d: CourseProgressData): "completed" | "in-progress" | "not-starte
 }
 
 function CompletedPill({ size = "xs" }: { size?: "xs" | "sm" }) {
-  const cls = size === "sm" ? "text-xs px-2.5 py-0.5" : "text-[10px] px-2 py-0.5";
+  const cls = size === "sm" ? "text-sm" : "text-xs";
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full bg-emerald-500/15 font-bold text-emerald-700 dark:text-emerald-400 ${cls}`}>
-      <CheckCircle2 className={size === "sm" ? "h-3 w-3" : "h-2.5 w-2.5"} /> Completed
+    <span className={`inline-flex items-center gap-1 font-medium text-primary ${cls}`}>
+      <CheckCircle2 className={size === "sm" ? "h-4 w-4" : "h-3.5 w-3.5"} /> Completed
     </span>
   );
 }
@@ -71,7 +69,7 @@ function LastMeta({ d }: { d: CourseProgressData }) {
   if (!d.lastLesson || !d.lastAt) return null;
   return (
     <span className="inline-flex items-center gap-1 text-muted-foreground">
-      <Clock className="h-2.5 w-2.5" />
+      <Clock className="h-3.5 w-3.5" />
       Last: L{d.lastLesson} · {formatRelativeTime(d.lastAt)}
     </span>
   );
@@ -87,17 +85,17 @@ function MetricPills({ d, compact = false }: { d: CourseProgressData; compact?: 
   const hasAcc = typeof d.avgAccuracy === "number" && d.avgAccuracy > 0;
   const hasTime = typeof d.minutes === "number" && d.minutes > 0;
   if (!hasAcc && !hasTime) return null;
-  const cls = compact ? "text-[10px]" : "text-[11px]";
+  const cls = compact ? "text-xs" : "text-sm";
   return (
     <>
       {hasAcc && (
-        <span className={`inline-flex items-center gap-1 font-semibold tabular-nums ${accuracyTone(d.avgAccuracy!)} ${cls}`}>
-          <Target className="h-2.5 w-2.5" /> {d.avgAccuracy}% acc
+        <span className={`inline-flex items-center gap-1 font-medium tabular-nums ${accuracyTone(d.avgAccuracy!)} ${cls}`}>
+          <Target className="h-3.5 w-3.5" /> {d.avgAccuracy}% acc
         </span>
       )}
       {hasTime && (
         <span className={`inline-flex items-center gap-1 text-muted-foreground tabular-nums ${cls}`}>
-          <Timer className="h-2.5 w-2.5" /> {formatDuration(d.minutes!)}
+          <Timer className="h-3.5 w-3.5" /> {formatDuration(d.minutes!)}
         </span>
       )}
     </>
@@ -115,7 +113,7 @@ export default function CourseProgress({
   const s = state(data);
   const p = pct(data);
   const done = s === "completed";
-  const barColor = done ? "bg-emerald-500" : barGradient(accent);
+  const barColor = done ? "bg-primary" : barGradient(accent);
   const resumeLesson = data.nextLesson ?? data.lastLesson;
 
   if (s === "not-started" && !showEmpty) return null;
@@ -124,14 +122,14 @@ export default function CourseProgress({
   if (variant === "banner") {
     if (s === "not-started") {
       return (
-        <div className={`text-[11px] text-muted-foreground ${className}`}>Ready when you are.</div>
+        <div className={`text-sm text-muted-foreground ${className}`}>Ready when you are.</div>
       );
     }
     return (
       <div className={className}>
-        <div className="mb-1.5 flex items-center justify-between text-[11px]">
-          <span className="font-medium text-muted-foreground">Course progress</span>
-          <span className="font-bold text-primary tabular-nums">
+        <div className="mb-1.5 flex items-center justify-between gap-2 text-sm">
+          <span className="text-muted-foreground">Course progress</span>
+          <span className="font-semibold text-foreground tabular-nums">
             {data.completed}/{data.total} · {p}%
           </span>
         </div>
@@ -158,9 +156,9 @@ export default function CourseProgress({
       <div className={className}>
         <div className="flex items-center gap-3">
           {label && (
-            <span className="text-xs font-bold font-display w-14 shrink-0 uppercase">{label}</span>
+            <span className="text-sm font-semibold w-14 shrink-0">{label}</span>
           )}
-          <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
+          <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${p}%` }}
@@ -168,16 +166,16 @@ export default function CourseProgress({
               className={`h-full rounded-full ${barColor}`}
             />
           </div>
-          <span className="text-[11px] font-semibold w-16 text-right shrink-0 tabular-nums text-muted-foreground">
+          <span className="text-xs font-medium w-16 text-end shrink-0 tabular-nums text-muted-foreground">
             {data.completed}/{data.total}
           </span>
         </div>
-        <div className={`mt-1 ${label ? "ml-[3.75rem]" : ""} flex items-center gap-2 text-[10px] flex-wrap`}>
+        <div className={`mt-1 ${label ? "ms-[4.25rem]" : ""} flex items-center gap-x-3 gap-y-1 text-xs flex-wrap`}>
           {done ? (
             <CompletedPill />
           ) : s === "in-progress" ? (
-            <span className="inline-flex items-center gap-1 text-primary font-semibold">
-              <ArrowRight className="h-3 w-3" /> Resume Lesson {resumeLesson ?? data.completed + 1} · {p}%
+            <span className="inline-flex items-center gap-1 text-primary font-medium">
+              <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" /> Resume lesson {resumeLesson ?? data.completed + 1} · {p}%
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 text-muted-foreground">Not started</span>
@@ -192,14 +190,14 @@ export default function CourseProgress({
   // ─── Card variant (default) ──────────────────────────────────
   return (
     <div className={`space-y-1.5 ${className}`}>
-      <div className="flex justify-between items-center text-[10px] font-medium">
+      <div className="flex justify-between items-center gap-2 text-xs">
         <span className="text-muted-foreground">
           {data.completed}/{data.total} lessons
         </span>
         {done ? (
           <CompletedPill />
         ) : s === "in-progress" ? (
-          <span className="font-bold text-primary tabular-nums">{p}%</span>
+          <span className="font-semibold text-foreground tabular-nums">{p}%</span>
         ) : (
           <span className="text-muted-foreground">Not started</span>
         )}
@@ -211,16 +209,16 @@ export default function CourseProgress({
         />
       </div>
       {s === "in-progress" && (data.lastLesson || resumeLesson) && (
-        <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+        <p className="text-xs text-muted-foreground flex items-center gap-1">
           {data.lastAt ? (
             <>
-              <Clock className="h-2.5 w-2.5" />
+              <Clock className="h-3.5 w-3.5" />
               Last: Lesson {data.lastLesson} · {formatRelativeTime(data.lastAt)}
             </>
           ) : (
             <>
-              <ArrowRight className="h-2.5 w-2.5" />
-              Resume Lesson {resumeLesson}
+              <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+              Resume lesson {resumeLesson}
             </>
           )}
         </p>

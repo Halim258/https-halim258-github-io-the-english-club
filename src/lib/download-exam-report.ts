@@ -25,7 +25,7 @@ export async function downloadExamReport(data: ExamReportData) {
   const lineMm = 7.5;
 
   const write = (text: string, heading = false) => {
-    ctx.font = `${heading ? "bold " : ""}30px "IBM Plex Sans", sans-serif`;
+    ctx.font = `${heading ? "bold " : ""}30px "Readex Pro", sans-serif`;
     const lines: string[] = [];
     for (const paragraph of text.split("\n")) {
       let line = "";
@@ -40,7 +40,7 @@ export async function downloadExamReport(data: ExamReportData) {
     for (const line of lines) {
       if (y + lineMm > 280) { pdf.addPage(); y = 16; }
       canvas.width = width; canvas.height = lineHeight;
-      ctx.font = `${heading ? "bold " : ""}30px "IBM Plex Sans", sans-serif`;
+      ctx.font = `${heading ? "bold " : ""}30px "Readex Pro", sans-serif`;
       ctx.fillStyle = foreground;
       const rtl = /^[\s\d\p{P}]*[\u0600-\u06ff]/u.test(line);
       ctx.direction = rtl ? "rtl" : "ltr";

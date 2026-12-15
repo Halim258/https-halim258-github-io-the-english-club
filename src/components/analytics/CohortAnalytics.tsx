@@ -166,7 +166,7 @@ export default function CohortAnalytics() {
 
       {/* By level */}
       <div className="rounded-2xl border bg-card p-5 shadow-soft">
-        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
           <Layers className="h-4 w-4" /> Completion by Level
         </h3>
         {stats.byLevel.length === 0 ? (
@@ -188,7 +188,7 @@ export default function CohortAnalytics() {
 
       {/* By language bucket */}
       <div className="rounded-2xl border bg-card p-5 shadow-soft">
-        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
           <Languages className="h-4 w-4" /> Completion by Language
         </h3>
         <div className="space-y-3">
@@ -212,13 +212,13 @@ export default function CohortAnalytics() {
 
       {/* By booking cohort (group) */}
       <div className="rounded-2xl border bg-card p-5 shadow-soft">
-        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
           <Users2 className="h-4 w-4" /> Booking Cohorts (Groups)
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b text-left text-xs uppercase tracking-wider text-muted-foreground">
+              <tr className="border-b text-left text-xs text-muted-foreground">
                 <th className="py-2">Group</th>
                 <th className="py-2">Teacher</th>
                 <th className="py-2">Cohort</th>

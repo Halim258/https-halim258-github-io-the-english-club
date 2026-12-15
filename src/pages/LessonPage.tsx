@@ -34,17 +34,17 @@ const Shell = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-/* ───── Progress bar — thin editorial hairline ───── */
+/* ───── Progress bar — slim lesson progress ───── */
 const ProgressBar = ({ current, total }: { current: number; total: number }) => (
-  <div className="h-1 w-full bg-primary/10">
+  <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
     <div
-      className="h-full bg-primary transition-all duration-500 ease-out"
+      className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
       style={{ width: `${((current + 1) / total) * 100}%` }}
     />
   </div>
 );
 
-/* ───── Navigation footer — editorial tactile controls ───── */
+/* ───── Navigation footer — previous / next ───── */
 const NavFooter = ({
   onPrev,
   onNext,
@@ -64,25 +64,25 @@ const NavFooter = ({
 }) => {
   const pct = ((current + 1) / total) * 100;
   return (
-    <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-card px-4 sm:px-6 py-3 safe-area-bottom">
+    <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
       <Button
         variant="outline"
         onClick={onPrev}
         disabled={!canPrev}
         aria-label="Previous card"
-        className="group min-h-11 px-3 sm:px-5 touch-manipulation"
+        className="min-h-11 px-3 sm:px-5 touch-manipulation"
       >
-        <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+        <ChevronLeft className="h-4 w-4" />
         <span className="hidden sm:inline">Previous</span>
       </Button>
 
-      <div className="flex flex-col items-center gap-1.5 min-w-0">
-        <span className="text-[13px] font-bold text-foreground font-sans tabular-nums">
-          {current + 1} <span className="text-muted-foreground/60 font-normal mx-0.5">/</span> {total}
+      <div className="flex min-w-0 flex-col items-center gap-1.5">
+        <span className="text-sm font-medium text-muted-foreground tabular-nums">
+          <span className="text-foreground">{current + 1}</span> <span className="mx-0.5">/</span> {total}
         </span>
-        <div className="w-24 h-[3px] bg-primary/10 overflow-hidden">
+        <div className="h-1 w-20 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full bg-primary transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -92,10 +92,10 @@ const NavFooter = ({
         onClick={onNext}
         disabled={!canNext}
         aria-label={nextLabel}
-        className="group min-h-11 px-4 sm:px-6 touch-manipulation"
+        className="min-h-11 px-4 sm:px-6 touch-manipulation"
       >
         <span>{nextLabel}</span>
-        <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        <ChevronRight className="h-4 w-4" />
       </Button>
     </div>
   );
@@ -106,22 +106,22 @@ function SayAloudCard({ sentences, speak, speaking }: { sentences: string[]; spe
   const [done, setDone] = useState<Set<number>>(new Set());
   const toggle = (i: number) => setDone((d) => { const n = new Set(d); n.has(i) ? n.delete(i) : n.add(i); return n; });
   return (
-    <div className="w-full max-w-2xl mx-auto rounded-2xl border bg-card p-5 sm:p-6 shadow-soft">
-      <div className="flex items-center gap-2 mb-1">
+    <div className="mx-auto w-full max-w-2xl rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+      <div className="mb-1 flex items-center gap-2">
         <Mic className="h-5 w-5 text-primary" />
-        <h3 className="font-display text-lg font-bold">Listen and repeat</h3>
+        <h3 className="text-lg font-semibold">Listen and repeat</h3>
       </div>
       <p className="text-sm text-muted-foreground mb-4">Tap the speaker, say the sentence out loud, then tick it. {done.size}/{sentences.length} done</p>
       <ul className="space-y-2">
         {sentences.map((s, i) => (
-          <li key={i} className={`flex items-center gap-3 rounded-xl border p-2 pl-3 transition-colors ${done.has(i) ? "border-primary/40 bg-primary/5" : ""}`}>
+          <li key={i} className={`flex min-h-11 items-center gap-3 rounded-lg border p-2 ps-3 transition-colors ${done.has(i) ? "border-primary bg-primary/5" : ""}`}>
             <span className="flex-1 text-sm sm:text-base">{s}</span>
             <AudioButton text={s} speak={speak} speaking={speaking} />
             <button
               type="button"
               onClick={() => toggle(i)}
               aria-label={done.has(i) ? `Mark "${s}" as not said` : `Mark "${s}" as said`}
-              className="h-11 w-11 shrink-0 grid place-items-center rounded-full border hover:bg-muted"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border hover:bg-muted"
             >
               <CheckCircle2 className={`h-5 w-5 ${done.has(i) ? "text-primary" : "text-muted-foreground/40"}`} />
             </button>
@@ -129,7 +129,7 @@ function SayAloudCard({ sentences, speak, speaking }: { sentences: string[]; spe
         ))}
       </ul>
       {done.size === sentences.length && sentences.length > 0 && (
-        <p className="mt-4 text-sm font-semibold text-primary">Great speaking! You said every sentence.</p>
+        <p className="mt-4 text-sm font-semibold text-success">Great speaking! You said every sentence.</p>
       )}
     </div>
   );
@@ -143,7 +143,7 @@ const AudioButton = forwardRef<HTMLButtonElement, { text: string; speak: (t: str
       variant="ghost"
       size="icon"
       onClick={(e) => { e.stopPropagation(); speak(text); }}
-      className="rounded-full h-11 w-11 min-h-11 bg-primary/10 hover:bg-primary/20 hover:text-primary text-primary shrink-0"
+      className="h-11 w-11 min-h-11 shrink-0 rounded-full bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary"
       aria-label="Listen"
       title="Listen to pronunciation"
     >
@@ -161,7 +161,7 @@ function DifficultyBadge({ lessonNumber }: { lessonNumber: number }) {
     color = "bg-success/10 text-success";
   } else if (lessonNumber <= 14) {
     label = "Medium";
-    color = "bg-secondary/10 text-secondary";
+    color = "bg-muted text-foreground";
   } else {
     label = "Hard";
     color = "bg-primary/10 text-primary";
@@ -182,9 +182,9 @@ function VocabCard({ item, showArabic, speak, speaking, onFlip }: { item: VocabW
   };
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-4 sm:px-6">
-      <div className="flex w-full max-w-lg min-h-[300px] flex-col overflow-hidden rounded-lg border border-border bg-card shadow-lg" onClick={toggle}>
-        <div className="flex items-center justify-between border-b border-border/50 px-5 py-3">
-          <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><BookOpen className="h-4 w-4" /> {flipped ? "Meaning & example" : "Vocabulary"}</span>
+      <div className="flex min-h-[300px] w-full max-w-lg cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm" onClick={toggle}>
+        <div className="flex items-center justify-between border-b border-border px-5 py-3">
+          <span className="flex items-center gap-2 text-sm font-medium text-muted-foreground"><BookOpen className="h-4 w-4" /> {flipped ? "Meaning & example" : "Vocabulary"}</span>
           <AudioButton text={flipped ? item.example : item.word} speak={speak} speaking={speaking} />
         </div>
         <div className="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-6 sm:px-8 text-center" aria-live="polite">
@@ -192,7 +192,7 @@ function VocabCard({ item, showArabic, speak, speaking, onFlip }: { item: VocabW
             <span
               role="img"
               aria-label={`Picture hint for ${item.word}`}
-              className={`flex items-center justify-center rounded-full bg-muted leading-none transition-all duration-300 ${flipped ? "h-16 w-16 text-4xl" : "h-24 w-24 text-6xl sm:h-28 sm:w-28 sm:text-7xl"}`}
+              className={`flex items-center justify-center rounded-2xl bg-muted leading-none transition-all duration-300 ${flipped ? "h-16 w-16 text-4xl" : "h-24 w-24 text-6xl sm:h-28 sm:w-28 sm:text-7xl"}`}
             >
               {item.emoji}
             </span>
@@ -201,12 +201,12 @@ function VocabCard({ item, showArabic, speak, speaking, onFlip }: { item: VocabW
           {flipped && <>
             <p className="text-base font-medium leading-relaxed">{item.meaning}</p>
             <p className="text-base italic leading-relaxed text-muted-foreground">“{item.example}”</p>
-            {showArabic && <p className="text-lg font-semibold text-primary" dir="rtl">{item.arabic}</p>}
+            {showArabic && <p className="text-lg font-medium text-primary" dir="rtl">{item.arabic}</p>}
           </>}
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-border/50 px-5 py-3">
-          <span className="text-xs text-muted-foreground">{flipped ? "02 / Meaning" : "01 / Word"}</span>
-          <Button variant="ghost" className="text-primary hover:bg-primary/10 hover:text-primary" onClick={(e) => { e.stopPropagation(); toggle(); }} aria-expanded={flipped}>
+        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3">
+          <span className="text-sm text-muted-foreground">{flipped ? "Meaning" : "Word"}</span>
+          <Button variant="ghost" className="min-h-11 text-primary hover:bg-primary/10 hover:text-primary" onClick={(e) => { e.stopPropagation(); toggle(); }} aria-expanded={flipped}>
             <RotateCcw className="h-4 w-4" /> {flipped ? "Show word" : "Reveal meaning"}
           </Button>
         </div>
@@ -219,12 +219,12 @@ function VocabCard({ item, showArabic, speak, speaking, onFlip }: { item: VocabW
 function DialogueCard({ line, index, speak, speaking }: { line: DialogueLine; index: number; speak: (t: string) => void; speaking: boolean }) {
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className={`w-full max-w-sm rounded-2xl border-2 p-8 shadow-lg ${index % 2 === 0 ? "bg-card border-primary/20" : "bg-muted/30 border-muted"}`}>
-        <div className="flex items-center justify-between mb-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-primary font-sans">{line.speaker}</p>
+      <div className={`w-full max-w-lg rounded-xl border p-6 shadow-sm sm:p-8 ${index % 2 === 0 ? "bg-card" : "bg-muted/50"}`}>
+        <div className="mb-3 flex items-center justify-between">
+          <p className="text-sm font-semibold text-primary">{line.speaker}</p>
           <AudioButton text={line.text} speak={speak} speaking={speaking} />
         </div>
-        <p className="text-xl font-sans leading-relaxed">{line.text}</p>
+        <p className="text-lg leading-relaxed sm:text-xl">{line.text}</p>
       </div>
     </div>
   );
@@ -238,14 +238,14 @@ function GrammarCard({ lesson, speak, speaking }: { lesson: typeof lessons[strin
     "";
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border-2 border-primary/20 bg-card p-6 shadow-lg">
-        <h3 className="text-xl font-bold text-foreground mb-3">{lesson.grammar.title}</h3>
-        <p className="text-sm text-muted-foreground leading-relaxed font-sans">{lesson.grammar.explanation}</p>
+      <div className="w-full max-w-2xl rounded-xl border bg-card p-6 shadow-sm">
+        <h3 className="mb-3 text-xl font-semibold text-foreground">{lesson.grammar.title}</h3>
+        <p className="text-base leading-relaxed text-muted-foreground">{lesson.grammar.explanation}</p>
         {example && (
-          <div className="mt-4 rounded-xl border border-accent/30 bg-primary/5 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary font-sans mb-1.5">Example</p>
+          <div className="mt-4 rounded-lg bg-primary/5 p-4">
+            <p className="mb-1.5 text-sm font-medium text-primary">Example</p>
             <div className="flex items-start justify-between gap-3">
-              <p className="text-base font-semibold text-foreground font-sans leading-relaxed">{example}</p>
+              <p className="text-base font-medium leading-relaxed text-foreground">{example}</p>
               <AudioButton text={example} speak={speak} speaking={speaking} />
             </div>
           </div>
@@ -261,11 +261,11 @@ function GrammarCard({ lesson, speak, speaking }: { lesson: typeof lessons[strin
 function GrammarExampleCard({ example, speak, speaking }: { example: { sentence: string; note: string }; speak: (t: string) => void; speaking: boolean }) {
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border-2 border-accent/20 bg-primary/5 p-8 shadow-lg">
+      <div className="w-full max-w-lg rounded-xl border bg-card p-6 shadow-sm sm:p-8">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1">
-            <p className="text-xl font-semibold text-foreground font-sans">{example.sentence}</p>
-            <p className="mt-3 text-sm text-muted-foreground font-sans">{example.note}</p>
+            <p className="text-xl font-medium text-foreground">{example.sentence}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{example.note}</p>
           </div>
           <AudioButton text={example.sentence} speak={speak} speaking={speaking} />
         </div>
@@ -290,17 +290,17 @@ function GrammarPointCard({
 }) {
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border-2 border-primary/20 bg-card p-6 shadow-lg">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground font-sans">
+      <div className="w-full max-w-2xl rounded-xl border bg-card p-6 shadow-sm">
+        <p className="text-sm text-muted-foreground">
           Grammar point {index + 1} of {total}
         </p>
-        <h3 className="mt-2 text-xl font-bold text-foreground">{point.title.replace(/^\d+\.\s*/, "")}</h3>
-        <p className="mt-3 text-sm text-muted-foreground leading-relaxed font-sans">{point.explanation}</p>
+        <h3 className="mt-2 text-xl font-semibold text-foreground">{point.title.replace(/^\d+\.\s*/, "")}</h3>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{point.explanation}</p>
         {point.example && (
-          <div className="mt-4 rounded-xl border border-accent/30 bg-primary/5 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary font-sans mb-1.5">Example</p>
+          <div className="mt-4 rounded-lg bg-primary/5 p-4">
+            <p className="mb-1.5 text-sm font-medium text-primary">Example</p>
             <div className="flex items-start justify-between gap-3">
-              <p className="text-base font-semibold text-foreground font-sans leading-relaxed">{point.example}</p>
+              <p className="text-base font-medium leading-relaxed text-foreground">{point.example}</p>
               <AudioButton text={point.example} speak={speak} speaking={speaking} />
             </div>
           </div>
@@ -331,36 +331,36 @@ function MCQCard({ item, onAnswer, label, passage }: { item: MCQItem; onAnswer?:
   return (
     <div className="relative flex flex-1 items-center justify-center overflow-y-auto px-4 py-6">
       {reward && <AnswerReward correct={reward.correct} combo={reward.combo} xp={reward.xp} />}
-      <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+      <div className="w-full max-w-2xl rounded-xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{label ?? "Choose the answer"}</span>
+          <span className="text-sm text-muted-foreground">{label ?? "Choose the answer"}</span>
           {passage && (
             <button
               type="button"
               onClick={() => setShowPassage((v) => !v)}
               aria-expanded={showPassage}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-semibold text-primary transition-colors hover:bg-muted"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium text-primary transition-colors hover:bg-muted"
             >
               <BookOpen className="h-3.5 w-3.5" /> {showPassage ? "Hide text" : "Read again"}
             </button>
           )}
         </div>
         {passage && showPassage && (
-          <div className="mb-5 max-h-48 overflow-y-auto rounded-xl border border-border bg-muted/50 p-4 text-sm leading-relaxed text-foreground">
-            {passage.title && <p className="mb-1.5 font-serif font-bold">{passage.title}</p>}
+          <div className="mb-5 max-h-48 overflow-y-auto rounded-lg border border-border bg-muted/50 p-4 text-sm leading-relaxed text-foreground">
+            {passage.title && <p className="mb-1.5 font-semibold">{passage.title}</p>}
             <p className="whitespace-pre-line">{passage.text}</p>
           </div>
         )}
-        <h3 className="mb-5 font-serif text-xl font-bold leading-snug text-foreground sm:text-2xl">{item.question}</h3>
+        <h3 className="mb-5 text-lg font-semibold leading-snug text-foreground sm:text-xl">{item.question}</h3>
         <div className="grid gap-2.5" role="radiogroup" aria-label={item.question}>
           {item.options.map((opt, i) => {
             const isCorrectOpt = i === item.correct;
             const isPicked = i === selected;
-            let cls = "group/opt min-h-[52px] rounded-xl border-2 px-4 py-3 text-left text-[15px] transition-all duration-300 ";
-            if (!answered) cls += "cursor-pointer border-border bg-background hover:border-primary/50 hover:bg-primary/5 active:scale-[0.98]";
-            else if (isCorrectOpt) cls += "border-emerald-500 bg-emerald-500/10 text-foreground shadow-sm";
+            let cls = "group/opt min-h-11 w-full rounded-lg border px-4 py-3 text-start text-base transition-colors duration-200 ";
+            if (!answered) cls += "cursor-pointer border-border bg-card hover:border-primary hover:bg-primary/5";
+            else if (isCorrectOpt) cls += "border-success bg-success/10 text-foreground";
             else if (isPicked) cls += "border-destructive bg-destructive/10 text-foreground";
-            else cls += "border-border opacity-40";
+            else cls += "border-border text-muted-foreground opacity-60";
             return (
               <button
                 key={i}
@@ -372,10 +372,10 @@ function MCQCard({ item, onAnswer, label, passage }: { item: MCQItem; onAnswer?:
                 disabled={answered}
               >
                 <span className="flex items-center gap-3">
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-300 ${
-                    answered && isCorrectOpt ? "bg-emerald-500 text-white" :
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-medium transition-colors duration-200 ${
+                    answered && isCorrectOpt ? "bg-success text-success-foreground" :
                     answered && isPicked ? "bg-destructive text-destructive-foreground" :
-                    "bg-muted text-muted-foreground group-hover/opt:bg-primary group-hover/opt:text-primary-foreground"
+                    "bg-muted text-muted-foreground group-hover/opt:bg-primary/10 group-hover/opt:text-primary"
                   }`}>
                     {answered && isCorrectOpt ? <CheckCircle2 className="h-4 w-4" /> : answered && isPicked ? <XCircle className="h-4 w-4" /> : String.fromCharCode(65 + i)}
                   </span>
@@ -387,14 +387,14 @@ function MCQCard({ item, onAnswer, label, passage }: { item: MCQItem; onAnswer?:
         </div>
         <div aria-live="polite">
           {answered && (
-            <div className={`mt-4 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
-              isRight ? "border-emerald-500/30 bg-emerald-500/10" : "border-destructive/25 bg-destructive/10"
+            <div className={`mt-4 flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm ${
+              isRight ? "border-success/30 bg-success/10" : "border-destructive/25 bg-destructive/10"
             }`}>
-              {isRight ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />}
+              {isRight ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />}
               <div>
                 <p className="font-semibold text-foreground">{isRight ? "Correct, well done." : "Not quite."}</p>
                 {!isRight && <p className="mt-0.5 text-muted-foreground">The answer is <span className="font-semibold text-foreground">{item.options[item.correct]}</span>.</p>}
-                <p className="mt-1 text-xs text-muted-foreground">Tap Next to continue.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Tap Next to continue.</p>
               </div>
             </div>
           )}
@@ -419,20 +419,20 @@ function ScoreSummaryCard({ scoreRef, total, onRetry }: { scoreRef: React.Mutabl
 
   let emoji = "🏆";
   let message = "Perfect score! Amazing!";
-  let color = "border-accent/30 bg-accent/5";
-  if (pct < 100 && pct >= 80) { emoji = "🌟"; message = "Great job! Almost perfect!"; color = "border-accent/30 bg-accent/5"; }
-  else if (pct >= 60) { emoji = "👍"; message = "Good effort! Keep practicing!"; color = "border-primary/30 bg-primary/5"; }
-  else if (pct >= 1) { emoji = "💪"; message = "Keep going! Practice makes perfect."; color = "border-muted bg-muted/30"; }
-  else if (answered === 0) { emoji = "📝"; message = "Answer the exercises above, then come back!"; color = "border-muted bg-muted/30"; }
+  let color = "border-highlight bg-highlight/10";
+  if (pct < 100 && pct >= 80) { emoji = "🌟"; message = "Great job! Almost perfect!"; color = "border-border bg-card"; }
+  else if (pct >= 60) { emoji = "👍"; message = "Good effort! Keep practicing!"; color = "border-border bg-card"; }
+  else if (pct >= 1) { emoji = "💪"; message = "Keep going! Practice makes perfect."; color = "border-border bg-card"; }
+  else if (answered === 0) { emoji = "📝"; message = "Answer the exercises above, then come back!"; color = "border-border bg-card"; }
 
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className={`w-full max-w-sm rounded-2xl border-2 ${color} p-6 shadow-lg text-center`}>
-        <span className="text-5xl mb-3 block">{emoji}</span>
-        <h3 className="text-xl font-bold font-display text-foreground">
+      <div className={`w-full max-w-sm rounded-xl border ${color} p-6 text-center shadow-sm`}>
+        <span className="mb-3 block text-4xl">{emoji}</span>
+        <h3 className="text-xl font-semibold text-foreground">
           {allDone ? "Exercise Complete!" : "Score Summary"}
         </h3>
-        <p className="text-sm text-muted-foreground mt-1 font-sans">{message}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{message}</p>
 
         {/* Score ring */}
         <div className="flex justify-center my-5">
@@ -441,7 +441,7 @@ function ScoreSummaryCard({ scoreRef, total, onRetry }: { scoreRef: React.Mutabl
               <circle cx="50" cy="50" r="42" fill="none" stroke="hsl(var(--muted))" strokeWidth="8" />
               <circle
                 cx="50" cy="50" r="42" fill="none"
-                stroke={pct >= 80 ? "hsl(var(--accent))" : pct >= 60 ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))"}
+                stroke={pct >= 80 ? "hsl(var(--success))" : pct >= 60 ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))"}
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeDasharray={`${2 * Math.PI * 42}`}
@@ -450,32 +450,32 @@ function ScoreSummaryCard({ scoreRef, total, onRetry }: { scoreRef: React.Mutabl
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold font-display text-foreground">{answered > 0 ? `${pct}%` : "—"}</span>
+              <span className="text-2xl font-semibold text-foreground tabular-nums">{answered > 0 ? `${pct}%` : "—"}</span>
             </div>
           </div>
         </div>
 
-        <div className="flex justify-center gap-6 text-sm font-sans">
+        <div className="flex justify-center gap-6 text-sm">
           <div className="text-center">
-            <p className="text-lg font-bold text-accent">{correct}</p>
-            <p className="text-[11px] text-muted-foreground">Correct</p>
+            <p className="text-lg font-semibold text-success tabular-nums">{correct}</p>
+            <p className="text-xs text-muted-foreground">Correct</p>
           </div>
           <div className="h-8 w-px bg-border" />
           <div className="text-center">
-            <p className="text-lg font-bold text-destructive">{answered - correct}</p>
-            <p className="text-[11px] text-muted-foreground">Incorrect</p>
+            <p className="text-lg font-semibold text-destructive tabular-nums">{answered - correct}</p>
+            <p className="text-xs text-muted-foreground">Incorrect</p>
           </div>
           <div className="h-8 w-px bg-border" />
           <div className="text-center">
-            <p className="text-lg font-bold text-muted-foreground">{total - answered}</p>
-            <p className="text-[11px] text-muted-foreground">Remaining</p>
+            <p className="text-lg font-semibold text-muted-foreground tabular-nums">{total - answered}</p>
+            <p className="text-xs text-muted-foreground">Remaining</p>
           </div>
         </div>
 
         {answered > 0 && onRetry && (
           <button
             onClick={onRetry}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl border-2 border-primary/30 bg-primary/10 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary/20 transition-all duration-200 active:scale-95"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-medium text-primary transition-colors hover:bg-primary/5"
           >
             <RotateCcw className="h-4 w-4" /> Retry Exercises
           </button>
@@ -518,15 +518,15 @@ function SpeakingQuestionCard({
 
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-4">
-      <div className="w-full max-w-lg overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
-        <div className="flex items-center justify-between gap-3 bg-gradient-to-br from-primary/90 to-primary/70 px-6 py-4">
+      <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-6 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-foreground/20 text-xl">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-xl">
               🗣️
             </span>
             <div>
-              <h3 className="text-base font-bold text-primary-foreground font-sans">Speaking Practice</h3>
-              <p className="text-xs text-primary-foreground/80 font-sans">
+              <h3 className="text-base font-semibold text-foreground">Speaking Practice</h3>
+              <p className="text-sm text-muted-foreground">
                 Question {index + 1} of {total}
               </p>
             </div>
@@ -535,29 +535,29 @@ function SpeakingQuestionCard({
         </div>
 
         <div className="space-y-4 px-6 py-5">
-          <p className="text-lg font-medium leading-relaxed text-foreground font-sans">{item.question}</p>
+          <p className="text-lg font-medium leading-relaxed text-foreground">{item.question}</p>
 
           {item.hint ? (
-            <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-4">
+            <div className="flex items-start gap-3 rounded-lg bg-muted/50 p-4">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              <p className="text-sm text-muted-foreground font-sans">{item.hint}</p>
+              <p className="text-sm text-muted-foreground">{item.hint}</p>
             </div>
           ) : null}
 
-          <Button size="sm" onClick={() => speak(item.question)} className="gap-2">
+          <Button variant="outline" onClick={() => speak(item.question)} className="min-h-11 gap-2">
             <Play className="h-4 w-4" /> Listen to the question
           </Button>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground font-sans">
-              <PencilLine className="h-3.5 w-3.5" />
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <PencilLine className="h-4 w-4" />
               <span>Notes for your answer (optional)</span>
             </div>
             <textarea
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Key words you want to use…"
-              className="w-full min-h-[90px] resize-y rounded-xl border border-border bg-background p-3 text-sm leading-relaxed text-foreground font-sans placeholder:text-muted-foreground/60 focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="min-h-[90px] w-full resize-y rounded-lg border border-input bg-background p-3 text-base leading-relaxed text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
           </div>
         </div>
@@ -619,32 +619,32 @@ function DiscussionPromptCard({ prompt, index, levelId, lessonNumber, userId, sp
 
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border-2 border-primary/20 bg-card p-6 shadow-lg">
-        <div className="flex items-center justify-between mb-3">
+      <div className="w-full max-w-2xl rounded-xl border bg-card p-6 shadow-sm">
+        <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-3xl">{prompt.emoji}</span>
-            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+            <span className="rounded-md bg-muted px-2 py-0.5 text-sm text-muted-foreground">
               Question {index + 1}
             </span>
           </div>
           <AudioButton text={prompt.question} speak={speak} speaking={speaking} />
         </div>
-        <p className="text-lg font-semibold text-foreground mb-4 font-sans leading-relaxed">{prompt.question}</p>
+        <p className="mb-4 text-lg font-semibold leading-relaxed text-foreground">{prompt.question}</p>
         
         <textarea
-          className="w-full rounded-xl border-2 border-border bg-muted/30 p-3 text-sm font-sans resize-none focus:border-primary/40 focus:outline-none transition-colors"
+          className="w-full resize-none rounded-lg border border-input bg-background p-3 text-base transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
           rows={3}
           placeholder="Type your answer here..."
           value={userAnswer}
           onChange={(e) => { setUserAnswer(e.target.value); setSaved(false); }}
         />
 
-        <div className="flex items-center justify-between mt-3">
+        <div className="mt-3 flex items-center justify-between gap-3">
           <button
             onClick={() => setShowHint(!showHint)}
-            className="flex items-center gap-1.5 text-xs text-primary hover:text-primary/80 transition-colors font-sans font-medium"
+            className="flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-primary transition-colors hover:bg-primary/5"
           >
-            <MessageCircle className="h-3.5 w-3.5" />
+            <MessageCircle className="h-4 w-4" />
             {showHint ? "Hide hint" : "Show hint"}
           </button>
 
@@ -652,17 +652,17 @@ function DiscussionPromptCard({ prompt, index, levelId, lessonNumber, userId, sp
             <button
               onClick={handleSave}
               disabled={saving || !userAnswer.trim() || saved}
-              className="flex items-center gap-1.5 text-xs font-sans font-medium rounded-full px-3 py-1.5 transition-colors disabled:opacity-50 bg-primary/10 text-primary hover:bg-primary/20"
+              className="flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
             >
-              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : saved ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : saved ? <CheckCircle2 className="h-4 w-4" /> : <Save className="h-4 w-4" />}
               {saving ? "Saving..." : saved ? "Saved" : "Save"}
             </button>
           )}
         </div>
 
         {showHint && (
-          <div className="mt-2 rounded-lg bg-primary/5 border border-primary/10 px-3 py-2">
-            <p className="text-sm text-muted-foreground font-sans italic">{prompt.hint}</p>
+          <div className="mt-2 rounded-lg bg-muted/60 px-3 py-2">
+            <p className="text-sm text-muted-foreground">{prompt.hint}</p>
           </div>
         )}
       </div>
@@ -680,12 +680,12 @@ function SoundIntroCard({
 }) {
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-3xl border-2 border-primary/20 bg-gradient-to-b from-primary/10 to-background p-6 text-center shadow-sm">
-        <p className="text-xs font-sans font-semibold uppercase tracking-widest text-primary">
+      <div className="w-full max-w-sm rounded-xl border bg-card p-6 text-center shadow-sm">
+        <p className="text-sm font-medium text-primary">
           This lesson's sound
         </p>
 
-        <div className="mt-4 mx-auto flex min-h-28 w-full max-w-[15rem] items-center justify-center rounded-2xl bg-primary/15 border-2 border-primary/30 px-4 py-3">
+        <div className="mx-auto mt-4 flex min-h-28 w-full max-w-[15rem] items-center justify-center rounded-xl bg-primary/10 px-4 py-3">
           <span
             className={`font-bold text-primary lowercase leading-tight text-center break-words ${
               sound.grapheme.length > 6 ? "text-3xl" : sound.grapheme.length > 3 ? "text-4xl" : "text-6xl"
@@ -700,12 +700,11 @@ function SoundIntroCard({
           <span className="text-primary">{sound.ipa}</span>
         </p>
 
-        <p className="mt-2 text-sm text-muted-foreground font-sans leading-relaxed">{sound.hint}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{sound.hint}</p>
 
         <Button
-          size="sm"
           onClick={() => speak(`${sound.grapheme}. ${sound.words.slice(0, 3).join(", ")}`)}
-          className="mt-4 gap-2 rounded-full"
+          className="mt-4 min-h-11 gap-2"
         >
           <Volume2 className="h-4 w-4" />
           Hear the sound
@@ -716,7 +715,7 @@ function SoundIntroCard({
             <button
               key={w}
               onClick={() => speak(w)}
-              className="rounded-full border border-primary/25 bg-background px-3 py-1.5 text-sm font-sans font-semibold text-foreground transition-colors hover:bg-primary/10 active:scale-95"
+              className="min-h-10 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:border-primary hover:bg-primary/5"
             >
               {w}
             </button>
@@ -733,15 +732,15 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
 
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-4">
-      <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
-        <div className="border-b border-border bg-primary/10 px-5 py-5 sm:px-7">
+      <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        <div className="border-b border-border px-5 py-5 sm:px-7">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                <span>Role-play</span>
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
+                <span className="font-medium text-primary">Role-play</span>
                 <span className="text-muted-foreground">{index + 1} / {total}</span>
               </div>
-              <h3 className="text-xl font-bold leading-tight text-foreground font-display">{scenario.title}</h3>
+              <h3 className="text-xl font-semibold leading-tight text-foreground">{scenario.title}</h3>
             </div>
             <AudioButton text={`${scenario.title}. ${scenario.situation}`} speak={speak} speaking={speaking} />
           </div>
@@ -750,22 +749,22 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
 
         <div className="space-y-5 px-5 py-5 sm:px-7">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-muted/50 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Your roles</p>
-              <p className="mt-2 text-sm font-semibold text-foreground">{scenario.roles.join(" · ")}</p>
+            <div className="rounded-lg bg-muted/50 p-4">
+              <p className="text-sm text-muted-foreground">Your roles</p>
+              <p className="mt-1 text-sm font-semibold text-foreground">{scenario.roles.join(" · ")}</p>
             </div>
-            <div className="rounded-2xl bg-muted/50 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Your goal</p>
+            <div className="rounded-lg bg-muted/50 p-4">
+              <p className="text-sm text-muted-foreground">Your goal</p>
               <p className="mt-2 text-sm leading-relaxed text-foreground">{scenario.goal}</p>
             </div>
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-foreground">Do this</p>
+            <p className="mb-3 text-sm font-semibold text-foreground">Do this</p>
             <ol className="grid gap-2 sm:grid-cols-3">
               {scenario.steps.map((step, stepIndex) => (
-                <li key={step} className="flex gap-2 rounded-xl border border-border px-3 py-3 text-sm leading-relaxed text-muted-foreground">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">{stepIndex + 1}</span>
+                <li key={step} className="flex gap-2 rounded-lg border border-border px-3 py-3 text-sm leading-relaxed text-muted-foreground">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{stepIndex + 1}</span>
                   <span>{step}</span>
                 </li>
               ))}
@@ -773,10 +772,10 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-foreground">Useful phrases</p>
+            <p className="mb-2 text-sm font-semibold text-foreground">Useful phrases</p>
             <div className="flex flex-wrap gap-2">
               {scenario.usefulPhrases.map((phrase) => (
-                <button key={phrase} type="button" onClick={() => speak(phrase)} className="rounded-full border border-primary/20 bg-primary/5 px-3 py-2 text-left text-xs font-medium text-primary transition-colors hover:bg-primary/10">
+                <button key={phrase} type="button" onClick={() => speak(phrase)} className="min-h-10 rounded-lg border border-border bg-background px-3 py-2 text-start text-sm text-foreground transition-colors hover:border-primary hover:bg-primary/5">
                   {phrase}
                 </button>
               ))}
@@ -785,14 +784,14 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
 
           {scenario.model && (
             <div className="border-t border-border pt-4">
-              <Button variant="outline" size="sm" onClick={() => setShowModel((value) => !value)} className="gap-2">
+              <Button variant="outline" onClick={() => setShowModel((value) => !value)} className="min-h-11 gap-2">
                 <MessageCircle className="h-4 w-4" /> {showModel ? "Hide model dialogue" : "Read model dialogue"}
               </Button>
               {showModel && (
-                <div className="mt-3 space-y-2 rounded-2xl bg-muted/40 p-4">
+                <div className="mt-3 space-y-1 rounded-lg bg-muted/40 p-3">
                   {scenario.model.map((line, lineIndex) => (
-                    <button key={`${line.speaker}-${lineIndex}`} type="button" onClick={() => speak(line.text)} className="flex w-full items-start gap-3 rounded-xl p-2 text-left transition-colors hover:bg-background">
-                      <span className="w-24 shrink-0 text-xs font-bold text-primary">{line.speaker}</span>
+                    <button key={`${line.speaker}-${lineIndex}`} type="button" onClick={() => speak(line.text)} className="flex w-full items-start gap-3 rounded-lg p-2 text-start transition-colors hover:bg-background">
+                      <span className="w-24 shrink-0 text-sm font-semibold text-primary">{line.speaker}</span>
                       <span className="text-sm leading-relaxed text-foreground">{line.text}</span>
                     </button>
                   ))}
@@ -838,26 +837,25 @@ function SectionTitleCard({ title, icon, note }: { title: string; icon: string; 
   const cleanTitle = title.replace(/\s*\([^)]*\)\s*$/, "");
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-6">
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card px-6 py-8 text-center shadow-sm sm:px-10 sm:py-10">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-accent" />
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-accent/20 sm:h-20 sm:w-20">
-          <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.6} />
+      <div className="w-full max-w-md rounded-xl border border-border bg-card px-6 py-8 text-center shadow-sm sm:px-10 sm:py-10">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary sm:h-16 sm:w-16">
+          <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.75} />
         </div>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{meta.label}</p>
-        <h2 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">{cleanTitle}</h2>
-        <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">{note ?? defaultNote(title)}</p>
+        <p className="text-sm font-medium text-primary">{meta.label}</p>
+        <h2 className="mt-1 text-2xl font-semibold text-foreground sm:text-3xl">{cleanTitle}</h2>
+        <p className="mx-auto mt-3 max-w-xs text-base leading-relaxed text-muted-foreground">{note ?? defaultNote(title)}</p>
         {count && (
           <div className="mt-4 flex justify-center">
-            <span className="rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground">
+            <span className="rounded-md bg-muted px-2.5 py-1 text-sm text-muted-foreground">
               {count} items · about {Math.max(2, Math.round(Number(count) * 0.75))} min
             </span>
           </div>
         )}
         <Button
-          className="mt-6 h-11 min-w-[9rem] bg-accent text-accent-foreground hover:bg-accent/90"
+          className="mt-6 h-11 min-w-[9rem]"
           onClick={() => window.dispatchEvent(new Event("lesson:next"))}
         >
-          Start <ChevronRight className="ml-1 h-4 w-4" />
+          Start <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
     </div>
@@ -891,12 +889,12 @@ function ScrambleCard({ item, onAnswer }: { item: VocabWord; onAnswer?: (correct
 
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-sm">
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-sans">Rearrange the letters</p>
-        <p className="mt-2 text-sm text-foreground font-sans">
+      <div className="w-full max-w-lg rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+        <p className="text-sm text-muted-foreground">Rearrange the letters</p>
+        <p className="mt-2 text-base text-foreground">
           Meaning: <span className="font-semibold">{item.meaning}</span> {item.emoji}
         </p>
-        <div className="mt-4 min-h-[48px] rounded-xl border-2 border-dashed border-primary/30 bg-muted/40 p-3 text-center text-xl font-bold tracking-[0.3em] text-foreground">
+        <div className={`mt-4 min-h-12 rounded-lg border p-3 text-center text-xl font-semibold tracking-[0.3em] text-foreground ${status === "correct" ? "border-success bg-success/10" : status === "wrong" ? "border-destructive bg-destructive/10" : "border-dashed border-input bg-muted/40"}`}>
           {guess || "…"}
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -910,7 +908,7 @@ function ScrambleCard({ item, onAnswer }: { item: VocabWord; onAnswer?: (correct
                 setStatus("idle");
                 check(next);
               }}
-              className="h-10 min-w-10 rounded-lg border bg-background px-3 text-lg font-bold text-foreground transition active:scale-90 disabled:opacity-25"
+              className="h-11 min-w-11 rounded-lg border bg-background px-3 text-lg font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary/5 disabled:opacity-25"
             >
               {ch}
             </button>
@@ -919,11 +917,11 @@ function ScrambleCard({ item, onAnswer }: { item: VocabWord; onAnswer?: (correct
         <div className="mt-4 flex items-center justify-between gap-3">
           <button
             onClick={() => { setPicked([]); setStatus("idle"); }}
-            className="text-xs font-sans text-muted-foreground underline"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             Reset
           </button>
-          {status === "correct" && <span className="text-sm font-semibold text-green-600">✅ {target}</span>}
+          {status === "correct" && <span className="text-sm font-semibold text-success">✅ {target}</span>}
           {status === "wrong" && <span className="text-sm font-semibold text-destructive">Try again</span>}
         </div>
       </div>
@@ -950,10 +948,10 @@ function SentenceScrambleCard({ sentence, hint }: { sentence: string; hint?: str
 
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-sm">
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-sans">Rearrange to make a sentence</p>
-        {hint && <p className="mt-2 text-xs text-muted-foreground font-sans">Hint: {hint}</p>}
-        <div className="mt-4 min-h-[56px] rounded-xl border-2 border-dashed border-primary/30 bg-muted/40 p-3 text-center text-base font-medium text-foreground">
+      <div className="w-full max-w-2xl rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+        <p className="text-sm text-muted-foreground">Rearrange to make a sentence</p>
+        {hint && <p className="mt-2 text-sm text-muted-foreground">Hint: {hint}</p>}
+        <div className={`mt-4 min-h-14 rounded-lg border p-3 text-center text-lg font-medium text-foreground ${status === "correct" ? "border-success bg-success/10" : status === "wrong" ? "border-destructive bg-destructive/10" : "border-dashed border-input bg-muted/40"}`}>
           {guess || "…"}
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -970,17 +968,17 @@ function SentenceScrambleCard({ sentence, hint }: { sentence: string; hint?: str
                   playRewardSound(ok);
                 } else setStatus("idle");
               }}
-              className="rounded-lg border bg-background px-3 py-2 text-sm font-medium text-foreground transition active:scale-95 disabled:opacity-25"
+              className="min-h-11 rounded-lg border bg-background px-3 py-2 text-base text-foreground transition-colors hover:border-primary hover:bg-primary/5 disabled:opacity-25"
             >
               {t}
             </button>
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between gap-3">
-          <button onClick={() => { setPicked([]); setStatus("idle"); }} className="text-xs font-sans text-muted-foreground underline">
+          <button onClick={() => { setPicked([]); setStatus("idle"); }} className="inline-flex min-h-10 items-center rounded-lg px-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">
             Reset
           </button>
-          {status === "correct" && <span className="text-sm font-semibold text-green-600">✅ Correct!</span>}
+          {status === "correct" && <span className="text-sm font-semibold text-success">✅ Correct!</span>}
           {status === "wrong" && <span className="text-sm font-semibold text-destructive">Not yet — try again</span>}
         </div>
       </div>
@@ -1020,8 +1018,8 @@ function MatchCard({ items }: { items: VocabWord[] }) {
 
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-sm">
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-sans">Match the pairs</p>
+      <div className="w-full max-w-lg rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+        <p className="text-sm text-muted-foreground">Match the pairs</p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div className="space-y-2">
             {items.map((v) => (
@@ -1029,12 +1027,12 @@ function MatchCard({ items }: { items: VocabWord[] }) {
                 key={v.word}
                 disabled={matched.includes(v.word)}
                 onClick={() => setSelectedWord(v.word)}
-                className={`w-full rounded-lg border px-2 py-2 text-sm font-semibold transition ${
+                className={`min-h-11 w-full rounded-lg border px-2 py-2 text-sm font-medium transition-colors ${
                   matched.includes(v.word)
-                    ? "border-green-500/50 bg-green-500/10 text-green-600"
+                    ? "border-success bg-success/10 text-success"
                     : selectedWord === v.word
                       ? "border-primary bg-primary/10 text-foreground"
-                      : "bg-background text-foreground"
+                      : "bg-background text-foreground hover:border-primary"
                 }`}
               >
                 {v.word}
@@ -1050,22 +1048,22 @@ function MatchCard({ items }: { items: VocabWord[] }) {
                   key={m}
                   disabled={done}
                   onClick={() => pick(m)}
-                  className={`flex w-full flex-col items-center gap-1 rounded-xl border px-2 py-2 transition active:scale-95 ${
+                  className={`flex min-h-11 w-full flex-col items-center gap-1 rounded-lg border px-2 py-2 transition-colors ${
                     done
-                      ? "border-green-500/50 bg-green-500/10 text-green-600"
+                      ? "border-success bg-success/10 text-success"
                       : wrong === m
                         ? "border-destructive bg-destructive/10 text-destructive"
-                        : "bg-background text-foreground"
+                        : "bg-background text-foreground hover:border-primary"
                   }`}
                 >
                   <span className="text-3xl leading-none">{owner?.emoji ?? "❓"}</span>
-                  <span className="text-[11px] font-sans leading-tight text-center">{m}</span>
+                  <span className="text-center text-xs leading-tight">{m}</span>
                 </button>
               );
             })}
           </div>
         </div>
-        <p className="mt-4 text-center text-xs text-muted-foreground font-sans">
+        <p className="mt-4 text-center text-sm text-muted-foreground">
           {matched.length === items.length ? "✅ All matched!" : "Tap a word, then tap its picture."}
         </p>
 
@@ -1080,7 +1078,7 @@ function HeroImageCard({ src, title }: { src: string; title: string }) {
   const [errored, setErrored] = useState(false);
   return (
     <div className="flex flex-1 items-center justify-center px-4">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border-2 border-primary/20 bg-card shadow-lg">
+      <div className="w-full max-w-lg overflow-hidden rounded-2xl border bg-card shadow-sm">
         {errored ? (
           <div className="flex h-56 w-full items-center justify-center bg-muted text-6xl">📖</div>
         ) : (
@@ -1093,8 +1091,8 @@ function HeroImageCard({ src, title }: { src: string; title: string }) {
           />
         )}
         <div className="p-4 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-primary font-sans">Lección</p>
-          <h3 className="mt-1 text-lg font-bold text-foreground">{title}</h3>
+          <p className="text-sm text-muted-foreground">Lección</p>
+          <h3 className="mt-1 text-lg font-semibold text-foreground">{title}</h3>
         </div>
       </div>
     </div>
@@ -1150,7 +1148,7 @@ function ReadingPassageCard({
           key={idx}
           type="button"
           onClick={() => v && setActive(v)}
-          className="rounded-sm border-b-2 border-accent/70 bg-accent/10 px-0.5 font-semibold text-foreground hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-sm border-b-2 border-primary/50 bg-primary/5 px-0.5 font-medium text-foreground hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {m}
         </button>
@@ -1163,50 +1161,49 @@ function ReadingPassageCard({
   };
 
   return (
-    <div className="flex flex-1 items-start sm:items-center justify-center px-3 py-3 min-h-0">
-      <article className="w-full max-w-3xl rounded-2xl border border-border bg-card shadow-lg overflow-hidden flex flex-col max-h-full">
-        <div className="h-1.5 bg-primary" />
-        <header className="px-5 sm:px-8 pt-5 pb-3 border-b border-border">
+    <div className="flex min-h-0 flex-1 items-start justify-center px-3 py-3 sm:items-center sm:px-4">
+      <article className="flex max-h-full w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        <header className="border-b border-border px-5 pb-4 pt-5 sm:px-8">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent font-sans">
-                <BookOpen className="h-3.5 w-3.5" />
+              <p className="mb-1 flex items-center gap-2 text-sm font-medium text-primary">
+                <BookOpen className="h-4 w-4" />
                 {totalParts && totalParts > 1 && part ? `Reading · Part ${part} of ${totalParts}` : "Reading"}
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-tight">{title}</h3>
-              <p className="mt-1 text-xs text-muted-foreground font-sans">
+              <h3 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">{title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
                 {words} words · about {minutes} min{found.length ? ` · ${found.length} lesson words highlighted` : ""}
               </p>
             </div>
             <AudioButton text={text} speak={speak} speaking={speaking} />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs text-muted-foreground font-sans">Text size</span>
+            <span className="text-sm text-muted-foreground">Text size</span>
             {["A", "A", "A"].map((l, i) => (
               <Button key={i} type="button" size="sm" variant={size === i ? "default" : "outline"} aria-pressed={size === i}
-                className={`h-9 w-9 p-0 ${["text-xs", "text-sm", "text-base"][i]}`} onClick={() => setSize(i)} aria-label={`Text size ${i + 1}`}>
+                className={`h-10 w-10 p-0 ${["text-xs", "text-sm", "text-base"][i]}`} onClick={() => setSize(i)} aria-label={`Text size ${i + 1}`}>
                 {l}
               </Button>
             ))}
-            {found.length > 0 && <span className="ml-auto text-xs text-muted-foreground font-sans">Tap a highlighted word for its meaning</span>}
+            {found.length > 0 && <span className="text-sm text-muted-foreground sm:ms-auto">Tap a highlighted word for its meaning</span>}
           </div>
         </header>
 
-        <div className="overflow-y-auto px-5 sm:px-8 py-5 space-y-4">
+        <div className="space-y-5 overflow-y-auto px-5 py-6 sm:px-8">
           {paragraphs.map((para, i) => (
             <div key={i} className={`group relative flex gap-3 rounded-lg transition-opacity ${focusPara !== null && focusPara !== i ? "opacity-40" : ""}`}>
               <button type="button" onClick={() => setFocusPara(focusPara === i ? null : i)}
-                className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-xs font-bold text-muted-foreground font-sans hover:border-primary hover:text-primary"
+                className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-xs font-medium text-muted-foreground hover:border-primary hover:text-primary"
                 aria-label={`Focus paragraph ${i + 1}`}>
                 {i + 1}
               </button>
               <div className="min-w-0 flex-1">
-                <p className={`${sizes[size]} text-foreground font-sans ${i === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:leading-none first-letter:text-primary" : ""}`}>
+                <p className={`${sizes[size]} text-foreground`}>
                   {renderPara(para)}
                 </p>
                 <button type="button" onClick={() => speak(para)}
-                  className="mt-1 inline-flex min-h-[32px] items-center gap-1 text-xs font-semibold text-primary font-sans hover:underline">
-                  <Volume2 className="h-3.5 w-3.5" /> Listen to this paragraph
+                  className="mt-1 inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                  <Volume2 className="h-4 w-4" /> Listen to this paragraph
                 </button>
               </div>
             </div>
@@ -1214,15 +1211,15 @@ function ReadingPassageCard({
         </div>
 
         {active && (
-          <div className="border-t border-border bg-secondary/60 px-5 sm:px-8 py-3 flex items-start gap-3" role="status">
+          <div className="flex items-start gap-3 border-t border-border bg-muted/60 px-5 py-3 sm:px-8" role="status">
             {active.emoji && <span className="text-3xl leading-none">{active.emoji}</span>}
             <div className="min-w-0 flex-1">
-              <p className="font-display text-lg font-bold text-foreground">
+              <p className="text-lg font-semibold text-foreground">
                 {active.word}
-                {showArabic && active.arabic && <span className="ms-2 text-base font-sans text-muted-foreground" dir="rtl">{active.arabic}</span>}
+                {showArabic && active.arabic && <span className="ms-2 text-base font-normal text-muted-foreground" dir="rtl">{active.arabic}</span>}
               </p>
-              <p className="text-sm text-foreground font-sans">{active.meaning}</p>
-              {active.example && <p className="text-sm italic text-muted-foreground font-sans">“{active.example}”</p>}
+              <p className="text-sm text-foreground">{active.meaning}</p>
+              {active.example && <p className="text-sm italic text-muted-foreground">“{active.example}”</p>}
             </div>
             <Button type="button" size="icon" variant="ghost" aria-label="Listen" onClick={() => speak(active.word)}><Volume2 className="h-4 w-4" /></Button>
             <Button type="button" size="sm" variant="ghost" onClick={() => setActive(null)}>Close</Button>
@@ -1278,7 +1275,7 @@ function PictureCard({
   const [errored, setErrored] = useState(false);
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-3">
-      <div className="w-full max-w-md rounded-2xl border-2 border-accent/30 bg-card shadow-lg overflow-hidden">
+      <div className="w-full max-w-lg overflow-hidden rounded-2xl border bg-card shadow-sm">
         {errored ? (
           <div className="flex h-48 w-full items-center justify-center bg-muted text-6xl">🖼️</div>
         ) : (
@@ -1291,9 +1288,9 @@ function PictureCard({
           />
         )}
         <div className="p-4">
-          {caption && <p className="text-xs font-semibold text-primary font-sans">{caption}</p>}
-          <p className="mt-1 text-sm text-foreground font-sans">{prompt}</p>
-          <p className="mt-2 text-[11px] text-muted-foreground font-sans">
+          {caption && <p className="text-sm font-medium text-primary">{caption}</p>}
+          <p className="mt-1 text-base text-foreground">{prompt}</p>
+          <p className="mt-2 text-sm text-muted-foreground">
             👉 Señala mentalmente cada elemento antes de responder las preguntas.
           </p>
         </div>
@@ -1315,22 +1312,22 @@ function ListeningCard({
   const [showText, setShowText] = useState(false);
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-3">
-      <div className="w-full max-w-md rounded-2xl border-2 border-primary/20 bg-card p-5 shadow-lg overflow-y-auto max-h-full">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-lg font-bold text-foreground">🎧 Escucha</h3>
+      <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="text-lg font-semibold text-foreground">🎧 Escucha</h3>
           <AudioButton text={transcript} speak={speak} speaking={speaking} />
         </div>
-        <p className="text-xs text-muted-foreground font-sans mb-3">
+        <p className="mb-3 text-sm text-muted-foreground">
           Escucha el audio 2 veces. Después responde las preguntas.
         </p>
         <button
           onClick={() => setShowText((v) => !v)}
-          className="text-xs font-semibold text-primary underline font-sans"
+          className="inline-flex min-h-10 items-center text-sm font-medium text-primary hover:underline"
         >
           {showText ? "Ocultar transcripción" : "Ver transcripción"}
         </button>
         {showText && (
-          <p className="mt-3 text-sm text-foreground leading-relaxed font-sans whitespace-pre-line border-t pt-3">
+          <p className="mt-3 whitespace-pre-line border-t pt-3 text-base leading-relaxed text-foreground">
             {transcript}
           </p>
         )}
@@ -1378,20 +1375,17 @@ function PromptCard({
 
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-4">
-      <div className="w-full max-w-lg overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
-        {/* Warm header */}
-        <div className="relative bg-gradient-to-br from-primary/90 to-primary/70 px-6 py-5">
-          <div className="absolute right-3 top-3 opacity-10">
-            <Sparkles className="h-16 w-16 text-primary-foreground" />
-          </div>
-          <div className="relative flex items-start justify-between gap-3">
+      <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        {/* Header */}
+        <div className="border-b border-border px-6 py-5">
+          <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-foreground/20 text-2xl backdrop-blur-sm">
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-2xl">
                 {icon}
               </span>
               <div>
-                <h3 className="text-lg font-bold text-primary-foreground font-sans">{title}</h3>
-                <p className="text-xs text-primary-foreground/80 font-sans">Actividad de investigación</p>
+                <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+                <p className="text-sm text-muted-foreground">Actividad de investigación</p>
               </div>
             </div>
             <AudioButton text={prompt} speak={speak} speaking={speaking} />
@@ -1400,15 +1394,15 @@ function PromptCard({
 
         {/* Body */}
         <div className="px-6 py-5 space-y-4">
-          <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-4">
-            <Search className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <p className="text-sm leading-relaxed text-foreground font-sans">{prompt}</p>
+          <div className="flex items-start gap-3 rounded-lg bg-muted/50 p-4">
+            <Search className="mt-1 h-4 w-4 shrink-0 text-primary" />
+            <p className="text-base leading-relaxed text-foreground">{prompt}</p>
           </div>
 
           {isSpeaking ? (
-            <div className="flex items-start gap-3 rounded-2xl bg-accent/10 p-4">
-              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-              <p className="text-sm text-foreground font-sans">
+            <div className="flex items-start gap-3 rounded-lg bg-primary/5 p-4">
+              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <p className="text-sm text-foreground">
                 Grábate hablando 1 minuto. Después escríbelo abajo para recordarlo.
               </p>
             </div>
@@ -1416,38 +1410,38 @@ function PromptCard({
 
           {/* Textarea */}
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground font-sans">
-              <PencilLine className="h-3.5 w-3.5" />
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <PencilLine className="h-4 w-4" />
               <span>Tu respuesta</span>
             </div>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Escribe aquí todo lo que encontraste…"
-              className="w-full min-h-[140px] rounded-xl border border-border bg-background p-4 text-sm leading-relaxed text-foreground font-sans placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition-shadow resize-y"
+              className="min-h-[140px] w-full resize-y rounded-lg border border-input bg-background p-4 text-base leading-relaxed text-foreground placeholder:text-muted-foreground/70 transition-shadow focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
           </div>
 
           {/* Footer: progress + save note */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="relative h-2.5 w-24 overflow-hidden rounded-full bg-muted">
+              <div className="relative h-2 w-24 overflow-hidden rounded-full bg-muted">
                 <div
                   className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
                   style={{ width: `${progress * 100}%` }}
                 />
               </div>
-              <span className="text-xs font-medium text-muted-foreground font-sans">
+              <span className="text-sm text-muted-foreground tabular-nums">
                 {wordCount} / {goal} palabras
               </span>
               {wordCount >= goal && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 font-sans">
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-success">
                   <CheckCircle2 className="h-3.5 w-3.5" /> ¡Meta lograda!
                 </span>
               )}
             </div>
-            <p className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-sans">
-              <Save className="h-3 w-3" /> Se guarda automáticamente
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Save className="h-3.5 w-3.5" /> Se guarda automáticamente
             </p>
           </div>
         </div>
@@ -2079,31 +2073,34 @@ function LessonPlayer({ lesson, levelId, lessonKey }: { lesson: LessonData; leve
 
   return (
     <Shell>
-      {/* Global progress hairline — top edge */}
-      <ProgressBar current={cardIndex} total={totalCards} />
-
-      <header className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border/60 bg-card px-3 py-3 sm:px-6">
-        <Button variant="outline" onClick={exitLesson} aria-label="Exit lesson" className="min-h-11 px-3 sm:px-4">
-          <ChevronLeft className="h-4 w-4" /><span className="hidden sm:inline">Exit</span>
-        </Button>
-        <div className="min-w-0">
-          <p className="text-xs font-semibold text-primary">{lesson.levelLabel} · Lesson {lesson.lessonNumber}</p>
-          <div className="mt-1 flex items-center gap-3">
-            <h1 className="min-w-0 text-sm sm:text-base font-display font-bold leading-snug">{lesson.title}</h1>
-            <DifficultyBadge lessonNumber={lesson.lessonNumber} />
+      <header className="shrink-0 border-b border-border bg-card px-3 pb-3 pt-3 sm:px-6">
+        <div className="mx-auto grid max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+          <Button variant="ghost" onClick={exitLesson} aria-label="Exit lesson" className="min-h-11 px-3 sm:px-4">
+            <ChevronLeft className="h-4 w-4" /><span className="hidden sm:inline">Exit</span>
+          </Button>
+          <div className="min-w-0">
+            <p className="truncate text-sm text-muted-foreground">{lesson.levelLabel} · Lesson {lesson.lessonNumber}</p>
+            <div className="mt-0.5 flex items-center gap-3">
+              <h1 className="min-w-0 truncate text-base font-semibold leading-snug sm:text-lg">{lesson.title}</h1>
+              <DifficultyBadge lessonNumber={lesson.lessonNumber} />
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:block"><XPBadge xp={lessonXp} combo={combo} /></div>
+            <Button variant="outline" size="icon" onClick={() => setShowArabic(!showArabic)} aria-label="Toggle Arabic translations" aria-pressed={showArabic} title="Arabic translations" className={`min-h-11 h-11 w-11 ${showArabic ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}>
+              {showArabic ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </Button>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block"><XPBadge xp={lessonXp} combo={combo} /></div>
-          <Button variant="outline" size="icon" onClick={() => setShowArabic(!showArabic)} aria-label="Toggle Arabic translations" aria-pressed={showArabic} title="Arabic translations" className={`min-h-11 h-11 w-11 ${showArabic ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}>
-            {showArabic ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </Button>
+        {/* Lesson progress */}
+        <div className="mx-auto mt-3 max-w-5xl">
+          <ProgressBar current={cardIndex} total={totalCards} />
         </div>
       </header>
 
-      {/* Section navigation — playful chunky pills for phonics, editorial tabs elsewhere */}
-      <div className={`border-b border-border/60 px-3 sm:px-6 ${isPhonics ? "bg-gradient-to-r from-sky-500/10 via-fuchsia-500/10 to-amber-500/10 py-3" : "bg-card"}`}>
-        <nav aria-label="Lesson sections" className={`flex overflow-x-auto scrollbar-none ${isPhonics ? "gap-2 sm:gap-3" : "gap-1 sm:gap-2"}`} style={{ WebkitOverflowScrolling: 'touch' }}>
+      {/* Section navigation — friendly pills for phonics, underline tabs elsewhere */}
+      <div className={`shrink-0 border-b border-border bg-card px-3 sm:px-6 ${isPhonics ? "py-3" : ""}`}>
+        <nav aria-label="Lesson sections" className={`mx-auto flex max-w-5xl overflow-x-auto scrollbar-none ${isPhonics ? "gap-2 sm:gap-3" : "gap-1 sm:gap-2"}`} style={{ WebkitOverflowScrolling: 'touch' }}>
           {TABS.filter((tab) => tabIsVisible(tab, lesson)).map((tab) => {
           const isCommunication = isCommunicationCourse(lesson.levelId);
           const kid = isPhonics ? PHONICS_TABS[tab.id] : undefined;
@@ -2118,10 +2115,10 @@ function LessonPlayer({ lesson, levelId, lessonKey }: { lesson: LessonData; leve
               <button
                 key={tab.id}
                 onClick={() => switchTab(tab.id)}
-                className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 font-display text-base sm:text-lg font-bold transition-all duration-200 touch-manipulation active:scale-95 ${
+                className={`flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 py-2 text-base font-semibold transition-colors duration-200 touch-manipulation sm:text-lg ${
                   isActive
-                    ? `${kid.color} text-white shadow-lg scale-[1.03]`
-                    : "bg-card text-foreground/70 border shadow-sm hover:text-foreground hover:-translate-y-0.5"
+                    ? `${kid.color} text-white`
+                    : "border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 <span className="text-xl leading-none">{kid.icon}</span>
@@ -2137,7 +2134,7 @@ function LessonPlayer({ lesson, levelId, lessonKey }: { lesson: LessonData; leve
               onClick={() => switchTab(tab.id)}
               aria-current={isActive ? "step" : undefined}
               ref={(node) => { if (node && isActive) node.scrollIntoView({ block: "nearest", inline: "nearest" }); }}
-              className={`h-12 min-h-12 shrink-0 rounded-none border-b-2 px-3 text-sm font-medium hover:bg-muted/40 hover:text-foreground ${isActive ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
+              className={`h-12 min-h-12 shrink-0 rounded-none border-b-2 px-3 text-sm font-medium hover:bg-transparent hover:text-foreground ${isActive ? "border-primary text-foreground" : "border-transparent text-muted-foreground"}`}
             >
               {displayLabel}
             </Button>
@@ -2149,9 +2146,9 @@ function LessonPlayer({ lesson, levelId, lessonKey }: { lesson: LessonData; leve
 
       {/* Jump to Exercises button — visible in vocab tab when viewing vocab cards */}
       {activeTab === "vocabulary" && cardIndex < exerciseStartIndex && (
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/40 bg-background px-4 sm:px-6 py-1">
-          <span className="text-xs text-muted-foreground">{lesson.vocabulary.length} words</span>
-          <Button variant="ghost" onClick={() => setCardIndex(exerciseStartIndex)} className="text-primary text-xs hover:bg-primary/5 hover:text-primary">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-4 py-1 sm:px-6">
+          <span className="text-sm text-muted-foreground">{lesson.vocabulary.length} words</span>
+          <Button variant="ghost" onClick={() => setCardIndex(exerciseStartIndex)} className="min-h-10 text-sm text-primary hover:bg-primary/5 hover:text-primary">
             Practice exercises <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
@@ -2180,15 +2177,15 @@ function LessonPlayer({ lesson, levelId, lessonKey }: { lesson: LessonData; leve
 
       {/* Complete lesson button — show on last card */}
       {cardIndex === totalCards - 1 && !lessonDone && (
-        <div className="border-t bg-card px-4 py-3 text-center">
-          <Button onClick={handleCompleteLesson} className="rounded-full gap-2 px-6">
+        <div className="shrink-0 border-t bg-card px-4 py-3 text-center">
+          <Button variant="outline" onClick={handleCompleteLesson} className="min-h-11 gap-2 px-6">
             <Trophy className="h-4 w-4" /> Mark Lesson Complete
           </Button>
         </div>
       )}
       {lessonDone && (
-        <div className="border-t bg-emerald-50 dark:bg-emerald-950/20 px-4 py-3 text-center">
-          <p className="text-sm font-semibold text-emerald-600">✅ Lesson completed! XP awarded.</p>
+        <div className="shrink-0 border-t bg-highlight/20 px-4 py-3 text-center">
+          <p className="text-sm font-semibold text-foreground">✅ Lesson completed! XP awarded.</p>
         </div>
       )}
     </Shell>

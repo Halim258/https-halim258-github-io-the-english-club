@@ -16,7 +16,7 @@ function Cell({ a, final }: { a?: Assessment; final?: boolean }) {
   return (
     <span className="whitespace-nowrap">
       <b className={a.passed ? "text-foreground" : "text-destructive"}>{p}%</b>
-      {final && <span className="ml-1 text-xs text-muted-foreground">· Teacher {a.teacher_score != null ? `${a.teacher_score}%` : "pending"}</span>}
+      {final && <span className="ms-1 text-xs text-muted-foreground">· Teacher {a.teacher_score != null ? `${a.teacher_score}%` : "pending"}</span>}
     </span>
   );
 }
@@ -66,27 +66,27 @@ export default function TeacherGroupsOverview() {
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="border bg-card p-4"><Users className="h-5 w-5 text-primary" /><p className="mt-2 font-serif text-2xl font-bold">{students.length}</p><p className="text-xs text-muted-foreground">Students in my groups</p></div>
-        <div className="border bg-card p-4"><ClipboardCheck className="h-5 w-5 text-destructive" /><p className="mt-2 font-serif text-2xl font-bold">{waiting}</p><p className="text-xs text-muted-foreground">Finals waiting for my grade</p></div>
-        <div className="border bg-card p-4"><Award className="h-5 w-5 text-primary" /><p className="mt-2 font-serif text-2xl font-bold">{certified}</p><p className="text-xs text-muted-foreground">Certified students</p></div>
+        <div className="rounded-xl border bg-card p-4"><p className="flex items-center gap-1.5 text-sm text-muted-foreground"><Users className="h-3.5 w-3.5" />Students in my groups</p><p className="mt-1 text-2xl font-semibold tabular-nums">{students.length}</p></div>
+        <div className="rounded-xl border bg-card p-4"><p className="flex items-center gap-1.5 text-sm text-muted-foreground"><ClipboardCheck className="h-3.5 w-3.5" />Finals waiting for my grade</p><p className="mt-1 text-2xl font-semibold tabular-nums">{waiting}</p></div>
+        <div className="rounded-xl border bg-card p-4"><p className="flex items-center gap-1.5 text-sm text-muted-foreground"><Award className="h-3.5 w-3.5" />Certified students</p><p className="mt-1 text-2xl font-semibold tabular-nums">{certified}</p></div>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="font-serif text-xl font-bold">My groups & exam scores</h2>
-        <div className="relative w-full sm:w-64"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search students" className="pl-9" /></div>
+        <h2 className="text-base font-semibold">My groups & exam scores</h2>
+        <div className="relative w-full sm:w-64"><Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search students" className="min-h-10 ps-9" /></div>
       </div>
 
-      {groups.length === 0 ? <div className="border bg-card p-10 text-center text-sm text-muted-foreground">No students assigned to your groups yet.</div> :
+      {groups.length === 0 ? <div className="rounded-xl border bg-card p-10 text-center text-sm text-muted-foreground">No students assigned to your groups yet.</div> :
         groups.map(([id, g]) => (
-          <section key={id} className="overflow-hidden border bg-card">
-            <div className="flex items-center justify-between border-b border-l-4 border-l-destructive bg-muted/20 px-4 py-3">
-              <div><h3 className="font-serif text-lg font-bold">{g.title}</h3>{g.days && <p className="text-xs text-muted-foreground">{g.days}</p>}</div>
+          <section key={id} className="overflow-hidden rounded-xl border bg-card">
+            <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
+              <div><h3 className="text-base font-semibold">{g.title}</h3>{g.days && <p className="text-xs text-muted-foreground">{g.days}</p>}</div>
               <span className="text-sm text-muted-foreground">{g.list.length} student{g.list.length === 1 ? "" : "s"}</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr className="border-b"><th className="px-4 py-2">Student</th><th className="px-4 py-2">Lessons</th><th className="px-4 py-2">Accuracy</th><th className="px-4 py-2">Month 1</th><th className="px-4 py-2">Month 2</th><th className="px-4 py-2">Final (online · teacher)</th><th className="px-4 py-2">Last active</th></tr>
+                <thead className="text-start text-sm text-muted-foreground">
+                  <tr className="border-b"><th className="px-4 py-2 text-start font-medium">Student</th><th className="px-4 py-2 text-start font-medium">Lessons</th><th className="px-4 py-2 text-start font-medium">Accuracy</th><th className="px-4 py-2 text-start font-medium">Month 1</th><th className="px-4 py-2 text-start font-medium">Month 2</th><th className="px-4 py-2 text-start font-medium">Final (online · teacher)</th><th className="px-4 py-2 text-start font-medium">Last active</th></tr>
                 </thead>
                 <tbody>
                   {g.list.map((s) => {

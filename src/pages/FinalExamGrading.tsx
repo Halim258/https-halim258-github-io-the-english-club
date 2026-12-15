@@ -59,7 +59,7 @@ export default function FinalExamGrading() {
       <Link to={role === "admin" ? "/admin" : "/teacher-dashboard"} className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary">
         <ArrowLeft className="h-4 w-4" /> Back to dashboard
       </Link>
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-destructive">Final exams · Part 2</p>
+      <p className="text-xs font-bold text-destructive">Final exams · Part 2</p>
       <h1 className="mt-1 font-serif text-3xl font-bold">Teacher grading</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Students below passed the website part of their final exam. After you finish part 2 with them, enter their grade. {PASS_MARK}% or more passes the level and unlocks their certificate.</p>
 
@@ -67,7 +67,7 @@ export default function FinalExamGrading() {
         {([["waiting", "Waiting for grade"], ["graded", "Graded"], ["online", "Not passed online yet"]] as const).map(([k, l]) => (
           <button key={k} onClick={() => setTab(k)} className={`border p-3 text-left transition-colors ${tab === k ? "border-foreground bg-foreground text-background" : "bg-card hover:bg-muted/40"}`}>
             <p className="font-serif text-2xl font-bold">{groups[k].length}</p>
-            <p className="text-[11px] font-semibold uppercase tracking-wider opacity-80">{l}</p>
+            <p className="text-[11px] font-semibold opacity-80">{l}</p>
           </button>
         ))}
       </div>

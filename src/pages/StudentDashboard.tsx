@@ -72,11 +72,6 @@ interface InProgressRow {
 }
 
 const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
-const LEVEL_COLORS: Record<string, string> = {
-  A1: "from-emerald-400 to-emerald-600", A2: "from-teal-400 to-teal-600",
-  B1: "from-blue-400 to-blue-600", B2: "from-indigo-400 to-indigo-600",
-  C1: "from-violet-400 to-violet-600", C2: "from-purple-400 to-purple-600",
-};
 
 const BADGES: Record<string, { icon: React.ElementType; label: string; desc: string }> = {
   first_test: { icon: GraduationCap, label: "First Test", desc: "Completed your first placement test" },
@@ -88,12 +83,12 @@ const BADGES: Record<string, { icon: React.ElementType; label: string; desc: str
 };
 
 const quickActions = [
-  { icon: BookOpen, label: "Courses", to: "/courses", color: "from-primary/15 to-primary/5", iconColor: "text-primary" },
-  { icon: Brain, label: "AI Tutor", to: "/ai-tutor", color: "from-violet-500/15 to-violet-500/5", iconColor: "text-violet-600 dark:text-violet-400" },
-  { icon: Mic2, label: "Speaking", to: "/practice", color: "from-rose-500/15 to-rose-500/5", iconColor: "text-rose-600 dark:text-rose-400" },
-  { icon: Target, label: "Vocab Quiz", to: "/vocab-quiz", color: "from-purple-500/15 to-purple-500/5", iconColor: "text-purple-600 dark:text-purple-400" },
-  { icon: PenLine, label: "Idioms", to: "/idioms", color: "from-amber-500/15 to-amber-500/5", iconColor: "text-amber-600 dark:text-amber-400" },
-  { icon: Trophy, label: "Leaderboard", to: "/leaderboard", color: "from-emerald-500/15 to-emerald-500/5", iconColor: "text-emerald-600 dark:text-emerald-400" },
+  { icon: BookOpen, label: "Courses", to: "/courses" },
+  { icon: Brain, label: "AI Tutor", to: "/ai-tutor" },
+  { icon: Mic2, label: "Speaking", to: "/practice" },
+  { icon: Target, label: "Vocab Quiz", to: "/vocab-quiz" },
+  { icon: PenLine, label: "Idioms", to: "/idioms" },
+  { icon: Trophy, label: "Leaderboard", to: "/leaderboard" },
 ];
 
 const dailyTips = [
@@ -256,268 +251,202 @@ export default function StudentDashboard() {
 
   const greeting = new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening";
 
+  const completedKeys = new Set(
+    progress.filter(p => p.completed).map(p => `${p.level_id}-${p.lesson_number}`)
+  );
+  const started = inProgress
+    .filter(r => r.total > 0 && (r.reached + 1) < r.total && !completedKeys.has(r.lesson_key))
+    .slice(0, 12);
+
   return (
     <div className="container mx-auto px-4 py-6 md:py-10 pb-24 md:pb-10">
       <OnboardingWelcome />
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <p className="text-sm text-muted-foreground font-medium mb-1">Good {greeting} 👋</p>
-          <h1 className="text-3xl md:text-4xl font-bold font-display">
+      {/* Page header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div className="min-w-0">
+          <p className="text-sm text-muted-foreground mb-1">Good {greeting} 👋</p>
+          <h1 className="text-2xl md:text-3xl font-semibold">
             {profile.full_name ? `${profile.full_name}` : "Welcome back!"}
           </h1>
-        </motion.div>
+          <p className="text-sm text-muted-foreground mt-1">Your lessons, level and study progress in one place.</p>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild className="gap-2"><Link to="/student-portal">Open my lessons & exams<ArrowRight className="h-4 w-4" /></Link></Button>
-          <Button variant="outline" size="sm" onClick={handleLogout} className="rounded-full text-muted-foreground hover:text-destructive hover:border-destructive/30 transition-colors">
-            <LogOut className="h-4 w-4 mr-1.5" /> Log Out
+          <Button variant="ghost" onClick={handleLogout} className="text-muted-foreground">
+            <LogOut className="h-4 w-4 me-1.5" /> Log Out
           </Button>
         </div>
       </div>
 
-      {/* In Progress — every lesson the student has started */}
-      {(() => {
-        const completedKeys = new Set(
-          progress.filter(p => p.completed).map(p => `${p.level_id}-${p.lesson_number}`)
-        );
-        const started = inProgress
-          .filter(r => r.total > 0 && (r.reached + 1) < r.total && !completedKeys.has(r.lesson_key))
-          .slice(0, 12);
-        if (started.length === 0) return null;
-        return (
-          <FadeInUp delay={0.06}>
-            <div className="rounded-2xl border bg-card p-5 shadow-soft mb-6">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold font-display flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-primary" />
-                  Pick Up Where You Left Off
-                </h2>
-                <span className="text-[10px] text-muted-foreground">{started.length} in progress</span>
+      {/* Lead: continue where you left off + current level */}
+      <div className="grid gap-4 lg:grid-cols-3 mb-6 [&>*]:min-w-0">
+        {/* In Progress — every lesson the student has started */}
+        <section className="lg:col-span-2 rounded-xl border bg-card p-5">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <h2 className="text-base font-semibold flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-primary" />
+              Pick Up Where You Left Off
+            </h2>
+            {started.length > 0 && (
+              <span className="text-xs text-muted-foreground">{started.length} in progress</span>
+            )}
+          </div>
+          {started.length === 0 ? (
+            <div className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+              No lesson in progress right now.{" "}
+              <Link to="/courses" className="font-medium text-primary hover:underline">Browse courses</Link>
+            </div>
+          ) : (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {started.map((r) => {
+                const dash = r.lesson_key.lastIndexOf("-");
+                const levelId = r.lesson_key.slice(0, dash);
+                const lessonNum = r.lesson_key.slice(dash + 1);
+                const pct = Math.min(100, Math.round(((r.reached + 1) / Math.max(1, r.total)) * 100));
+                return (
+                  <Link
+                    key={r.lesson_key}
+                    to={`/courses/${levelId}/${lessonNum}/slides`}
+                    className="rounded-lg border p-3 hover:border-primary/40 hover:bg-muted/40 transition-colors"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-xs font-semibold text-primary shrink-0">{levelId.toUpperCase()}</span>
+                        <span className="text-sm font-medium truncate">Lesson {lessonNum}</span>
+                      </div>
+                      <span className="text-xs font-medium text-muted-foreground shrink-0">{pct}%</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-muted overflow-hidden mb-2">
+                      <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>Slide {r.reached + 1} of {r.total}</span>
+                      <span>{formatRelativeTime(r.updated_at)}</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* CEFR Level */}
+        <section className="rounded-xl border bg-card p-5">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <h2 className="text-base font-semibold flex items-center gap-2">
+              <GraduationCap className="h-4 w-4 text-primary" />
+              Your CEFR Level
+            </h2>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/placement-test">
+                Take Test <ArrowRight className="ms-1 h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          </div>
+
+          {latestResult ? (
+            <div className="flex items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-highlight">
+                <span className="text-xl font-semibold text-highlight-foreground font-display">{latestResult.cefr_level}</span>
               </div>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {started.map((r) => {
-                  const dash = r.lesson_key.lastIndexOf("-");
-                  const levelId = r.lesson_key.slice(0, dash);
-                  const lessonNum = r.lesson_key.slice(dash + 1);
-                  const pct = Math.min(100, Math.round(((r.reached + 1) / Math.max(1, r.total)) * 100));
-                  return (
-                    <Link
-                      key={r.lesson_key}
-                      to={`/courses/${levelId}/${lessonNum}/slides`}
-                      className="rounded-xl border bg-muted/20 p-3 hover:bg-primary/5 hover:border-primary/20 transition-all group"
-                    >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-[10px] font-bold uppercase text-primary shrink-0">{levelId}</span>
-                          <span className="text-xs font-semibold truncate">Lesson {lessonNum}</span>
-                        </div>
-                        <span className="text-[10px] font-semibold text-primary shrink-0">{pct}%</span>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-muted overflow-hidden mb-1.5">
-                        <div className="h-full rounded-full bg-gradient-to-r from-primary to-accent" style={{ width: `${pct}%` }} />
-                      </div>
-                      <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                        <span>Slide {r.reached + 1} of {r.total}</span>
-                        <span className="opacity-70">{formatRelativeTime(r.updated_at)}</span>
-                      </div>
-                    </Link>
-                  );
-                })}
+              <div className="min-w-0 flex-1">
+                <p className="text-sm text-muted-foreground">Current level</p>
+                <p className="text-lg font-semibold">{latestResult.cefr_level}</p>
+                <p className="text-xs text-muted-foreground">
+                  Last score: {latestResult.score}/{latestResult.total_questions} ({Math.round((latestResult.score / latestResult.total_questions) * 100)}%)
+                </p>
+                {levelImproved && (
+                  <span className="inline-flex items-center gap-1 mt-1 text-xs font-medium text-primary">
+                    <TrendingUp className="h-3 w-3" /> Improved from {previousResult!.cefr_level}!
+                  </span>
+                )}
               </div>
             </div>
-          </FadeInUp>
-        );
-      })()}
+          ) : (
+            <div className="py-4">
+              <p className="text-sm text-muted-foreground mb-3">Take a placement test to discover your level</p>
+              <Button asChild size="sm">
+                <Link to="/placement-test">Start Test</Link>
+              </Button>
+            </div>
+          )}
 
-      {/* Daily Tip Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border bg-gradient-to-r from-primary/8 via-accent/5 to-primary/8 p-4 mb-6 flex items-center gap-3"
-      >
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15">
-          <Sparkles className="h-5 w-5 text-primary" />
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-primary mb-0.5">Daily Learning Tip</p>
-          <p className="text-sm text-muted-foreground">{todayTip}</p>
-        </div>
-      </motion.div>
+          {testResults.length > 1 && (
+            <div className="mt-4 pt-4 border-t">
+              <p className="text-xs font-medium text-muted-foreground mb-2 flex items-center gap-1">
+                <History className="h-3 w-3" /> Test History
+              </p>
+              <div className="flex gap-2 flex-wrap">
+                {[...testResults].reverse().map((t, i) => (
+                  <div key={t.id} className={`rounded-lg border px-3 py-1.5 text-xs ${i === 0 ? "border-primary/40 bg-muted/40" : ""}`}>
+                    <span className="font-semibold">{t.cefr_level}</span>
+                    <span className="text-muted-foreground ms-1">{Math.round((t.score / t.total_questions) * 100)}%</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
-      <LearningBadge className="mb-6" />
+          {latestResult && (
+            <div className="mt-4 pt-4 border-t">
+              <p className="text-sm text-muted-foreground mb-3">
+                Continue with {latestResult.cefr_level} level courses
+              </p>
+              <Button asChild variant="outline" size="sm" className="w-full">
+                <Link to={`/courses/${latestResult.cefr_level.toLowerCase()}`}>
+                  Go to {latestResult.cefr_level} <ArrowRight className="ms-1 h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </div>
+          )}
+        </section>
+      </div>
 
       {/* Quick Stats with XP & Streak */}
-
       <div className="grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-6 mb-6">
         {[
-          { icon: BookOpen, label: "Lessons Done", value: completedLessons.toString(), accent: "from-primary/15 to-primary/5", iconColor: "text-primary" },
-          { icon: Target, label: "Avg Accuracy", value: scoredAll.length ? `${overallAccuracy}%` : "—", accent: "from-blue-500/15 to-blue-500/5", iconColor: "text-blue-600 dark:text-blue-400" },
-          { icon: Clock, label: "Time Studied", value: formatDuration(totalMinutes), accent: "from-sky-500/15 to-sky-500/5", iconColor: "text-sky-600 dark:text-sky-400" },
-          { icon: Flame, label: "Streak", value: xp ? `${xp.current_streak}d` : "0d", accent: "from-orange-500/15 to-orange-500/5", iconColor: "text-orange-600 dark:text-orange-400" },
-          { icon: Zap, label: "Total XP", value: xp ? xp.total_xp.toLocaleString() : "0", accent: "from-amber-500/15 to-amber-500/5", iconColor: "text-amber-600 dark:text-amber-400" },
-          { icon: Award, label: "Badges", value: achievements.length.toString(), accent: "from-emerald-500/15 to-emerald-500/5", iconColor: "text-emerald-600 dark:text-emerald-400" },
-        ].map((s, i) => (
-          <motion.div
-            key={s.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.06 }}
-            className="rounded-2xl border bg-card p-4 shadow-soft hover:shadow-card transition-all duration-300 group"
-          >
-            <div className="flex items-center gap-3">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${s.accent} group-hover:scale-110 transition-transform duration-300`}>
-                <s.icon className={`h-4 w-4 ${s.iconColor}`} />
-              </div>
-              <div>
-                <p className="text-2xl font-bold font-display tracking-tight">{s.value}</p>
-                <p className="text-[10px] text-muted-foreground font-medium">{s.label}</p>
-              </div>
-            </div>
-          </motion.div>
+          { icon: BookOpen, label: "Lessons Done", value: completedLessons.toString() },
+          { icon: Target, label: "Avg Accuracy", value: scoredAll.length ? `${overallAccuracy}%` : "—" },
+          { icon: Clock, label: "Time Studied", value: formatDuration(totalMinutes) },
+          { icon: Flame, label: "Streak", value: xp ? `${xp.current_streak}d` : "0d" },
+          { icon: Zap, label: "Total XP", value: xp ? xp.total_xp.toLocaleString() : "0" },
+          { icon: Award, label: "Badges", value: achievements.length.toString() },
+        ].map((s) => (
+          <div key={s.label} className="rounded-xl border bg-card p-4">
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <s.icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{s.label}</span>
+            </p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums">{s.value}</p>
+          </div>
         ))}
       </div>
 
+      <LearningBadge className="mb-6" />
       <StudyTargetCard className="mb-6" />
-      <StudyTimeCard />
-      <MyCertificates />
 
-
-      {/* Quick Actions */}
-      <FadeInUp delay={0.05}>
-        <div className="mb-6">
-          <h2 className="text-sm font-semibold font-display flex items-center gap-2 mb-3">
-            <Target className="h-4 w-4 text-primary" />
-            Quick Actions
-          </h2>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-            {quickActions.map((a, i) => (
-              <Link
-                key={a.to}
-                to={a.to}
-                className="flex flex-col items-center gap-2 rounded-xl border bg-card p-3 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-200 group"
-              >
-                <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${a.color} group-hover:scale-110 transition-transform`}>
-                  <a.icon className={`h-4.5 w-4.5 ${a.iconColor}`} />
-                </div>
-                <span className="text-[11px] font-medium text-muted-foreground group-hover:text-foreground transition-colors">{a.label}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </FadeInUp>
-
-      {/* Practice and goals, side by side on wide screens */}
-      <div className="mb-6 grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-        <FadeInUp delay={0.05}><DailyChallenge /></FadeInUp>
-        <FadeInUp delay={0.06}><StudyGoals /></FadeInUp>
-        <FadeInUp delay={0.08}><StudyStreakCalendar /></FadeInUp>
+      {/* Goals, streak and progress */}
+      <div className="mb-6 grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+        <FadeInUp delay={0.05}><StudyGoals /></FadeInUp>
+        <FadeInUp delay={0.06}><StudyStreakCalendar /></FadeInUp>
+        <FadeInUp delay={0.08}><DailyChallenge /></FadeInUp>
         <FadeInUp delay={0.09}><LibraryProgressCard /></FadeInUp>
       </div>
 
-      {/* Recently Completed */}
-      {progress.filter(p => p.completed).length > 0 && (
-        <FadeInUp delay={0.05}>
-          <div className="rounded-2xl border bg-card p-5 shadow-soft mb-6">
-            <h2 className="text-sm font-semibold font-display flex items-center gap-2 mb-3">
-              <Clock className="h-4 w-4 text-primary" />
-              Recently Completed
-            </h2>
-            <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-              {progress
-                .filter(p => p.completed)
-                .slice(0, 8)
-                .map((p) => (
-                  <Link
-                    key={`${p.level_id}-${p.lesson_number}`}
-                    to={`/courses/${p.level_id}/${p.lesson_number}/slides`}
-                    className="shrink-0 flex items-center gap-2 rounded-xl border bg-muted/30 px-3 py-2 hover:bg-primary/5 hover:border-primary/20 transition-all group"
-                  >
-                    <span className="text-[10px] font-bold uppercase text-primary">{p.level_id}</span>
-                    <span className="text-xs font-medium">L{p.lesson_number}</span>
-                    {p.score !== null && (
-                      <span className="text-[10px] text-muted-foreground">{p.score}%</span>
-                    )}
-                    <ArrowRight className="h-3 w-3 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </Link>
-                ))}
-            </div>
-          </div>
-        </FadeInUp>
-      )}
+      <StudyTimeCard />
 
-      <StudentActivitySection userId={user?.id} />
-
-      <div className="grid gap-4 lg:gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 lg:gap-6 lg:grid-cols-3 mb-6">
         {/* Left Column */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* CEFR Level */}
-          <FadeInUp>
-            <div className="rounded-2xl border bg-card p-6 shadow-soft">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-semibold font-display flex items-center gap-2">
-                  <GraduationCap className="h-4 w-4 text-primary" />
-                  Your CEFR Level
-                </h2>
-                <Link to="/placement-test">
-                  <Button variant="outline" size="sm" className="rounded-full text-xs">
-                    Take Test <ArrowRight className="ml-1 h-3 w-3" />
-                  </Button>
-                </Link>
-              </div>
-
-              {latestResult ? (
-                <div className="flex items-center gap-5">
-                  <div className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${LEVEL_COLORS[latestResult.cefr_level]} shadow-lg`}>
-                    <span className="text-xl font-bold text-white font-display">{latestResult.cefr_level}</span>
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-bold font-display text-lg">{latestResult.cefr_level}</p>
-                    <p className="text-xs text-muted-foreground">
-                      Last score: {latestResult.score}/{latestResult.total_questions} ({Math.round((latestResult.score / latestResult.total_questions) * 100)}%)
-                    </p>
-                    {levelImproved && (
-                      <span className="inline-flex items-center gap-1 mt-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                        <TrendingUp className="h-3 w-3" /> Improved from {previousResult!.cefr_level}!
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center py-4">
-                  <p className="text-sm text-muted-foreground mb-2">Take a placement test to discover your level</p>
-                  <Link to="/placement-test">
-                    <Button size="sm" className="rounded-full">Start Test</Button>
-                  </Link>
-                </div>
-              )}
-
-              {testResults.length > 1 && (
-                <div className="mt-4 pt-4 border-t">
-                  <p className="text-xs font-semibold text-muted-foreground mb-2 flex items-center gap-1">
-                    <History className="h-3 w-3" /> Test History
-                  </p>
-                  <div className="flex gap-2 flex-wrap">
-                    {[...testResults].reverse().map((t, i) => (
-                      <div key={t.id} className={`rounded-lg border px-3 py-1.5 text-xs ${i === 0 ? "border-primary bg-primary/5" : ""}`}>
-                        <span className="font-bold">{t.cefr_level}</span>
-                        <span className="text-muted-foreground ml-1">{Math.round((t.score / t.total_questions) * 100)}%</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </FadeInUp>
-
+        <div className="lg:col-span-2 space-y-6 min-w-0">
           {/* Lesson Progress */}
           <FadeInUp delay={0.1}>
-            <div className="rounded-2xl border bg-card p-6 shadow-soft">
+            <div className="rounded-xl border bg-card p-5">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-semibold font-display flex items-center gap-2">
+                <h2 className="text-base font-semibold flex items-center gap-2">
                   <BarChart3 className="h-4 w-4 text-primary" />
                   Lesson Progress
                 </h2>
-                <span className="text-xs font-semibold text-primary">
+                <span className="text-sm text-muted-foreground tabular-nums">
                   {totalCompletedAll}/{totalLessonsAll} · {overallPercent}%
                 </span>
               </div>
@@ -526,7 +455,7 @@ export default function StudentDashboard() {
                   initial={{ width: 0 }}
                   animate={{ width: `${overallPercent}%` }}
                   transition={{ duration: 0.9 }}
-                  className="h-full rounded-full bg-gradient-to-r from-primary via-primary to-accent"
+                  className="h-full rounded-full bg-primary"
                 />
               </div>
               <div className="space-y-3">
@@ -537,7 +466,7 @@ export default function StudentDashboard() {
                     <Link
                       key={lp.level}
                       to={done ? `/courses/${lp.level}` : `/courses/${lp.level}/${lp.nextLesson}/slides`}
-                      className="group block rounded-xl border border-transparent p-2 -m-2 hover:border-primary/20 hover:bg-muted/40 transition-colors"
+                      className="group block rounded-lg border border-transparent p-2 -m-2 hover:border-border hover:bg-muted/40 transition-colors"
                     >
                       <CourseProgress
                         variant="row"
@@ -562,16 +491,16 @@ export default function StudentDashboard() {
         </div>
 
         {/* Right Sidebar */}
-        <div className="space-y-6">
+        <div className="space-y-6 min-w-0">
           {/* Bookmarks */}
           <FadeInUp delay={0.15}>
-            <div className="rounded-2xl border bg-card p-6 shadow-soft">
-              <h2 className="text-base font-semibold font-display flex items-center gap-2 mb-4">
+            <div className="rounded-xl border bg-card p-5">
+              <h2 className="text-base font-semibold flex items-center gap-2 mb-4">
                 <Bookmark className="h-4 w-4 text-primary" />
                 Saved Lessons
               </h2>
               {bookmarks.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-4">
+                <p className="text-sm text-muted-foreground py-2">
                   No bookmarks yet. Save lessons to find them here.
                 </p>
               ) : (
@@ -580,13 +509,13 @@ export default function StudentDashboard() {
                     <Link
                       key={`${b.level_id}-${b.lesson_number}`}
                       to={`/courses/${b.level_id}/${b.lesson_number}`}
-                      className="flex items-center justify-between rounded-lg border p-3 hover:bg-muted/30 transition-colors group"
+                      className="flex min-h-10 items-center justify-between rounded-lg border p-3 hover:bg-muted/40 transition-colors group"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold uppercase text-primary">{b.level_id}</span>
+                        <span className="text-xs font-semibold text-primary">{b.level_id.toUpperCase()}</span>
                         <span className="text-sm">Lesson {b.lesson_number}</span>
                       </div>
-                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors rtl:rotate-180" />
                     </Link>
                   ))}
                 </div>
@@ -596,8 +525,8 @@ export default function StudentDashboard() {
 
           {/* Achievements */}
           <FadeInUp delay={0.2}>
-            <div className="rounded-2xl border bg-card p-6 shadow-soft">
-              <h2 className="text-base font-semibold font-display flex items-center gap-2 mb-4">
+            <div className="rounded-xl border bg-card p-5">
+              <h2 className="text-base font-semibold flex items-center gap-2 mb-4">
                 <Award className="h-4 w-4 text-primary" />
                 Achievements
               </h2>
@@ -605,42 +534,84 @@ export default function StudentDashboard() {
                 {Object.entries(BADGES).map(([key, badge]) => {
                   const earned = achievements.some((a) => a.badge_key === key);
                   return (
-                    <motion.div
+                    <div
                       key={key}
-                      whileHover={earned ? { scale: 1.08 } : {}}
-                      className={`flex flex-col items-center gap-1 rounded-xl p-3 text-center transition-all ${
-                        earned ? "bg-primary/10 border border-primary/20 shadow-sm" : "bg-muted/30 opacity-40"
+                      className={`flex flex-col items-center gap-1 rounded-lg border p-3 text-center ${
+                        earned ? "bg-highlight/15 border-highlight/50" : "bg-muted/30 opacity-50"
                       }`}
                       title={badge.desc}
                     >
-                      <badge.icon className={`h-5 w-5 ${earned ? "text-primary" : "text-muted-foreground"}`} />
-                      <span className="text-[10px] font-semibold leading-tight">{badge.label}</span>
-                    </motion.div>
+                      <badge.icon className={`h-5 w-5 ${earned ? "text-foreground" : "text-muted-foreground"}`} />
+                      <span className="text-xs font-medium leading-tight">{badge.label}</span>
+                    </div>
                   );
                 })}
               </div>
             </div>
           </FadeInUp>
+        </div>
+      </div>
 
-          {/* Recommended */}
-          {latestResult && (
-            <FadeInUp delay={0.25}>
-              <div className="rounded-2xl border bg-gradient-to-br from-primary/10 to-primary/5 p-6 shadow-soft">
-                <div className="flex items-center gap-2 mb-2">
-                  <Sparkles className="h-4 w-4 text-primary" />
-                  <h3 className="text-sm font-semibold font-display">Recommended</h3>
-                </div>
-                <p className="text-xs text-muted-foreground mb-3">
-                  Continue with {latestResult.cefr_level} level courses
-                </p>
-                <Link to={`/courses/${latestResult.cefr_level.toLowerCase()}`}>
-                  <Button size="sm" className="rounded-full w-full font-semibold">
-                    Go to {latestResult.cefr_level} <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                  </Button>
-                </Link>
-              </div>
-            </FadeInUp>
-          )}
+      {/* Recently Completed */}
+      {progress.filter(p => p.completed).length > 0 && (
+        <FadeInUp delay={0.05}>
+          <div className="rounded-xl border bg-card p-5 mb-6">
+            <h2 className="text-base font-semibold flex items-center gap-2 mb-3">
+              <Clock className="h-4 w-4 text-primary" />
+              Recently Completed
+            </h2>
+            <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
+              {progress
+                .filter(p => p.completed)
+                .slice(0, 8)
+                .map((p) => (
+                  <Link
+                    key={`${p.level_id}-${p.lesson_number}`}
+                    to={`/courses/${p.level_id}/${p.lesson_number}/slides`}
+                    className="shrink-0 flex min-h-10 items-center gap-2 rounded-lg border px-3 py-2 hover:bg-muted/40 transition-colors group"
+                  >
+                    <span className="text-xs font-semibold text-primary">{p.level_id.toUpperCase()}</span>
+                    <span className="text-sm font-medium">L{p.lesson_number}</span>
+                    {p.score !== null && (
+                      <span className="text-xs text-muted-foreground">{p.score}%</span>
+                    )}
+                    <ArrowRight className="h-3 w-3 text-muted-foreground group-hover:text-primary transition-colors rtl:rotate-180" />
+                  </Link>
+                ))}
+            </div>
+          </div>
+        </FadeInUp>
+      )}
+
+      {/* Quick Actions */}
+      <FadeInUp delay={0.05}>
+        <div className="mb-6">
+          <h2 className="text-base font-semibold mb-3">Quick Actions</h2>
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            {quickActions.map((a) => (
+              <Link
+                key={a.to}
+                to={a.to}
+                className="flex flex-col items-center gap-2 rounded-xl border bg-card p-3 hover:border-primary/40 hover:bg-muted/40 transition-colors group"
+              >
+                <a.icon className="h-5 w-5 text-primary" />
+                <span className="text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">{a.label}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </FadeInUp>
+
+      <MyCertificates />
+
+      <StudentActivitySection userId={user?.id} />
+
+      {/* Daily Tip */}
+      <div className="rounded-xl border bg-card p-4 flex items-start gap-3">
+        <Sparkles className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
+        <div>
+          <p className="text-sm font-medium mb-0.5">Daily Learning Tip</p>
+          <p className="text-sm text-muted-foreground">{todayTip}</p>
         </div>
       </div>
     </div>

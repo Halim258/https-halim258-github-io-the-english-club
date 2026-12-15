@@ -155,7 +155,7 @@ export default function AdminFinance({ income, outcome, onRefresh }: Props) {
       </div>
       <div className="overflow-x-auto">
         <table className="hidden w-full text-sm md:table">
-          <thead><tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase"><th className="p-3">Date</th><th className="p-3">Amount</th><th className="p-3">Reason</th><th className="p-3">Category</th><th className="p-3 text-center">Actions</th></tr></thead>
+          <thead><tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground"><th className="p-3">Date</th><th className="p-3">Amount</th><th className="p-3">Reason</th><th className="p-3">Category</th><th className="p-3 text-center">Actions</th></tr></thead>
           <tbody>
             {data.slice(pageNum * perPage, (pageNum + 1) * perPage).map(r => (
               <tr key={r.id} className="border-b last:border-0 hover:bg-muted/20">
@@ -199,17 +199,17 @@ export default function AdminFinance({ income, outcome, onRefresh }: Props) {
         <div className="rounded-xl border bg-card p-5 shadow-soft">
           <div className="flex items-center gap-2 mb-1"><TrendingUp className="h-4 w-4 text-emerald-600" /><span className="text-xs text-muted-foreground">Total Income</span></div>
           <p className="text-2xl font-bold font-display text-emerald-600">{totalIncome.toLocaleString()} ج.م</p>
-          <p className="text-[10px] text-muted-foreground mt-1">{income.length} transactions</p>
+          <p className="text-xs text-muted-foreground mt-1">{income.length} transactions</p>
         </div>
         <div className="rounded-xl border bg-card p-5 shadow-soft">
           <div className="flex items-center gap-2 mb-1"><TrendingDown className="h-4 w-4 text-red-600" /><span className="text-xs text-muted-foreground">Total Expenses</span></div>
           <p className="text-2xl font-bold font-display text-red-600">{totalExpenses.toLocaleString()} ج.م</p>
-          <p className="text-[10px] text-muted-foreground mt-1">{outcome.length} transactions</p>
+          <p className="text-xs text-muted-foreground mt-1">{outcome.length} transactions</p>
         </div>
         <div className="rounded-xl border bg-card p-5 shadow-soft">
           <div className="flex items-center gap-2 mb-1"><DollarSign className="h-4 w-4 text-primary" /><span className="text-xs text-muted-foreground">Net Profit</span></div>
           <p className={`text-2xl font-bold font-display ${netProfit >= 0 ? "text-emerald-600" : "text-red-600"}`}>{netProfit.toLocaleString()} ج.م</p>
-          <p className="text-[10px] text-muted-foreground mt-1">{netProfit >= 0 ? "Profitable" : "Loss"}</p>
+          <p className="text-xs text-muted-foreground mt-1">{netProfit >= 0 ? "Profitable" : "Loss"}</p>
         </div>
       </div>
 
@@ -307,7 +307,7 @@ export default function AdminFinance({ income, outcome, onRefresh }: Props) {
                       {r.type === "income" ? <TrendingUp className="h-4 w-4 text-emerald-600" /> : <TrendingDown className="h-4 w-4 text-red-600" />}
                       <div>
                         <p className="text-sm font-medium">{r.reason || (r.type === "income" ? "Income" : "Expense")}</p>
-                        <p className="text-[10px] text-muted-foreground">{r.category || "—"} • {r.date ? new Date(r.date).toLocaleDateString("en-GB") : "—"}</p>
+                        <p className="text-xs text-muted-foreground">{r.category || "—"} • {r.date ? new Date(r.date).toLocaleDateString("en-GB") : "—"}</p>
                       </div>
                     </div>
                     <span className={`font-mono font-bold text-sm ${r.type === "income" ? "text-emerald-600" : "text-red-600"}`}>
@@ -470,7 +470,7 @@ export default function AdminFinance({ income, outcome, onRefresh }: Props) {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b bg-muted/30 text-xs font-semibold text-muted-foreground uppercase">
+                    <tr className="border-b bg-muted/30 text-xs font-semibold text-muted-foreground">
                       <th className="p-3 text-left">Month</th>
                       <th className="p-3 text-right">Revenue</th>
                       <th className="p-3 text-right">Variable</th>

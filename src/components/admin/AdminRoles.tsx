@@ -220,7 +220,7 @@ export default function AdminRoles() {
                       </div>
                       <div>
                         <p className="text-sm font-medium">{profiles[r.user_id] || "Unknown"}</p>
-                        <p className="text-[10px] text-muted-foreground">{r.user_id.slice(0, 12)}...</p>
+                        <p className="text-xs text-muted-foreground">{r.user_id.slice(0, 12)}...</p>
                       </div>
                     </div>
                   </TableCell>

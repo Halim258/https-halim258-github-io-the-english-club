@@ -66,10 +66,10 @@ export default function StudentAnswersReview() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold flex items-center gap-2">
-            <MessageCircle className="h-5 w-5 text-primary" />
+          <h2 className="text-base font-semibold flex items-center gap-2">
+            <MessageCircle className="h-4 w-4 text-primary" />
             Student Discussion Answers
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
@@ -79,7 +79,7 @@ export default function StudentAnswersReview() {
         <select
           value={filterCourse}
           onChange={(e) => setFilterCourse(e.target.value)}
-          className="rounded-lg border bg-card px-3 py-2 text-sm"
+          className="min-h-10 rounded-lg border border-input bg-background px-3 py-2 text-sm"
         >
           <option value="all">All Courses</option>
           {Object.entries(COURSE_LABELS).map(([k, v]) => (
@@ -89,24 +89,24 @@ export default function StudentAnswersReview() {
       </div>
 
       {Object.keys(grouped).length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground">
-          <MessageCircle className="h-12 w-12 mx-auto mb-3 opacity-30" />
+        <div className="rounded-xl border bg-card text-center py-12 text-muted-foreground">
+          <MessageCircle className="h-8 w-8 mx-auto mb-3 opacity-40" />
           <p className="font-medium">No answers yet</p>
           <p className="text-sm">Students' discussion answers will appear here.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {Object.entries(grouped).map(([studentName, studentAnswers]) => (
-            <div key={studentName} className="rounded-xl border bg-card shadow-sm overflow-hidden">
+            <div key={studentName} className="rounded-xl border bg-card overflow-hidden">
               <button
                 onClick={() => setExpandedId(expandedId === studentName ? null : studentName)}
-                className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/50 transition-colors"
+                className="w-full min-h-12 flex items-center justify-between px-4 py-3 hover:bg-muted/50 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10">
-                    <User className="h-4 w-4 text-primary" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-muted">
+                    <User className="h-4 w-4 text-muted-foreground" />
                   </div>
-                  <div className="text-left">
+                  <div className="text-start">
                     <p className="font-medium text-sm">{studentName}</p>
                     <p className="text-xs text-muted-foreground">{studentAnswers.length} answers</p>
                   </div>
@@ -119,10 +119,10 @@ export default function StudentAnswersReview() {
                   {studentAnswers.map((a) => (
                     <div key={a.id} className="px-4 py-3">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-foreground">
+                        <span className="rounded-md border px-2 py-0.5 text-xs font-medium text-muted-foreground">
                           {COURSE_LABELS[a.level_id] || a.level_id} L{a.lesson_number}
                         </span>
-                        <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+                        <span className="text-xs text-muted-foreground flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
                           {new Date(a.updated_at).toLocaleDateString()}
                         </span>

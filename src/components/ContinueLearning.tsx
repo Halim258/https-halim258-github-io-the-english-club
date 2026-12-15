@@ -147,35 +147,35 @@ export default function ContinueLearning() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.3 }}
-      className="relative z-20 mx-auto -mt-3 mb-4 max-w-7xl px-4 sm:px-6 lg:px-8"
+      transition={{ duration: 0.4, delay: 0.2 }}
+      className="relative z-20 mx-auto mb-4 mt-6 max-w-7xl px-5 sm:px-8 md:mt-8"
     >
       <Link
         to={resumeTo}
-        className="group block border border-border bg-card px-4 py-4 shadow-sm transition-colors hover:bg-accent/40 sm:px-5"
+        className="group block rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 sm:p-5"
       >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
-          <div className="flex items-center gap-4 min-w-0">
-             <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-primary/25 bg-primary/5">
-              <Flame className="h-6 w-6 text-primary" />
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+              <Flame className="h-5 w-5 text-primary" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                {next.fresh ? "Start Learning" : "Continue Learning"}
+              <p className="text-sm font-medium text-primary">
+                {next.fresh ? "Start learning" : "Continue learning"}
               </p>
-              <p className="mt-1 font-display text-base font-bold text-foreground truncate group-hover:underline decoration-1 underline-offset-4">
+              <p className="mt-0.5 truncate text-base font-semibold text-foreground decoration-1 underline-offset-4 group-hover:underline">
                 Lesson {next.lesson_number}
                 {next.title && <span className="font-normal text-muted-foreground"> — {next.title}</span>}
               </p>
-              <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                {next.level_id} level
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {next.level_id.toUpperCase()} level
               </p>
             </div>
           </div>
-          <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-none border border-primary bg-primary px-5 py-2 text-[13px] font-semibold text-primary-foreground transition-colors group-hover:bg-primary/90 w-full sm:w-auto">
-            <BookOpen className="h-3.5 w-3.5" /> {next.fresh ? "Start" : "Resume"} <ArrowRight className="h-3.5 w-3.5" />
+          <span className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors group-hover:bg-primary/90 sm:w-auto">
+            <BookOpen className="h-4 w-4" /> {next.fresh ? "Start" : "Resume"} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </span>
         </div>
 

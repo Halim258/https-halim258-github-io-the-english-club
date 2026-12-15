@@ -43,7 +43,7 @@ export default function MobileBottomNav() {
             >
               <item.icon className="h-[22px] w-[22px]" strokeWidth={isActive ? 2.2 : 1.6} />
               <span
-                 className="mobile-compact-label max-w-full truncate font-editorial-mono text-[10px] font-semibold uppercase tracking-[0.04em]"
+                 className="mobile-compact-label max-w-full truncate font-editorial-mono text-[10px] font-semibold"
               >
                 {item.label}
               </span>

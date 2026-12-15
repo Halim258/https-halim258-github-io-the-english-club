@@ -289,7 +289,7 @@ export default function NotificationCenter() {
         <div className="space-y-6">
           {grouped.map((group) => (
             <div key={group.label}>
-              <div className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{group.label}</div>
+              <div className="mb-2 px-1 text-[11px] font-bold text-muted-foreground">{group.label}</div>
               <div className="space-y-2">
                 {group.items.map((n, i) => {
             const Icon = typeIcons[n.type] || Info;

@@ -45,15 +45,15 @@ export default function ExamPreparationCoursePlan() {
               .filter(unit => unit.week === week.week && (skill === "All" || unit.skill === skill) && (exam === "All" || unit.exam === exam || unit.exam === "Both"));
             if (!units.length) return null;
             return <section key={week.week} className="py-6">
-              <p className="text-xs font-semibold text-primary">Week {week.week}</p>
+              <p className="text-sm font-medium text-primary">Week {week.week}</p>
               <h3 className="mt-1 font-display text-lg font-semibold">{week.title}</h3>
               <p className="mt-2 mb-4 text-sm text-muted-foreground">{week.goal}</p>
-              <div className="divide-y border-y">
+              <div className="divide-y rounded-xl border bg-card p-1">
                 {units.map(unit => <Link key={unit.lessonNumber} to={`/courses/exam-prep-six-week/${unit.lessonNumber}?tab=activity`}
-                  state={{ from: "/courses/category/exam-prep" }} className="group flex items-center gap-3 py-4 min-h-11 hover:bg-muted/40">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-sm font-semibold text-primary">{completed.has(unit.lessonNumber) ? <CheckCircle2 className="h-5 w-5" /> : unit.lessonNumber}</span>
-                  <div className="flex-1 min-w-0"><p className="text-sm font-semibold group-hover:text-primary">{unit.title}</p><p className="mt-1 text-xs text-muted-foreground">{unit.exam} · {unit.skill}</p></div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
+                  state={{ from: "/courses/category/exam-prep" }} className="group flex items-center gap-3 rounded-lg px-2 py-3 min-h-11 transition-colors hover:bg-muted/50">
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums ${completed.has(unit.lessonNumber) ? "bg-primary/10 text-primary" : "border text-muted-foreground"}`}>{completed.has(unit.lessonNumber) ? <CheckCircle2 className="h-5 w-5" /> : unit.lessonNumber}</span>
+                  <div className="flex-1 min-w-0"><p className="text-sm font-medium group-hover:text-primary">{unit.title}</p><p className="mt-1 text-xs text-muted-foreground">{unit.exam} · {unit.skill}</p></div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary rtl:rotate-180" />
                 </Link>)}
               </div>
             </section>;

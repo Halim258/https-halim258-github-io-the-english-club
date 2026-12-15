@@ -7,106 +7,94 @@ import { useAuth } from "@/hooks/useAuth";
 
 const steps = [
   {
-    phase: "PHASE 01",
     title: "The Diagnostic",
     desc: "Identify nuanced gaps in grammar, syntax, and cultural idiom through our bespoke placement assessment.",
     to: "/placement-test",
-    cta: "Take the Test",
+    cta: "Take the test",
   },
   {
-    phase: "PHASE 02",
     title: "The Curriculum",
     desc: "Pick from 40+ Cambridge-aligned courses — grammar, speaking, business English & professional tracks.",
     to: "/courses",
-    cta: "Browse Courses",
+    cta: "Browse courses",
   },
   {
-    phase: "PHASE 03",
     title: "The Immersive",
     desc: "Refine fluency with AI-powered speaking practice, pronunciation tools, and live sessions.",
     to: "/practice",
-    cta: "Practice Now",
+    cta: "Practice now",
   },
   {
-    phase: "PHASE 04",
     title: "The Mastery",
     desc: "Earn XP, climb the leaderboard, and receive certificates that validate your progress.",
     to: "/dashboard",
-    cta: "View Dashboard",
+    cta: "View dashboard",
   },
   {
-    phase: "PHASE 05",
     title: "The Listening Room",
     desc: "Immerse yourself daily in live English radio — news, talk shows, music and learning channels.",
     to: "/fm",
-    cta: "Listen Live",
+    cta: "Listen live",
   },
 ];
 
+/**
+ * The five-step learning path, shown on the home page beside Word of the Day.
+ * Renders without its own section wrapper: the page provides the band and container.
+ */
 export default function LearningGuide() {
   const { user, loading } = useAuth();
 
   return (
-    <section className="py-16 md:py-24 relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
-        <FadeInUp>
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="block text-[10px] uppercase tracking-[0.28em] font-bold text-primary">
-              Your Learning Path
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl leading-tight">
-              The Pathway to <em className="italic text-primary">Mastery</em>.
-            </h2>
-            <p className="text-muted-foreground font-serif leading-relaxed">
-              A structured, intellectual journey from foundational accuracy to nuanced linguistic command.
-            </p>
-          </div>
-        </FadeInUp>
+    <div>
+      <FadeInUp className="max-w-2xl">
+        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">The pathway to mastery</h2>
+        <p className="mt-3 text-base leading-7 text-muted-foreground">
+          A structured journey from foundational accuracy to confident, nuanced English.
+        </p>
+      </FadeInUp>
 
-        <div className="mt-14 md:mt-16 grid gap-10 md:gap-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+      <ol className="mt-8 divide-y border-y md:mt-10">
+        {steps.map((step, i) => (
+          <motion.li
+            key={step.title}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.4, delay: i * 0.05 }}
+          >
+            <Link
+              to={!loading && !user && step.to !== "/placement-test" ? "/signup" : step.to}
+              className="group grid grid-cols-[2.5rem_1fr] gap-x-4 py-5 sm:grid-cols-[2.5rem_1fr_auto] sm:items-center"
             >
-              <Link
-                to={!loading && !user && step.to !== "/placement-test" ? "/signup" : step.to}
-                className="group flex flex-col h-full space-y-4"
-              >
-                <span className="inline-block self-start text-[10px] font-bold text-primary tracking-[0.25em] uppercase border-b border-primary pb-1">
-                  {step.phase}
-                </span>
-                <h3 className="font-display text-2xl md:text-[26px] leading-snug text-foreground group-hover:italic group-hover:text-primary transition-all duration-300">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border text-sm font-semibold text-foreground transition-colors group-hover:border-primary group-hover:text-primary">
+                {i + 1}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
                   {step.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-serif flex-1">
-                  {step.desc}
-                </p>
-                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground/80 group-hover:text-primary transition-colors">
-                  {step.cta}
-                  <span className="w-6 h-px bg-current group-hover:w-10 transition-all" />
-                </span>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{step.desc}</p>
+              </div>
+              <span className="col-start-2 mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary sm:col-start-3 sm:mt-0 sm:ps-4">
+                {step.cta}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+              </span>
+            </Link>
+          </motion.li>
+        ))}
+      </ol>
 
-        {/* Quick-start CTA */}
-        {!loading && !user && (
-          <FadeInUp delay={0.3}>
-            <div className="mt-10 flex justify-center">
-              <Link to="/signup">
-                <Button className="rounded-full px-8 font-semibold font-display shadow-lg hover:shadow-elevated">
-                  Create Free Account <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-          </FadeInUp>
-        )}
-      </div>
-    </section>
+      {/* Quick-start CTA */}
+      {!loading && !user && (
+        <div className="mt-8">
+          <Button asChild>
+            <Link to="/signup">
+              Create free account <ArrowRight className="rtl:rotate-180" />
+            </Link>
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }

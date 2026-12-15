@@ -59,11 +59,11 @@ export default function ReflectionCard({ lessonTitle, levelLabel, storageKey }: 
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto rounded-2xl border border-border bg-card overflow-hidden">
-      <div className="bg-gradient-to-r from-primary/15 to-accent/15 px-5 py-4 border-b border-border">
+    <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+      <div className="border-b border-border px-5 py-4">
         <div className="flex items-center gap-2 text-primary">
           <Sparkles className="h-4 w-4" />
-          <span className="text-xs font-semibold uppercase tracking-widest">Write what you learned</span>
+          <span className="text-sm font-medium">Write what you learned</span>
         </div>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Write <strong className="text-foreground">5 sentences</strong> about what you learned in this lesson. Your
@@ -71,7 +71,7 @@ export default function ReflectionCard({ lessonTitle, levelLabel, storageKey }: 
         </p>
       </div>
 
-      <div className="p-5 space-y-4">
+      <div className="space-y-4 p-5">
         <Textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -81,28 +81,28 @@ export default function ReflectionCard({ lessonTitle, levelLabel, storageKey }: 
         />
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>{sentences.length} / {REQUIRED} sentences</span>
+          <div className="flex items-center justify-between text-sm text-muted-foreground">
+            <span className="tabular-nums">{sentences.length} / {REQUIRED} sentences</span>
             {ready && (
-              <span className="flex items-center gap-1 text-primary font-medium">
-                <CheckCircle2 className="h-3.5 w-3.5" /> Ready to share
+              <span className="flex items-center gap-1 font-medium text-success">
+                <CheckCircle2 className="h-4 w-4" /> Ready to share
               </span>
             )}
           </div>
-          <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full bg-primary transition-all duration-300"
+              className="h-full rounded-full bg-primary transition-all duration-300"
               style={{ width: `${(count / REQUIRED) * 100}%` }}
             />
           </div>
         </div>
 
-        <Button onClick={share} disabled={!ready || posting} className="w-full gap-2">
+        <Button onClick={share} disabled={!ready || posting} className="min-h-11 w-full gap-2">
           {posting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           {posted ? "Share again to community" : "Share with the community"}
         </Button>
         {posted && (
-          <p className="text-center text-xs text-muted-foreground">You already shared a reflection for this lesson.</p>
+          <p className="text-center text-sm text-muted-foreground">You already shared a reflection for this lesson.</p>
         )}
       </div>
     </div>

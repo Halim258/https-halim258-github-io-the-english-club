@@ -387,7 +387,7 @@ export default function PracticeSpeaking() {
 
                   {/* Topic */}
                   <div className="rounded-xl border bg-muted/30 p-4 mb-6">
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-primary mb-1">Conversation Topic</p>
+                    <p className="text-[11px] font-semibold text-primary mb-1">Conversation Topic</p>
                     <p className="text-sm font-medium">{topic}</p>
                     <button onClick={pickTopic} className="text-[11px] text-primary hover:underline mt-2 font-medium">
                       🔀 New topic

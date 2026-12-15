@@ -41,14 +41,14 @@ export default function AttendanceHeatmap({ sessions }: Props) {
     <div className="rounded-lg border bg-card p-4 shadow-soft sm:p-5">
       <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
         <Calendar className="h-4 w-4 text-primary" /> Session Heatmap
-        <span className="ml-auto text-[10px] font-normal text-muted-foreground">By day & hour</span>
+        <span className="ml-auto text-xs font-normal text-muted-foreground">By day & hour</span>
       </h3>
       <div className="overflow-x-auto">
         <div className="min-w-[30rem] sm:min-w-[31.25rem]">
           {/* Hour headers */}
           <div className="flex gap-1 mb-1 ml-10">
             {HOURS.map(h => (
-              <div key={h} className="flex-1 text-[9px] text-center text-muted-foreground font-medium">
+              <div key={h} className="flex-1 text-xs text-center text-muted-foreground font-medium">
                 {h > 12 ? `${h - 12}p` : h === 12 ? "12p" : `${h}a`}
               </div>
             ))}
@@ -56,7 +56,7 @@ export default function AttendanceHeatmap({ sessions }: Props) {
           {/* Grid rows */}
           {DAYS.map((day, di) => (
             <div key={day} className="flex gap-1 items-center mb-1">
-              <span className="w-9 text-[10px] font-medium text-muted-foreground text-right pr-1">{day}</span>
+              <span className="w-9 text-xs font-medium text-muted-foreground text-right pr-1">{day}</span>
               {HOURS.map((_, hi) => (
                 <motion.div
                   key={hi}
@@ -70,7 +70,7 @@ export default function AttendanceHeatmap({ sessions }: Props) {
             </div>
           ))}
           {/* Legend */}
-          <div className="flex items-center gap-2 mt-3 ml-10 text-[9px] text-muted-foreground">
+          <div className="flex items-center gap-2 mt-3 ml-10 text-xs text-muted-foreground">
             <span>Less</span>
             {["bg-muted", "bg-primary/20", "bg-primary/40", "bg-primary/60", "bg-primary/90"].map((c, i) => (
               <div key={i} className={`w-4 h-3 rounded-sm ${c}`} />

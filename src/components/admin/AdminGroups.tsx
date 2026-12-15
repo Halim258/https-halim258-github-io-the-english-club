@@ -266,14 +266,14 @@ export default function AdminGroups({ groups, employees, students = [], receipts
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map(g => (
           <div key={g.id} onClick={() => setOpenGroupId(g.id)}
-            className={`rounded-xl border bg-card p-4 shadow-soft hover:shadow-md hover:border-primary/50 transition-all cursor-pointer ${selectedIds.includes(g.id) ? "border-primary ring-1 ring-primary/40" : ""}`}>
+            className={`rounded-xl border bg-card p-4 hover:border-primary/50 transition-colors cursor-pointer ${selectedIds.includes(g.id) ? "border-primary ring-1 ring-primary/40" : ""}`}>
             <div className="flex items-center justify-between mb-2">
-              <span className="flex items-center gap-2 text-xs font-bold uppercase text-primary">
+              <span className="flex items-center gap-2 text-xs font-bold text-primary">
                 <input type="checkbox" className="h-4 w-4 accent-primary" checked={selectedIds.includes(g.id)}
                   onClick={e => e.stopPropagation()} onChange={() => toggleOne(g.id)} aria-label="Select group" />
                 {g.level || "Group"}
               </span>
-              <span className="text-[10px] text-muted-foreground">#{g.legacy_id ?? "—"}</span>
+              <span className="text-xs text-muted-foreground">#{g.legacy_id ?? "—"}</span>
             </div>
             <p className="font-display text-lg font-bold leading-tight mb-1">{groupName(g)}</p>
             <p className="text-sm flex items-center gap-1.5"><GraduationCap className="h-3.5 w-3.5 text-muted-foreground" /> {teacherOf(g)}</p>

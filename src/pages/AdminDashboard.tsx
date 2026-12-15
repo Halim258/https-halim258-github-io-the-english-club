@@ -245,22 +245,22 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-6 md:py-8">
+    <div className="container mx-auto px-4 py-6 md:py-8 pb-24 md:pb-8">
       <CommandPalette onNavigate={(id) => setTab(id as Tab)} />
 
       {/* Header */}
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
-            <Shield className="h-4 w-4 text-primary" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Admin workspace</span>
-            <span className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
-              role === "admin" ? "bg-destructive/10 text-destructive" : "bg-amber-500/10 text-amber-600"
+            <Shield className="h-4 w-4 text-muted-foreground" />
+            <span className="text-sm text-muted-foreground">Admin workspace</span>
+            <span className={`rounded-md border px-2 py-0.5 text-xs font-medium capitalize ${
+              role === "admin" ? "border-primary/30 bg-primary/5 text-primary" : "text-muted-foreground"
             }`}>
               {role}
             </span>
           </div>
-          <h1 className="font-display text-2xl font-bold md:text-3xl">{activeLabel}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{activeLabel}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Everything is totalled for you automatically and refreshes as new data arrives.
           </p>
@@ -268,7 +268,7 @@ export default function AdminDashboard() {
         <div className="flex items-center gap-2">
           <button
             onClick={loadData}
-            className="flex h-10 items-center gap-2 border border-border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted"
+            className="flex h-10 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
             <span className="hidden sm:inline">{refreshing ? "Updating…" : "Refresh"}</span>
@@ -280,7 +280,7 @@ export default function AdminDashboard() {
               root.classList.toggle("dark", !isDark);
               localStorage.setItem("admin-theme", isDark ? "light" : "dark");
             }}
-            className="flex h-10 items-center gap-2 border border-border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted"
+            className="flex h-10 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm font-medium transition-colors hover:bg-muted"
           >
             <Sun className="h-4 w-4 hidden dark:block" />
             <Moon className="h-4 w-4 block dark:hidden" />
@@ -295,35 +295,35 @@ export default function AdminDashboard() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <button
             onClick={() => setNavOpen((o) => !o)}
-            className="mb-3 flex h-11 w-full items-center justify-between border border-border bg-card px-3 text-sm font-semibold lg:hidden"
+            className="mb-3 flex h-11 w-full items-center justify-between gap-3 rounded-lg border bg-card px-3 text-sm font-medium lg:hidden"
           >
             <span className="flex items-center gap-2"><Menu className="h-4 w-4" /> {navOpen ? "Hide sections" : "All sections"}</span>
-            <span className="text-[11px] font-medium text-muted-foreground">{activeLabel}</span>
+            <span className="truncate text-xs text-primary">{activeLabel}</span>
           </button>
           <div className={`${navOpen ? "block" : "hidden"} lg:block`}>
           <div className="relative mb-3">
 
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
               value={navQuery}
               onChange={(e) => setNavQuery(e.target.value)}
               placeholder="Find a section…"
               aria-label="Find a section"
-              className="h-10 w-full border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary"
+              className="h-10 w-full rounded-lg border border-input bg-background ps-9 pe-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </div>
-          <nav className="max-h-none space-y-4 lg:max-h-[70vh] lg:overflow-y-auto lg:pr-1">
+          <nav className="max-h-none space-y-4 lg:max-h-[70vh] lg:overflow-y-auto lg:pe-1">
             {visibleGroups.map((g) => (
               <div key={g.title}>
-                <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{g.title}</p>
-                <div className="grid grid-cols-1 gap-px bg-border min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-1">
+                <p className="mb-1 px-3 text-xs font-medium text-muted-foreground">{g.title}</p>
+                <div className="grid grid-cols-1 gap-1 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-1">
                   {g.items.map((t) => (
                     <button
                       key={t.id}
                       onClick={() => { setTab(t.id); setNavOpen(false); }}
-                      className={`flex min-h-11 items-center gap-2 bg-card px-3 py-2 text-left text-[13px] font-medium transition-colors ${
+                      className={`flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-start text-sm font-medium transition-colors ${
                         tab === t.id
-                          ? "border-l-2 border-primary bg-primary/5 text-primary"
+                          ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground hover:bg-muted hover:text-foreground"
                       }`}
                     >
@@ -487,23 +487,25 @@ export default function AdminDashboard() {
 
       {tab === "tests" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          <div className="rounded-2xl border bg-card shadow-soft overflow-hidden">
-            <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 p-4 border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          <div className="rounded-xl border bg-card overflow-x-auto">
+            <div className="min-w-[34rem]">
+            <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 px-4 py-3 border-b text-sm font-medium text-muted-foreground">
               <span>Student</span><span>Level</span><span>Score</span><span>Time</span><span>Date</span>
             </div>
             {testResults.slice(0, 50).map((t: any) => {
               const student = profiles.find((s: any) => s.id === t.user_id);
               const pct = (t.total_questions > 0 ? Math.round((t.score / t.total_questions) * 100) : 0);
               return (
-                <div key={t.id} className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 items-center p-4 border-b last:border-0 hover:bg-muted/20 transition-colors cursor-pointer" onClick={() => setSelectedTest({ ...t, student_name: student?.full_name })}>
+                <div key={t.id} className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 items-center px-4 py-3 border-b last:border-0 text-sm hover:bg-muted/40 transition-colors cursor-pointer" onClick={() => setSelectedTest({ ...t, student_name: student?.full_name })}>
                   <span className="text-sm font-medium truncate text-primary hover:underline">{student?.full_name || "Anonymous"}</span>
-                  <span className={`text-xs font-bold rounded-full px-2.5 py-0.5 ${LEVEL_COLORS[t.cefr_level]} text-white`}>{t.cefr_level}</span>
-                  <span className="text-sm font-bold font-display">{t.score}/{t.total_questions} <span className="text-muted-foreground font-normal text-xs">({pct}%)</span></span>
+                  <span className="text-xs font-medium rounded-md border px-2 py-0.5">{t.cefr_level}</span>
+                  <span className="text-sm font-semibold tabular-nums">{t.score}/{t.total_questions} <span className="text-muted-foreground font-normal text-xs">({pct}%)</span></span>
                   <span className="text-xs text-muted-foreground">{t.time_taken_seconds ? `${Math.floor(t.time_taken_seconds / 60)}m ${t.time_taken_seconds % 60}s` : "—"}</span>
                   <span className="text-xs text-muted-foreground">{new Date(t.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
                 </div>
               );
             })}
+            </div>
           </div>
 
           <DetailSheet
@@ -532,7 +534,7 @@ export default function AdminDashboard() {
       {tab === "notifications" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
           <AdminNotifications />
-          <div className="rounded-2xl border bg-card p-5 shadow-soft">
+          <div className="rounded-xl border bg-card p-5">
             <AdminBulkNotifications />
           </div>
         </motion.div>

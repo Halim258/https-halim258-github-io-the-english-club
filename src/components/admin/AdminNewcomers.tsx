@@ -199,7 +199,7 @@ export default function AdminNewcomers({ newcomers, onRefresh }: Props) {
   const formFields = (
     <div className="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary">Lead info</p>
+        <p className="text-xs font-bold text-primary">Lead info</p>
         <p className="text-xs text-muted-foreground">All fields are optional — fill in whatever you have.</p>
         <div><Label>Full name <span className="text-muted-foreground font-normal">(optional)</span></Label><Input value={form.client_name} onChange={e => setForm({ ...form, client_name: e.target.value })} placeholder="Client full name" autoFocus /></div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -298,7 +298,7 @@ export default function AdminNewcomers({ newcomers, onRefresh }: Props) {
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase text-left">
+            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground text-left">
               <th className="p-3">Name</th>
               <th className="p-3">Contact</th>
               <th className="p-3 hidden md:table-cell">Asked about</th>

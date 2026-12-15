@@ -334,17 +334,17 @@ function ExamCard({ part, levelId, levelLabel, result, locked, studentName }: { 
   }[status];
   const done = status === "passed";
   return (
-    <div className={`mt-3 border-l-4 p-4 sm:p-5 ${done ? "border-l-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/20" : "border-l-destructive bg-muted/40"} border`}>
+    <div className={`mt-3 rounded-xl border p-4 sm:p-5 ${done ? "border-primary/30 bg-card" : "bg-muted/40"}`}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-primary border">
-            {done ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : locked ? <Lock className="h-4 w-4" /> : <GraduationCap className="h-5 w-5" />}
+          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-background ${locked ? "text-muted-foreground" : "text-primary"}`}>
+            {done ? <CheckCircle2 className="h-5 w-5 text-primary" /> : locked ? <Lock className="h-4 w-4" /> : <GraduationCap className="h-5 w-5" />}
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-destructive">{isFinal ? "Final exam · certificate" : `End of month ${part.stage}`}</p>
-            <h3 className="font-serif text-base font-bold">{part.title}</h3>
-            <p className="mt-0.5 text-xs text-muted-foreground">{locked ? `Pass the Month ${part.stage - 1} exam first.` : statusText}</p>
-            {result?.teacher_note && <p className="mt-1 text-xs italic text-muted-foreground">Teacher: “{result.teacher_note}”</p>}
+            <p className="text-sm text-muted-foreground">{isFinal ? "Final exam · certificate" : `End of month ${part.stage}`}</p>
+            <h3 className="text-base font-semibold">{part.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{locked ? `Pass the Month ${part.stage - 1} exam first.` : statusText}</p>
+            {result?.teacher_note && <p className="mt-1 text-sm italic text-muted-foreground">Teacher: “{result.teacher_note}”</p>}
           </div>
         </div>
         {!locked && (done && isFinal ? (
@@ -469,30 +469,30 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
 
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8 md:py-10">
-      <Link to="/courses" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors font-medium group">
-        <ChevronLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" /> Back to Courses
+      <Link to="/courses" className="mb-6 inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors font-medium">
+        <ChevronLeft className="h-4 w-4 rtl:rotate-180" /> Back to courses
       </Link>
       <FadeInUp>
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-3 flex-wrap">
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
-              <BookOpen className="h-3.5 w-3.5" />
-              {lessonKeys.length} Lessons
-            </div>
+            <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+              <BookOpen className="h-4 w-4" />
+              {lessonKeys.length} lessons
+            </span>
             {allCompleted && !isIndustryCourse && (
-              <Button size="sm" variant="outline" onClick={handleDownloadCertificate} className="rounded-full gap-1.5 text-xs h-7 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 dark:hover:bg-emerald-950/20 dark:hover:border-emerald-700">
-                <Download className="h-3 w-3" /> Download Certificate
+              <Button size="sm" variant="outline" onClick={handleDownloadCertificate} className="gap-1.5">
+                <Download className="h-4 w-4" /> Download certificate
               </Button>
             )}
             {isIndustryCourse && (
-              <Button asChild size="sm" variant={allCompleted ? "default" : "outline"} className="rounded-full gap-1.5 text-xs h-7">
+              <Button asChild size="sm" variant="outline" className="gap-1.5">
                 <Link to={`/courses/${levelId}/certificate`}>
-                  <Award className="h-3 w-3" /> {allCompleted ? "Open Certificate" : "Capstone Certificate"}
+                  <Award className="h-4 w-4" /> {allCompleted ? "Open certificate" : "Capstone certificate"}
                 </Link>
               </Button>
             )}
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold font-display">{levelLabel}</h1>
+          <h1 className="text-2xl md:text-3xl font-semibold">{levelLabel}</h1>
           {lessonKeys.length > 0 && (() => {
             const firstIncomplete = lessonKeys
               .map((k) => lessons[k].lessonNumber)
@@ -504,39 +504,36 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
               <div className="mt-4 space-y-3">
                 <div className="flex flex-wrap items-center gap-3">
                   <Link to={`/courses/${levelId}/${firstIncomplete}/slides`}>
-                    <Button size="lg" className="rounded-full font-semibold gap-2 px-6 shadow-md">
-                      <BookOpen className="h-4 w-4" />
-                      {isResume ? `Resume — Lesson ${firstIncomplete}` : "Start Lesson 1"}
-                      <ArrowRight className="h-4 w-4" />
+                    <Button size="lg" className="gap-2">
+                      {isResume ? `Resume — Lesson ${firstIncomplete}` : "Start lesson 1"}
+                      <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                     </Button>
                   </Link>
                   {completedLessons.size > 0 && (
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-sm text-muted-foreground tabular-nums">
                       {completedLessons.size} / {lessonKeys.length} completed
                     </span>
                   )}
                 </div>
                 {user && (
                   <div className="w-full max-w-md">
-                    <div className="mb-1.5 flex items-center justify-between text-xs">
-                      <span className="font-medium text-foreground">Course progress</span>
-                      <span className="font-semibold text-primary">{progressPercent}%</span>
+                    <div className="mb-1.5 flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Course progress</span>
+                      <span className="font-semibold tabular-nums">{progressPercent}%</span>
                     </div>
-                    <Progress value={progressPercent} className="h-2.5" />
+                    <Progress value={progressPercent} className="h-2 bg-muted" />
                   </div>
                 )}
               </div>
             );
           })()}
           {levelId === "customer-service" && (
-            <div className="mt-5 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+            <div className="mt-6 rounded-xl border bg-card p-4 sm:p-5">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <BriefcaseBusiness className="h-5 w-5" />
-                </div>
+                <BriefcaseBusiness className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">A practical path to work</p>
-                  <h2 className="mt-1 text-base font-bold text-foreground">Study, practise, then use it at work</h2>
+                  <p className="text-sm text-muted-foreground">A practical path to work</p>
+                  <h2 className="mt-0.5 text-base font-semibold text-foreground">Study, practise, then use it at work</h2>
                   <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">Every lesson combines customer-service English, a realistic role-play and a written workplace task. Finish all 27 lessons to unlock your course certificate.</p>
                 </div>
               </div>
@@ -544,13 +541,13 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                 {customerServiceModules.map((module) => {
                   const moduleDone = Array.from({ length: module.to - module.from + 1 }, (_, index) => module.from + index).filter((number) => completedLessons.has(number)).length;
                   return (
-                    <div key={module.code} className="rounded-xl border border-border/70 bg-card p-3">
+                    <div key={module.code} className="rounded-lg border p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-primary">{module.code}</span>
-                        <span className="text-[10px] tabular-nums text-muted-foreground">{moduleDone}/{module.to - module.from + 1}</span>
+                        <span className="text-xs font-medium text-primary">{module.code}</span>
+                        <span className="text-xs tabular-nums text-muted-foreground">{moduleDone}/{module.to - module.from + 1}</span>
                       </div>
-                      <p className="mt-1 text-xs font-semibold text-foreground">{module.title}</p>
-                      <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{module.outcome}</p>
+                      <p className="mt-1 text-sm font-medium text-foreground">{module.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{module.outcome}</p>
                     </div>
                   );
                 })}
@@ -558,18 +555,18 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
             </div>
           )}
           {schoolTrack && selectedMinistryBook && (
-            <div className="mt-5 rounded-2xl border bg-card p-4 shadow-soft">
+            <div className="mt-6 rounded-xl border bg-card p-4 sm:p-5">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">Ministry-style yearly plan</p>
-                  <label htmlFor="ministry-stage" className="mt-2 block text-sm font-semibold text-foreground">
+                  <p className="text-sm font-semibold text-foreground">Ministry-style yearly plan</p>
+                  <label htmlFor="ministry-stage" className="mt-2 block text-sm text-muted-foreground">
                     Select school stage
                   </label>
                   <select
                     id="ministry-stage"
                     value={selectedMinistryStage}
                     onChange={(event) => setSelectedMinistryStage(event.target.value)}
-                    className="mt-2 h-10 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-ring"
+                    className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-ring"
                   >
                     {schoolTrack.ministryBooks.map((book) => (
                       <option key={book.stage} value={book.stage}>
@@ -577,21 +574,21 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                       </option>
                     ))}
                   </select>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{selectedMinistryBook.books}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{selectedMinistryBook.books}</p>
                 </div>
-                <Button onClick={handleDownloadMinistryPlan} className="shrink-0 rounded-full font-semibold">
-                  <Download className="h-4 w-4" /> Download PDF Plan
+                <Button onClick={handleDownloadMinistryPlan} variant="outline" className="shrink-0">
+                  <Download className="h-4 w-4" /> Download PDF plan
                 </Button>
               </div>
             </div>
           )}
           {selectedPublicStageDetails && (
             <div className="mt-5 space-y-4">
-              <div className="rounded-2xl border bg-muted/30 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary">Actual public-school curriculum match</p>
-                <div className="mt-3 grid gap-3">
+              <div className="rounded-xl border bg-card p-4 sm:p-5">
+                <p className="text-sm font-semibold text-foreground">Actual public-school curriculum match</p>
+                <div className="mt-3 grid gap-2">
                   {selectedPublicStageDetails.map((detail) => (
-                    <div key={detail} className="flex items-start gap-3 rounded-xl bg-card p-3 shadow-soft">
+                    <div key={detail} className="flex items-start gap-3 py-1">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                       <p className="text-sm leading-relaxed text-muted-foreground">{detail}</p>
                     </div>
@@ -602,20 +599,18 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                 {publicSchoolFeatureSets.map((feature) => {
                   const FeatureIcon = feature.icon;
                   return (
-                    <div key={feature.title} className="rounded-2xl border bg-card p-4 shadow-soft">
+                    <div key={feature.title} className="rounded-xl border bg-card p-4">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                          <FeatureIcon className="h-5 w-5" />
-                        </div>
+                        <FeatureIcon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                         <div>
-                          <h2 className="font-display text-base font-bold text-foreground">{feature.title}</h2>
-                          <p className="text-xs text-muted-foreground">{feature.subtitle}</p>
+                          <h2 className="text-base font-semibold text-foreground">{feature.title}</h2>
+                          <p className="text-sm text-muted-foreground">{feature.subtitle}</p>
                         </div>
                       </div>
                       <ul className="mt-4 space-y-2">
                         {feature.items.map((item) => (
-                          <li key={item} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                          <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground/50" />
                             {item}
                           </li>
                         ))}
@@ -627,7 +622,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
             </div>
           )}
           {allCompleted && (
-            <div className="mt-2 flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-sm font-semibold">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-highlight bg-highlight/15 px-3 py-2 text-sm font-medium text-foreground">
               <Award className="h-4 w-4" /> Course completed! 🎉
             </div>
           )}
@@ -635,16 +630,16 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
       </FadeInUp>
       {levelId === "phonics" && (
         <FadeInUp>
-          <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-accent/5 p-4 md:flex-row md:items-center md:justify-between">
+          <div className="mb-6 flex flex-col gap-3 rounded-xl border bg-card p-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Not sure where to start?</p>
+              <p className="text-sm font-semibold text-foreground">Not sure where to start?</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 Take the 15-question phonics diagnostic and we'll place you in the right stage.
               </p>
             </div>
-            <Button asChild className="shrink-0 rounded-full font-semibold">
+            <Button asChild variant="outline" className="shrink-0">
               <Link to="/phonics-test">
-                Take the diagnostic quiz <ArrowRight className="ml-1 h-4 w-4" />
+                Take the diagnostic quiz <ArrowRight className="ms-1 h-4 w-4 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
@@ -655,7 +650,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="grid gap-3"
+        className="grid gap-2"
       >
         {lessonKeys.map((key, index) => {
           const l = lessons[key];
@@ -664,11 +659,6 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
           const isSubGroupStart = subGroup && l.lessonNumber === subGroup.from;
           const difficulty = l.lessonNumber <= 7 ? "Easy" : l.lessonNumber <= 14 ? "Medium" : "Hard";
           const estTime = l.lessonNumber <= 7 ? "15 min" : l.lessonNumber <= 14 ? "20 min" : "25 min";
-          const diffColor = l.lessonNumber <= 7 
-            ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" 
-            : l.lessonNumber <= 14 
-            ? "bg-amber-500/15 text-amber-700 dark:text-amber-400" 
-            : "bg-red-500/15 text-red-700 dark:text-red-400";
           const isCompleted = completedLessons.has(l.lessonNumber);
           const lessonPart = examParts.find((p) => l.lessonNumber >= p.from && l.lessonNumber <= p.to);
           const isLocked = !isStaff && !!lessonPart && lessonPart.stage > 1 && !stagePassed(lessonPart.stage - 1);
@@ -683,87 +673,74 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
           return (
             <motion.div key={key} variants={staggerItem}>
               {isSubGroupStart && (
-                <div className="mt-6 mb-3 first:mt-0">
-                  <div className="flex items-center gap-3">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary/15 to-accent/10 px-3 py-1 text-xs font-bold text-primary shadow-sm">
-                      <span className="tabular-nums">{subGroup!.code}</span>
-                      <span className="text-foreground/80 font-semibold">— {subGroup!.title}</span>
-                    </div>
-                    <div className="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent" />
-                    <span className="text-[10px] font-medium text-muted-foreground tabular-nums">
-                      Lessons {subGroup!.from}–{subGroup!.to}
-                    </span>
-                  </div>
+                <div className="mt-8 mb-3 first:mt-0 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b pb-2">
+                  <h2 className="text-base font-semibold">
+                    <span className="tabular-nums text-primary">{subGroup!.code}</span>
+                    <span className="text-foreground"> — {subGroup!.title}</span>
+                  </h2>
+                  <span className="text-sm text-muted-foreground tabular-nums">
+                    Lessons {subGroup!.from}–{subGroup!.to}
+                  </span>
                 </div>
               )}
               {isMilestone && (
-                <div className="flex items-center gap-2 mb-2 mt-4 px-1">
-                  <div className="h-px flex-1 bg-primary/20" />
-                  <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Checkpoint — Lesson {l.lessonNumber}</span>
-                  <div className="h-px flex-1 bg-primary/20" />
+                <div className="flex items-center gap-3 mb-2 mt-4 px-1">
+                  <span className="text-sm font-medium text-muted-foreground">Checkpoint — Lesson {l.lessonNumber}</span>
+                  <div className="h-px flex-1 bg-border" />
                 </div>
               )}
               {isLocked ? (
-                <div className="flex items-center justify-between rounded-xl border bg-muted/50 p-4 opacity-60 cursor-not-allowed">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-sm font-bold text-muted-foreground shrink-0">
-                      <Lock className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-semibold text-sm text-muted-foreground">{l.title}</h3>
-                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${diffColor}`}>
-                          {difficulty}
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">{lessonPart ? `Pass the Month ${lessonPart.stage - 1} exam (60%) to unlock` : "Complete previous lesson to unlock"}</p>
-                    </div>
+                <div className="flex min-h-16 items-center gap-4 rounded-xl border bg-muted/40 p-4 cursor-not-allowed">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-muted-foreground">
+                    <Lock className="h-4 w-4" />
                   </div>
-                  <Lock className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-medium text-muted-foreground">{l.title}</h3>
+                    <p className="mt-0.5 text-sm text-muted-foreground">{lessonPart ? `Pass the Month ${lessonPart.stage - 1} exam (60%) to unlock` : "Complete previous lesson to unlock"}</p>
+                  </div>
+                  <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{difficulty}</span>
                 </div>
               ) : (
                 <Link
                   to={`/courses/${l.levelId}/${l.lessonNumber}?start=1`}
                   aria-label={`${showSlideBar ? "Start from the beginning" : isCompleted ? "Review" : "Start"} lesson ${l.lessonNumber}: ${l.title}`}
-                  className={`group relative flex min-h-[72px] items-center gap-4 overflow-hidden rounded-xl border p-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card active:scale-[0.99] ${isCompleted ? 'bg-emerald-50/50 dark:bg-emerald-950/10 border-emerald-200 dark:border-emerald-900' : showSlideBar ? 'bg-card border-accent/40 ring-1 ring-accent/15' : 'bg-card hover:border-primary/25'}`}
+                  className={`group flex min-h-16 items-center gap-4 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 ${showSlideBar ? 'border-highlight' : ''}`}
                 >
-                  {showSlideBar && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-accent" />}
-                  <div className="relative h-12 w-12 shrink-0">
+                  <div className="relative h-10 w-10 shrink-0">
                     {showSlideBar && (
-                      <svg viewBox="0 0 48 48" className="absolute inset-0 h-12 w-12 -rotate-90" aria-hidden>
+                      <svg viewBox="0 0 48 48" className="absolute inset-0 h-10 w-10 -rotate-90" aria-hidden>
                         <circle cx="24" cy="24" r="21" fill="none" strokeWidth="3" className="stroke-muted" />
-                        <circle cx="24" cy="24" r="21" fill="none" strokeWidth="3" strokeLinecap="round" className="stroke-accent transition-all duration-700" strokeDasharray={`${(slidePercent / 100) * 131.9} 131.9`} />
+                        <circle cx="24" cy="24" r="21" fill="none" strokeWidth="3" strokeLinecap="round" className="stroke-primary transition-all duration-700" strokeDasharray={`${(slidePercent / 100) * 131.9} 131.9`} />
                       </svg>
                     )}
-                    <div className={`absolute flex items-center justify-center rounded-full font-serif text-base font-bold ${showSlideBar ? 'inset-[5px] bg-accent/10 text-accent' : isCompleted ? 'inset-0 bg-emerald-500 text-white' : 'inset-0 bg-primary/10 text-primary'}`}>
+                    <div className={`absolute flex items-center justify-center rounded-full text-sm font-medium tabular-nums ${showSlideBar ? 'inset-[5px] text-foreground' : isCompleted ? 'inset-0 bg-primary/10 text-primary' : 'inset-0 border text-muted-foreground'}`}>
                       {isCompleted ? <CheckCircle2 className="h-5 w-5" /> : l.lessonNumber}
                     </div>
+                    {showSlideBar && <span aria-hidden className="absolute -end-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-highlight ring-2 ring-card" />}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-serif font-bold text-[15px] leading-snug text-foreground group-hover:text-primary transition-colors">{l.title}</h3>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${diffColor}`}>
-                        {difficulty}
-                      </span>
-                      <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                        <Clock className="h-3 w-3" /> {estTime}
+                    <h3 className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">{l.title}</h3>
+                    <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{l.description}</p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <span>{difficulty}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5" /> {estTime}
                       </span>
                       {isCompleted && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-                          <CheckCircle2 className="h-3 w-3" /> Done
+                        <span className="inline-flex items-center gap-1 font-medium text-primary">
+                          <CheckCircle2 className="h-3.5 w-3.5" /> Done
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{l.description}</p>
                     {showSlideBar && (
                       <div className="mt-2.5 flex items-center gap-3">
                         <div className="h-1.5 max-w-xs flex-1 overflow-hidden rounded-full bg-muted">
                           <div
-                            className="h-full rounded-full bg-accent transition-all duration-500"
+                            className="h-full rounded-full bg-primary transition-all duration-500"
                             style={{ width: `${slidePercent}%` }}
                           />
                         </div>
-                        <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
+                        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                           {slidePercent}% · slide {slideProg!.reached + 1}/{slideProg!.total}
                         </span>
                       </div>
@@ -774,16 +751,16 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                       type="button"
                       aria-label={`Resume lesson ${l.lessonNumber} from slide ${slideProg!.reached + 1}`}
                       onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate(`/courses/${l.levelId}/${l.lessonNumber}`); }}
-                      className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg bg-accent px-3.5 text-xs font-bold text-accent-foreground shadow-sm transition-transform hover:translate-x-0.5 active:scale-95"
+                      className="relative z-10 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                     >
-                      Resume <ChevronRight className="h-3.5 w-3.5" />
+                      Resume <ChevronRight className="h-4 w-4 rtl:rotate-180" />
                     </button>
                   ) : (
-                    <span className="hidden shrink-0 text-xs font-semibold text-muted-foreground group-hover:text-primary sm:inline">
+                    <span className="hidden shrink-0 text-sm font-medium text-muted-foreground group-hover:text-primary sm:inline">
                       {isCompleted ? "Review" : "Start"}
                     </span>
                   )}
-                  <ChevronRight className={`h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary ${showSlideBar ? 'hidden' : ''}`} />
+                  <ChevronRight className={`h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary rtl:rotate-180 ${showSlideBar ? 'hidden' : ''}`} />
                 </Link>
               )}
               {partEndExam && <ExamCard part={partEndExam} levelId={levelId} levelLabel={levelLabel} result={examResults[partEndExam.examId]} locked={!isStaff && partEndExam.stage > 1 && !stagePassed(partEndExam.stage - 1)} studentName={(user?.user_metadata?.full_name as string) || user?.email || "Student"} />}
@@ -792,20 +769,18 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
         })}
         </motion.div>
         {!hasLevelExams(levelId) && allCompleted && getLevelAssessment(levelId) && (
-          <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+          <div className="mt-6 rounded-xl border bg-card p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
+                <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-primary">Next step</p>
-                  <h2 className="mt-1 text-base font-bold">Take your {levelId.toUpperCase()} level test</h2>
+                  <p className="text-sm text-muted-foreground">Next step</p>
+                  <h2 className="mt-0.5 text-base font-semibold">Take your {levelId.toUpperCase()} level test</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Check your progress, then finish the level with your teacher.</p>
                 </div>
               </div>
-              <Button asChild className="shrink-0 gap-2 rounded-full">
-                <Link to={`/courses/${levelId}/test`}>Start level test <ArrowRight className="h-4 w-4" /></Link>
+              <Button asChild className="shrink-0 gap-2">
+                <Link to={`/courses/${levelId}/test`}>Start level test <ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
               </Button>
             </div>
           </div>
@@ -982,44 +957,39 @@ export default function Courses() {
   return (
     <div className="overflow-x-hidden">
       {/* Catalogue introduction */}
-      <section className="relative overflow-hidden border-b border-border py-7 md:py-10">
+      <section className="border-b py-8 md:py-10">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.3 }}
             className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
           >
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary">
-                <BookOpen className="h-4 w-4" />
-                The English Club · Learning pathways
-              </div>
-              <h1 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-                Course <span className="text-primary">Catalogue</span>
+              <p className="text-sm text-muted-foreground">The English Club · Learning pathways</p>
+              <h1 className="mt-1 text-3xl font-semibold leading-tight sm:text-4xl">
+                Course catalogue
               </h1>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mt-2 max-w-xl text-muted-foreground">
                 From your first words to your next qualification. Explore language levels,
                 school support and English for work.
               </p>
               {!user && (
-                <p className="mt-4 max-w-xl rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-muted-foreground">
-                  You can explore courses and lesson outlines without signing in. To access lessons and save your progress, <Link to="/signup" className="font-semibold text-primary underline underline-offset-4">create an account</Link>. Some courses require membership approval.
+                <p className="mt-4 max-w-xl rounded-lg border bg-card px-4 py-3 text-sm text-muted-foreground">
+                  You can explore courses and lesson outlines without signing in. To access lessons and save your progress, <Link to="/signup" className="font-medium text-primary underline underline-offset-4">create an account</Link>. Some courses require membership approval.
                 </p>
               )}
             </div>
 
-            <dl className="grid grid-cols-3 divide-x divide-border border-y border-border py-3 lg:w-80 lg:shrink-0 lg:border-y-0">
+            <dl className="grid grid-cols-3 gap-4 lg:w-80 lg:shrink-0">
               {[
                 { value: "A1–C2", label: "CEFR levels" },
                 { value: "20", label: "Lessons per level" },
                 { value: "40+", label: "Courses" },
               ].map((s) => (
-                <div key={s.label} className="px-2 text-center sm:px-3">
-                  <dd className="font-display text-xl font-bold">{s.value}</dd>
-                  <dt className="mt-1 text-xs text-muted-foreground">
-                    {s.label}
-                  </dt>
+                <div key={s.label} className="min-w-0">
+                  <dt className="text-sm text-muted-foreground">{s.label}</dt>
+                  <dd className="text-2xl font-semibold">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -1028,12 +998,12 @@ export default function Courses() {
           {/* Search */}
           <div className="mt-6">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />
+              <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={courseSearch}
                 onChange={(event) => setCourseSearch(event.target.value)}
                 placeholder="Search a course, skill or level…"
-                className="h-14 rounded-md border-border bg-card pl-12 pr-14 text-base shadow-sm focus-visible:ring-primary/30"
+                className="h-12 rounded-lg bg-card ps-12 pe-14 text-base"
                 aria-label="Search courses"
               />
               {courseSearch && (
@@ -1042,15 +1012,15 @@ export default function Courses() {
                   variant="ghost"
                   size="icon"
                   onClick={() => setCourseSearch("")}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground"
                   aria-label="Clear course search"
                 >
                   <X className="h-4 w-4" />
                 </Button>
               )}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-0 text-xs text-muted-foreground">
-              <span className="mr-2 text-xs font-medium" role="status" aria-live="polite">
+            <div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-0 text-sm text-muted-foreground">
+              <span className="me-2 text-sm" role="status" aria-live="polite">
                 {courseSearch ? `${resultCount} results` : "Popular:"}
               </span>
               {["IELTS", "Speaking", "Kids", "Business", "Grammar", "Egyptian Schools"].map((term) => (
@@ -1058,9 +1028,10 @@ export default function Courses() {
                   key={term}
                   type="button"
                   variant="ghost"
+                  size="sm"
                   aria-pressed={courseSearch === term}
                   onClick={() => setCourseSearch(term)}
-                  className={`px-2.5 text-xs ${courseSearch === term ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"}`}
+                  className={`px-2.5 text-sm font-normal ${courseSearch === term ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   {term}
                 </Button>
@@ -1070,31 +1041,31 @@ export default function Courses() {
 
           {/* Quick Level Jump */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="mt-4 flex flex-col gap-4 border-t border-border pt-4 lg:flex-row lg:items-center lg:justify-between"
+            transition={{ delay: 0.15 }}
+            className="mt-5 flex flex-col gap-4 border-t pt-5 lg:flex-row lg:items-end lg:justify-between"
           >
             <div className="min-w-0">
-            <p className="mb-2 text-xs font-semibold text-muted-foreground">Choose your English level</p>
+            <p className="mb-2 text-sm font-medium">Choose your English level</p>
             <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
             {cefrLevels.map((lvl) => (
               <Button
                 key={lvl.id}
                 asChild
                 variant="outline"
-                className="h-auto min-h-14 min-w-0 bg-card px-1 py-2 sm:px-3 hover:border-primary"
+                className="h-auto min-h-12 min-w-0 bg-card px-1 py-2 sm:px-3 hover:border-primary"
               >
                 <Link to={`/courses/${lvl.id}`} aria-label={`${lvl.label} — ${lvl.sublabel}`} className="flex-col gap-0.5">
-                  <span className="font-display text-sm font-bold">{lvl.label}</span>
-                  <span className="hidden text-[10px] font-normal text-muted-foreground sm:block">{lvl.sublabel}</span>
+                  <span className="text-sm font-semibold">{lvl.label}</span>
+                  <span className="hidden text-xs font-normal text-muted-foreground sm:block">{lvl.sublabel}</span>
                 </Link>
               </Button>
             ))}
             </div>
             </div>
-            <Button asChild variant="secondary" className="h-12 w-full shrink-0 gap-2 sm:w-auto lg:self-end">
-              <Link to="/placement-test"><Target className="h-4 w-4" /> Find my level <ArrowRight className="h-4 w-4" /></Link>
+            <Button asChild className="w-full shrink-0 gap-2 sm:w-auto">
+              <Link to="/placement-test"><Target className="h-4 w-4" /> Find my level <ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
             </Button>
           </motion.div>
         </div>
@@ -1105,10 +1076,10 @@ export default function Courses() {
       {!normalizedSearch && <ContinueLearning />}
 
       {/* Sticky filter tabs — filter + scroll in one bar */}
-      <div className="sticky top-14 md:top-16 z-30 border-y bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="sticky top-14 md:top-16 z-30 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="container mx-auto px-4">
-          <div className="flex items-center gap-1.5 overflow-x-auto py-2.5 scrollbar-hide -mx-1 px-1">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground pr-2 shrink-0 hidden sm:inline">Filter</span>
+          <div className="flex items-center gap-1.5 overflow-x-auto py-2 scrollbar-hide -mx-1 px-1">
+            <span className="text-sm text-muted-foreground pe-2 shrink-0 hidden sm:inline">Filter</span>
             {([
               { id: "all", label: "All Courses", anchor: null },
               { id: "beginners", label: "For Beginners & Kids", anchor: "beginners" },
@@ -1137,10 +1108,10 @@ export default function Courses() {
                       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
                     }
                   }}
-                  className={`min-h-11 shrink-0 border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  className={`min-h-11 shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-card text-foreground/75 hover:border-primary/50 hover:text-primary"
+                      ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:text-foreground"
                   }`}
 
                 >
@@ -1152,9 +1123,9 @@ export default function Courses() {
               <button
                 type="button"
                 onClick={() => setCourseSearch("")}
-                className="ml-auto shrink-0 inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1.5 text-[11px] font-semibold text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors"
+                className="ms-auto inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
-                <X className="h-3 w-3" /> Clear "{courseSearch}"
+                <X className="h-4 w-4" /> Clear "{courseSearch}"
               </button>
             )}
           </div>
@@ -1164,11 +1135,9 @@ export default function Courses() {
       {/* Global empty state when a search returns nothing */}
       {normalizedSearch && resultCount === 0 && (
         <section className="container mx-auto px-4 py-16">
-          <div className="mx-auto max-w-lg border border-border bg-card p-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center bg-primary/10 text-primary">
-              <Search className="h-6 w-6" />
-            </div>
-            <h2 className="font-display text-xl font-bold">No courses match "{courseSearch}"</h2>
+          <div className="mx-auto max-w-lg rounded-xl border bg-card p-8 text-center">
+            <Search className="mx-auto mb-3 h-6 w-6 text-muted-foreground" />
+            <h2 className="text-xl font-semibold">No courses match "{courseSearch}"</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Try a shorter phrase, a level (A1, B2, C1), a skill (speaking, writing), or an exam name (IELTS, TOEFL).
             </p>
@@ -1178,7 +1147,7 @@ export default function Courses() {
                   key={t}
                   type="button"
                   onClick={() => setCourseSearch(t)}
-                  className="rounded-full border bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
+                  className="min-h-10 rounded-lg border px-3 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                 >
                   {t}
                 </button>
@@ -1186,7 +1155,7 @@ export default function Courses() {
               <button
                 type="button"
                 onClick={() => setCourseSearch("")}
-                className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:bg-primary/90"
+                className="min-h-10 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               >
                 Show all courses
               </button>
@@ -1197,37 +1166,34 @@ export default function Courses() {
 
       {/* ═══ EGYPTIAN SCHOOL ENGLISH ═══ */}
       {filteredEgyptianSchoolTracks.length > 0 && (audience === "all" || audience === "schools") && (
-        <section id="schools" className="py-8 md:py-12 scroll-mt-32">
+        <section id="schools" className="py-10 md:py-12 scroll-mt-32">
           <div className="container mx-auto px-4">
             <FadeInUp>
               <button
                 type="button"
                 onClick={() => setShowEgyptianSchoolTracks((current) => !current)}
-                className="group mb-6 block w-full overflow-hidden rounded-2xl border bg-card text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card"
+                className="group mb-6 grid w-full overflow-hidden rounded-2xl border bg-card text-start transition-colors hover:border-primary/40 md:grid-cols-[2fr_3fr]"
               >
-                <div className="relative h-56 md:h-72">
-                  <img
-                    src={schoolEnglishImg}
-                    alt="Egyptian school students learning English with interactive books"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-                    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1.5 text-xs font-semibold text-primary shadow-sm backdrop-blur">
-                      <School className="h-3.5 w-3.5" />
-                      Egyptian Schools English
-                    </div>
-                    <h2 className="max-w-3xl font-display text-2xl font-bold text-background md:text-4xl">
-                      Interactive Books for Public, National, and International Schools
-                    </h2>
-                    <p className="mt-2 max-w-2xl text-sm text-background/85 md:text-base">
-                      School-by-school English lessons with book practice, revision, and exam support.
-                    </p>
-                    <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground shadow-sm">
-                      {showEgyptianSchoolTracks ? "Hide school systems" : "Choose your school system"}
-                      <ArrowRight className={`h-4 w-4 transition-transform ${showEgyptianSchoolTracks ? "rotate-90" : "group-hover:translate-x-1"}`} />
-                    </div>
-                  </div>
+                <img
+                  src={schoolEnglishImg}
+                  alt="Egyptian school students learning English with interactive books"
+                  className="h-48 w-full object-cover md:h-full"
+                />
+                <div className="flex flex-col justify-center p-5 md:p-7">
+                  <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <School className="h-4 w-4" />
+                    Egyptian Schools English
+                  </p>
+                  <h2 className="mt-2 max-w-2xl text-2xl font-semibold md:text-3xl">
+                    Interactive Books for Public, National, and International Schools
+                  </h2>
+                  <p className="mt-2 max-w-2xl text-muted-foreground">
+                    School-by-school English lessons with book practice, revision, and exam support.
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                    {showEgyptianSchoolTracks ? "Hide school systems" : "Choose your school system"}
+                    <ArrowRight className={`h-4 w-4 transition-transform ${showEgyptianSchoolTracks ? "rotate-90" : "rtl:rotate-180"}`} />
+                  </span>
                 </div>
               </button>
             </FadeInUp>
@@ -1237,41 +1203,32 @@ export default function Courses() {
                 variants={staggerContainer}
                 initial="hidden"
                 animate="show"
-                className="grid gap-5 lg:grid-cols-3"
+                className="grid gap-4 lg:grid-cols-3"
               >
                 {filteredEgyptianSchoolTracks.map((track) => (
                   <motion.div key={track.title} variants={staggerItem}>
                     <Link
                       to={`/courses/${track.levelId}`}
-                      className="group block h-full rounded-2xl border bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card"
+                      className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-colors hover:border-primary/40"
                     >
-                      <div className="mb-4 flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="font-display text-lg font-bold group-hover:text-primary transition-colors">{track.title}</h3>
-                          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-primary">{track.audience}</p>
-                        </div>
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                          <BookMarked className="h-5 w-5" />
-                        </div>
-                      </div>
-                      <p className="text-sm leading-relaxed text-muted-foreground">{track.description}</p>
-                      <div className="mt-5 space-y-3">
+                      <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">{track.title}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground">{track.audience}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{track.description}</p>
+                      <ul className="mt-4 divide-y border-y">
                         {track.ministryBooks.map((book) => (
-                          <div key={`${track.levelId}-${book.stage}`} className="rounded-xl border bg-muted/40 p-3">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                                {book.stage}
-                              </span>
-                              <span className="text-xs font-semibold text-foreground">{book.grades}</span>
-                            </div>
-                            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{book.books}</p>
-                          </div>
+                          <li key={`${track.levelId}-${book.stage}`} className="py-3">
+                            <p className="text-sm">
+                              <span className="font-medium text-foreground">{book.stage}</span>
+                              <span className="text-muted-foreground"> · {book.grades}</span>
+                            </p>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{book.books}</p>
+                          </li>
                         ))}
-                      </div>
-                      <div className="mt-5 flex items-center justify-between rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm">
+                      </ul>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-primary">
                         Open full {lessonCounts[track.levelId] || 12}-lesson course
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </div>
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                      </span>
                     </Link>
                   </motion.div>
                 ))}
@@ -1283,43 +1240,32 @@ export default function Courses() {
 
       {/* ═══ FOR BEGINNERS & KIDS ═══ */}
       {(showReadingCourse || showPhonicsCourse || showKidsCourse) && (audience === "all" || audience === "beginners") && (
-        <section id="beginners" className="py-10 md:py-14 scroll-mt-32">
+        <section id="beginners" className="py-10 md:py-12 scroll-mt-32">
           <div className="container mx-auto px-4">
             <FadeInUp>
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <Sparkles className="h-4 w-4 text-primary" />
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary">Start Here</p>
+              <div className="mb-6">
+                <p className="text-sm text-muted-foreground">Start here</p>
+                <h2 className="mt-1 text-2xl font-semibold">For beginners & kids</h2>
+                <p className="mt-1 max-w-xl text-muted-foreground">
+                  Pick a foundation course if you're new to English or learning with a young child.
+                </p>
               </div>
-              <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
-                For Beginners & Kids
-              </h2>
-              <p className="text-center text-muted-foreground max-w-lg mx-auto mb-8">
-                Pick a foundation course if you're new to English or learning with a young child.
-              </p>
             </FadeInUp>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {showReadingCourse && (
                 <Link
                   to="/courses/reading"
-                  className="group block rounded-2xl border overflow-hidden bg-card shadow-soft hover:shadow-card hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 h-full"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40"
                 >
-                  <div className="relative h-44 overflow-hidden">
-                    <img src={introductory.image} alt={introductory.label} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-primary px-3 py-1 text-[10px] font-bold text-primary-foreground uppercase tracking-wider">
-                      Start Here
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-bold font-display text-lg group-hover:text-primary transition-colors">{introductory.label}</h3>
-                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{introductory.sublabel}</p>
-                    <div className="mt-3 flex items-center gap-3">
-                      <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold text-primary">{introductory.lessons} lessons</span>
-                      <span className="text-xs font-semibold text-primary flex items-center gap-1">Begin <ArrowRight className="h-3 w-3" /></span>
-                    </div>
+                  <img src={introductory.image} alt={introductory.label} className="h-40 w-full object-cover" />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-sm text-muted-foreground">Start here · {introductory.lessons} lessons</p>
+                    <h3 className="mt-1 text-lg font-semibold group-hover:text-primary transition-colors">{introductory.label}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{introductory.sublabel}</p>
                     {progress[introductory.id] && progress[introductory.id].total > 0 && (
                       <CardProgress p={progress[introductory.id]} />
                     )}
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary">Begin <ArrowRight className="h-4 w-4 rtl:rotate-180" /></span>
                   </div>
                 </Link>
               )}
@@ -1327,33 +1273,24 @@ export default function Courses() {
                 <div className="flex h-full flex-col gap-2">
                 <Link
                   to="/courses/phonics"
-                  className="group block rounded-2xl border overflow-hidden bg-card shadow-soft hover:shadow-card hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 flex-1"
+                  className="group flex flex-1 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40"
                 >
-
-                  <div className="relative h-44 overflow-hidden">
-                    <img src={phonicsLevel.image} alt={phonicsLevel.label} loading="lazy" decoding="async" width={1024} height={640} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-sky-600 px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">
-                      Sound by Sound
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-bold font-display text-lg group-hover:text-primary transition-colors">{phonicsLevel.label}</h3>
-                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{phonicsLevel.sublabel}</p>
-                    <div className="mt-3 flex items-center gap-3">
-                      <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-sky-700 dark:text-sky-400">{phonicsLevel.lessons} lessons</span>
-                      <span className="text-xs font-semibold text-primary flex items-center gap-1">Begin <ArrowRight className="h-3 w-3" /></span>
-                    </div>
+                  <img src={phonicsLevel.image} alt={phonicsLevel.label} loading="lazy" decoding="async" width={1024} height={640} className="h-40 w-full object-cover" />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-sm text-muted-foreground">Sound by sound · {phonicsLevel.lessons} lessons</p>
+                    <h3 className="mt-1 text-lg font-semibold group-hover:text-primary transition-colors">{phonicsLevel.label}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{phonicsLevel.sublabel}</p>
                     {progress[phonicsLevel.id] && progress[phonicsLevel.id].total > 0 && (
                       <CardProgress p={progress[phonicsLevel.id]} />
                     )}
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary">Begin <ArrowRight className="h-4 w-4 rtl:rotate-180" /></span>
                   </div>
                 </Link>
                 <Link
                   to="/phonics-test"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 >
-                  <Target className="h-3.5 w-3.5" /> Take the placement quiz
+                  <Target className="h-4 w-4" /> Take the placement quiz
                 </Link>
                 </div>
               )}
@@ -1361,25 +1298,17 @@ export default function Courses() {
               {showKidsCourse && (
                 <Link
                   to="/courses/kids"
-                  className="group block rounded-2xl border overflow-hidden bg-card shadow-soft hover:shadow-card hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 h-full"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40"
                 >
-                  <div className="relative h-44 overflow-hidden">
-                    <img src={kidsLevel.image} alt={kidsLevel.label} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">
-                      For Kids
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-bold font-display text-lg group-hover:text-primary transition-colors">{kidsLevel.label}</h3>
-                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{kidsLevel.sublabel}</p>
-                    <div className="mt-3 flex items-center gap-3">
-                      <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-amber-600">{kidsLevel.lessons} lessons</span>
-                      <span className="text-xs font-semibold text-primary flex items-center gap-1">Begin <ArrowRight className="h-3 w-3" /></span>
-                    </div>
+                  <img src={kidsLevel.image} alt={kidsLevel.label} className="h-40 w-full object-cover" />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-sm text-muted-foreground">For kids · {kidsLevel.lessons} lessons</p>
+                    <h3 className="mt-1 text-lg font-semibold group-hover:text-primary transition-colors">{kidsLevel.label}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{kidsLevel.sublabel}</p>
                     {progress[kidsLevel.id] && progress[kidsLevel.id].total > 0 && (
                       <CardProgress p={progress[kidsLevel.id]} accent="amber" />
                     )}
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary">Begin <ArrowRight className="h-4 w-4 rtl:rotate-180" /></span>
                   </div>
                 </Link>
               )}
@@ -1390,19 +1319,16 @@ export default function Courses() {
 
       {/* ═══ MAIN CEFR LEVELS ═══ */}
       {filteredCefrLevels.length > 0 && (audience === "all" || audience === "cefr") && (
-      <section id="levels" className="py-12 md:py-16 scroll-mt-32">
+      <section id="levels" className="border-t py-10 md:py-12 scroll-mt-32">
         <div className="container mx-auto px-4">
           <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <BookOpen className="h-4 w-4 text-primary" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">English Course · Cambridge-Aligned Curriculum</p>
+            <div className="mb-6">
+              <p className="text-sm text-muted-foreground">English Course · Cambridge-aligned curriculum</p>
+              <h2 className="mt-1 text-2xl font-semibold">English course — choose your level</h2>
+              <p className="mt-1 max-w-xl text-muted-foreground">
+                English A1 to C2 — each level has 20 interactive lessons aligned with CEFR standards.
+              </p>
             </div>
-            <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
-              English Course — Choose Your Level
-            </h2>
-            <p className="text-center text-muted-foreground max-w-lg mx-auto mb-10">
-              English A1 to C2 — each level has 20 interactive lessons aligned with CEFR standards.
-            </p>
           </FadeInUp>
 
           {/* CEFR Level Cards */}
@@ -1411,41 +1337,39 @@ export default function Courses() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.05 }}
-            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filteredCefrLevels.map((lvl) => (
               <motion.div key={lvl.id} variants={staggerItem} className="h-full">
                 <article
-                  className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-elevated"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40"
                 >
                   {/* Image */}
                   <Link to={`/courses/${lvl.id}`} aria-label={`Explore ${lvl.label} ${lvl.sublabel}`} className="relative block aspect-[16/9] overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-                    <img src={lvl.image} alt={`${lvl.label} ${lvl.sublabel}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
-                    <span className="absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card font-display text-xl font-bold text-card-foreground shadow-sm">
+                    <img src={lvl.image} alt={`${lvl.label} ${lvl.sublabel}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <span className="absolute start-3 top-3 flex h-10 min-w-10 items-center justify-center rounded-lg border bg-card px-2 text-base font-semibold text-card-foreground">
                       {lvl.label}
                     </span>
                   </Link>
                   {/* Content */}
-                  <div className="flex flex-1 flex-col border-t border-border p-5 sm:p-6">
-                    <div className="mb-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{lvl.lessons} lessons</span>
-                      <span className="ml-auto text-secondary">CEFR {lvl.label}</span>
-                    </div>
-                    <h3 className="mb-3 font-display text-xl font-bold leading-snug">
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-sm text-muted-foreground">
+                      CEFR {lvl.label} · {lvl.lessons} lessons
+                    </p>
+                    <h3 className="mt-1 text-lg font-semibold leading-snug">
                       <Link to={`/courses/${lvl.id}`} className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{lvl.sublabel}</Link>
                     </h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">
                       {lvl.description}
                     </p>
-                    <div className="mt-auto pt-5">
+                    <div className="mt-auto pt-4">
                     {progress[lvl.id] && progress[lvl.id].total > 0 && progress[lvl.id].completed > 0 ? (
                       <CardProgress p={progress[lvl.id]} />
                     ) : null}
-                    <Button asChild variant={progress[lvl.id]?.completed > 0 ? "default" : "secondary"} className="mt-4 min-h-11 w-full justify-between gap-2">
+                    <Button asChild variant={progress[lvl.id]?.completed > 0 ? "default" : "outline"} className="mt-4 w-full justify-between gap-2">
                       <Link to={`/courses/${lvl.id}`} aria-label={`Open ${lvl.label} ${lvl.sublabel}`}>
                         {progress[lvl.id]?.percentage === 100 ? "Review lessons" : progress[lvl.id]?.completed > 0 ? "Continue learning" : "Start learning"}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                       </Link>
                     </Button>
                     </div>
@@ -1461,19 +1385,16 @@ export default function Courses() {
 
       {/* ═══ COURSE CATEGORIES ═══ */}
       {(audience === "all" || audience === "specialized") && (
-      <section id="categories" className="border-t bg-muted/30 py-12 md:py-16 scroll-mt-32">
+      <section id="categories" className="border-t py-10 md:py-12 scroll-mt-32">
         <div className="container mx-auto px-4">
           <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <GraduationCap className="h-4 w-4 text-primary" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Browse by Category</p>
+            <div className="mb-6">
+              <p className="text-sm text-muted-foreground">Browse by category</p>
+              <h2 className="mt-1 text-2xl font-semibold">Specialized courses</h2>
+              <p className="mt-1 max-w-xl text-muted-foreground">
+                Beyond the core curriculum — explore courses for specific skills, exams, and goals.
+              </p>
             </div>
-            <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
-              Specialized Courses
-            </h2>
-            <p className="text-center text-muted-foreground max-w-lg mx-auto mb-10">
-              Beyond the core curriculum — explore courses for specific skills, exams, and goals.
-            </p>
           </FadeInUp>
 
           <motion.div
@@ -1481,50 +1402,47 @@ export default function Courses() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.05 }}
-            className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredCategories.map((cat) => (
               <motion.div key={cat.title} variants={staggerItem}>
                 <Link
                   to={`/courses/category/${cat.slug}`}
-                  className="group relative flex h-full flex-col overflow-hidden border border-border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-elevated"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40"
                 >
                   {/* Image */}
-                  <div className="relative h-40 overflow-hidden">
-                    <img
-                      src={cat.image}
-                      alt={cat.title}
-                      loading="lazy" decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-transparent" />
-                    <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                      <div className="flex h-9 w-9 items-center justify-center bg-primary text-primary-foreground">
-                        <cat.icon className="h-4 w-4" />
-                      </div>
-                      <span className="font-display text-base font-bold text-background">{cat.title}</span>
-                    </div>
-                    <span className="absolute right-3 top-3 border border-background/40 bg-background/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground">
-                      {cat.courses.length} {cat.courses.length === 1 ? "course" : "courses"}
-                    </span>
-                  </div>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy" decoding="async"
+                    className="h-36 w-full object-cover"
+                  />
                   {/* Content */}
-                  <div className="flex flex-1 flex-col border-t border-border p-5">
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-3 line-clamp-2">{cat.description}</p>
-                    <ul className="mb-4 space-y-1.5">
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="flex items-center gap-2 text-lg font-semibold group-hover:text-primary transition-colors">
+                        <cat.icon className="h-5 w-5 shrink-0 text-primary" />
+                        {cat.title}
+                      </h3>
+                      <span className="shrink-0 pt-1 text-sm text-muted-foreground tabular-nums">
+                        {cat.courses.length} {cat.courses.length === 1 ? "course" : "courses"}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-2">{cat.description}</p>
+                    <ul className="mt-3 mb-4 space-y-1.5">
                       {cat.courses.slice(0, 3).map((course) => (
-                        <li key={course.name} className="flex items-center gap-2 text-xs text-muted-foreground group-hover:text-foreground/80 transition-colors">
-                          <CheckCircle2 className="h-3 w-3 text-primary/60 shrink-0" />
-                          {course.name}
+                        <li key={course.name} className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground/50" />
+                          <span className="min-w-0 truncate">{course.name}</span>
                         </li>
                       ))}
                       {cat.courses.length > 3 && (
-                        <li className="text-[11px] text-primary font-semibold">+{cat.courses.length - 3} more</li>
+                        <li className="ps-3.5 text-sm text-muted-foreground">+{cat.courses.length - 3} more</li>
                       )}
                     </ul>
-                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-                      Explore courses <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                    </div>
+                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                      Explore courses <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                    </span>
                   </div>
                 </Link>
               </motion.div>
@@ -1533,9 +1451,9 @@ export default function Courses() {
 
           {/* Phone CTA */}
           <FadeInUp delay={0.2}>
-            <div className="mt-12 text-center">
-              <p className="text-sm text-muted-foreground mb-4">Interested in any course? Contact us to get started!</p>
-              <a href="tel:+201554901390" className="inline-flex min-h-11 items-center gap-2 border-l-4 border-primary bg-foreground px-8 py-2.5 font-display font-semibold text-background transition-colors hover:bg-foreground/90">
+            <div className="mt-10 flex flex-col items-start gap-3 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-muted-foreground">Interested in any course? Contact us to get started!</p>
+              <a href="tel:+201554901390" dir="ltr" className="inline-flex min-h-11 items-center gap-2 rounded-lg border px-5 py-2.5 font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary">
                 <Phone className="h-4 w-4" />
                 +20 155 490 1390
               </a>
@@ -1543,11 +1461,11 @@ export default function Courses() {
           </FadeInUp>
 
           {courseSearch && resultCount === 0 && (
-            <div className="mx-auto mt-8 max-w-md rounded-2xl border bg-card p-6 text-center shadow-soft">
-              <Search className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
-              <h3 className="font-semibold font-display">No courses found</h3>
+            <div className="mx-auto mt-8 max-w-md rounded-xl border bg-card p-6 text-center">
+              <Search className="mx-auto mb-3 h-6 w-6 text-muted-foreground" />
+              <h3 className="font-semibold">No courses found</h3>
               <p className="mt-1 text-sm text-muted-foreground">Try a broader search like speaking, writing, exam, kids, B1, or business.</p>
-              <Button variant="secondary" className="mt-4 rounded-full" onClick={() => setCourseSearch("")}>Show all courses</Button>
+              <Button variant="outline" className="mt-4" onClick={() => setCourseSearch("")}>Show all courses</Button>
             </div>
           )}
 
@@ -1557,19 +1475,16 @@ export default function Courses() {
 
       {/* ═══ LEARNING TOOLS ═══ */}
       {audience === "all" && (
-      <section id="tools" className="border-t py-10 md:py-14 scroll-mt-32">
+      <section id="tools" className="border-t py-10 md:py-12 scroll-mt-32">
         <div className="container mx-auto px-4">
           <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Sparkles className="h-4 w-4 text-primary" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Practice & Review</p>
+            <div className="mb-6">
+              <p className="text-sm text-muted-foreground">Practice & review</p>
+              <h2 className="mt-1 text-2xl font-semibold">Learning tools</h2>
+              <p className="mt-1 max-w-xl text-muted-foreground">
+                Supercharge your learning with AI tutoring, vocabulary drills, quizzes, and more.
+              </p>
             </div>
-            <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
-              Learning Tools
-            </h2>
-            <p className="text-center text-muted-foreground max-w-lg mx-auto mb-8">
-              Supercharge your learning with AI tutoring, vocabulary drills, quizzes, and more.
-            </p>
           </FadeInUp>
 
           <motion.div
@@ -1577,7 +1492,7 @@ export default function Courses() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.05 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
           >
             {[
               { icon: Brain, label: "AI Tutor", to: "/ai-tutor", desc: "Practise real conversations with instant corrections." },
@@ -1586,29 +1501,18 @@ export default function Courses() {
               { icon: BookOpen, label: "Flashcards", to: "/flashcards", desc: "Review words with spaced repetition cards." },
               { icon: Mic2, label: "Speaking", to: "/practice", desc: "Talk with other students in short voice calls." },
               { icon: PenLine, label: "Idioms", to: "/idioms", desc: "Learn natural expressions used by native speakers." },
-            ].map((tool, i) => (
-              <motion.div key={tool.to} variants={staggerItem} className="bg-card">
+            ].map((tool) => (
+              <motion.div key={tool.to} variants={staggerItem}>
                 <Link
                   to={tool.to}
-                  className="group relative flex h-full flex-col gap-3 bg-card p-5 sm:p-6 transition-colors duration-300 hover:bg-primary/5"
+                  className="group flex h-full items-start gap-3 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40"
                 >
-                  <span className="absolute left-0 top-0 h-full w-[3px] bg-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center border border-border bg-background text-primary transition-colors group-hover:border-primary/50">
-                      <tool.icon className="h-5 w-5" />
-                    </div>
-                    <span className="font-display text-xs tabular-nums text-muted-foreground/70">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                  <tool.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base font-semibold leading-tight group-hover:text-primary transition-colors">{tool.label}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{tool.desc}</p>
                   </div>
-                  <div>
-                    <h3 className="font-display text-base font-bold leading-tight">{tool.label}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{tool.desc}</p>
-                  </div>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                    Open
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
+                  <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary rtl:rotate-180" />
                 </Link>
               </motion.div>
             ))}

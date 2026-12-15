@@ -160,7 +160,7 @@ export default function BookTutor() {
   return (
     <div className="container max-w-6xl py-10 space-y-10">
       <header className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="block text-xs font-bold uppercase tracking-widest text-primary">Private classes · Alexandria & online</span>
+        <span className="block text-xs font-bold text-primary">Private classes · Alexandria & online</span>
         <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground">English Tutors in Egypt for private classes</h1>
         <p className="text-muted-foreground text-lg">One-to-one lessons with our club teachers, built around your goals and your schedule — online by video call or at the club in Alexandria.</p>
       </header>
@@ -188,12 +188,12 @@ export default function BookTutor() {
         <div className="flex items-center gap-3">
           <CalendarClock className="h-6 w-6 opacity-80" />
           <div>
-            <span className="block text-xs font-bold uppercase tracking-widest opacity-80">Fixed package</span>
+            <span className="block text-xs font-bold opacity-80">Fixed package</span>
             <p className="text-sm opacity-80">One price for every tutor. 60-minute classes at times that suit you.</p>
           </div>
         </div>
         <div className="text-right">
-          <span className="block text-xs font-bold uppercase tracking-widest text-primary">Limited offer · save {(PACKAGE_REGULAR_PRICE - PACKAGE_PRICE).toLocaleString()} EGP</span>
+          <span className="block text-xs font-bold text-primary">Limited offer · save {(PACKAGE_REGULAR_PRICE - PACKAGE_PRICE).toLocaleString()} EGP</span>
           <p>
             <span className="font-serif text-lg opacity-70 line-through mr-2">{PACKAGE_REGULAR_PRICE.toLocaleString()} EGP</span>
             <span className="font-serif text-2xl font-bold text-primary">{PACKAGE_PRICE.toLocaleString()} EGP</span>
@@ -204,14 +204,14 @@ export default function BookTutor() {
 
       <div className="grid gap-3 md:grid-cols-3">
         <label className="rounded-sm border border-border bg-card px-4 py-2 transition-colors focus-within:border-secondary">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">I want to learn</span>
+          <span className="text-[11px] font-bold text-muted-foreground">I want to learn</span>
           <Select value={subject} onValueChange={setSubject}>
             <SelectTrigger className="border-0 px-0 h-8 text-base font-medium shadow-none focus:ring-0"><SelectValue /></SelectTrigger>
             <SelectContent><SelectItem value="all">Anything</SelectItem>{SUBJECTS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
           </Select>
         </label>
         <label className="rounded-sm border border-border bg-card px-4 py-2 transition-colors focus-within:border-secondary">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">I'm available</span>
+          <span className="text-[11px] font-bold text-muted-foreground">I'm available</span>
           <Select value={when} onValueChange={setWhen}>
             <SelectTrigger className="border-0 px-0 h-8 text-base font-medium shadow-none focus:ring-0"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -238,9 +238,9 @@ export default function BookTutor() {
             </div>
             {active && (
               <aside className="hidden lg:block sticky top-24 rounded-sm border-t-4 border-primary bg-secondary text-secondary-foreground p-4 space-y-3">
-                <span className="block text-[11px] font-bold uppercase tracking-widest opacity-80">Watch intro</span>
+                <span className="block text-[11px] font-bold opacity-80">Watch intro</span>
                 <TutorVideo t={active} />
-                <Button variant="secondary" className="w-full min-h-11 bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90 uppercase tracking-widest text-xs font-bold" onClick={() => { setTutorFilter(active.id); document.getElementById("free-times")?.scrollIntoView({ behavior: "smooth" }); }}>View full schedule</Button>
+                <Button variant="secondary" className="w-full min-h-11 bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90 text-xs font-bold" onClick={() => { setTutorFilter(active.id); document.getElementById("free-times")?.scrollIntoView({ behavior: "smooth" }); }}>View full schedule</Button>
                 <Button asChild variant="outline" className="w-full min-h-11 bg-transparent border-secondary-foreground/40 text-secondary-foreground hover:bg-secondary-foreground/10 hover:text-secondary-foreground"><Link to={`/tutors/${active.id}`}>See {(active.full_name || "tutor").trim().split(/\s+/)[0]}'s profile</Link></Button>
               </aside>
             )}

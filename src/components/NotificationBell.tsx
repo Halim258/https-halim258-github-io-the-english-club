@@ -288,7 +288,7 @@ export default function NotificationBell() {
             {/* Header — Facebook style */}
             <div className="px-4 pt-3 pb-2">
               <div className="flex items-center justify-between">
-                <div><h3 className="text-xl font-extrabold tracking-tight font-display">Notifications</h3><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{kind === "admin" ? "Admin desk" : kind === "teacher" ? "Teacher desk" : "Your learning"}</p></div>
+                <div><h3 className="text-xl font-extrabold tracking-tight font-display">Notifications</h3><p className="text-[10px] font-bold text-muted-foreground">{kind === "admin" ? "Admin desk" : kind === "teacher" ? "Teacher desk" : "Your learning"}</p></div>
                 <div className="flex items-center gap-1">
                   {notifications.length > 0 && (
                     <button
@@ -412,7 +412,7 @@ export default function NotificationBell() {
               ) : (
                 grouped.map(group => (
                   <div key={group.label}>
-                    <div className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <div className="px-3 pt-2 pb-1 text-[10px] font-bold text-muted-foreground">
                       {group.label}
                     </div>
                     {group.items.map((n) => {

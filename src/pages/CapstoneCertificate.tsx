@@ -98,7 +98,7 @@ export default function CapstoneCertificate() {
             <Award className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Capstone certificate</p>
+            <p className="text-xs font-bold text-primary">Capstone certificate</p>
             <h1 className="mt-1 text-2xl font-bold text-foreground sm:text-3xl">{course.name}</h1>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{course.blurb}</p>
           </div>
@@ -172,7 +172,7 @@ export default function CapstoneCertificate() {
               EC
             </div>
             <h2 className="mt-5 font-serif text-2xl font-bold text-primary sm:text-4xl">Certificate of Completion</h2>
-            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
+            <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
               The English Club — Industry Capstone
             </p>
             <div className="mx-auto mt-4 h-px w-40 bg-amber-400" />
@@ -193,7 +193,7 @@ export default function CapstoneCertificate() {
                 { label: "Date", value: today },
               ].map((item) => (
                 <div key={item.label}>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{item.label}</p>
+                  <p className="text-[10px] text-muted-foreground">{item.label}</p>
                   <p className="mt-1 text-sm font-bold text-foreground">{item.value}</p>
                 </div>
               ))}

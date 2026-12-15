@@ -220,7 +220,7 @@ export default function PronunciationChecker() {
 
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <div className="rounded-lg bg-muted/30 p-3 text-left">
-                      <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                      <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground">
                         <Target className="h-3.5 w-3.5" /> Word accuracy
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -235,7 +235,7 @@ export default function PronunciationChecker() {
                       </div>
                     </div>
                     <div className="rounded-lg bg-muted/30 p-3 text-left">
-                      <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                      <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground">
                         <Waves className="h-3.5 w-3.5" /> Recognition confidence
                       </div>
                       <p className="text-2xl font-bold text-foreground">{confidence ?? "—"}{confidence !== null ? "%" : ""}</p>

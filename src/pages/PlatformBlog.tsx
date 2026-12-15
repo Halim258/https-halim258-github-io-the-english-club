@@ -750,7 +750,7 @@ function FeatureScreenshot({ post }: { post: HelpPost }) {
           <Icon className="h-5 w-5" />
         </div>
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">{post.section}</p>
+          <p className="text-[10px] font-semibold text-muted-foreground">{post.section}</p>
           <p className="truncate font-display text-base font-bold sm:text-lg">{post.title}</p>
         </div>
       </div>
@@ -846,7 +846,7 @@ export default function PlatformBlog() {
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[10px] lg:text-xs font-semibold uppercase tracking-widest">Day {index + 1}</span>
+                    <span className="block text-[10px] lg:text-xs font-semibold">Day {index + 1}</span>
                     <span className="block whitespace-nowrap lg:whitespace-normal lg:truncate text-sm font-medium">{item.section}</span>
                   </span>
                 </button>
@@ -858,7 +858,7 @@ export default function PlatformBlog() {
         <article className="rounded-lg border bg-card p-4 sm:p-5 shadow-soft md:p-7 min-w-0">
           <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary">{post.section}</p>
+              <p className="text-sm font-semibold text-primary">{post.section}</p>
               <h2 className="mt-2 font-display text-xl sm:text-2xl font-bold md:text-3xl break-words">{post.title}</h2>
             </div>
             <Button variant="outline" onClick={copyFacebookPost} className="gap-2">

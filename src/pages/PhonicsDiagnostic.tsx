@@ -131,7 +131,7 @@ export default function PhonicsDiagnostic() {
       <div className="container mx-auto max-w-3xl px-4 py-10 md:py-16">
         <FadeInUp>
           <div className="rounded-3xl border bg-card p-6 md:p-10 shadow-card">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+            <div className="flex items-center gap-2 text-xs font-semibold text-primary">
               <Sparkles className="h-4 w-4" /> Your phonics placement
             </div>
             <h1 className="mt-3 font-display text-2xl md:text-3xl font-bold">
@@ -198,7 +198,7 @@ export default function PhonicsDiagnostic() {
         <Link to="/courses/phonics" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
           <ArrowLeft className="h-4 w-4" /> Phonics course
         </Link>
-        <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+        <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-primary">
           <Target className="h-4 w-4" /> Phonics diagnostic quiz
         </div>
         <h1 className="mt-2 font-display text-2xl md:text-3xl font-bold">Find your starting stage</h1>
@@ -223,7 +223,7 @@ export default function PhonicsDiagnostic() {
         className="mt-6 rounded-3xl border bg-card p-5 md:p-8 shadow-soft"
       >
         <div className="flex items-center justify-between gap-3">
-          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
             {STAGES[q.stage].code} · {q.skill}
           </span>
           {q.say && (

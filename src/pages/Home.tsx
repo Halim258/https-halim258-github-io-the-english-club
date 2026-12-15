@@ -209,318 +209,255 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       <OnboardingTour />
-      {/* ═══════════════ HERO — Editorial Academic Excellence ═══════════════ */}
-       <section dir="ltr" className="border-b bg-background text-foreground">
-         <div className="mx-auto grid min-h-[min(calc(100svh-4.5rem),720px)] max-w-7xl items-center gap-8 px-5 py-8 sm:px-8 md:py-10 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      {/* ═══════════════ HERO: level route ═══════════════ */}
+      <section dir="ltr" className="relative border-b bg-background text-foreground">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 sm:px-8 md:py-14 lg:grid-cols-12 lg:gap-14">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-             className="relative z-20 order-1 space-y-6 lg:col-span-5"
+            transition={{ duration: 0.5 }}
+            className="relative z-20 order-1 space-y-7 lg:col-span-6"
           >
-            <div className="inline-flex items-center gap-2 border border-foreground/10 bg-foreground/[0.035] px-3 py-2">
-              <span className="h-2 w-2 bg-primary" aria-hidden="true" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground">
-                Agamy, Alexandria · In-person & Online
-              </span>
-            </div>
+            <p className="text-sm font-medium text-primary">English school in Agamy, Alexandria, and online</p>
 
-            <div className="space-y-4">
-               <h1 className="font-display text-5xl leading-[1.07] sm:text-6xl md:text-7xl lg:text-[4.25rem]">
-                <SplitText text="The English" /><br />
-                <em className="text-primary"><SplitText text="Club." delay={0.4} /></em>
+            <div className="space-y-5">
+              <h1 className="font-display text-[2.75rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.5rem]">
+                The English Club
               </h1>
-              <p className="max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-                Learn English, Italian and other languages through structured courses, guided self-study, and live lessons with teachers. Join us at our Alexandria centre or learn online from anywhere.
+              <p className="max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+                Six levels, from your first words to fluent English. Learn with our teachers in small groups at the centre, or study online at your own pace.
               </p>
             </div>
 
-             <div className="relative z-20 grid gap-3 sm:flex sm:flex-row sm:flex-wrap">
-              <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center px-6 shadow-md transition-shadow hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/book-tutor">
-                  Book a Class <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button></Magnet>
-              <Magnet><Button asChild size="lg" variant="editorial" className="h-12 w-full justify-center bg-destructive px-6 shadow-md transition-shadow hover:bg-destructive/90 hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/placement-test">Find Your Level</Link>
-              </Button></Magnet>
-              <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center bg-foreground px-6 text-background shadow-md transition-all hover:bg-foreground/90 hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/signup">
-                  Create Your Account <Video className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button></Magnet>
-              <AppDownloadDialog />
+            {/* Level route: A1 to C2 as a tram line, marker on the student's current level */}
+            <div className="rounded-xl border bg-card p-5 sm:p-6">
+              <div className="mb-5 flex items-baseline justify-between gap-3">
+                <h2 className="font-sans text-base font-semibold text-foreground">
+                  {user ? "Where you are now" : "Your route to fluent English"}
+                </h2>
+                <span className="shrink-0 text-sm text-muted-foreground">
+                  {user ? `${completedLessons} lessons done` : "Most students start at A1 or A2"}
+                </span>
+              </div>
+              <ol className="relative grid grid-cols-6" aria-label="English levels from A1 to C2">
+                <span className="absolute left-[8.33%] right-[8.33%] top-[11px] h-[3px] rounded-full bg-border" aria-hidden="true" />
+                <span
+                  className="absolute left-[8.33%] top-[11px] h-[3px] rounded-full bg-primary transition-all duration-700"
+                  style={{ width: `${(Math.max(user ? currentLevelIndex : 0, 0) / 5) * 83.34}%` }}
+                  aria-hidden="true"
+                />
+                {CEFR_LEVELS.map((level, index) => {
+                  const here = (user ? currentLevelIndex : 0) === index;
+                  const passed = user && index < currentLevelIndex;
+                  return (
+                    <li key={level} className="relative flex flex-col items-center gap-2" aria-current={here ? "step" : undefined}>
+                      <span
+                        className={`relative z-10 flex h-[25px] w-[25px] items-center justify-center rounded-full border-[3px] ${
+                          here
+                            ? "border-highlight bg-highlight shadow-[0_0_0_4px_hsl(var(--highlight)/0.25)]"
+                            : passed
+                              ? "border-primary bg-primary"
+                              : "border-border bg-card"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className={`text-sm font-semibold ${here ? "text-foreground" : "text-muted-foreground"}`}>{level}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className="mt-4 text-sm text-muted-foreground">
+                {user
+                  ? `You're on ${learningJourney.currentLevel ?? "A1"}. Keep going from your next lesson.`
+                  : "Take the free placement test and we'll show you which stop is yours."}
+              </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 border-t border-foreground/15 pt-6 sm:gap-6 md:pt-8">
-              <div>
-                <strong className="block font-display text-xl text-foreground sm:text-2xl">English</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Structured learning</span>
-              </div>
-              <div>
-                <strong className="block font-display text-xl text-foreground sm:text-2xl">Italian</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Language courses</span>
-              </div>
-              <div>
-                <strong className="block font-display text-xl text-foreground sm:text-2xl">Online + Centre</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Flexible learning</span>
-              </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button asChild size="lg" className="h-12 rounded-lg px-7 text-base font-semibold">
+                <Link to="/placement-test">Find your level</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-lg border-foreground/25 px-7 text-base font-semibold">
+                <Link to="/book-tutor">Book a class</Link>
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              {!user && (
+                <Link to="/signup" className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-primary">
+                  Create your account
+                </Link>
+              )}
+              <AppDownloadDialog />
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 22 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-             className="relative z-0 order-2 lg:col-span-7"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="relative z-0 order-2 lg:col-span-6"
           >
-             <div className="pointer-events-none absolute -right-3 -top-3 h-20 w-20 bg-primary/10 sm:-right-4 sm:-top-4 sm:h-28 sm:w-28" aria-hidden="true" />
-             <div className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-28 border border-foreground/15 sm:-bottom-4 sm:-left-4 sm:h-36 sm:w-40" aria-hidden="true" />
-
-            <div className="relative aspect-[4/5] overflow-hidden bg-muted shadow-2xl min-[420px]:aspect-[5/4] sm:aspect-[16/11] lg:aspect-[16/10]">
-              <Parallax amount={50} className="absolute -inset-y-8 inset-x-0"><HeroSlideshow /></Parallax>
-              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-secondary/50 via-transparent to-secondary/20" aria-hidden="true" />
-
-              <div className="absolute left-4 right-4 top-4 flex justify-center sm:left-8 sm:right-8 sm:top-6">
-                <div className="bg-primary px-4 py-2 text-center text-[9px] font-bold uppercase tracking-[0.18em] text-primary-foreground shadow-lg sm:px-6 sm:text-[10px]">
-                  Cambridge-aligned curriculum
-                </div>
-              </div>
-
-              <div className="absolute bottom-3 left-3 right-3 border-l-4 border-primary bg-card/95 p-3 shadow-xl backdrop-blur-md sm:bottom-8 sm:left-8 sm:right-8 sm:p-6">
-                <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4 sm:gap-4">
-                  <h2 className="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-foreground sm:text-xs">Your learning journey</h2>
-                  <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-                    {user ? `${learningJourney.currentLevel ?? "A1"} level` : "6 levels"}
-                  </span>
-                </div>
-                <div className="grid grid-cols-6 gap-1.5" aria-label="English levels from A1 to C2">
-                  {CEFR_LEVELS.map((level, index) => (
-                    <div key={level} className="space-y-2 text-center" aria-current={user && index === currentLevelIndex ? "step" : undefined}>
-                      <div className={`h-1.5 transition-colors ${user ? (index <= currentLevelIndex ? "bg-primary" : "bg-border") : (index < 2 ? "bg-primary" : "bg-border")}`} />
-                      <span className={`block text-[9px] font-bold sm:text-[10px] ${user && index === currentLevelIndex ? "text-primary" : "text-muted-foreground"}`}>
-                        {level}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-3 flex flex-wrap justify-between gap-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-muted-foreground sm:tracking-[0.12em]">
-                  <span>{user ? `${completedLessons} lessons complete` : "Beginner"}</span>
-                  <span>{user ? `Current: ${learningJourney.currentLevel ?? "A1"}` : "Fluent"}</span>
-                </div>
-              </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted min-[420px]:aspect-[5/4] lg:aspect-[4/5]">
+              <Parallax amount={40} className="absolute -inset-y-8 inset-x-0"><HeroSlideshow /></Parallax>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary/60 to-transparent" aria-hidden="true" />
+              <p className="absolute bottom-4 left-4 right-4 text-sm font-medium text-white sm:bottom-6 sm:left-6">
+                Classes at our centre in Agamy, Alexandria
+              </p>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* ═══════════════ CONTINUE LEARNING ═══════════════ */}
-      <ContinueLearning />
+      <div className="pb-4 md:pb-6">
+        <ContinueLearning />
 
-      {/* ═══════════════ STUDY REMINDER (students) ═══════════════ */}
-      <HomeStudyReminder />
+        {/* ═══════════════ STUDY REMINDER (students) ═══════════════ */}
+        <HomeStudyReminder />
 
-      <RadioBanner />
+        <RadioBanner />
+      </div>
 
       <FacebookFeed />
 
       {/* ═══════════════ WORD OF THE DAY + LEARNING GUIDE ═══════════════ */}
-       <section className="border-b bg-card py-10 md:py-14">
-         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-           <div className="grid items-stretch gap-6 lg:grid-cols-3">
+      <section className="border-b bg-card py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-3 lg:gap-12">
             <div className="lg:col-span-2">
               <LearningGuide />
             </div>
-            <WordOfTheDay />
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <WordOfTheDay />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ STATS ═══════════════ */}
-       <section dir="ltr" className="relative overflow-hidden border-b bg-secondary py-12 text-secondary-foreground md:py-16">
-        <div className="container mx-auto px-4 relative z-10">
+      {/* ═══════════════ STATS + TRUST BADGES ═══════════════ */}
+      <section dir="ltr" className="bg-background py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 lg:gap-8"
+            className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-0 md:divide-x"
           >
-            {stats.map((s, i) => (
-              <motion.div
-                key={s.label}
-                variants={staggerItem}
-                 whileHover={{ y: -2 }}
-                className="relative text-center group cursor-default"
-              >
-                 <div className="mb-3 inline-flex h-12 w-12 items-center justify-center border border-secondary-foreground/20 bg-secondary-foreground/5 transition-colors duration-300 group-hover:bg-primary md:mb-4">
-                  <s.icon className="h-5 w-5 md:h-6 md:w-6 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
-                </div>
-                 <p className="font-display text-xl font-bold text-secondary-foreground md:text-2xl lg:text-3xl">
-                  {s.value}
-                </p>
-                 <p className="mt-1 text-xs font-medium text-secondary-foreground/70 md:text-sm">{s.label}</p>
-                {i < stats.length - 1 && (
-                   <div className="absolute right-0 top-1/2 hidden h-12 w-px -translate-y-1/2 bg-secondary-foreground/20 md:block" />
-                )}
+            {stats.map((s) => (
+              <motion.div key={s.label} variants={staggerItem} className="md:px-8 md:first:ps-0">
+                <s.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                <p className="mt-3 font-display text-2xl font-bold text-foreground md:text-3xl">{s.value}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
               </motion.div>
             ))}
           </motion.div>
-        </div>
-      </section>
 
-      {/* ═══════════════ TRUST BADGES ═══════════════ */}
-      <section dir="ltr" className="py-8 md:py-10 overflow-hidden">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            
-          >
+          <div className="mt-12 border-t pt-8">
             <ScrollVelocity>
-            {[
-              { icon: BookOpen, text: "Structured Learning" },
-              { icon: Video, text: "Online Classes" },
-              { icon: Users, text: "Teacher-Led Lessons" },
-              { icon: MapPin, text: "Alexandria, Egypt" },
-              { icon: Globe2, text: "Learn From Anywhere" },
-            ].map((badge) => (
-              <motion.div
-                key={badge.text}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="flex items-center gap-2.5 rounded-full border bg-card/80 backdrop-blur-sm px-4 py-2.5 shadow-soft"
-              >
-                <div className="h-7 w-7 rounded-full bg-primary/10 flex items-center justify-center">
-                  <badge.icon className="h-3.5 w-3.5 text-primary" />
-                </div>
-                <span className="text-xs md:text-sm font-semibold whitespace-nowrap">{badge.text}</span>
-              </motion.div>
-            ))}
-            </ScrollVelocity>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ═══════════════ HOW IT WORKS ═══════════════ */}
-      <section dir="ltr" className="py-14 md:py-20 lg:py-28">
-        <div className="container mx-auto px-4">
-          <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Zap className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">How It Works</p>
-            </div>
-            <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
-              Your Learning Journey in 4 Steps
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-center text-muted-foreground text-sm md:text-base">
-              Getting started is simple. Here's how The English Club takes you from enrollment to excellence.
-            </p>
-          </FadeInUp>
-
-          <div className="mt-10 md:mt-14 relative">
-            {/* Connection line */}
-            <div className="hidden lg:block absolute top-[3.5rem] left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-transparent via-border to-transparent" />
-
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-60px" }}
-              className="grid gap-4 md:gap-6 grid-cols-2 lg:grid-cols-4"
-            >
-              {howItWorks.map((item, i) => (
-                <motion.div
-                  key={item.step}
-                  variants={staggerItem}
-                  className="relative rounded-2xl border bg-card p-5 md:p-7 shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 group"
+              {[
+                { icon: BookOpen, text: "Structured learning" },
+                { icon: Video, text: "Online classes" },
+                { icon: Users, text: "Teacher-led lessons" },
+                { icon: MapPin, text: "Alexandria, Egypt" },
+                { icon: Globe2, text: "Learn from anywhere" },
+              ].map((badge) => (
+                <div
+                  key={badge.text}
+                  className="flex items-center gap-2 rounded-full border bg-card px-4 py-2"
                 >
-                  <div className="flex items-center gap-3 mb-3 md:mb-4">
-                    <div className="relative h-10 w-10 md:h-12 md:w-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
-                      <item.icon className="h-4 w-4 md:h-5 md:w-5 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
-                      <span className="absolute -top-2 -right-2 h-5 w-5 md:h-6 md:w-6 rounded-full bg-primary text-primary-foreground text-[9px] md:text-[10px] font-bold flex items-center justify-center font-display shadow-sm">
-                        {item.step}
-                      </span>
-                    </div>
-                  </div>
-                  <h3 className="text-sm md:text-base font-semibold font-display">{item.title}</h3>
-                  <p className="mt-1.5 md:mt-2 text-xs md:text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-                </motion.div>
+                  <badge.icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span className="whitespace-nowrap text-sm font-medium">{badge.text}</span>
+                </div>
               ))}
-            </motion.div>
+            </ScrollVelocity>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ PLACEMENT TEST PROMO ═══════════════ */}
-      <section dir="ltr" className="py-14 md:py-20 lg:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+      {/* ═══════════════ HOW IT WORKS ═══════════════ */}
+      <section dir="ltr" className="border-y bg-card py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <FadeInUp className="max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Your learning journey in 4 steps</h2>
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              Here's how The English Club takes you from enrollment to excellence.
+            </p>
+          </FadeInUp>
+
+          <motion.ol
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6 }}
-              className="relative overflow-hidden border bg-card p-5 shadow-card sm:p-8 md:p-12 lg:p-16"
+            className="relative mt-10 grid gap-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-4 lg:gap-6"
           >
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-72 h-72 bg-accent/10 rounded-full translate-y-1/3 -translate-x-1/4 blur-3xl" />
-            <div className="relative z-10 grid gap-8 lg:grid-cols-2 items-center">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-primary">
-                  <Target className="h-3.5 w-3.5" />
-                  Step 1 — Know Your Level
-                </div>
-                <h2 className="font-display text-2xl md:text-3xl lg:text-4xl leading-tight">
-                  Not sure where to begin? <span className="italic text-primary">Start here.</span>
+            <span
+              className="absolute left-5 right-[calc(25%-2.375rem)] top-5 hidden h-px bg-border lg:block"
+              aria-hidden="true"
+            />
+            {howItWorks.map((item, i) => (
+              <motion.li key={item.step} variants={staggerItem} className="relative">
+                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-semibold text-primary">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{item.desc}</p>
+              </motion.li>
+            ))}
+          </motion.ol>
+        </div>
+      </section>
+
+      {/* ═══════════════ PLACEMENT TEST PROMO ═══════════════ */}
+      <section dir="ltr" className="bg-background py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <FadeInUp>
+            <div className="grid items-center gap-8 rounded-2xl border bg-card p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+              <div className="lg:col-span-7">
+                <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+                  Not sure where to begin? <span className="text-primary">Start here.</span>
                 </h2>
-                <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-md">
-                  Our adaptive placement test evaluates your grammar, vocabulary, and reading skills, then recommends the perfect starting level.
+                <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
+                  Our adaptive placement test checks your grammar, vocabulary and reading, then recommends the right starting level for you.
                 </p>
-                <ul className="space-y-2.5">
+              </div>
+              <div className="lg:col-span-5">
+                <ul className="space-y-3">
                   {[
                     "25 smart, adaptive questions",
                     "Instant CEFR level result (A1–C2)",
                     "Personalized course recommendation",
                   ].map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-foreground/80">
-                      <CheckCircle2 className="h-4 w-4 text-accent shrink-0" />
+                    <li key={item} className="flex items-start gap-3 text-sm text-foreground">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center gap-4">
-                <Link to="/placement-test" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full rounded-full px-8 py-6 text-sm font-semibold shadow-lg hover:shadow-elevated hover:scale-[1.02] transition-all">
-                    Take the Free Test <ArrowRight className="ml-2 h-4 w-4" />
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <Button asChild size="lg">
+                    <Link to="/placement-test">
+                      Take the free test <ArrowRight className="rtl:rotate-180" />
+                    </Link>
                   </Button>
-                </Link>
-                <Link to="/courses" className="w-full sm:w-auto">
-                  <Button size="lg" variant="outline" className="w-full rounded-full px-8 py-6 text-sm font-semibold hover:scale-[1.02] transition-all">
-                    Browse Courses
+                  <Button asChild size="lg" variant="outline">
+                    <Link to="/courses">Browse courses</Link>
                   </Button>
-                </Link>
+                </div>
               </div>
             </div>
-          </motion.div>
+          </FadeInUp>
         </div>
       </section>
 
       {/* ═══════════════ FEATURES ═══════════════ */}
-      <section dir="ltr" className="relative py-14 md:py-20 lg:py-28 overflow-hidden border-y bg-muted/20">
-        <PetalTopRight className="opacity-50" />
-        <div className="container mx-auto px-4 relative z-10">
-          <FadeInUp>
-            <div className="flex items-center justify-center gap-2 md:gap-3 mb-3">
-              <Sparkles className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-              <p className="text-center text-sm md:text-base lg:text-lg font-bold uppercase tracking-widest text-primary">Why Choose Us</p>
-            </div>
-            <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
-              A Complete English Learning Platform
-            </h2>
-            <p className="mx-auto mt-3 max-w-lg text-center text-muted-foreground text-sm md:text-base">
-              Everything you need to learn English — from beginner to advanced.
+      <section dir="ltr" className="border-y bg-card py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <FadeInUp className="max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">A complete English learning platform</h2>
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              Everything you need to learn English, from beginner to advanced.
             </p>
           </FadeInUp>
 
@@ -529,56 +466,42 @@ export default function Home() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-60px" }}
-            className="mt-10 md:mt-14 grid gap-4 md:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-3"
           >
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                variants={staggerItem}
-                className={`relative rounded-2xl border bg-gradient-to-br ${f.color} p-5 md:p-7 shadow-soft transition-all hover:shadow-card hover:-translate-y-1.5 duration-300 group overflow-hidden`}
-              >
-                {/* Decorative corner glow */}
-                <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-primary/5 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative z-10">
-                  <div className={`mb-4 md:mb-5 inline-flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-xl ${f.accent} shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300`}>
-                    <f.icon className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-                  </div>
-                  <h3 className="text-sm md:text-base font-semibold font-display">{f.title}</h3>
-                  <p className="mt-1.5 md:mt-2 text-xs md:text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+            {features.map((f) => (
+              <motion.div key={f.title} variants={staggerItem} className="flex gap-4 border-t pt-6">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                  <f.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold">{f.title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{f.desc}</p>
                 </div>
               </motion.div>
             ))}
           </motion.div>
 
-          <FadeInUp delay={0.2}>
-            <div className="mt-10 md:mt-12 flex flex-wrap justify-center gap-3">
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild variant="outline">
               <Link to="/courses">
-                <Button className="rounded-full font-semibold px-6 hover:scale-[1.02] transition-transform text-sm">
-                  Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                Explore courses <ArrowRight className="rtl:rotate-180" />
               </Link>
+            </Button>
+            <Button asChild variant="ghost">
               <Link to="/fm">
-                <Button variant="outline" className="rounded-full font-semibold px-6 hover:scale-[1.02] transition-transform text-sm">
-                  <Radio className="mr-2 h-4 w-4" /> FM Radio
-                </Button>
+                <Radio /> FM radio
               </Link>
-            </div>
-          </FadeInUp>
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* ═══════════════ EVERY LESSON INCLUDES ═══════════════ */}
-      <section dir="ltr" className="py-14 md:py-20 lg:py-28">
-        <div className="container mx-auto px-4">
-          <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <BookOpen className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Lesson Structure</p>
-            </div>
-            <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
-              Every Lesson Includes
-            </h2>
-            <p className="mx-auto mt-3 max-w-md text-center text-muted-foreground text-sm md:text-base">
+      <section dir="ltr" className="bg-background py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <FadeInUp className="max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Every lesson includes</h2>
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
               A complete learning experience in every session.
             </p>
           </FadeInUp>
@@ -587,18 +510,17 @@ export default function Home() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-60px" }}
-            className="mt-10 md:mt-12 grid grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4"
+            className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-12 md:gap-4 lg:grid-cols-6"
           >
             {lessonIncludes.map((item) => (
-              <Link key={item.label} to={item.to} className="block group">
+              <Link key={item.label} to={item.to} className="group block">
                 <motion.div
                   variants={staggerItem}
-                  className="relative flex flex-col items-center rounded-2xl border bg-card p-4 md:p-6 shadow-soft transition-all hover:shadow-card hover:-translate-y-1.5 duration-300 overflow-hidden h-full"
+                  className="flex h-full flex-col items-center rounded-xl border bg-card p-5 text-center transition-colors group-hover:border-primary/40"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <img src={item.image} alt={item.label} className="relative h-10 w-10 md:h-12 md:w-12 mb-2 md:mb-3 object-contain group-hover:scale-110 transition-transform duration-300 rounded-lg" loading="lazy" width={48} height={48} />
-                  <span className="relative text-xs md:text-sm font-semibold font-display text-center group-hover:text-primary transition-colors">{item.label}</span>
-                  <span className="relative text-[10px] md:text-[11px] text-muted-foreground mt-1 text-center hidden sm:block">{item.desc}</span>
+                  <img src={item.image} alt={item.label} className="mb-3 h-12 w-12 rounded-lg object-contain" loading="lazy" width={48} height={48} />
+                  <span className="text-sm font-semibold text-foreground group-hover:text-primary">{item.label}</span>
+                  <span className="mt-1 text-xs text-muted-foreground">{item.desc}</span>
                 </motion.div>
               </Link>
             ))}
@@ -606,50 +528,39 @@ export default function Home() {
         </div>
       </section>
 
-
-
       {/* ═══════════════ MILESTONES BANNER ═══════════════ */}
-      <section dir="ltr" className="relative h-48 md:h-56 overflow-hidden">
-        <img src={classroomAerial} alt="The English Club classroom" className="absolute inset-0 w-full h-full object-cover" loading="lazy" width={1280} height={512} />
-        <div className="absolute inset-0 bg-secondary/75 backdrop-blur-[2px]" />
-        <div className="absolute inset-0 flex items-center">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center"
-            >
-              {[
-                { icon: Globe2, value: "10+", label: "Nationalities" },
-                { icon: Award, value: "50+", label: "PCC Winners" },
-                { icon: BookOpen, value: "1000+", label: "Lessons Delivered" },
-                { icon: Heart, value: "98%", label: "Satisfaction Rate" },
-              ].map((m) => (
-                <div key={m.label} className="flex flex-col items-center">
-                  <m.icon className="h-5 w-5 text-primary-foreground/70 mb-2" />
-                  <p className="text-2xl md:text-3xl font-bold text-primary-foreground font-display">{m.value}</p>
-                  <p className="text-xs text-primary-foreground/70 mt-1">{m.label}</p>
-                </div>
-              ))}
-            </motion.div>
-          </div>
+      <section dir="ltr" className="relative overflow-hidden bg-secondary py-14 text-secondary-foreground md:py-20">
+        <img src={classroomAerial} alt="The English Club classroom" className="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" width={1280} height={512} />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4"
+          >
+            {[
+              { icon: Globe2, value: "10+", label: "Nationalities" },
+              { icon: Award, value: "50+", label: "PCC winners" },
+              { icon: BookOpen, value: "1000+", label: "Lessons delivered" },
+              { icon: Heart, value: "98%", label: "Satisfaction rate" },
+            ].map((m) => (
+              <div key={m.label}>
+                <m.icon className="h-5 w-5 text-secondary-foreground/60" aria-hidden="true" />
+                <p className="mt-3 font-display text-3xl font-bold md:text-4xl">{m.value}</p>
+                <p className="mt-1 text-sm text-secondary-foreground/75">{m.label}</p>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
-      <section id="gallery" dir="ltr" className="border-y bg-muted/20 py-20 md:py-28">
-        <div className="container mx-auto px-4">
-          <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Camera className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Gallery</p>
-            </div>
-            <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display mb-3">
-              Life at The English Club
-            </h2>
-            <p className="mx-auto max-w-md text-center text-muted-foreground mb-14">
-              A glimpse into our classrooms, events, and community moments.
+      <section id="gallery" dir="ltr" className="bg-background py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <FadeInUp className="max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Life at The English Club</h2>
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              Our classrooms, events and community moments.
             </p>
           </FadeInUp>
           <motion.div
@@ -657,16 +568,14 @@ export default function Home() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4"
+            className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-4"
           >
-            <motion.div variants={staggerItem} className="col-span-2 row-span-2 overflow-hidden rounded-2xl border shadow-soft group relative">
-              <img src={gallery1} alt="Students at The English Club" className="h-full w-full object-cover transition-transform group-hover:scale-105 duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <motion.div variants={staggerItem} className="col-span-2 row-span-2 overflow-hidden rounded-2xl bg-muted">
+              <img src={gallery1} alt="Students at The English Club" className="h-full w-full object-cover" />
             </motion.div>
             {[gallery2, gallery3, gallery4, gallery5, gallery6, gallery7].map((img, i) => (
-              <motion.div key={i} variants={staggerItem} className="overflow-hidden rounded-2xl border shadow-soft group aspect-square relative">
-                <img src={img} alt={`Gallery photo ${i + 2}`} className="h-full w-full object-cover transition-transform group-hover:scale-105 duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <motion.div key={i} variants={staggerItem} className="aspect-square overflow-hidden rounded-xl bg-muted">
+                <img src={img} alt={`Gallery photo ${i + 2}`} className="h-full w-full object-cover" />
               </motion.div>
             ))}
           </motion.div>
@@ -674,88 +583,76 @@ export default function Home() {
       </section>
 
       {/* ═══════════════ PCC COMPETITION ═══════════════ */}
-      <section id="pcc" dir="ltr" className="py-20 md:py-28 relative overflow-hidden">
-        <div className="container mx-auto px-4">
-          <FadeInUp>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Award className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Competition</p>
-            </div>
-            <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
-              PCC — Presentation Course & Competition
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
-              Our flagship program that transforms students into confident public speakers through structured training and competitive presentation events.
+      <section id="pcc" dir="ltr" className="border-y bg-card py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <FadeInUp className="max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">PCC: Presentation Course &amp; Competition</h2>
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              Our flagship program turns students into confident public speakers through structured training and competitive presentation events.
             </p>
           </FadeInUp>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-60px" }}
-            className="mt-14 grid gap-5 md:grid-cols-3"
-          >
-            {[
-              { icon: Mic2, title: "Presentation Course", desc: "Learn public speaking skills — structuring ideas, body language, vocal delivery, and visual aids through workshops.", color: "from-blue-500/10 to-blue-500/5", num: "01" },
-              { icon: Users, title: "Team Competition", desc: "Form teams and compete in live presentation battles, judged on content, delivery, creativity, and teamwork.", color: "from-violet-500/10 to-violet-500/5", num: "02" },
-              { icon: Trophy, title: "Awards & Recognition", desc: "Top presenters earn PCC medals, trophies, and certificates — building confidence and a speaking portfolio.", color: "from-amber-500/10 to-amber-500/5", num: "03" },
-            ].map((item) => (
-              <motion.div
-                key={item.title}
-                variants={staggerItem}
-                className={`relative rounded-2xl border bg-gradient-to-br ${item.color} p-7 shadow-soft transition-all hover:shadow-card hover:-translate-y-1.5 duration-300 group overflow-hidden`}
-              >
-                <span className="absolute top-3 right-4 text-5xl font-bold text-primary/[0.06] font-display select-none">{item.num}</span>
-                <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-card shadow-sm group-hover:scale-110 transition-transform duration-300">
-                  <item.icon className="h-6 w-6 text-primary" />
+          <div className="mt-10 grid gap-10 md:mt-12 lg:grid-cols-2 lg:gap-14">
+            <FadeInUp>
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+                <img src={pccPresentation} alt="Student presenting at PCC" className="h-full w-full object-cover" loading="lazy" width={1024} height={1024} />
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+                  <img src={pccAwards} alt="PCC trophies" className="h-full w-full object-cover" loading="lazy" width={800} height={600} />
                 </div>
-                <h3 className="text-base font-semibold font-display">{item.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <FadeInUp delay={0.2}>
-            <div className="mt-10 rounded-2xl border bg-card shadow-soft overflow-hidden">
-              <div className="flex flex-col md:flex-row items-stretch">
-                {/* Left: Presentation image */}
-                <div className="w-full md:w-2/5 relative group">
-                  <img src={pccPresentation} alt="Student presenting at PCC" className="w-full h-64 md:h-full object-cover transition-transform group-hover:scale-105 duration-700" loading="lazy" width={1024} height={1024} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent" />
-                </div>
-                {/* Right: Content */}
-                <div className="flex-1 p-7 md:p-10 flex flex-col justify-center">
-                  <h3 className="text-lg font-semibold font-display mb-4 flex items-center gap-2">
-                    <Trophy className="h-5 w-5 text-accent" />
-                    Why Join PCC?
-                  </h3>
-                  <ul className="space-y-3">
-                    {[
-                      "Build real-world presentation & public speaking skills",
-                      "Compete with peers in a supportive, encouraging environment",
-                      "Earn certificates and medals recognized by The English Club",
-                      "Boost your confidence for academic and professional settings",
-                    ].map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
-                        <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  {/* Awards mini gallery */}
-                  <div className="mt-6 flex gap-3">
-                    <div className="w-20 h-16 rounded-lg overflow-hidden border shadow-sm">
-                      <img src={pccAwards} alt="PCC trophies" className="w-full h-full object-cover" loading="lazy" width={800} height={600} />
-                    </div>
-                    <div className="w-20 h-16 rounded-lg overflow-hidden border shadow-sm">
-                      <img src={gallery7} alt="PCC event" className="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                  </div>
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+                  <img src={gallery7} alt="PCC event" className="h-full w-full object-cover" loading="lazy" />
                 </div>
               </div>
+            </FadeInUp>
+
+            <div>
+              <motion.ol
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+                className="space-y-6"
+              >
+                {[
+                  { title: "Presentation course", desc: "Learn public speaking skills: structuring ideas, body language, vocal delivery and visual aids, through workshops." },
+                  { title: "Team competition", desc: "Form teams and compete in live presentation battles, judged on content, delivery, creativity and teamwork." },
+                  { title: "Awards and recognition", desc: "Top presenters earn PCC medals, trophies and certificates, building confidence and a speaking portfolio." },
+                ].map((item, i) => (
+                  <motion.li key={item.title} variants={staggerItem} className="flex gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-primary text-sm font-semibold text-primary">
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0 pt-1.5">
+                      <h3 className="text-lg font-semibold">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.desc}</p>
+                    </div>
+                  </motion.li>
+                ))}
+              </motion.ol>
+
+              <div className="mt-8 rounded-xl border bg-background p-6">
+                <h3 className="flex items-center gap-2 text-base font-semibold">
+                  <Trophy className="h-5 w-5 text-primary" aria-hidden="true" />
+                  Why join PCC?
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {[
+                    "Build real-world presentation and public speaking skills",
+                    "Compete with peers in a supportive, encouraging environment",
+                    "Earn certificates and medals recognized by The English Club",
+                    "Boost your confidence for academic and professional settings",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </FadeInUp>
+          </div>
         </div>
       </section>
 
@@ -763,7 +660,7 @@ export default function Home() {
       {/* ═══════════════ COURSES ═══════════════ */}
       <CoursesSection />
 
-      {/* ═══════════════ FAQ ═══════════════ */}
+      {/* ═══════════════ TESTIMONIALS ═══════════════ */}
       <TestimonialsSection />
 
       {/* ═══════════════ FAQ ═══════════════ */}
@@ -773,78 +670,48 @@ export default function Home() {
       <LocationSection />
 
       {/* ═══════════════ FINAL CTA ═══════════════ */}
-      <section dir="ltr" className="gradient-primary py-24 md:py-32 relative overflow-hidden">
-        {/* Decorative shapes + floating particles */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-primary-foreground/5 blur-3xl" />
-          <div className="absolute -bottom-20 -right-20 w-96 h-96 rounded-full bg-primary-foreground/5 blur-3xl" />
-          {[...Array(10)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1.5 h-1.5 rounded-full bg-primary-foreground/10"
-              style={{ left: `${8 + i * 10}%`, top: `${15 + (i % 4) * 20}%` }}
-              animate={{
-                y: [0, -35, 0],
-                opacity: [0.2, 0.6, 0.2],
-                scale: [1, 1.4, 1],
-              }}
-              transition={{
-                duration: 4 + i * 0.5,
-                repeat: Infinity,
-                delay: i * 0.5,
-                ease: "easeInOut",
-              }}
-            />
-          ))}
-        </div>
-        <div className="container mx-auto px-4 text-center relative z-10">
+      <section dir="ltr" className="bg-background py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <FadeInUp>
-            <div className="flex justify-center mb-6">
-              <motion.div
-                className="h-20 w-20 rounded-2xl bg-primary-foreground/15 flex items-center justify-center backdrop-blur-sm border border-primary-foreground/10"
-                animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.08, 1] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <GraduationCap className="h-10 w-10 text-primary-foreground" />
-              </motion.div>
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-primary-foreground font-display leading-tight">
-              Ready to Start Your<br className="hidden sm:block" /> English Journey?
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-primary-foreground/80 text-lg">
-              Join hundreds of students at The English Club — Alexandria's premier English language school.
-            </p>
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link to="/signup">
-                <Button size="lg" variant="secondary" className="rounded-full px-8 font-semibold font-display h-13 text-base hover:scale-[1.03] transition-transform shadow-lg">
-                  Sign Up Free <ArrowRight className="ml-2 h-4 w-4" />
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Ready to start your English journey?</h2>
+                <p className="mt-3 text-base leading-7 text-muted-foreground">
+                  Join hundreds of students at The English Club, Alexandria's premier English language school.
+                </p>
+                <div className="mt-6 flex items-center gap-3">
+                  {SOCIAL_LINKS.map((social) => (
+                    <a
+                      key={social.key}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`The English Club on ${social.label}`}
+                      className="flex h-11 w-11 items-center justify-center rounded-lg border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                    >
+                      {social.key === "facebook" ? <Facebook className="h-4 w-4" /> : <Instagram className="h-4 w-4" />}
+                      <span className="sr-only">{social.label}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button asChild size="lg">
+                  <Link to="/signup">
+                    Sign up free <ArrowRight className="rtl:rotate-180" />
+                  </Link>
                 </Button>
-              </Link>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={(event) => openWhatsAppUrl(WHATSAPP_URL, event)}>
-                <Button size="lg" variant="outline" className="rounded-full px-8 font-semibold font-display h-13 text-base border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:scale-[1.03] transition-all">
-                  <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp Us
+                <Button asChild size="lg" variant="outline">
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={(event) => openWhatsAppUrl(WHATSAPP_URL, event)}>
+                    <MessageCircle /> WhatsApp us
+                  </a>
                 </Button>
-              </a>
-              <Link to="/apply-teacher">
-                <Button size="lg" variant="outline" className="rounded-full px-8 font-semibold font-display h-13 text-base border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:scale-[1.03] transition-all">
-                  <GraduationCap className="mr-2 h-4 w-4" /> Apply as a Teacher
+                <Button asChild size="lg" variant="ghost">
+                  <Link to="/apply-teacher">
+                    <GraduationCap /> Apply as a teacher
+                  </Link>
                 </Button>
-              </Link>
-            </div>
-            <div className="mt-8 flex items-center justify-center gap-3">
-              {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.key}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`The English Club on ${social.label}`}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-primary-foreground/25 text-primary-foreground/80 transition-all hover:scale-105 hover:bg-primary-foreground/10 hover:text-primary-foreground"
-                >
-                  {social.key === "facebook" ? <Facebook className="h-4 w-4" /> : <Instagram className="h-4 w-4" />}
-                  <span className="sr-only">{social.label}</span>
-                </a>
-              ))}
+              </div>
             </div>
           </FadeInUp>
         </div>

@@ -105,7 +105,7 @@ export default function AdminAnalytics() {
           >
             <k.icon className={`h-5 w-5 mb-2 ${k.color}`} />
             <p className="text-2xl font-bold font-display">{k.value.toLocaleString()}</p>
-            <p className="text-[10px] text-muted-foreground font-medium">{k.label}</p>
+            <p className="text-xs text-muted-foreground font-medium">{k.label}</p>
           </motion.div>
         ))}
       </div>
@@ -133,10 +133,10 @@ export default function AdminAnalytics() {
                     initial={{ width: 0 }}
                     animate={{ width: `${percent}%` }}
                     transition={{ duration: 0.6, delay: i * 0.05 }}
-                    className="h-full bg-gradient-to-r from-primary/80 to-primary rounded-full flex items-center justify-end pr-2"
+                    className="h-full bg-primary rounded-full flex items-center justify-end pr-2"
                   >
                     {percent > 15 && (
-                      <span className="text-[10px] font-bold text-primary-foreground">{c.count}</span>
+                      <span className="text-xs font-bold text-primary-foreground">{c.count}</span>
                     )}
                   </motion.div>
                 </div>
@@ -148,7 +148,7 @@ export default function AdminAnalytics() {
       </div>
 
       {/* Engagement Summary */}
-      <div className="rounded-2xl border bg-gradient-to-r from-primary/5 to-accent/5 p-5">
+      <div className="rounded-xl border bg-card p-5">
         <h3 className="text-sm font-semibold mb-2 flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-primary" /> Engagement Summary
         </h3>

@@ -127,7 +127,7 @@ export default function FreeMovies() {
         <button
           type="button"
           onClick={refreshMovies}
-          className="text-xs uppercase tracking-widest text-primary font-semibold hover:underline underline-offset-2"
+          className="text-xs text-primary font-semibold hover:underline underline-offset-2"
         >
           Movies
         </button>
@@ -155,7 +155,7 @@ export default function FreeMovies() {
               <div className="p-4 md:p-6 border-b border-border">
                 <div className="flex items-center gap-2 mb-2">
                   <BookOpen className="h-4 w-4 text-primary" />
-                  <h3 className="text-xs uppercase tracking-widest text-primary font-semibold">Before you watch · The idea of the film</h3>
+                  <h3 className="text-xs text-primary font-semibold">Before you watch · The idea of the film</h3>
                 </div>
                 <p className="font-display font-bold text-lg md:text-xl mb-3">{study.idea}</p>
                 {study.reading.map((para, i) => (
@@ -168,9 +168,9 @@ export default function FreeMovies() {
                 <div className="border-b border-border pb-3 mb-5">
                   <div className="flex items-center gap-2">
                     <KeyRound className="h-4 w-4 text-primary" />
-                    <h3 className="text-xs uppercase tracking-widest text-primary font-semibold">The most important words</h3>
+                    <h3 className="text-xs text-primary font-semibold">The most important words</h3>
                   </div>
-                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground mt-1 font-medium ml-6">Vocabulary study</p>
+                  <p className="text-[11px] text-muted-foreground mt-1 font-medium ml-6">Vocabulary study</p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {study.vocab.map((v, i) => {

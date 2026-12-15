@@ -95,22 +95,22 @@ export default function HomeStudyReminder() {
   const done = progress >= 100;
   const tone =
     message.tone === "done"
-      ? "border-l-success"
+      ? "border-s-success"
       : message.tone === "progress"
-        ? "border-l-primary"
-        : "border-l-secondary";
+        ? "border-s-primary"
+        : "border-s-secondary";
   const R = 34;
   const C = 2 * Math.PI * R;
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="relative z-20 mx-auto mb-4 max-w-7xl px-4 sm:px-6 lg:px-8"
+      transition={{ duration: 0.4 }}
+      className="relative z-20 mx-auto mb-4 max-w-7xl px-5 sm:px-8"
       aria-label="Study reminder"
     >
-      <div className={`border border-border border-l-4 bg-card ${tone} shadow-md`}>
+      <div className={`overflow-hidden rounded-xl border border-s-4 bg-card ${tone} shadow-sm`}>
         <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-12 lg:gap-8">
           {/* Message + daily goal */}
           <div className="lg:col-span-7">
@@ -131,23 +131,23 @@ export default function HomeStudyReminder() {
                   ) : (
                     <>
                       <span className="font-display text-lg font-bold leading-none text-foreground">{today}</span>
-                      <span className="mt-0.5 text-[10px] font-semibold text-muted-foreground">/ {goal} min</span>
+                      <span className="mt-0.5 text-xs text-muted-foreground">/ {goal} min</span>
                     </>
                   )}
                 </div>
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Study reminder</p>
-                <h2 className="mt-1 font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
+                <p className="text-sm font-medium text-primary">Study reminder</p>
+                <h2 className="mt-1 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
                   {message.title}
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">{message.note}</p>
                 {!done && (
                   <Link
                     to="/courses"
-                    className="mt-3 inline-flex min-h-[44px] items-center gap-2 bg-primary px-5 text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary/90 active:scale-95"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
                   >
-                    Study now <ArrowRight className="h-4 w-4" />
+                    Study now <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                   </Link>
                 )}
               </div>
@@ -155,7 +155,7 @@ export default function HomeStudyReminder() {
 
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="me-1 text-sm text-muted-foreground">
                 Daily goal
               </span>
               {GOAL_OPTIONS.map((option) => (
@@ -167,7 +167,7 @@ export default function HomeStudyReminder() {
                     setStoredGoal(option);
                     void save({ daily_goal_minutes: option });
                   }}
-                  className={`min-h-[36px] border px-3 text-xs font-semibold transition-colors ${
+                  className={`min-h-10 rounded-lg border px-3 text-sm font-medium transition-colors ${
                     goal === option
                       ? "border-secondary bg-secondary text-secondary-foreground"
                       : "border-border bg-background text-foreground hover:border-primary hover:text-primary"
@@ -180,8 +180,8 @@ export default function HomeStudyReminder() {
           </div>
 
           {/* Study totals */}
-          <div className="lg:col-span-5 lg:border-l lg:border-border lg:pl-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+          <div className="lg:col-span-5 lg:border-s lg:border-border lg:ps-8">
+            <p className="text-sm font-medium text-foreground">
               How much you studied
             </p>
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
@@ -192,21 +192,21 @@ export default function HomeStudyReminder() {
                 { icon: Sparkles, label: "XP", value: xp.toLocaleString() },
               ].map((item) => (
                 <div key={item.label}>
-                  <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+                  <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
                     <item.icon className="h-3.5 w-3.5 text-primary" /> {item.label}
                   </dt>
-                  <dd className="mt-0.5 font-display text-xl font-bold text-foreground">{item.value}</dd>
+                  <dd className="mt-0.5 text-xl font-semibold text-foreground md:text-2xl">{item.value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            <p className="mt-3 text-sm text-muted-foreground">
               {loading ? "Counting your study time…" : `${stats.daysStudied} days studied so far`}
             </p>
           </div>
         </div>
 
         {/* Dream line */}
-        <div className="border-t border-border bg-secondary/[0.04] px-4 py-4 sm:px-5">
+        <div className="border-t border-border bg-muted/40 px-5 py-4 sm:px-6">
           {editingDream ? (
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <input
@@ -214,7 +214,7 @@ export default function HomeStudyReminder() {
                 onChange={(e) => setDraft(e.target.value)}
                 maxLength={120}
                 placeholder="My dream: speak English at work, pass IELTS 7, study abroad…"
-                className="min-h-[44px] w-full border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary"
+                className="min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-ring/30"
               />
               <div className="flex gap-2">
                 <button
@@ -226,7 +226,7 @@ export default function HomeStudyReminder() {
                     setEditingDream(false);
                     await save({ dream: value || null });
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 border border-primary bg-primary px-4 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
                 >
                   <Check className="h-3.5 w-3.5" /> Save
                 </button>
@@ -236,7 +236,7 @@ export default function HomeStudyReminder() {
                     setDraft(dream ?? "");
                     setEditingDream(false);
                   }}
-                  className="min-h-[44px] border border-border px-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground hover:border-foreground hover:text-foreground"
+                  className="min-h-11 rounded-lg border border-border bg-background px-4 text-sm font-medium text-muted-foreground hover:border-foreground hover:text-foreground"
                 >
                   Cancel
                 </button>
@@ -244,13 +244,13 @@ export default function HomeStudyReminder() {
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="flex items-center gap-2 font-display text-base font-bold text-foreground">
+              <p className="flex min-w-0 items-center gap-2 text-base font-medium text-foreground">
                 <Target className="h-4 w-4 shrink-0 text-primary" />
                 <span className={dream ? "italic" : "text-muted-foreground"}>{dream ? `“${dream}”` : "Write your dream — it keeps you studying."}</span>
               </p>
               <div className="flex items-center gap-2">
                 {saved && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-success">
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-success">
                     <Check className="h-3.5 w-3.5" /> Saved
                   </span>
                 )}
@@ -260,15 +260,15 @@ export default function HomeStudyReminder() {
                     setDraft(dream ?? "");
                     setEditingDream(true);
                   }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 border border-border px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                 >
                   <Pencil className="h-3.5 w-3.5" /> {dream ? "Edit dream" : "Add dream"}
                 </button>
                 <Link
                   to="/progress"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 border border-secondary bg-secondary px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary-foreground transition-colors hover:bg-secondary/90"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
                 >
-                  My progress <ArrowRight className="h-3.5 w-3.5" />
+                  My progress <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                 </Link>
               </div>
             </div>

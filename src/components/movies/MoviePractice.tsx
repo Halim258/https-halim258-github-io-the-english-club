@@ -103,7 +103,7 @@ export default function MoviePractice({ study, movieId }: { study: MovieStudy; m
   return (
     <div className="p-4 md:p-6 border-t border-border">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-xs uppercase tracking-widest text-primary font-semibold">Practice · Check your words</h3>
+        <h3 className="text-xs text-primary font-semibold">Practice · Check your words</h3>
         {!done && <span className="text-xs text-muted-foreground">{idx + 1} / {questions.length} · Score {score}</span>}
       </div>
       {!done && (
@@ -125,7 +125,7 @@ export default function MoviePractice({ study, movieId }: { study: MovieStudy; m
         </div>
       ) : (
         <div key={idx} className="animate-fade-in">
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-1">{q.kind}</p>
+          <p className="text-[11px] text-muted-foreground mb-1">{q.kind}</p>
           <div className="flex items-start gap-3 mb-4">
             {q.speak && (
               <button onClick={() => speak(q.speak!)} aria-label="Listen" className="h-11 w-11 shrink-0 rounded-full border-2 border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-primary-foreground">

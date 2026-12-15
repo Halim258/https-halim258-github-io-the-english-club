@@ -104,7 +104,7 @@ export default function SmartNotifications({ schoolStudents, income, outcome, ne
     <div className="rounded-2xl border bg-card p-5 shadow-soft">
       <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
         <Bell className="h-4 w-4 text-primary" /> Smart Notifications
-        <span className="ml-auto text-[10px] font-normal text-muted-foreground">{notifications.length} alerts</span>
+        <span className="ml-auto text-xs font-normal text-muted-foreground">{notifications.length} alerts</span>
       </h3>
       <div className="space-y-2">
         {notifications.map(n => (

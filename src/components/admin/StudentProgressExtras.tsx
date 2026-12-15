@@ -64,7 +64,7 @@ export default function StudentProgressExtras({ userId }: { userId: string }) {
         <div className="flex items-end gap-1.5 h-28 p-4">
           {weeks.b.map((v, i) => (
             <div key={i} className="flex-1 flex flex-col items-center justify-end gap-1 h-full" title={fmt(v)}>
-              <span className="text-[9px] tabular-nums text-muted-foreground">{v ? Math.round(v / 60) + "m" : ""}</span>
+              <span className="text-xs tabular-nums text-muted-foreground">{v ? Math.round(v / 60) + "m" : ""}</span>
               <div className={`w-full rounded-t ${i === 11 ? "bg-primary" : v ? "bg-primary/50" : "bg-muted"}`} style={{ height: `${Math.max(2, (v / weeks.max) * 100)}%` }} />
             </div>
           ))}
@@ -101,10 +101,10 @@ export default function StudentProgressExtras({ userId }: { userId: string }) {
           <h2 className={header}><Wallet className="h-4 w-4 text-primary" /> Classes & payments</h2>
           <div className="p-4">
           <div className="grid grid-cols-2 gap-2 text-xs mb-3">
-            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground">Group</p><p className="font-serif font-bold text-foreground">{student?.school_groups?.name || student?.school_groups?.level || "No group"}</p></div>
-            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground">Website access</p><p className={`font-serif font-bold ${paidUp ? "text-emerald-600" : "text-destructive"}`}>{expires ? (paidUp ? `Until ${d(student.access_expires_at)}` : `Ended ${d(student.access_expires_at)}`) : "Not set"}</p></div>
-            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground flex items-center gap-1"><CalendarCheck className="h-3 w-3" /> Tutor classes</p><p className="font-serif font-bold text-foreground">{attended} attended · {cancelled} cancelled</p></div>
-            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-[10px] uppercase tracking-wide text-muted-foreground">Total paid (receipts)</p><p className="font-serif font-bold text-foreground">{totalPaid.toLocaleString()} EGP</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-xs text-muted-foreground">Group</p><p className="font-serif font-bold text-foreground">{student?.school_groups?.name || student?.school_groups?.level || "No group"}</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-xs text-muted-foreground">Website access</p><p className={`font-serif font-bold ${paidUp ? "text-emerald-600": "text-destructive"}`}>{expires ? (paidUp ? `Until ${d(student.access_expires_at)}`: `Ended ${d(student.access_expires_at)}`) : "Not set"}</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-xs text-muted-foreground flex items-center gap-1"><CalendarCheck className="h-3 w-3"/> Tutor classes</p><p className="font-serif font-bold text-foreground">{attended} attended · {cancelled} cancelled</p></div>
+            <div className="rounded-lg bg-muted/40 p-2.5"><p className="text-xs text-muted-foreground">Total paid (receipts)</p><p className="font-serif font-bold text-foreground">{totalPaid.toLocaleString()} EGP</p></div>
           </div>
           {packages.map((p) => (
             <p key={p.id} className="text-xs border-t border-border/40 py-1.5 flex justify-between"><span>Tutor package · {p.classes_used}/{p.classes_total} used · {p.status}</span><span className="text-muted-foreground">{Number(p.price).toLocaleString()} EGP</span></p>
