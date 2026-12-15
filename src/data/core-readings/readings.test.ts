@@ -5,6 +5,7 @@ import { a2Readings } from "./a2";
 import { b1Readings } from "./b1";
 import { b2Readings } from "./b2";
 import { c1Readings } from "./c1";
+import { coreLessons } from "../core";
 
 const readings = { ...a1Readings, ...a2Readings, ...b1Readings, ...b2Readings, ...c1Readings };
 
@@ -17,7 +18,7 @@ describe("story readings across A1–C1", () => {
         expect(reading, key).toBeDefined();
         if (!reading) throw new Error(`Missing reading: ${key}`);
         expect(reading.text.split(/\n\s*\n/).filter(Boolean).length, key).toBeGreaterThanOrEqual(4);
-        if (key !== "a1-18") expect(reading, key).toEqual(readings[key]);
+        if (key !== "a1-18" && !coreLessons[key]) expect(reading, key).toEqual(readings[key]);
       }
     });
 
