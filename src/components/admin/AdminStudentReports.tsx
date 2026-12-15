@@ -220,7 +220,7 @@ export default function AdminStudentReports() {
                     <div className="min-w-0">
                       <p className="font-semibold text-sm truncate">{r.name}</p>
                       <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded-full border ${st.cls}`}>{st.label}</span>
+                        <span className={`text-xs px-1.5 py-0.5 rounded-full border ${st.cls}`}>{st.label}</span>
                         <span className="text-[11px] text-muted-foreground" title={r.lastActive || undefined}>Last active: {relative(r.daysAgo)}</span>
                       </div>
                     </div>
@@ -232,7 +232,7 @@ export default function AdminStudentReports() {
                     </Link>
                   </div>
                 </div>
-                <div className="grid grid-cols-4 gap-2 text-center text-[10px]">
+                <div className="grid grid-cols-4 gap-2 text-center text-xs">
                   {[
                     { icon: BookOpen, v: r.totalLessons, l: "Lessons" },
                     { icon: Flame, v: `${r.currentStreak}d`, l: "Streak" },

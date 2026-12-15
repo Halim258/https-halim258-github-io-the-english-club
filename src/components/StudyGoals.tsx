@@ -44,14 +44,14 @@ export default function StudyGoals() {
   const goalReached = lessonsThisWeek >= weeklyGoal;
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-soft">
+    <div className="rounded-xl border bg-card p-5">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold font-display flex items-center gap-2">
+        <h3 className="text-base font-semibold flex items-center gap-2">
           <Target className="h-4 w-4 text-primary" /> Weekly Goal
         </h3>
         <button
           onClick={() => setEditing(!editing)}
-          className="text-[10px] text-primary hover:underline font-medium"
+          className="min-h-10 px-2 -me-2 text-sm text-primary hover:underline font-medium"
         >
           {editing ? "Cancel" : "Change"}
         </button>
@@ -63,10 +63,10 @@ export default function StudyGoals() {
             <button
               key={g}
               onClick={() => handleSetGoal(g)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-10 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
                 weeklyGoal === g
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "bg-card text-muted-foreground hover:bg-muted"
               }`}
             >
               {g} lessons
@@ -76,28 +76,24 @@ export default function StudyGoals() {
       ) : (
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-muted-foreground">
+            <span className="text-sm text-muted-foreground tabular-nums">
               {lessonsThisWeek} / {weeklyGoal} lessons
             </span>
             {goalReached && (
-              <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="flex items-center gap-1 rounded-md bg-highlight px-2 py-0.5 text-xs font-medium text-highlight-foreground">
                 <CheckCircle2 className="h-3 w-3" /> Goal reached!
               </span>
             )}
           </div>
-          <div className="h-3 w-full rounded-full bg-muted overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.8 }}
-              className={`h-full rounded-full ${
-                goalReached
-                  ? "bg-gradient-to-r from-emerald-400 to-emerald-600"
-                  : "bg-gradient-to-r from-primary/80 to-primary"
-              }`}
+              className="h-full rounded-full bg-primary"
             />
           </div>
-          <p className="text-[10px] text-muted-foreground mt-2">
+          <p className="text-sm text-muted-foreground mt-2">
             {goalReached
               ? "🎉 Great job this week! Keep the momentum going."
               : `${weeklyGoal - lessonsThisWeek} more lesson${weeklyGoal - lessonsThisWeek !== 1 ? "s" : ""} to reach your goal!`}

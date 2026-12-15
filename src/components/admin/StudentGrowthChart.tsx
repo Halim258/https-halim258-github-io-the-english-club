@@ -66,12 +66,12 @@ export default function StudentGrowthChart({ schoolStudents, newcomers }: Props)
                 title={`${d.enrolled} enrolled`}
               />
             </div>
-            <span className="text-[9px] text-muted-foreground font-medium">{d.month}</span>
+            <span className="text-xs text-muted-foreground font-medium">{d.month}</span>
           </div>
         ))}
       </div>
 
-      <div className="flex gap-4 text-[10px] text-muted-foreground">
+      <div className="flex gap-4 text-xs text-muted-foreground">
         <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-400" /> Leads</span>
         <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary" /> Enrolled</span>
       </div>

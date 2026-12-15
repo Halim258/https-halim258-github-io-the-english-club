@@ -51,17 +51,17 @@ export function XPBadge({ xp, combo }: { xp: number; combo: number }) {
   return (
     <div className="flex items-center gap-1.5">
       <div
-        className={`flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[10px] font-bold font-sans text-primary transition-transform duration-300 ${
+        className={`flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary tabular-nums transition-transform duration-300 ${
           bump ? "scale-110" : "scale-100"
         }`}
         aria-label={`${xp} experience points earned this lesson`}
       >
-        <Star className="h-3 w-3 fill-current" />
+        <Star className="h-3.5 w-3.5 fill-current" />
         {xp}
       </div>
       {combo >= 2 && (
-        <div className="flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-1 text-[10px] font-bold font-sans text-accent animate-pulse">
-          <Flame className="h-3 w-3" />
+        <div className="flex items-center gap-1 rounded-full bg-highlight px-2 py-1 text-xs font-semibold text-highlight-foreground tabular-nums">
+          <Flame className="h-3.5 w-3.5" />
           {combo}
         </div>
       )}
@@ -99,49 +99,34 @@ export function AnswerReward({
       }`}
       aria-live="polite"
     >
-      {/* confetti-ish sparks */}
-      {correct &&
-        Array.from({ length: 10 }).map((_, i) => (
-          <span
-            key={i}
-            className="absolute h-1.5 w-1.5 rounded-full bg-accent animate-ping"
-            style={{
-              left: `${15 + i * 7}%`,
-              top: `${25 + ((i * 13) % 50)}%`,
-              animationDelay: `${i * 60}ms`,
-              animationDuration: "1.1s",
-            }}
-          />
-        ))}
-
       <div
-        className={`flex flex-col items-center gap-2 rounded-2xl border px-6 py-4 shadow-lg backdrop-blur-sm transition-transform duration-500 ${
+        className={`flex flex-col items-center gap-1.5 rounded-xl border px-6 py-4 shadow-md transition-transform duration-500 ${
           visible ? "scale-100" : "scale-95"
         } ${
           correct
-            ? "border-accent/40 bg-accent/15"
-            : "border-destructive/30 bg-destructive/10"
+            ? "border-highlight bg-highlight text-highlight-foreground"
+            : "border-destructive/30 bg-card"
         }`}
       >
         {correct ? (
-          <Trophy className="h-7 w-7 text-accent" />
+          <Trophy className="h-6 w-6" />
         ) : (
-          <XCircle className="h-7 w-7 text-destructive" />
+          <XCircle className="h-6 w-6 text-destructive" />
         )}
         <p
-          className={`text-base font-bold font-display ${
-            correct ? "text-accent" : "text-destructive"
+          className={`text-base font-semibold ${
+            correct ? "" : "text-destructive"
           }`}
         >
           {message}
         </p>
         {correct ? (
-          <p className="flex items-center gap-1 text-[11px] font-bold font-sans text-accent">
-            <Sparkles className="h-3 w-3" /> +{xp} XP
-            {combo >= 2 && <span className="ml-1">· {combo}x streak</span>}
+          <p className="flex items-center gap-1 text-sm font-medium">
+            <Sparkles className="h-3.5 w-3.5" /> +{xp} XP
+            {combo >= 2 && <span className="ms-1">· {combo}x streak</span>}
           </p>
         ) : (
-          <p className="text-[11px] font-semibold font-sans text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             No XP — streak reset
           </p>
         )}

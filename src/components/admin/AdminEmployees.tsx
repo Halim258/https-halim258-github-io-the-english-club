@@ -240,7 +240,7 @@ export default function AdminEmployees({ employees, groups = [], students = [], 
                   onClick={e => e.stopPropagation()} onChange={() => toggleOne(emp.id)} aria-label="Select employee" />
                 {emp.name}
               </h4>
-              <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 ${positionColors[emp.position] || positionColors.staff}`}>
+              <span className={`text-xs font-bold rounded-full px-2 py-0.5 ${positionColors[emp.position] || positionColors.staff}`}>
                 {emp.position}
               </span>
             </div>
@@ -248,7 +248,7 @@ export default function AdminEmployees({ employees, groups = [], students = [], 
             {emp.phone_number_2 && <p className="text-xs text-muted-foreground font-mono">{emp.phone_number_2}</p>}
             {emp.position === "teacher" && (
               <div className="mt-3 space-y-1" onClick={e => e.stopPropagation()}>
-                <p className="text-[10px] font-bold text-muted-foreground">Groups</p>
+                <p className="text-xs font-bold text-muted-foreground">Groups</p>
                 {groups.filter(g => g.teacher_employee_id === emp.id).length === 0 ? (
                   <p className="text-xs text-muted-foreground">No group assigned</p>
                 ) : (

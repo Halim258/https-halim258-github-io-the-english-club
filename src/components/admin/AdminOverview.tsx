@@ -132,45 +132,39 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
   // ─── Widget content map ───
   const widgetContent: Record<WidgetId, ReactNode> = {
     "kpi-primary": (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
         {[
           { icon: Users, label: "School Students", value: totalSchoolStudents, sub: `${activeStudents} active`, color: "text-blue-600", bg: "bg-blue-500/10", trend: null },
           { icon: GraduationCap, label: "Online Users", value: totalOnlineStudents, sub: `+${recentSignups} this week`, color: "text-violet-600", bg: "bg-violet-500/10", trend: recentSignups > 0 ? "up" : null },
           { icon: TrendingUp, label: "Net Profit", value: netProfit, sub: `Income: ${totalIncome.toLocaleString()}`, color: netProfit >= 0 ? "text-emerald-600" : "text-red-600", bg: netProfit >= 0 ? "bg-emerald-500/10" : "bg-red-500/10", trend: netProfit >= 0 ? "up" : "down", suffix: " ج.م" },
           { icon: UserPlus, label: "Monthly Leads", value: monthlyNewcomers, sub: `${conversionRate}% conversion`, color: "text-amber-600", bg: "bg-amber-500/10", trend: null },
         ].map((s) => (
-          <motion.div key={s.label} whileHover={{ scale: 1.02 }} className="rounded-xl border bg-card p-5 shadow-soft hover:shadow-md transition-all">
-            <div className="flex items-center justify-between mb-3">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${s.bg}`}><s.icon className={`h-5 w-5 ${s.color}`} /></div>
+          <div key={s.label} className="rounded-xl border bg-card p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><s.icon className="h-3.5 w-3.5 shrink-0" />{s.label}</p>
               {s.trend && (
-                <span className={`flex items-center gap-0.5 text-xs font-medium ${s.trend === "up" ? "text-emerald-600" : "text-red-600"}`}>
-                  {s.trend === "up" ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                <span className={`flex items-center text-xs font-medium ${s.trend === "up" ? "text-success" : "text-destructive"}`}>
+                  {s.trend === "up" ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
                 </span>
               )}
             </div>
-            <p className="text-2xl font-bold font-display"><AnimatedCounter value={s.value} suffix={s.suffix || ""} /></p>
-            <p className="text-xs text-muted-foreground mt-0.5">{s.label}</p>
-            <p className="text-[10px] text-muted-foreground mt-1">{s.sub}</p>
-          </motion.div>
+            <p className="mt-1 text-2xl font-semibold tabular-nums"><AnimatedCounter value={s.value} suffix={s.suffix || ""} /></p>
+            <p className="text-xs text-muted-foreground mt-1">{s.sub}</p>
+          </div>
         ))}
       </div>
     ),
     "kpi-secondary": (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
         {[
           { icon: BookOpen, label: "Lessons Done", value: completedLessons, color: "text-teal-600", bg: "bg-teal-500/10" },
           { icon: BarChart3, label: "Tests Taken", value: totalTests, color: "text-indigo-600", bg: "bg-indigo-500/10" },
           { icon: Receipt, label: "Receipts Paid", value: totalReceiptsPaid, color: "text-emerald-600", bg: "bg-emerald-500/10", suffix: " ج.م" },
           { icon: DollarSign, label: "Outstanding", value: totalReceiptsRemaining, color: "text-red-600", bg: "bg-red-500/10", suffix: " ج.م" },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border bg-card p-4 shadow-soft hover:shadow-md transition-all">
-            <div className="flex items-center gap-3">
-              <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${s.bg}`}><s.icon className={`h-4 w-4 ${s.color}`} /></div>
-              <div>
-                <p className="text-lg font-bold font-display"><AnimatedCounter value={s.value} suffix={(s as any).suffix || ""} /></p>
-                <p className="text-[10px] text-muted-foreground">{s.label}</p>
-              </div>
-            </div>
+          <div key={s.label} className="rounded-xl border bg-card p-4">
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><s.icon className="h-3.5 w-3.5 shrink-0" />{s.label}</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums"><AnimatedCounter value={s.value} suffix={(s as any).suffix || ""} /></p>
           </div>
         ))}
       </div>
@@ -188,36 +182,36 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
     "growth": <StudentGrowthChart schoolStudents={schoolStudents} newcomers={newcomers} />,
     "teacher-perf": <TeacherPerformance sessions={sessions} employees={employees} />,
     "revenue": (
-      <div className="rounded-2xl border bg-card p-6 shadow-soft h-full">
-        <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
+      <div className="rounded-xl border bg-card p-5 h-full">
+        <h3 className="text-base font-semibold flex items-center gap-2 mb-4">
           <TrendingUp className="h-4 w-4 text-primary" /> Monthly Revenue (6 Months)
         </h3>
         <div className="space-y-3">
           {monthlyData.map((m) => (
             <div key={m.month} className="space-y-1">
-              <div className="flex justify-between text-xs">
+              <div className="flex justify-between text-sm tabular-nums">
                 <span className="font-medium w-10">{m.month}</span>
                 <div className="flex gap-3">
-                  <span className="text-emerald-600">+{m.income.toLocaleString()}</span>
-                  <span className="text-red-500">-{m.expenses.toLocaleString()}</span>
+                  <span className="text-success">+{m.income.toLocaleString()}</span>
+                  <span className="text-muted-foreground">-{m.expenses.toLocaleString()}</span>
                 </div>
               </div>
-              <div className="flex gap-1 h-3">
-                <motion.div initial={{ width: 0 }} animate={{ width: `${(m.income / maxMonthly) * 100}%` }} transition={{ duration: 0.8 }} className="h-full rounded-full bg-emerald-500" />
-                <motion.div initial={{ width: 0 }} animate={{ width: `${(m.expenses / maxMonthly) * 100}%` }} transition={{ duration: 0.8, delay: 0.2 }} className="h-full rounded-full bg-red-400" />
+              <div className="flex gap-1 h-2">
+                <motion.div initial={{ width: 0 }} animate={{ width: `${(m.income / maxMonthly) * 100}%` }} transition={{ duration: 0.8 }} className="h-full rounded-full bg-primary" />
+                <motion.div initial={{ width: 0 }} animate={{ width: `${(m.expenses / maxMonthly) * 100}%` }} transition={{ duration: 0.8, delay: 0.2 }} className="h-full rounded-full bg-muted-foreground/40" />
               </div>
             </div>
           ))}
         </div>
-        <div className="flex gap-4 mt-4 text-[10px] text-muted-foreground">
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-500" /> Income</span>
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-400" /> Expenses</span>
+        <div className="flex gap-4 mt-4 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary" /> Income</span>
+          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-muted-foreground/40" /> Expenses</span>
         </div>
       </div>
     ),
     "cefr": (
-      <div className="rounded-2xl border bg-card p-6 shadow-soft h-full">
-        <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
+      <div className="rounded-xl border bg-card p-5 h-full">
+        <h3 className="text-base font-semibold flex items-center gap-2 mb-4">
           <BarChart3 className="h-4 w-4 text-primary" /> CEFR Level Distribution
         </h3>
         <div className="grid grid-cols-3 gap-4">
@@ -231,18 +225,17 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
                     <circle cx="18" cy="18" r="15" fill="none" strokeWidth="3" className="stroke-muted" />
                     <motion.circle cx="18" cy="18" r="15" fill="none" strokeWidth="3"
                       strokeDasharray={`${pct * 0.94} 94`}
-                      style={{ color: lvl === "A1" ? "#10b981" : lvl === "A2" ? "#14b8a6" : lvl === "B1" ? "#3b82f6" : lvl === "B2" ? "#6366f1" : lvl === "C1" ? "#8b5cf6" : "#a855f7" }}
-                      className="stroke-current"
+                      className="stroke-primary"
                       initial={{ strokeDasharray: "0 94" }}
                       animate={{ strokeDasharray: `${pct * 0.94} 94` }}
                       transition={{ duration: 1 }}
                       strokeLinecap="round"
                     />
                   </svg>
-                  <span className="absolute inset-0 flex items-center justify-center text-xs font-bold">{count}</span>
+                  <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold tabular-nums">{count}</span>
                 </div>
-                <p className="text-xs font-bold">{lvl}</p>
-                <p className="text-[10px] text-muted-foreground">{pct}%</p>
+                <p className="text-sm font-medium">{lvl}</p>
+                <p className="text-xs text-muted-foreground">{pct}%</p>
               </div>
             );
           })}
@@ -250,8 +243,8 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
       </div>
     ),
     "recent-tests": (
-      <div className="rounded-2xl border bg-card p-6 shadow-soft h-full">
-        <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
+      <div className="rounded-xl border bg-card p-5 h-full">
+        <h3 className="text-base font-semibold flex items-center gap-2 mb-4">
           <Clock className="h-4 w-4 text-primary" /> Recent Tests
         </h3>
         <div className="space-y-2">
@@ -259,19 +252,19 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
             const student = profiles.find((s: any) => s.id === t.user_id);
             const pct = Math.round((t.score / t.total_questions) * 100);
             return (
-              <div key={t.id} className="flex items-center justify-between rounded-xl border p-3 hover:bg-muted/20 transition-colors">
+              <div key={t.id} className="flex items-center justify-between gap-3 rounded-lg border p-3 hover:bg-muted/40 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className={`h-8 w-8 rounded-lg ${LEVEL_COLORS[t.cefr_level] || "bg-primary"} flex items-center justify-center`}>
-                    <span className="text-xs font-bold text-white">{t.cefr_level}</span>
+                  <div className="h-8 w-8 shrink-0 rounded-lg border flex items-center justify-center">
+                    <span className="text-xs font-semibold">{t.cefr_level}</span>
                   </div>
                   <div>
                     <p className="text-sm font-medium">{student?.full_name || "Anonymous"}</p>
-                    <p className="text-[10px] text-muted-foreground">{new Date(t.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</p>
+                    <p className="text-xs text-muted-foreground">{new Date(t.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-sm font-bold font-display text-primary">{t.score}/{t.total_questions}</span>
-                  <p className="text-[10px] text-muted-foreground">{pct}%</p>
+                <div className="text-end shrink-0">
+                  <span className="text-sm font-semibold tabular-nums">{t.score}/{t.total_questions}</span>
+                  <p className="text-xs text-muted-foreground">{pct}%</p>
                 </div>
               </div>
             );
@@ -281,27 +274,27 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
       </div>
     ),
     "recent-leads": (
-      <div className="rounded-2xl border bg-card p-6 shadow-soft h-full">
-        <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
+      <div className="rounded-xl border bg-card p-5 h-full">
+        <h3 className="text-base font-semibold flex items-center gap-2 mb-4">
           <UserPlus className="h-4 w-4 text-primary" /> Recent Leads
         </h3>
         <div className="space-y-2">
           {newcomers.slice(0, 5).map((n: any) => (
-            <div key={n.id} className="flex items-center justify-between rounded-xl border p-3 hover:bg-muted/20 transition-colors">
+            <div key={n.id} className="flex items-center justify-between gap-3 rounded-lg border p-3 hover:bg-muted/40 transition-colors">
               <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                  <span className="text-xs font-bold text-amber-600">{n.client_name[0]?.toUpperCase()}</span>
+                <div className="h-8 w-8 shrink-0 rounded-full bg-muted flex items-center justify-center">
+                  <span className="text-xs font-semibold">{n.client_name[0]?.toUpperCase()}</span>
                 </div>
                 <div>
                   <p className="text-sm font-medium">{n.client_name}</p>
-                  <p className="text-[10px] text-muted-foreground">{n.access_method || "Direct"}</p>
+                  <p className="text-xs text-muted-foreground">{n.access_method || "Direct"}</p>
                 </div>
               </div>
-              <div className="text-right">
-                <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 ${n.reserved ? "bg-emerald-500/10 text-emerald-700" : "bg-muted text-muted-foreground"}`}>
+              <div className="text-end shrink-0">
+                <span className={`text-xs font-medium rounded-md border px-2 py-0.5 ${n.reserved ? "border-success/30 bg-success/10 text-success" : "text-muted-foreground"}`}>
                   {n.reserved ? "Enrolled" : "Pending"}
                 </span>
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   {n.the_date ? new Date(n.the_date).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "—"}
                 </p>
               </div>
@@ -312,8 +305,8 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
       </div>
     ),
     "lesson-progress": (
-      <div className="rounded-2xl border bg-card p-6 shadow-soft">
-        <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-6">
+      <div className="rounded-xl border bg-card p-5">
+        <h3 className="text-base font-semibold flex items-center gap-2 mb-6">
           <BookOpen className="h-4 w-4 text-primary" /> Lesson Completion by Level
         </h3>
         <div className="space-y-3">
@@ -324,14 +317,14 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
             const uniqueStudents = new Set(levelProgress.map((p: any) => p.user_id)).size;
             return (
               <div key={lvl} className="flex items-center gap-4">
-                <span className="text-sm font-bold font-display w-16 shrink-0 uppercase">{lvl}</span>
-                <div className="flex-1 h-3 rounded-full bg-muted overflow-hidden">
+                <span className="text-sm font-medium w-16 shrink-0">{lvl.toUpperCase()}</span>
+                <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
                   <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8 }} className="h-full rounded-full bg-primary" />
                 </div>
-                <div className="text-right shrink-0 min-w-[100px]">
-                  <span className="text-sm font-bold">{completed}</span>
+                <div className="text-end shrink-0 min-w-[88px]">
+                  <span className="text-sm font-semibold tabular-nums">{completed}</span>
                   <span className="text-xs text-muted-foreground"> / {levelProgress.length}</span>
-                  <p className="text-[10px] text-muted-foreground">{uniqueStudents} students</p>
+                  <p className="text-xs text-muted-foreground">{uniqueStudents} students</p>
                 </div>
               </div>
             );
@@ -406,9 +399,9 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="rounded-xl border bg-card p-4 shadow-soft"
+          className="rounded-xl border bg-card p-4"
         >
-          <p className="text-xs font-semibold text-muted-foreground mb-3">Toggle Widgets — Drag to Reorder</p>
+          <p className="text-sm font-medium text-muted-foreground mb-3">Toggle Widgets — Drag to Reorder</p>
           <div className="flex flex-wrap gap-2">
             {orderedWidgets.map(id => {
               const def = getWidgetDef(id);
@@ -445,7 +438,7 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
                       <div
                         ref={provided.innerRef}
                         {...provided.draggableProps}
-                        className={`transition-shadow ${snapshot.isDragging ? "shadow-lg ring-2 ring-primary/30 rounded-2xl" : ""}`}
+                        className={`transition-shadow ${snapshot.isDragging ? "shadow-sm ring-2 ring-primary/30 rounded-xl" : ""}`}
                       >
                         {showSettings && (
                           <div
@@ -453,8 +446,8 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
                             className="flex items-center gap-2 px-2 py-1.5 mb-1 rounded-lg bg-muted/50 cursor-grab active:cursor-grabbing"
                           >
                             <GripVertical className="h-4 w-4 text-muted-foreground" />
-                            <span className="text-[11px] font-medium text-muted-foreground">{def.label}</span>
-                            <span className="ml-auto text-[9px] text-muted-foreground/60 uppercase">{def.size}</span>
+                            <span className="text-xs font-medium text-muted-foreground">{def.label}</span>
+                            <span className="ms-auto text-xs text-muted-foreground">{def.size}</span>
                           </div>
                         )}
                         {!showSettings && <div {...provided.dragHandleProps} />}

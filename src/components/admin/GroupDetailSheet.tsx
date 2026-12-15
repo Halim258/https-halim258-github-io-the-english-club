@@ -156,14 +156,14 @@ export default function GroupDetailSheet({ group, employees, students, receipts 
         {/* Money */}
         <div className="mt-6 grid grid-cols-2 gap-3">
           <div className="rounded-xl border bg-card p-3">
-            <p className="text-[10px] text-muted-foreground">Collected</p>
+            <p className="text-xs text-muted-foreground">Collected</p>
             <p className="font-bold font-mono text-emerald-600">{collected.toLocaleString()} ج.م</p>
-            <p className="text-[10px] text-muted-foreground mt-0.5 flex items-center gap-1"><Receipt className="h-3 w-3" /> {groupReceipts.length} receipts</p>
+            <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1"><Receipt className="h-3 w-3" /> {groupReceipts.length} receipts</p>
           </div>
           <div className="rounded-xl border bg-card p-3">
-            <p className="text-[10px] text-muted-foreground">Outstanding</p>
+            <p className="text-xs text-muted-foreground">Outstanding</p>
             <p className="font-bold font-mono text-destructive">{outstanding.toLocaleString()} ج.م</p>
-            <p className="text-[10px] text-muted-foreground mt-0.5">across group members</p>
+            <p className="text-xs text-muted-foreground mt-0.5">across group members</p>
           </div>
         </div>
 

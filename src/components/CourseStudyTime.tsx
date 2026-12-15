@@ -25,19 +25,19 @@ export default function CourseStudyTime({ userId }: { userId: string }) {
   const max = Math.max(1, ...rows.map((r) => r.seconds));
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-soft">
-      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold font-display">
+    <div className="rounded-xl border bg-card p-5">
+      <h3 className="mb-3 flex items-center gap-2 text-base font-semibold">
         <Clock className="h-4 w-4 text-primary" /> Time in each course
       </h3>
       {rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">Open a lesson to start counting your study time.</p>
       ) : (
-        <ul className="space-y-2.5">
+        <ul className="space-y-3">
           {rows.map((r) => (
             <li key={r.level_id}>
-              <div className="mb-1 flex justify-between text-xs">
+              <div className="mb-1 flex justify-between gap-2 text-sm">
                 <span className="font-medium">{courseLabel(r.level_id)}</span>
-                <span className="text-muted-foreground">{formatDuration(r.seconds)}</span>
+                <span className="shrink-0 tabular-nums text-muted-foreground">{formatDuration(r.seconds)}</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-muted">
                 <div className="h-full rounded-full bg-primary" style={{ width: `${(r.seconds / max) * 100}%` }} />

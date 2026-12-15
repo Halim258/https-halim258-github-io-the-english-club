@@ -56,8 +56,8 @@ export default function TeacherEnrollments() {
     <div className="space-y-6">
       {/* Pending requests */}
       <div>
-        <h3 className="font-semibold flex items-center gap-2 mb-3">
-          <Clock className="h-4 w-4 text-yellow-500" />
+        <h3 className="text-base font-semibold flex items-center gap-2 mb-3">
+          <Clock className="h-4 w-4 text-primary" />
           Pending Requests ({pending.length})
         </h3>
         {pending.length === 0 ? (
@@ -65,9 +65,9 @@ export default function TeacherEnrollments() {
         ) : (
           <div className="space-y-2">
             {pending.map((e) => (
-              <div key={e.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border bg-card p-4 shadow-soft">
+              <div key={e.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border bg-card p-4">
                 <div className="flex items-start gap-3">
-                  <div className="h-9 w-9 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-yellow-700 dark:text-yellow-400 font-bold text-xs shrink-0">
+                  <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center text-foreground font-semibold text-xs shrink-0">
                     {e.student_name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                   </div>
                   <div className="min-w-0">
@@ -80,11 +80,11 @@ export default function TeacherEnrollments() {
                   </div>
                 </div>
                 <div className="flex gap-2 shrink-0">
-                  <Button size="sm" variant="outline" className="text-destructive border-destructive/30 hover:bg-destructive/10" onClick={() => updateStatus(e.id, "rejected")} disabled={updating === e.id}>
-                    <XCircle className="h-3.5 w-3.5 mr-1" /> Reject
+                  <Button size="sm" variant="ghost" className="text-muted-foreground hover:text-destructive" onClick={() => updateStatus(e.id, "rejected")} disabled={updating === e.id}>
+                    <XCircle className="h-3.5 w-3.5 me-1" /> Reject
                   </Button>
                   <Button size="sm" onClick={() => updateStatus(e.id, "approved")} disabled={updating === e.id}>
-                    {updating === e.id ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : <CheckCircle2 className="h-3.5 w-3.5 mr-1" />}
+                    {updating === e.id ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : <CheckCircle2 className="h-3.5 w-3.5 me-1" />}
                     Approve
                   </Button>
                 </div>
@@ -97,17 +97,15 @@ export default function TeacherEnrollments() {
       {/* Resolved */}
       {resolved.length > 0 && (
         <div>
-          <h3 className="font-semibold flex items-center gap-2 mb-3">
+          <h3 className="text-base font-semibold flex items-center gap-2 mb-3">
             <UserPlus className="h-4 w-4 text-muted-foreground" />
             All Enrollments ({resolved.length})
           </h3>
           <div className="space-y-2">
             {resolved.map((e) => (
-              <div key={e.id} className="flex items-center justify-between rounded-xl border bg-card p-3 px-4">
+              <div key={e.id} className="flex items-center justify-between gap-3 rounded-xl border bg-card p-3 px-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className={`h-8 w-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
-                    e.status === "approved" ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                  }`}>
+                  <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center font-semibold text-xs text-foreground shrink-0">
                     {e.student_name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                   </div>
                   <div className="min-w-0">
@@ -115,8 +113,8 @@ export default function TeacherEnrollments() {
                     <p className="text-xs text-muted-foreground">{e.group_level || "Group"} · {e.group_days || ""}</p>
                   </div>
                 </div>
-                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                  e.status === "approved" ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+                <span className={`shrink-0 text-xs font-medium capitalize px-2 py-0.5 rounded-md border ${
+                  e.status === "approved" ? "border-success/30 bg-success/10 text-success" : "border-destructive/30 bg-destructive/10 text-destructive"
                 }`}>
                   {e.status}
                 </span>

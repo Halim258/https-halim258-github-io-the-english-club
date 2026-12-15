@@ -107,9 +107,9 @@ export default function ActivityFeed({ schoolStudents, income, outcome, newcomer
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium truncate">{item.title}</p>
-              {item.detail && <p className="text-[10px] text-muted-foreground truncate">{item.detail}</p>}
+              {item.detail && <p className="text-xs text-muted-foreground truncate">{item.detail}</p>}
             </div>
-            <span className="text-[10px] text-muted-foreground shrink-0">{timeAgo(item.time)}</span>
+            <span className="text-xs text-muted-foreground shrink-0">{timeAgo(item.time)}</span>
           </motion.div>
         ))}
         {items.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">No recent activity.</p>}

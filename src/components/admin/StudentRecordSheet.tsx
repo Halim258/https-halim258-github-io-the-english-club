@@ -127,7 +127,7 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
                   <div className="grid grid-cols-2 gap-2">
                     {[["Last 30 days", `${fmt(study.month)}`, `${study.days} active day${study.days === 1 ? "" : "s"}`], ["All time", fmt(study.total), `${study.lessons} lessons done`], ["XP", study.xp.toLocaleString(), `${study.streak}-day streak`], ["Level (test)", study.level || "—", study.lastActive ? `active ${d(study.lastActive)}` : "no activity yet"]].map(([k, v, sub]) => (
                       <div key={k as string} className="rounded-lg bg-muted/40 p-2.5">
-                        <p className="text-[10px] text-muted-foreground">{k}</p>
+                        <p className="text-xs text-muted-foreground">{k}</p>
                         <p className="font-serif text-base font-bold text-foreground leading-tight">{v}</p>
                         <p className="text-[11px] text-muted-foreground">{sub}</p>
                       </div>
@@ -170,7 +170,7 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
                           <p className="text-muted-foreground mt-0.5">{d(r.created_at)}{r.given_by_name ? ` · by ${r.given_by_name}` : ""}</p>
                         </div>
                         <div className="text-right shrink-0">
-                          <p className="font-serif font-bold text-foreground">{Number(r.paid_fees || 0).toLocaleString()} <span className="text-[10px] font-normal text-muted-foreground">EGP</span></p>
+                          <p className="font-serif font-bold text-foreground">{Number(r.paid_fees || 0).toLocaleString()} <span className="text-xs font-normal text-muted-foreground">EGP</span></p>
                           {Number(r.remaining_fees) > 0 && <p className="text-destructive font-medium mt-0.5">{r.remaining_fees} left</p>}
                         </div>
                       </div>

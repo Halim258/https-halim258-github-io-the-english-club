@@ -201,43 +201,32 @@ export default function CategoryDetail() {
   if (!cat) {
     return (
       <div className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold">Category not found</h1>
-        <Link to="/courses" className="mt-4 inline-block text-primary hover:underline">← Back to Courses</Link>
+        <h1 className="text-2xl font-semibold">Category not found</h1>
+        <Link to="/courses" className="mt-4 inline-block text-primary hover:underline">← Back to courses</Link>
       </div>
     );
   }
 
-  const IconComponent = cat.icon;
-
   return (
     <div className="overflow-x-hidden">
-      {/* Hero with image */}
-      <section className="relative overflow-hidden">
-        <div className="relative h-48 md:h-64">
-          <img src={cat.image} alt={cat.title} className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10 -mt-20 pb-6">
-          <Link to="/courses" className="mb-4 inline-flex items-center gap-1.5 text-sm text-white/80 hover:text-white transition-colors font-medium">
-            <ChevronLeft className="h-4 w-4" /> Back to All Courses
+      {/* Header */}
+      <section className="border-b">
+        <div className="container mx-auto max-w-5xl px-4 py-8 md:py-10">
+          <Link to="/courses" className="mb-5 inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            <ChevronLeft className="h-4 w-4 rtl:rotate-180" /> Back to all courses
           </Link>
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
+            className="grid items-center gap-6 md:grid-cols-[1fr_280px]"
           >
-            <div className="flex items-center gap-4 mb-3">
-              <div className={`h-14 w-14 rounded-2xl ${cat.iconBg} flex items-center justify-center shadow-sm backdrop-blur-sm`}>
-                <IconComponent className="h-7 w-7 text-foreground" />
-              </div>
-              <div>
-                <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold font-display">{cat.title}</h1>
-                <p className="text-sm text-muted-foreground mt-1">{cat.courses.length} courses available</p>
-              </div>
+            <div className="min-w-0">
+              <h1 className="text-2xl font-semibold md:text-3xl">{cat.title}</h1>
+              <p className="mt-2 max-w-xl text-muted-foreground">{cat.description}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{cat.courses.length} courses available</p>
             </div>
-            <p className="max-w-xl text-muted-foreground mt-2">
-              {cat.description}
-            </p>
+            <img src={cat.image} alt={cat.title} className="hidden aspect-[4/3] w-full rounded-2xl border object-cover md:block" />
           </motion.div>
         </div>
       </section>
@@ -246,17 +235,17 @@ export default function CategoryDetail() {
       {categorySlug === "exam-prep" ? (
         <ExamPreparationCoursePlan />
       ) : (
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-4 max-w-4xl">
+      <section className="py-10 md:py-12">
+        <div className="container mx-auto px-4 max-w-5xl">
           <FadeInUp>
-            <h2 className="text-lg font-bold font-display mb-6">Choose a Course to Start</h2>
+            <h2 className="mb-5 text-lg font-semibold">Choose a course to start</h2>
           </FadeInUp>
 
            <motion.div
             variants={staggerContainer}
             initial="hidden"
             animate="show"
-            className="grid gap-5 md:grid-cols-2"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {cat.courses.map((course, i) => {
               const hasLessons = getCourseHasLessons(course.name);
@@ -277,33 +266,25 @@ export default function CategoryDetail() {
 
               return (
                 <motion.div key={course.name} variants={staggerItem}>
-                  <Link to={coursePath} className="group relative block rounded-2xl border bg-card shadow-sm hover:shadow-lg hover:border-primary/30 transition-all duration-300 overflow-hidden h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                  <Link to={coursePath} className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                     {/* Course Image */}
-                    <div className="relative h-40 overflow-hidden">
-                      <img
-                        src={getCourseImage(course.name, cat.image)}
-                        alt={course.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                      <div className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-lg bg-white/90 backdrop-blur-sm text-sm font-bold text-primary shadow-sm">
-                        {i + 1}
-                      </div>
-                      {hasLessons && (
-                        <span className="absolute top-3 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-white">
-                          {lessonCount} Lessons
-                        </span>
-                      )}
-                    </div>
+                    <img
+                      src={getCourseImage(course.name, cat.image)}
+                      alt={course.name}
+                      loading="lazy"
+                      className="h-36 w-full object-cover"
+                    />
                     {/* Content */}
-                    <div className="p-5">
-                      <h3 className="font-bold font-display text-base leading-tight">{course.name}</h3>
-                      <p className="text-sm text-muted-foreground mt-2 leading-relaxed line-clamp-2">{course.description}</p>
+                    <div className="flex flex-1 flex-col p-4">
+                      <h3 className="text-base font-semibold leading-snug group-hover:text-primary">{course.name}</h3>
+                      {hasLessons && (
+                        <p className="mt-1 text-sm text-muted-foreground">{lessonCount} lessons</p>
+                      )}
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">{course.description}</p>
                       {course.topics && course.topics.length > 0 && (
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {course.topics.map((topic) => (
-                            <span key={topic} className="rounded-full border border-border bg-muted/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                            <span key={topic} className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                               {topic}
                             </span>
                           ))}
@@ -311,7 +292,7 @@ export default function CategoryDetail() {
                       )}
                       {/* Progress Bar */}
                       {hasLessons && levelId && progress[levelId] && progress[levelId].completed > 0 && (
-                        <div className="mt-3">
+                        <div className="mt-4">
                           <CourseProgress
                             variant="card"
                             data={{
@@ -323,12 +304,10 @@ export default function CategoryDetail() {
                           />
                         </div>
                       )}
-                      <div className="mt-4">
-                        <Button size="sm" className="rounded-full px-5 text-xs font-semibold gap-2 w-full pointer-events-none" tabIndex={-1}>
-                          <PlayCircle className="h-3.5 w-3.5" />
-                          Start Learning
-                        </Button>
-                      </div>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-primary">
+                        Start learning
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+                      </span>
                     </div>
                   </Link>
                 </motion.div>
@@ -338,18 +317,18 @@ export default function CategoryDetail() {
 
           {/* CTA */}
           <FadeInUp delay={0.2}>
-            <div className="mt-10 rounded-2xl border bg-gradient-to-r from-primary/5 to-accent/5 p-6 text-center">
-              <p className="text-sm text-muted-foreground mb-3">Not sure which course is right for you?</p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="mt-10 flex flex-col gap-4 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-muted-foreground">Not sure which course is right for you?</p>
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <Link to="/placement-test">
-                  <Button variant="outline" className="rounded-full px-6 font-semibold font-display">
-                    Take Placement Test
+                  <Button variant="outline" className="w-full sm:w-auto">
+                    Take placement test
                   </Button>
                 </Link>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={(event) => openWhatsAppUrl(WHATSAPP_URL, event)}>
-                  <Button className="rounded-full px-6 font-semibold font-display">
-                    <MessageCircle className="mr-2 h-4 w-4" />
-                    Ask Us on WhatsApp
+                  <Button className="w-full sm:w-auto">
+                    <MessageCircle className="me-2 h-4 w-4" />
+                    Ask us on WhatsApp
                   </Button>
                 </a>
               </div>

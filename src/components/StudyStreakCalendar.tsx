@@ -64,19 +64,19 @@ export default function StudyStreakCalendar() {
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-soft">
+    <div className="rounded-xl border bg-card p-5">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-semibold font-display flex items-center gap-2">
-          <Flame className="h-4 w-4 text-orange-500" />
+        <h2 className="text-base font-semibold flex items-center gap-2">
+          <Flame className="h-4 w-4 text-primary" />
           Study Activity
         </h2>
-        <span className="text-[10px] text-muted-foreground font-medium">
+        <span className="text-sm text-muted-foreground">
           {activeDays} active days
         </span>
       </div>
 
       {/* Month labels */}
-      <div className="flex gap-0.5 mb-1 ml-6 text-[9px] text-muted-foreground">
+      <div className="flex gap-0.5 mb-1 ms-6 text-xs text-muted-foreground">
         {weeks.filter((_, i) => i % 4 === 0).map((week, i) => {
           const d = new Date(week[0]?.date || "");
           return <span key={i} className="w-[52px] text-center">{months[d.getMonth()]}</span>;
@@ -86,7 +86,7 @@ export default function StudyStreakCalendar() {
       {/* Grid */}
       <div className="flex gap-0.5">
         {/* Day labels */}
-        <div className="flex flex-col gap-0.5 mr-1 text-[9px] text-muted-foreground">
+        <div className="flex flex-col gap-0.5 me-1 text-xs leading-none text-muted-foreground">
           {["", "M", "", "W", "", "F", ""].map((d, i) => (
             <div key={i} className="h-[12px] w-4 flex items-center justify-end pr-0.5">{d}</div>
           ))}
@@ -103,7 +103,7 @@ export default function StudyStreakCalendar() {
                   className={`h-[12px] w-[12px] rounded-[2px] transition-colors ${
                     day.level === -1 ? "bg-transparent" :
                     day.level === 0 ? "bg-muted dark:bg-muted/50" :
-                    "bg-emerald-500 dark:bg-emerald-400"
+                    "bg-primary"
                   }`}
                 />
               ))}
@@ -112,11 +112,11 @@ export default function StudyStreakCalendar() {
         </div>
       </div>
 
-      <div className="flex items-center gap-1 mt-3 justify-end text-[9px] text-muted-foreground">
+      <div className="flex items-center gap-1 mt-3 justify-end text-xs text-muted-foreground">
         <span>Less</span>
         <div className="h-[10px] w-[10px] rounded-[2px] bg-muted" />
-        <div className="h-[10px] w-[10px] rounded-[2px] bg-emerald-500/50" />
-        <div className="h-[10px] w-[10px] rounded-[2px] bg-emerald-500" />
+        <div className="h-[10px] w-[10px] rounded-[2px] bg-primary/50" />
+        <div className="h-[10px] w-[10px] rounded-[2px] bg-primary" />
         <span>More</span>
       </div>
     </div>

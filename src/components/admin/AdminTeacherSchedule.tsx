@@ -83,13 +83,13 @@ export default function AdminTeacherSchedule() {
         <div className="overflow-x-auto">
           <div className="grid grid-cols-8 gap-px bg-border min-w-[700px] rounded-xl overflow-hidden">
             {/* Header */}
-            <div className="bg-muted p-2 text-[10px] font-bold text-muted-foreground">Time</div>
+            <div className="bg-muted p-2 text-xs font-bold text-muted-foreground">Time</div>
             {DAYS.map((day, i) => {
               const d = new Date(weekStart);
               d.setDate(d.getDate() + i);
               const isToday = d.toDateString() === new Date().toDateString();
               return (
-                <div key={day} className={`p-2 text-center text-[10px] font-bold ${isToday ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
+                <div key={day} className={`p-2 text-center text-xs font-bold ${isToday ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
                   {day} {d.getDate()}
                 </div>
               );
@@ -98,7 +98,7 @@ export default function AdminTeacherSchedule() {
             {/* Time slots */}
             {HOURS.map(hour => (
               <>
-                <div key={`h-${hour}`} className="bg-card p-2 text-[10px] text-muted-foreground border-t">
+                <div key={`h-${hour}`} className="bg-card p-2 text-xs text-muted-foreground border-t">
                   {hour}:00
                 </div>
                 {DAYS.map((_, dayIdx) => {
@@ -116,7 +116,7 @@ export default function AdminTeacherSchedule() {
                       {slotSessions.map(s => (
                         <div
                           key={s.id}
-                          className="rounded-lg bg-primary/10 border border-primary/20 p-1.5 text-[9px] mb-0.5"
+                          className="rounded-lg bg-primary/10 border border-primary/20 p-1.5 text-xs mb-0.5"
                         >
                           <p className="font-bold text-primary truncate">{s.session_name || s.level || "Session"}</p>
                           <p className="text-muted-foreground truncate">

@@ -66,7 +66,7 @@ export default function CommandPalette({ onNavigate }: Props) {
       >
         <Search className="h-4 w-4" />
         <span className="hidden sm:inline">Search...</span>
-        <kbd className="hidden sm:inline-flex ml-2 h-5 items-center gap-0.5 rounded border bg-muted px-1.5 text-[10px] font-mono text-muted-foreground">
+        <kbd className="hidden sm:inline-flex ml-2 h-5 items-center gap-0.5 rounded border bg-muted px-1.5 text-xs font-mono text-muted-foreground">
           <Command className="h-2.5 w-2.5" />K
         </kbd>
       </button>
@@ -77,7 +77,7 @@ export default function CommandPalette({ onNavigate }: Props) {
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh]" onClick={() => setOpen(false)}>
       <div className="fixed inset-0 bg-background/80 backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-lg rounded-2xl border bg-card shadow-2xl overflow-hidden animate-scale-in"
+        className="relative w-full max-w-lg rounded-xl border bg-card shadow-lg overflow-hidden animate-scale-in"
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b px-4 py-3">
@@ -94,7 +94,7 @@ export default function CommandPalette({ onNavigate }: Props) {
             placeholder="Search tabs, features..."
             className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
-          <kbd className="text-[10px] text-muted-foreground border rounded px-1.5 py-0.5">ESC</kbd>
+          <kbd className="text-xs text-muted-foreground border rounded px-1.5 py-0.5">ESC</kbd>
         </div>
         <div className="max-h-[300px] overflow-y-auto p-2">
           {filtered.map((cmd, i) => (

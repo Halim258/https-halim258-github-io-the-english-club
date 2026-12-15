@@ -159,32 +159,30 @@ export default function CourseProgress() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-6 pb-24 md:py-10 md:pb-10">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5">
-            <BarChart3 className="h-6 w-6 text-primary" />
-          </div>
-          <div>
-            <h1 className="font-display text-2xl font-bold md:text-3xl">My Progress</h1>
-            <p className="text-sm text-muted-foreground">See what you have done and what to study next.</p>
-          </div>
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold md:text-3xl">My progress</h1>
+          <p className="mt-1 text-sm text-muted-foreground">See what you have done and what to study next.</p>
         </div>
       </motion.div>
 
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 rounded-2xl border bg-gradient-to-r from-primary/8 via-accent/5 to-primary/8 p-5">
-        <div className="mb-3 flex items-center justify-between">
-          <div className="flex items-center gap-2"><Trophy className="h-5 w-5 text-primary" /><span className="text-sm font-semibold">Overall Completion</span></div>
-          <span className="font-display text-2xl font-bold text-primary">{overallPercent}%</span>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 rounded-xl border bg-card p-5">
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <div>
+            <p className="text-sm text-muted-foreground">Overall completion</p>
+            <p className="text-2xl font-semibold tabular-nums">{overallPercent}%</p>
+          </div>
+          <p className="text-sm text-muted-foreground tabular-nums">{totalCompleted}/{totalLessons} lessons</p>
         </div>
-        <Progress value={overallPercent} className="h-3 rounded-full" />
-        <div className="mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
-          <div className="rounded-xl bg-background/60 p-2"><p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{totalCompleted}</p><p className="text-[10px] text-muted-foreground">Completed</p></div>
-          <div className="rounded-xl bg-background/60 p-2"><p className="text-lg font-bold text-primary">{startedCount}</p><p className="text-[10px] text-muted-foreground">In progress</p></div>
-          <div className="rounded-xl bg-background/60 p-2"><p className="text-lg font-bold text-muted-foreground">{notStartedCount}</p><p className="text-[10px] text-muted-foreground">Not started</p></div>
-          <div className="rounded-xl bg-background/60 p-2"><p className="text-lg font-bold text-amber-600 dark:text-amber-400">{overallAccuracy || "—"}{overallAccuracy ? "%" : ""}</p><p className="text-[10px] text-muted-foreground">Avg. accuracy</p></div>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] text-muted-foreground">
-          {totalMinutes > 0 && <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {formatDuration(totalMinutes)} studied</span>}
-          <span className="inline-flex items-center gap-1"><Flame className="h-3 w-3 text-amber-500" /> Keep your learning streak going</span>
+        <Progress value={overallPercent} className="h-2 bg-muted" />
+        <dl className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div><dt className="text-sm text-muted-foreground">Completed</dt><dd className="text-2xl font-semibold tabular-nums">{totalCompleted}</dd></div>
+          <div><dt className="text-sm text-muted-foreground">In progress</dt><dd className="text-2xl font-semibold tabular-nums">{startedCount}</dd></div>
+          <div><dt className="text-sm text-muted-foreground">Not started</dt><dd className="text-2xl font-semibold tabular-nums">{notStartedCount}</dd></div>
+          <div><dt className="text-sm text-muted-foreground">Avg. accuracy</dt><dd className="text-2xl font-semibold tabular-nums">{overallAccuracy || "—"}{overallAccuracy ? "%" : ""}</dd></div>
+        </dl>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-3 text-sm text-muted-foreground">
+          {totalMinutes > 0 && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" /> {formatDuration(totalMinutes)} studied</span>}
+          <span className="inline-flex items-center gap-1.5"><Flame className="h-4 w-4" /> Keep your learning streak going</span>
         </div>
       </motion.div>
 
@@ -193,35 +191,36 @@ export default function CourseProgress() {
         <CourseStudyTime userId={user!.id} />
       </div>
 
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 rounded-2xl border bg-card p-5 shadow-soft">
-        <div className="mb-3 flex items-center gap-2">
-          <Video className="h-5 w-5 text-primary" />
-          <span className="text-sm font-semibold font-display">My classes with tutors</span>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8 rounded-xl border bg-card p-5">
+        <div className="mb-4 flex items-center gap-2">
+          <Video className="h-4 w-4 text-primary" />
+          <h2 className="text-base font-semibold">My classes with tutors</h2>
         </div>
-        <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-xl bg-muted/40 p-2">
-            <p className="text-lg font-bold text-primary">{classStats.attended}</p>
-            <p className="text-[10px] text-muted-foreground">Attended in total</p>
+        <dl className="grid grid-cols-3 gap-4">
+          <div>
+            <dt className="text-sm text-muted-foreground">Attended in total</dt>
+            <dd className="text-2xl font-semibold tabular-nums">{classStats.attended}</dd>
           </div>
-          <div className="rounded-xl bg-muted/40 p-2">
-            <p className="text-lg font-bold">{classStats.attendedThisMonth}</p>
-            <p className="text-[10px] text-muted-foreground">Attended this month</p>
+          <div>
+            <dt className="text-sm text-muted-foreground">Attended this month</dt>
+            <dd className="text-2xl font-semibold tabular-nums">{classStats.attendedThisMonth}</dd>
           </div>
-          <div className="rounded-xl bg-muted/40 p-2">
-            <p className="text-lg font-bold">{classStats.upcoming}</p>
-            <p className="text-[10px] text-muted-foreground">Booked ahead</p>
+          <div>
+            <dt className="text-sm text-muted-foreground">Booked ahead</dt>
+            <dd className="text-2xl font-semibold tabular-nums">{classStats.upcoming}</dd>
           </div>
-        </div>
-        <Button asChild variant="outline" size="sm" className="mt-3">
+        </dl>
+        <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/my-classes">Open my class calendar</Link>
         </Button>
       </motion.div>
 
+      <h2 className="mb-3 text-lg font-semibold">Courses</h2>
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter lessons by status">
         {FILTERS.map((item) => (
           <Button key={item.key} type="button" variant={filter === item.key ? "default" : "outline"} size="sm" onClick={() => setFilter(item.key)}>
             {item.label}
-            <span className="ml-1 text-xs opacity-70">{item.key === "done" ? totalCompleted : item.key === "in-progress" ? startedCount : item.key === "not-started" ? notStartedCount : totalLessons}</span>
+            <span className="ms-1 text-xs tabular-nums opacity-70">{item.key === "done" ? totalCompleted : item.key === "in-progress" ? startedCount : item.key === "not-started" ? notStartedCount : totalLessons}</span>
           </Button>
         ))}
       </div>
@@ -237,23 +236,30 @@ export default function CourseProgress() {
           }).filter((lesson) => filter === "all" || lesson.state === filter);
           if (lessonRows.length === 0) return null;
           return (
-            <motion.div key={p.level} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }} className="overflow-hidden rounded-2xl border bg-card shadow-soft">
-              <Button type="button" variant="ghost" onClick={() => setOpenLevel(openLevel === p.level ? null : p.level)} className="group h-auto w-full justify-start gap-4 rounded-none p-4 text-left hover:bg-muted/40">
-                <span className="text-2xl">{p.emoji}</span>
+            <motion.div key={p.level} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.03 }} className="overflow-hidden rounded-xl border bg-card">
+              <Button type="button" variant="ghost" onClick={() => setOpenLevel(openLevel === p.level ? null : p.level)} className="group h-auto w-full justify-start gap-4 rounded-none p-4 text-start hover:bg-muted/40">
                 <div className="min-w-0 flex-1">
-                  <div className="mb-1.5 flex items-center justify-between gap-3"><span className="text-sm font-semibold group-hover:text-primary">{p.label}</span><span className="shrink-0 text-xs font-medium text-muted-foreground">{p.completed}/{p.total} {isComplete && <CheckCircle2 className="ml-1 inline h-3.5 w-3.5 text-emerald-500" />}</span></div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted"><motion.div initial={{ width: 0 }} animate={{ width: `${percent}%` }} transition={{ duration: 0.6, delay: i * 0.05 }} className={`h-full rounded-full bg-gradient-to-r ${p.color}`} /></div>
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <span className="truncate text-sm font-semibold group-hover:text-primary">{p.label}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 text-sm font-normal text-muted-foreground tabular-nums">
+                      {isComplete && <CheckCircle2 className="h-4 w-4 text-primary" />}
+                      {p.completed}/{p.total}
+                    </span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted"><motion.div initial={{ width: 0 }} animate={{ width: `${percent}%` }} transition={{ duration: 0.6, delay: i * 0.05 }} className="h-full rounded-full bg-primary" /></div>
                 </div>
-                {openLevel === p.level ? <ChevronDown className="h-4 w-4 shrink-0 text-primary" /> : <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
+                {openLevel === p.level ? <ChevronDown className="h-4 w-4 shrink-0 text-primary" /> : <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" />}
               </Button>
-              {openLevel === p.level && <div className="border-t bg-muted/20 p-3"><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {openLevel === p.level && <div className="border-t p-3"><ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {lessonRows.map((lesson) => (
-                  <Link key={lesson.key} to={`/courses/${p.level}/${lesson.lessonNumber}`} className="flex min-h-11 items-center gap-2 rounded-xl border bg-background px-3 py-2 text-xs transition-colors hover:border-primary/50 hover:bg-primary/5">
-                    {lesson.state === "done" ? <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" /> : lesson.state === "in-progress" ? <PlayCircle className="h-4 w-4 shrink-0 text-primary" /> : <CircleDashed className="h-4 w-4 shrink-0 text-muted-foreground" />}
-                    <span className="min-w-0 truncate">Lesson {lesson.lessonNumber}</span>
-                  </Link>
+                  <li key={lesson.key}>
+                    <Link to={`/courses/${p.level}/${lesson.lessonNumber}`} className={`flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors hover:border-primary/50 hover:bg-muted/40 ${lesson.state === "in-progress" ? "border-highlight/60" : ""}`}>
+                      {lesson.state === "done" ? <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" /> : lesson.state === "in-progress" ? <span className="flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden><span className="h-2.5 w-2.5 rounded-full bg-highlight" /></span> : <CircleDashed className="h-4 w-4 shrink-0 text-muted-foreground" />}
+                      <span className="min-w-0 truncate">Lesson {lesson.lessonNumber}</span>
+                    </Link>
+                  </li>
                 ))}
-              </div></div>}
+              </ul></div>}
             </motion.div>
           );
         })}

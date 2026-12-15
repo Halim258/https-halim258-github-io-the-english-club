@@ -129,7 +129,7 @@ export default function AdminExport({ students, employees, income, outcome, rece
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {exports.map(exp => (
-          <div key={exp.id} className="rounded-xl border bg-card p-5 shadow-soft hover:shadow-md transition-shadow">
+          <div key={exp.id} className="rounded-xl border bg-card p-5">
             <div className="flex items-center gap-3 mb-3">
               <span className="text-2xl">{exp.icon}</span>
               <div>

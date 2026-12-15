@@ -55,7 +55,7 @@ export default function LearningBadge({ compact = false, stats, className = "" }
   if (compact) {
     return (
       <span
-        className={`inline-flex items-center gap-2 border px-2.5 py-1 text-xs font-semibold ${result.rank.medal} ${className}`}
+        className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-xs font-semibold ${result.rank.medal} ${className}`}
         title={`${result.rank.name} — ${result.rank.tagline}`}
       >
         <Award className="h-3.5 w-3.5" />
@@ -72,25 +72,25 @@ export default function LearningBadge({ compact = false, stats, className = "" }
   ];
 
   return (
-    <section className={`border border-border bg-card ${className}`} aria-label="Your learning badge">
+    <section className={`overflow-hidden rounded-xl border bg-card ${className}`} aria-label="Your learning badge">
       <div className="flex flex-wrap items-center gap-4 border-b border-border p-4 sm:p-5">
-        <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center border ${result.rank.medal}`}>
+        <div className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border ${result.rank.medal}`}>
           <Award className="h-5 w-5" />
-          <span className="mt-0.5 text-[10px] font-bold">Lv {result.level}</span>
+          <span className="mt-0.5 text-xs font-semibold">Lv {result.level}</span>
         </div>
         <div className="min-w-[180px] flex-1">
-          <p className="text-[11px] font-semibold text-muted-foreground">Learning badge</p>
-          <h2 className="font-display text-xl font-bold leading-tight">{result.rank.name}</h2>
+          <p className="text-sm text-muted-foreground">Learning badge</p>
+          <h2 className="text-lg font-semibold leading-tight">{result.rank.name}</h2>
           <p className="text-sm text-muted-foreground">{result.rank.tagline}</p>
         </div>
-        <div className="text-right">
-          <p className="font-display text-2xl font-bold tabular-nums">{result.points.toLocaleString()}</p>
-          <p className="text-[11px] text-muted-foreground">Learning points</p>
+        <div className="text-end">
+          <p className="text-2xl font-semibold tabular-nums">{result.points.toLocaleString()}</p>
+          <p className="text-sm text-muted-foreground">Learning points</p>
         </div>
       </div>
 
       <div className="p-4 sm:p-5">
-        <div className="mb-1.5 flex items-center justify-between text-xs text-muted-foreground">
+        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 text-sm text-muted-foreground">
           <span>
             Level {result.level} of {result.totalLevels}
           </span>
@@ -100,16 +100,15 @@ export default function LearningBadge({ compact = false, stats, className = "" }
               : "Highest badge reached"}
           </span>
         </div>
-        <div className="h-2 w-full bg-muted" role="progressbar" aria-valuenow={result.progress} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-primary transition-all" style={{ width: `${result.progress}%` }} />
+        <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={result.progress} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${result.progress}%` }} />
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {facts.map((f) => (
-            <div key={f.label} className="bg-card p-3">
-              <f.icon className="mb-1 h-4 w-4 text-primary" />
-              <p className="font-display text-base font-bold tabular-nums">{f.value}</p>
-              <p className="text-[11px] text-muted-foreground">{f.label}</p>
+            <div key={f.label} className="rounded-lg border p-3">
+              <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><f.icon className="h-3.5 w-3.5" />{f.label}</p>
+              <p className="mt-1 text-lg font-semibold tabular-nums">{f.value}</p>
             </div>
           ))}
         </div>
@@ -118,7 +117,7 @@ export default function LearningBadge({ compact = false, stats, className = "" }
           {LEARNING_RANKS.map((r, i) => (
             <li
               key={r.key}
-              className={`border px-2 py-0.5 text-[11px] font-semibold ${
+              className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
                 i <= result.level - 1 ? r.medal : "border-border bg-background text-muted-foreground/60"
               }`}
             >

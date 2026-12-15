@@ -37,16 +37,16 @@ export default function AdminTodayPanel({ groups, schoolStudents, sessions, rece
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Classes */}
-      <div className="border border-border bg-card p-5 md:p-6">
+      <div className="rounded-xl border bg-card p-5">
         <div className="mb-4 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <CalendarClock className="h-4 w-4 text-primary" />
-            <h2 className="font-display text-lg font-bold">
+            <h2 className="text-base font-semibold">
               {today.length ? "Classes today" : next ? `No classes today · next on ${dayLabel(next)}` : "Classes"}
             </h2>
           </div>
-          <Button size="sm" variant="ghost" className="gap-1 rounded-none text-[11px]" onClick={() => onNavigate("groups")}>
-            Groups <ArrowRight className="h-3 w-3" />
+          <Button size="sm" variant="ghost" className="shrink-0 gap-1 text-sm text-primary" onClick={() => onNavigate("groups")}>
+            Groups <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </Button>
         </div>
         {list.length === 0 ? (
@@ -54,11 +54,11 @@ export default function AdminTodayPanel({ groups, schoolStudents, sessions, rece
         ) : (
           <ul className="space-y-2.5">
             {list.map((c) => (
-              <li key={c.id} className="flex items-center gap-3 border border-border p-3.5">
-                <div className="w-20 shrink-0 font-display text-base font-bold tabular-nums">{c.start || "—"}</div>
+              <li key={c.id} className="flex items-center gap-3 rounded-lg border p-3">
+                <div className="w-16 shrink-0 text-base font-semibold tabular-nums">{c.start || "—"}</div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">{c.name}{c.level ? <span className="ml-2 text-xs font-medium text-muted-foreground">{c.level}</span> : null}</p>
-                  <p className="mt-0.5 flex items-center gap-1 text-[12px] text-muted-foreground">
+                  <p className="truncate text-sm font-medium">{c.name}{c.level ? <span className="ms-2 text-xs font-medium text-muted-foreground">{c.level}</span> : null}</p>
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
                     <Users className="h-3 w-3" /> {c.students} {c.students === 1 ? "student" : "students"}
                     {c.teacher ? ` · ${c.teacher}` : " · no teacher set"}
                   </p>
@@ -70,44 +70,44 @@ export default function AdminTodayPanel({ groups, schoolStudents, sessions, rece
       </div>
 
       {/* Payments for this month */}
-      <div className="border border-border bg-card p-5 md:p-6">
+      <div className="rounded-xl border bg-card p-5">
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Wallet className="h-4 w-4 text-primary" />
-            <h2 className="font-display text-lg font-bold">{monthName} payments</h2>
+            <h2 className="text-base font-semibold">{monthName} payments</h2>
           </div>
-          <Button size="sm" variant="ghost" className="gap-1 rounded-none text-[11px]" onClick={() => onNavigate("receipts")}>
-            Receipts <ArrowRight className="h-3 w-3" />
+          <Button size="sm" variant="ghost" className="shrink-0 gap-1 text-sm text-primary" onClick={() => onNavigate("receipts")}>
+            Receipts <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </Button>
         </div>
         <div className="mb-4">
-          <div className="flex items-baseline justify-between text-sm">
+          <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="font-medium">{inGroups - unpaid.length} of {inGroups} students in groups have paid</span>
-            <span className="text-[11px] text-muted-foreground">Due on the 1st</span>
+            <span className="shrink-0 text-xs text-muted-foreground">Due on the 1st</span>
           </div>
-          <div className="mt-2 h-2 w-full bg-muted">
-            <div className="h-2 bg-primary transition-all" style={{ width: `${inGroups ? Math.round(((inGroups - unpaid.length) / inGroups) * 100) : 0}%` }} />
+          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
+            <div className="h-2 rounded-full bg-primary transition-all" style={{ width: `${inGroups ? Math.round(((inGroups - unpaid.length) / inGroups) * 100) : 0}%` }} />
           </div>
         </div>
         {unpaid.length === 0 ? (
-          <div className="flex items-center gap-3 border border-emerald-500/40 bg-emerald-500/5 p-4">
-            <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+          <div className="flex items-center gap-3 rounded-lg border border-success/30 bg-success/10 p-4">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />
             <p className="text-sm font-medium">Everyone in a group has paid for {monthName}.</p>
           </div>
         ) : (
           <>
-            <ul className="divide-y divide-border border border-border">
+            <ul className="divide-y divide-border rounded-lg border">
               {shown.map((s) => {
                 const wa = s.phone ? waLink(s.phone) : null;
                 return (
                   <li key={s.id} className="flex items-center gap-3 px-3.5 py-2.5">
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{s.name}</p>
-                      <p className="text-[12px] text-muted-foreground">{s.group}</p>
+                      <p className="text-xs text-muted-foreground">{s.group}</p>
                     </div>
                     {wa && (
                       <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${s.name}`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center border border-border text-primary hover:bg-muted">
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border text-primary hover:bg-muted">
                         <MessageCircle className="h-4 w-4" />
                       </a>
                     )}
@@ -116,7 +116,7 @@ export default function AdminTodayPanel({ groups, schoolStudents, sessions, rece
               })}
             </ul>
             {unpaid.length > 6 && (
-              <button onClick={() => setShowAll((v) => !v)} className="mt-2 text-[12px] font-semibold text-primary hover:underline">
+              <button onClick={() => setShowAll((v) => !v)} className="mt-2 min-h-10 text-sm font-medium text-primary hover:underline">
                 {showAll ? "Show fewer" : `Show all ${unpaid.length}`}
               </button>
             )}

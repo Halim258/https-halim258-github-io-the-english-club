@@ -50,7 +50,7 @@ const money = (n: number) => `${Math.round(n).toLocaleString("en-GB")} EGP`;
 function Trend({ current, previous }: { current: number; previous: number }) {
   if (previous === 0 && current === 0) {
     return (
-      <span className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
+      <span className="flex items-center gap-1 text-xs text-muted-foreground">
         <Minus className="h-3 w-3" /> no change
       </span>
     );
@@ -59,8 +59,8 @@ function Trend({ current, previous }: { current: number; previous: number }) {
   const up = pct >= 0;
   return (
     <span
-      className={`flex items-center gap-1 text-[11px] font-semibold ${
-        up ? "text-emerald-600 dark:text-emerald-400" : "text-destructive"
+      className={`flex items-center gap-1 text-xs font-medium ${
+        up ? "text-success" : "text-destructive"
       }`}
     >
       {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
@@ -279,96 +279,96 @@ export default function AdminCommandCenter({
 
   const toneClass = (tone: string) =>
     tone === "destructive"
-      ? "border-destructive/40 bg-destructive/5"
+      ? "border-destructive/30 bg-destructive/5"
       : tone === "amber"
-      ? "border-amber-500/40 bg-amber-500/5"
-      : "border-primary/40 bg-primary/5";
+      ? "border-border bg-muted/40"
+      : "border-primary/30 bg-primary/5";
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Range switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1 border border-border bg-card p-1">
+        <div className="flex flex-wrap gap-1 rounded-lg border bg-card p-1">
           {RANGES.map((r) => (
             <button
               key={r.id}
               onClick={() => setRange(r.id)}
-              className={`px-3.5 py-1.5 text-[11px] font-bold transition-colors ${
-                range === r.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"
+              className={`min-h-9 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                range === r.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
               {r.label}
             </button>
           ))}
         </div>
-        <p className="text-[11px] text-muted-foreground">Totals update automatically</p>
+        <p className="text-sm text-muted-foreground">Totals update automatically</p>
       </div>
 
 
 
-      {/* Today: classes and this month's payments */}
-      <AdminTodayPanel groups={groups} schoolStudents={schoolStudents} sessions={sessions} receipts={receipts} onNavigate={onNavigate} />
-
       {/* KPIs */}
-      <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
         {kpis.map((k) => (
           <button
             key={k.label}
             onClick={() => onNavigate(k.tab)}
-            className="group bg-card p-5 text-left transition-colors hover:bg-primary/5"
+            className="group rounded-xl border bg-card p-4 text-start transition-colors hover:border-primary/40 hover:bg-muted/40"
           >
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-[10px] font-bold text-muted-foreground">{k.label}</span>
-              <k.icon className="h-4 w-4 text-primary" />
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm text-muted-foreground">{k.label}</span>
+              <k.icon className="h-4 w-4 shrink-0 text-muted-foreground" />
             </div>
-            <p className="font-display text-2xl font-bold">{k.value}</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums">{k.value}</p>
             <div className="mt-2"><Trend current={k.trend.current} previous={k.trend.previous} /></div>
           </button>
         ))}
       </div>
 
+      {/* Today: classes and this month's payments */}
+      <AdminTodayPanel groups={groups} schoolStudents={schoolStudents} sessions={sessions} receipts={receipts} onNavigate={onNavigate} />
+
       {/* Automatic money summary */}
-      <div className="border border-border bg-card p-5 md:p-6">
+      <div className="rounded-xl border bg-card p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <DollarSign className="h-4 w-4 text-primary" />
-            <h2 className="font-display text-lg font-bold">Money — {monthMoney.monthLabel}</h2>
+            <h2 className="text-base font-semibold">Money — {monthMoney.monthLabel}</h2>
           </div>
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="rounded-none text-[11px]" onClick={() => onNavigate("receipts")}>Receipts</Button>
-            <Button size="sm" variant="outline" className="rounded-none text-[11px]" onClick={() => onNavigate("unpaid")}>Unpaid</Button>
+            <Button size="sm" variant="outline" onClick={() => onNavigate("receipts")}>Receipts</Button>
+            <Button size="sm" variant="outline" onClick={() => onNavigate("unpaid")}>Unpaid</Button>
           </div>
         </div>
 
-        <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4">
           {[
             { label: "Collected this month", value: money(monthMoney.collected), note: `${monthMoney.receiptCount} receipts · last month ${money(monthMoney.lastMonthCollected)}` },
             { label: "Still to collect", value: money(monthMoney.outstandingMonth), note: `All-time outstanding ${money(monthMoney.outstandingAll)}` },
             { label: "Spent this month", value: money(monthMoney.spent), note: `Net ${monthMoney.net >= 0 ? "surplus" : "shortfall"} ${money(Math.abs(monthMoney.net))}` },
             { label: "Average per payer", value: money(monthMoney.average), note: `${monthMoney.payers} ${monthMoney.payers === 1 ? "person" : "people"} paid` },
           ].map((c) => (
-            <div key={c.label} className="bg-card p-4">
-              <p className="text-[10px] font-bold text-muted-foreground">{c.label}</p>
-              <p className="mt-1.5 font-display text-xl font-bold">{c.value}</p>
-              <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{c.note}</p>
+            <div key={c.label} className="rounded-lg border p-4">
+              <p className="text-sm text-muted-foreground">{c.label}</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums">{c.value}</p>
+              <p className="mt-1 text-xs leading-snug text-muted-foreground">{c.note}</p>
             </div>
           ))}
         </div>
 
         {/* Collection progress */}
         <div className="mt-5">
-          <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
+          <div className="mb-1.5 flex items-center justify-between gap-3 text-sm text-muted-foreground">
             <span>Collected {money(monthMoney.collected)} of {money(monthMoney.billed)} billed</span>
             <span>{monthMoney.collectionRate}%</span>
           </div>
-          <div className="h-2.5 w-full bg-muted">
-            <div className="h-full bg-primary transition-all" style={{ width: `${Math.min(100, monthMoney.collectionRate)}%` }} />
+          <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${Math.min(100, monthMoney.collectionRate)}%` }} />
           </div>
         </div>
 
         {/* 14-day mini chart */}
         <div className="mt-6">
-          <p className="mb-2 text-[10px] font-bold text-muted-foreground">Last 14 days of payments</p>
+          <p className="mb-2 text-sm font-medium text-muted-foreground">Last 14 days of payments</p>
           <div className="flex h-24 items-end gap-1">
             {monthMoney.bars.map((b) => {
               const max = Math.max(...monthMoney.bars.map((x) => x.value), 1);
@@ -376,13 +376,13 @@ export default function AdminCommandCenter({
                 <div
                   key={b.label}
                   title={`${b.label}: ${money(b.value)}`}
-                  className="flex-1 bg-primary/25 transition-colors hover:bg-primary/60"
+                  className="flex-1 rounded-t-sm bg-primary/30 transition-colors hover:bg-primary/60"
                   style={{ height: `${Math.max(3, (b.value / max) * 100)}%` }}
                 />
               );
             })}
           </div>
-          <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground">
+          <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
             <span>{monthMoney.bars[0]?.label}</span>
             <span>{monthMoney.bars[monthMoney.bars.length - 1]?.label}</span>
           </div>
@@ -393,10 +393,10 @@ export default function AdminCommandCenter({
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         {/* Briefing */}
-        <div className="border border-border bg-card p-5 md:p-6">
+        <div className="rounded-xl border bg-card p-5">
           <div className="mb-4 flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" />
-            <h2 className="font-display text-lg font-bold">Daily briefing</h2>
+            <h2 className="text-base font-semibold">Daily briefing</h2>
           </div>
           {loadingExtra ? (
             <p className="text-sm text-muted-foreground">Reading the latest activity…</p>
@@ -404,49 +404,49 @@ export default function AdminCommandCenter({
             <ul className="space-y-3">
               {briefing.map((line, i) => (
                 <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-foreground/85">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   <span>{line}</span>
                 </li>
               ))}
             </ul>
           )}
-          <div className="mt-5 grid grid-cols-2 gap-px border-t border-border bg-border pt-px sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 border-t pt-4 sm:grid-cols-4">
             {[
               { label: "Active students", value: stats.activeLearners },
               { label: "Placement tests", value: stats.tests.current },
               { label: "Classes held", value: stats.classes.current },
               { label: "New enquiries", value: stats.leads.current },
             ].map((s) => (
-              <div key={s.label} className="bg-card px-3 py-3">
-                <p className="font-display text-lg font-bold">{s.value}</p>
-                <p className="text-[9px] font-bold text-muted-foreground">{s.label}</p>
+              <div key={s.label}>
+                <p className="text-sm text-muted-foreground">{s.label}</p>
+                <p className="text-lg font-semibold tabular-nums">{s.value}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Needs action */}
-        <div className="border border-border bg-card p-5 md:p-6">
+        <div className="rounded-xl border bg-card p-5">
           <div className="mb-4 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 text-primary" />
-            <h2 className="font-display text-lg font-bold">Needs your action</h2>
+            <h2 className="text-base font-semibold">Needs your action</h2>
           </div>
           {actions.length === 0 ? (
-            <div className="flex items-center gap-3 border border-emerald-500/40 bg-emerald-500/5 p-4">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex items-center gap-3 rounded-lg border border-success/30 bg-success/10 p-4">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />
               <p className="text-sm font-medium">All clear — nothing is waiting for you.</p>
             </div>
           ) : (
             <ul className="space-y-2.5">
               {actions.map((a) => (
-                <li key={a.key} className={`flex items-center gap-3 border p-3.5 ${toneClass(a.tone)}`}>
+                <li key={a.key} className={`flex items-center gap-3 rounded-lg border p-3 ${toneClass(a.tone)}`}>
                   <a.icon className="h-4 w-4 shrink-0 text-foreground/70" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-base font-bold leading-none">{a.value}</p>
-                    <p className="mt-1 text-[12px] leading-snug text-muted-foreground">{a.label}</p>
+                    <p className="text-base font-semibold leading-none tabular-nums">{a.value}</p>
+                    <p className="mt-1 text-sm leading-snug text-muted-foreground">{a.label}</p>
                   </div>
-                  <Button size="sm" variant="outline" className="shrink-0 gap-1 rounded-none text-[11px]" onClick={() => onNavigate(a.tab)}>
-                    {a.cta} <ArrowRight className="h-3 w-3" />
+                  <Button size="sm" variant="outline" className="shrink-0 gap-1" onClick={() => onNavigate(a.tab)}>
+                    {a.cta} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                   </Button>
                 </li>
               ))}
@@ -456,40 +456,40 @@ export default function AdminCommandCenter({
       </div>
 
       {/* Search */}
-      <div className="border border-border bg-card p-5 md:p-6">
+      <div className="rounded-xl border bg-card p-5">
         <div className="mb-4 flex items-center gap-2">
           <Search className="h-4 w-4 text-primary" />
-          <h2 className="font-display text-lg font-bold">Find anyone</h2>
+          <h2 className="text-base font-semibold">Find anyone</h2>
         </div>
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by name, email or phone…"
-          className="h-12 rounded-none text-base"
+          className="h-11 text-base"
           aria-label="Search students and sign-ups"
         />
         {query.trim().length >= 2 && (
-          <div className="mt-4 divide-y divide-border border border-border">
+          <div className="mt-4 divide-y divide-border rounded-lg border">
             {results.length === 0 ? (
               <p className="p-4 text-sm text-muted-foreground">No one matches “{query}”.</p>
             ) : (
               results.map((r) => (
-                <div key={`${r.id}-${r.badge}`} className="flex flex-wrap items-center gap-3 p-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-primary/10 text-sm font-bold text-primary">
+                <div key={`${r.id}-${r.badge}`} className="flex flex-wrap items-center gap-3 p-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold">
                     {(r.name || "?")[0].toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{r.name}</p>
-                    <p className="truncate text-[11px] text-muted-foreground">{r.detail}</p>
+                    <p className="truncate text-xs text-muted-foreground">{r.detail}</p>
                   </div>
-                  <span className="border border-border px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+                  <span className="rounded-md border px-2 py-0.5 text-xs font-medium text-muted-foreground">
                     {r.badge}
                   </span>
-                  <span className="text-[11px] text-muted-foreground">{r.lessons} lessons · {r.streak}-day streak</span>
+                  <span className="text-xs text-muted-foreground">{r.lessons} lessons · {r.streak}-day streak</span>
                   <div className="flex gap-1.5">
-                    <Button size="sm" variant="outline" className="rounded-none text-[11px]" onClick={() => onNavigate(r.tab)}>Open</Button>
-                    <Button size="sm" variant="outline" className="rounded-none text-[11px]" onClick={() => onNavigate("grant-access")}>Access</Button>
-                    <Button size="sm" variant="outline" className="rounded-none text-[11px]" onClick={() => onNavigate("notifications")}>Message</Button>
+                    <Button size="sm" variant="outline" onClick={() => onNavigate(r.tab)}>Open</Button>
+                    <Button size="sm" variant="outline" onClick={() => onNavigate("grant-access")}>Access</Button>
+                    <Button size="sm" variant="outline" onClick={() => onNavigate("notifications")}>Message</Button>
                   </div>
                 </div>
               ))

@@ -113,39 +113,38 @@ export default function SlideViewer({ slides, onBack, lessonKey }: SlideViewerPr
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] bg-background">
       {/* Top bar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b bg-card/95 backdrop-blur-sm shrink-0 gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b bg-card px-4 py-3">
+        <div className="flex min-w-0 items-center gap-3">
           {onBack && (
             <Button
-              variant="outline"
-              size="sm"
+              variant="ghost"
               onClick={onBack}
-              className="rounded-full text-xs gap-1.5 font-semibold hover:bg-primary/10 hover:text-primary hover:border-primary/40 shrink-0"
+              className="min-h-11 shrink-0 gap-1.5 px-3"
             >
-              <ChevronLeft className="h-3.5 w-3.5" /> Back
+              <ChevronLeft className="h-4 w-4" /> Back
             </Button>
           )}
-          <div className="flex items-center gap-1.5 rounded-full bg-muted/60 px-3 py-1 shrink-0">
-            <span className="text-xs font-bold text-primary">{current + 1}</span>
-            <span className="text-[10px] text-muted-foreground">/</span>
-            <span className="text-xs text-muted-foreground">{slides.length}</span>
+          <div className="flex shrink-0 items-center gap-1 text-sm tabular-nums text-muted-foreground">
+            <span className="font-medium text-foreground">{current + 1}</span>
+            <span>/</span>
+            <span>{slides.length}</span>
           </div>
-          <span className="hidden sm:inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary tabular-nums shrink-0">
-            {percent}%
+          <span className="hidden shrink-0 text-sm tabular-nums text-muted-foreground sm:inline">
+            · {percent}%
           </span>
         </div>
-        <div className="flex-1 mx-2 max-w-md min-w-0">
-          <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+        <div className="mx-2 min-w-0 max-w-md flex-1">
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-primary to-primary/80"
+              className="h-full rounded-full bg-primary"
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             />
           </div>
         </div>
         <div className="flex items-center gap-2 min-w-0 justify-end">
-          {slide.emoji && <span className="text-lg shrink-0">{slide.emoji}</span>}
-          <span className="text-xs font-semibold text-foreground truncate max-w-[140px] sm:max-w-[200px]">{slide.title}</span>
+          {slide.emoji && <span className="shrink-0 text-lg">{slide.emoji}</span>}
+          <span className="max-w-[140px] truncate text-sm font-medium text-foreground sm:max-w-[220px]">{slide.title}</span>
         </div>
       </div>
 
@@ -158,13 +157,13 @@ export default function SlideViewer({ slides, onBack, lessonKey }: SlideViewerPr
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="hidden md:flex absolute top-4 right-4 z-20 items-center gap-2 rounded-full border bg-card/95 backdrop-blur px-3 py-1.5 shadow-md text-[11px] text-muted-foreground"
+              className="absolute end-4 top-4 z-20 hidden items-center gap-2 rounded-lg border bg-card px-3 py-1.5 text-xs text-muted-foreground shadow-sm md:flex"
             >
               <span>Use</span>
-              <kbd className="rounded border bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-foreground">←</kbd>
-              <kbd className="rounded border bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-foreground">→</kbd>
+              <kbd className="rounded border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">←</kbd>
+              <kbd className="rounded border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">→</kbd>
               <span>to navigate ·</span>
-              <kbd className="rounded border bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-foreground">Esc</kbd>
+              <kbd className="rounded border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">Esc</kbd>
               <span>exit</span>
             </motion.div>
           )}
@@ -185,26 +184,24 @@ export default function SlideViewer({ slides, onBack, lessonKey }: SlideViewerPr
       </div>
 
       {/* Bottom nav */}
-      <div className="flex items-center justify-between px-4 py-3 border-t bg-card/95 backdrop-blur-sm shrink-0 gap-2">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-t bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="flex items-center gap-2">
           {onBack && (
             <Button
-              variant="outline"
-              size="sm"
+              variant="ghost"
               onClick={onBack}
-              className="rounded-full gap-1.5 text-xs font-semibold min-w-[90px] hover:bg-primary/10 hover:text-primary hover:border-primary/40"
+              className="hidden min-h-11 gap-1.5 px-3 sm:inline-flex"
             >
-              <ChevronLeft className="h-3.5 w-3.5" /> Back
+              <ChevronLeft className="h-4 w-4" /> Back
             </Button>
           )}
           <Button
             variant="outline"
-            size="sm"
             onClick={() => go(-1)}
             disabled={current === 0}
-            className="rounded-full gap-1.5 text-xs font-semibold min-w-[100px] hover:bg-primary/5 hover:text-primary hover:border-primary/30 disabled:opacity-40"
+            className="min-h-11 gap-1.5 px-3 sm:px-5"
           >
-            <ChevronLeft className="h-3.5 w-3.5" /> Previous
+            <ChevronLeft className="h-4 w-4" /> Previous
           </Button>
         </div>
 
@@ -216,14 +213,14 @@ export default function SlideViewer({ slides, onBack, lessonKey }: SlideViewerPr
               onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
               className={`rounded-full transition-all duration-300 ${
                 i === current 
-                  ? "w-7 h-2.5 bg-primary shadow-sm" 
+                  ? "h-2 w-6 bg-primary" 
                   : i < current 
-                    ? "w-2.5 h-2.5 bg-primary/30 hover:bg-primary/50" 
-                    : "w-2.5 h-2.5 bg-muted-foreground/20 hover:bg-muted-foreground/40"
+                    ? "h-2 w-2 bg-primary/40 hover:bg-primary/60" 
+                    : "h-2 w-2 bg-muted-foreground/25 hover:bg-muted-foreground/40"
               }`}
             />
           ))}
-          {slides.length > 12 && <span className="text-[10px] text-muted-foreground ml-1 font-medium">+{slides.length - 12}</span>}
+          {slides.length > 12 && <span className="ms-1 text-xs text-muted-foreground">+{slides.length - 12}</span>}
         </div>
 
         <Button
@@ -235,9 +232,9 @@ export default function SlideViewer({ slides, onBack, lessonKey }: SlideViewerPr
               go(1);
             }
           }}
-          className="rounded-full gap-1.5 text-xs font-semibold min-w-[100px]"
+          className="min-h-11 gap-1.5 px-4 sm:px-6"
         >
-          {current === slides.length - 1 ? "Finish" : "Next"} <ChevronRight className="h-3.5 w-3.5" />
+          {current === slides.length - 1 ? "Finish" : "Next"} <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
     </div>
@@ -259,23 +256,23 @@ function SlideRenderer({ slide }: { slide: Slide }) {
   }
 
   return (
-    <div dir={dir} className={`min-h-full bg-gradient-to-br ${slide.bgColor || ""} p-4 md:p-8`}>
-      <div className="max-w-3xl mx-auto">
+    <div dir={dir} className="min-h-full p-4 md:p-8">
+      <div className="mx-auto max-w-3xl">
         {/* Slide header */}
-        <div className="flex items-start gap-4 mb-8">
+        <div className="mb-6 flex items-start gap-4">
           {slide.emoji && (
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-card/80 border shadow-sm text-2xl">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted text-2xl">
               {slide.emoji}
             </div>
           )}
           <div className="min-w-0 flex-1 pt-0.5">
-            <h2 className="text-xl md:text-2xl font-bold font-display leading-tight">{slide.title}</h2>
-            {slide.subtitle && <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{slide.subtitle}</p>}
+            <h2 className="text-xl font-semibold leading-tight md:text-2xl">{slide.title}</h2>
+            {slide.subtitle && <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{slide.subtitle}</p>}
           </div>
         </div>
 
         {slide.image && (
-          <div className="mb-8 overflow-hidden rounded-2xl border shadow-sm">
+          <div className="mb-6 overflow-hidden rounded-2xl border">
             <img
               src={slide.image}
               alt={slide.title}
@@ -310,26 +307,23 @@ function TherapyKidsSlideRenderer({ slide, dir }: { slide: Slide; dir: "rtl" | "
   const { content } = slide;
 
   return (
-    <div dir={dir} className={`min-h-full bg-gradient-to-br ${slide.bgColor || "from-primary/10 to-accent/10"} p-3 md:p-6`}>
+    <div dir={dir} className="min-h-full p-3 md:p-6">
       <div className="mx-auto max-w-4xl">
-        <div className="relative overflow-hidden rounded-[2rem] border-4 border-background/70 bg-card/90 p-4 shadow-2xl md:p-6">
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-around text-2xl opacity-70 md:text-3xl">
-            <span>⭐</span><span>🎈</span><span>🌈</span><span>🧸</span><span>⭐</span>
-          </div>
-          <div className="relative z-10">
+        <div className="overflow-hidden rounded-2xl border bg-card p-4 shadow-sm md:p-6">
+          <div>
             <div className="mb-5 flex flex-col items-center gap-2 text-center">
               <motion.div
                 initial={{ scale: 0.7, rotate: -8 }}
                 animate={{ scale: 1, rotate: [0, -3, 3, 0] }}
                 transition={{ duration: 0.55, ease: "easeOut" }}
-                className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-background bg-primary/10 text-4xl shadow-lg md:h-20 md:w-20 md:text-5xl"
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-4xl md:h-20 md:w-20 md:text-5xl"
               >
                 {slide.emoji || "🌟"}
               </motion.div>
-              <div className="inline-flex rounded-full bg-primary/10 px-4 py-1 text-xs font-black text-primary">
+              <div className="inline-flex rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">
                 {slide.subtitle || "مغامرة ممتعة"}
               </div>
-              <h2 className="max-w-2xl text-2xl font-black leading-tight md:text-4xl">{slide.title}</h2>
+              <h2 className="max-w-2xl text-2xl font-bold leading-tight md:text-4xl">{slide.title}</h2>
             </div>
 
             {content.kind === "title" && <TherapyTitleSlide content={content} />}
@@ -355,18 +349,18 @@ function TherapyTitleSlide({ content }: { content: { heading: string; descriptio
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.12 }}
-            className="rounded-3xl border-2 border-primary/20 bg-background/70 p-3 shadow-soft"
+            className="rounded-xl border bg-background p-3"
           >
             <div className="text-3xl">{["👂", "🎤", "🎮"][i]}</div>
-            <p className="mt-1 text-sm font-black text-primary">{label}</p>
+            <p className="mt-1 text-sm font-semibold text-primary">{label}</p>
           </motion.div>
         ))}
       </div>
-      <h1 className="text-3xl font-black leading-tight md:text-5xl">{content.heading}</h1>
-      <p className="mx-auto mt-4 max-w-xl text-base font-bold text-muted-foreground md:text-lg">{content.description}</p>
-      <div className="mx-auto mt-6 flex max-w-md flex-wrap justify-center gap-2 text-sm font-black">
-        <span className="rounded-full bg-primary/10 px-4 py-2 text-primary">نجمة {content.lessonNumber}</span>
-        <span className="rounded-full bg-accent/20 px-4 py-2 text-foreground">{content.level}</span>
+      <h1 className="text-3xl font-bold leading-tight md:text-5xl">{content.heading}</h1>
+      <p className="mx-auto mt-4 max-w-xl text-base font-medium text-muted-foreground md:text-lg">{content.description}</p>
+      <div className="mx-auto mt-6 flex max-w-md flex-wrap justify-center gap-2 text-sm font-semibold">
+        <span className="rounded-full bg-highlight px-4 py-2 text-highlight-foreground">نجمة {content.lessonNumber}</span>
+        <span className="rounded-full bg-muted px-4 py-2 text-foreground">{content.level}</span>
       </div>
     </div>
   );
@@ -381,10 +375,10 @@ function TherapyInfoSlide({ paragraphs }: { paragraphs: string[] }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.08 }}
-          className="rounded-3xl border-2 border-primary/15 bg-background/75 p-4 shadow-soft"
+          className="rounded-xl border bg-background p-4"
         >
           <div className="mb-2 text-3xl">{["🌟", "🗣️", "🎮", "🏆", "💡", "🎨"][i % 6]}</div>
-          <p className="whitespace-pre-line text-base font-bold leading-relaxed text-foreground">{p}</p>
+          <p className="whitespace-pre-line text-base font-medium leading-relaxed text-foreground">{p}</p>
         </motion.div>
       ))}
     </div>
@@ -404,15 +398,15 @@ function TherapyVocabSlide({ words }: { words: VocabWord[] }) {
           transition={{ delay: i * 0.08 }}
           whileTap={{ scale: 0.96 }}
           onClick={() => speak(`${w.word}. ${w.example}`, "ar-EG", 0.85)}
-          className="group min-h-44 rounded-[1.75rem] border-4 border-background bg-gradient-to-br from-background to-primary/10 p-4 text-center shadow-lg transition-transform hover:-translate-y-1"
+          className="min-h-44 rounded-xl border bg-background p-4 text-center transition-colors hover:border-primary hover:bg-primary/5"
         >
-          <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-card text-5xl shadow-soft group-hover:animate-bounce">
+          <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-muted text-5xl">
             {w.emoji || "⭐"}
           </div>
-          <p className="text-xl font-black leading-tight">{w.word}</p>
-          <p className="mt-2 text-sm font-bold text-muted-foreground">{w.meaning}</p>
-          <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs font-black text-primary">
-            <Volume2 className="h-3 w-3" /> اسمع
+          <p className="text-xl font-bold leading-tight">{w.word}</p>
+          <p className="mt-2 text-sm font-medium text-muted-foreground">{w.meaning}</p>
+          <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+            <Volume2 className="h-3.5 w-3.5" /> اسمع
           </div>
         </motion.button>
       ))}
@@ -438,12 +432,12 @@ function TherapyDialogueSlide({ lines }: { lines: { speaker: string; text: strin
             {child && <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl">🧒</div>}
             <button
               onClick={() => speak(line.text, "ar-EG", 0.85)}
-              className={`max-w-[82%] rounded-[1.5rem] border-2 p-4 text-start shadow-soft ${child ? "rounded-bl-md border-primary/20 bg-primary/10" : "rounded-br-md border-accent/30 bg-background/80"}`}
+              className={`max-w-[82%] rounded-2xl border p-4 text-start ${child ? "rounded-bl-md border-primary/20 bg-primary/10" : "rounded-br-md bg-background"}`}
             >
-              <p className="mb-1 text-xs font-black text-primary">{line.speaker}</p>
-              <p className="text-base font-bold leading-relaxed">{line.text}</p>
+              <p className="mb-1 text-sm font-semibold text-primary">{line.speaker}</p>
+              <p className="text-base font-medium leading-relaxed">{line.text}</p>
             </button>
-            {!child && <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/30 text-2xl">👩‍🏫</div>}
+            {!child && <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-muted text-2xl">👩‍🏫</div>}
           </motion.div>
         );
       })}
@@ -460,27 +454,27 @@ function TherapyExerciseSlide({ questions }: { questions: MCQItem[] }) {
   return (
     <div className="space-y-4">
       {questions.map((q, qi) => (
-        <div key={qi} className="rounded-[1.75rem] border-4 border-background bg-background/80 p-4 shadow-lg">
-          <p className="mb-3 text-base font-black leading-relaxed"><span className="text-2xl">🎯</span> {q.question}</p>
+        <div key={qi} className="rounded-xl border bg-background p-4">
+          <p className="mb-3 text-lg font-semibold leading-relaxed"><span className="text-2xl">🎯</span> {q.question}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {q.options.map((opt, oi) => {
               const selected = answers[qi] === oi;
               const correct = q.correct === oi;
               const resultClass = showResults && correct
-                ? "border-primary bg-primary/15 text-primary"
+                ? "border-success bg-success/10 text-foreground"
                 : showResults && selected
-                ? "border-destructive bg-destructive/10 text-destructive"
+                ? "border-destructive bg-destructive/10 text-foreground"
                 : selected
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-border bg-card hover:border-primary/30";
+                ? "border-primary bg-primary/10 text-foreground"
+                : "border-border bg-card hover:border-primary hover:bg-primary/5";
 
               return (
                 <button
                   key={`${opt}-${oi}`}
                   onClick={() => !showResults && setAnswers((prev) => ({ ...prev, [qi]: oi }))}
-                  className={`rounded-2xl border-2 px-4 py-3 text-start text-sm font-black transition-all ${resultClass}`}
+                  className={`min-h-11 rounded-lg border px-4 py-3 text-start text-base font-medium transition-colors ${resultClass}`}
                 >
-                  <span className="me-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background font-black shadow-sm">{String.fromCharCode(65 + oi)}</span>
+                  <span className="me-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-sm font-semibold">{String.fromCharCode(65 + oi)}</span>
                   {opt}
                 </button>
               );
@@ -490,9 +484,9 @@ function TherapyExerciseSlide({ questions }: { questions: MCQItem[] }) {
       ))}
       <div className="flex justify-center">
         {showResults ? (
-          <div className="rounded-full bg-primary/10 px-6 py-3 text-lg font-black text-primary">⭐ نتيجتك {score}/{questions.length}</div>
+          <div className="rounded-full bg-highlight px-6 py-3 text-lg font-semibold text-highlight-foreground">⭐ نتيجتك {score}/{questions.length}</div>
         ) : (
-          <Button disabled={!allAnswered} onClick={() => setShowResults(true)} className="rounded-full px-8 font-black">
+          <Button disabled={!allAnswered} onClick={() => setShowResults(true)} className="min-h-11 px-8">
             شوف النجوم ✨
           </Button>
         )}
@@ -519,9 +513,9 @@ function TherapySummarySlide({ points }: { points: string[] }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.12 }}
-            className="rounded-3xl border-2 border-primary/15 bg-background/80 p-4 text-start shadow-soft"
+            className="rounded-xl border bg-background p-4 text-start"
           >
-            <p className="text-base font-black leading-relaxed"><span className="text-2xl">⭐</span> {p}</p>
+            <p className="text-base font-medium leading-relaxed"><span className="text-2xl">⭐</span> {p}</p>
           </motion.div>
         ))}
       </div>
@@ -545,59 +539,34 @@ function getLevelEmoji(level: string) {
 
 function TitleSlide({ content }: { content: { heading: string; description: string; level: string; lessonNumber: number } }) {
   return (
-    <div className="flex flex-col items-center justify-center text-center py-8 md:py-14">
-      {/* Decorative emoji illustration */}
+    <div className="flex flex-col items-center justify-center py-8 text-center md:py-14">
       <motion.div
-        initial={{ scale: 0, rotate: -20 }}
-        animate={{ scale: 1, rotate: 0 }}
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 200, damping: 15 }}
-        className="relative mb-8"
+        className="mb-6"
       >
-        <div className="h-24 w-24 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shadow-lg">
+        <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/10">
           <span className="text-5xl">{getLevelEmoji(content.level)}</span>
         </div>
-        <div className="absolute -top-2 -right-2 h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary shadow-sm border border-primary/20">
-          {content.lessonNumber}
-        </div>
       </motion.div>
-      <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary mb-6">
-        <GraduationCap className="h-3.5 w-3.5" />
-        {content.level} — Lesson {content.lessonNumber}
+      <div className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
+        <GraduationCap className="h-4 w-4" />
+        {content.level} · Lesson {content.lessonNumber}
       </div>
-      <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display leading-tight max-w-2xl">{content.heading}</h1>
-      <p className="mt-5 max-w-lg text-muted-foreground leading-relaxed">{content.description}</p>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground/70">
-        <span className="flex items-center gap-1.5 rounded-full bg-muted/50 px-3 py-1.5">📚 Vocabulary</span>
-        <span className="flex items-center gap-1.5 rounded-full bg-muted/50 px-3 py-1.5">💬 Conversation</span>
-        <span className="flex items-center gap-1.5 rounded-full bg-muted/50 px-3 py-1.5">📐 Grammar</span>
-        <span className="flex items-center gap-1.5 rounded-full bg-muted/50 px-3 py-1.5">✏️ Exercises</span>
+      <h1 className="max-w-2xl text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">{content.heading}</h1>
+      <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">{content.description}</p>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
+        <span className="flex items-center gap-1.5 rounded-md bg-muted px-3 py-1.5">📚 Vocabulary</span>
+        <span className="flex items-center gap-1.5 rounded-md bg-muted px-3 py-1.5">💬 Conversation</span>
+        <span className="flex items-center gap-1.5 rounded-md bg-muted px-3 py-1.5">📐 Grammar</span>
+        <span className="flex items-center gap-1.5 rounded-md bg-muted px-3 py-1.5">✏️ Exercises</span>
       </div>
     </div>
   );
 }
 
 /* ═══════════ VOCAB SLIDE ═══════════ */
-const vocabColors = [
-  "from-blue-500/20 to-sky-400/10",
-  "from-emerald-500/20 to-green-400/10",
-  "from-violet-500/20 to-purple-400/10",
-  "from-amber-500/20 to-yellow-400/10",
-  "from-pink-500/20 to-rose-400/10",
-  "from-cyan-500/20 to-teal-400/10",
-  "from-rose-500/20 to-red-400/10",
-  "from-teal-500/20 to-emerald-400/10",
-  "from-indigo-500/20 to-blue-400/10",
-  "from-orange-500/20 to-amber-400/10",
-];
-
-const vocabPatterns = [
-  "radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 50%)",
-  "radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15) 0%, transparent 50%)",
-  "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 60%)",
-  "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12) 0%, transparent 55%)",
-  "radial-gradient(circle at 70% 70%, rgba(255,255,255,0.12) 0%, transparent 55%)",
-];
-
 function VocabSlide({ words }: { words: VocabWord[] }) {
   const [flipped, setFlipped] = useState<Set<number>>(new Set());
   const [showAll, setShowAll] = useState(false);
@@ -625,8 +594,8 @@ function VocabSlide({ words }: { words: VocabWord[] }) {
     <div className="space-y-4">
       {/* Controls */}
       <div className="flex items-center justify-end gap-2">
-        <Button variant="ghost" size="sm" onClick={revealAll} className="rounded-full text-xs gap-1.5">
-          {showAll ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+        <Button variant="outline" onClick={revealAll} className="min-h-10 gap-1.5">
+          {showAll ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           {showAll ? "Hide All" : "Reveal All"}
         </Button>
       </div>
@@ -642,42 +611,34 @@ function VocabSlide({ words }: { words: VocabWord[] }) {
               transition={{ delay: i * 0.05 }}
               onClick={() => toggle(i)}
               whileTap={{ scale: 0.98 }}
-              className="cursor-pointer rounded-xl border bg-card overflow-hidden shadow-soft hover:shadow-card transition-all duration-200 group"
+              className="group cursor-pointer overflow-hidden rounded-xl border bg-card shadow-sm transition-colors duration-200 hover:border-primary/40"
             >
-              {/* Visual illustration area with emoji + pattern */}
-              <div
-                className={`relative bg-gradient-to-br ${vocabColors[i % vocabColors.length]} flex items-center justify-center py-6 overflow-hidden`}
-                style={{ backgroundImage: vocabPatterns[i % vocabPatterns.length] }}
-              >
-                {/* Decorative floating shapes */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <div className="absolute -top-2 -left-2 w-16 h-16 rounded-full bg-white/5" />
-                  <div className="absolute -bottom-3 -right-3 w-20 h-20 rounded-full bg-white/5" />
-                </div>
+              {/* Picture area */}
+              <div className="relative flex items-center justify-center overflow-hidden bg-muted/60 py-6">
                 <motion.span
-                  className="text-6xl select-none drop-shadow-md z-10"
+                  className="z-10 select-none text-6xl"
                   animate={{ scale: isOpen ? 1.15 : 1, rotate: isOpen ? [0, -5, 5, 0] : 0 }}
                   transition={{ duration: 0.4 }}
                 >
                   {w.emoji}
                 </motion.span>
                 {/* Arabic badge */}
-                <span className="absolute top-2 right-2 text-[10px] font-bold text-muted-foreground/70 bg-background/70 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm">
+                <span className="absolute end-2 top-2 rounded-md bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
                   {w.arabic}
                 </span>
                 {/* Listen button */}
                 <button
                   onClick={(e) => { e.stopPropagation(); speak(`${w.word}. ${w.meaning}. ${w.example}`); }}
-                  className="absolute bottom-2 right-2 h-7 w-7 rounded-full bg-background/70 backdrop-blur-sm flex items-center justify-center shadow-sm hover:bg-background transition-colors"
+                  className="absolute bottom-2 end-2 flex h-10 w-10 items-center justify-center rounded-full bg-background transition-colors hover:bg-primary/10"
                 >
-                  <Volume2 className="h-3.5 w-3.5 text-primary" />
+                  <Volume2 className="h-4 w-4 text-primary" />
                 </button>
               </div>
               {/* Text content */}
-              <div className="p-3.5">
-                <div className="flex items-center justify-between">
-                  <p className="font-bold font-display text-base">{w.word}</p>
-                  <span className="text-[10px] text-muted-foreground/40 group-hover:text-muted-foreground/60 transition-colors">
+              <div className="p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-lg font-semibold">{w.word}</p>
+                  <span className="text-xs text-muted-foreground">
                     {isOpen ? "tap to hide" : "tap to reveal"}
                   </span>
                 </div>
@@ -689,12 +650,11 @@ function VocabSlide({ words }: { words: VocabWord[] }) {
                       exit={{ opacity: 0, height: 0 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-sm text-muted-foreground mt-1.5 flex items-start gap-1.5">
-                        <span className="text-primary font-semibold text-xs mt-0.5">→</span>
+                      <p className="mt-1.5 text-base text-foreground">
                         {w.meaning}
                       </p>
-                      <div className="mt-2 rounded-lg bg-muted/40 px-3 py-2 border-l-2 border-primary/30">
-                        <p className="text-xs text-muted-foreground/80 italic">"{w.example}"</p>
+                      <div className="mt-2 rounded-lg bg-muted/50 px-3 py-2">
+                        <p className="text-sm italic text-muted-foreground">"{w.example}"</p>
                       </div>
                     </motion.div>
                   )}
@@ -812,21 +772,21 @@ function DialogueSlide({ lines }: { lines: { speaker: string; text: string }[] }
   };
 
   return (
-    <div className="space-y-2 max-w-lg mx-auto">
+    <div className="mx-auto max-w-2xl space-y-3">
       {/* Scene header with characters */}
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/50">
-        <div className="flex items-center gap-3">
+      <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-3">
+        <div className="flex flex-wrap items-center gap-3">
           {speakers.map((speaker) => (
             <div key={speaker} className="flex flex-col items-center gap-1">
-              <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-xl shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-xl">
                 {getAvatar(speaker)}
               </div>
-              <span className="text-[10px] font-semibold text-muted-foreground">{speaker}</span>
+              <span className="text-xs text-muted-foreground">{speaker}</span>
             </div>
           ))}
         </div>
-        <Button variant="ghost" size="sm" onClick={playAll} className="rounded-full text-xs gap-1.5">
-          <Volume2 className="h-3 w-3" /> Listen
+        <Button variant="outline" onClick={playAll} className="min-h-10 gap-1.5">
+          <Volume2 className="h-4 w-4" /> Listen
         </Button>
       </div>
       {lines.map((line, i) => {
@@ -840,31 +800,31 @@ function DialogueSlide({ lines }: { lines: { speaker: string; text: string }[] }
             className={`flex items-end gap-2 ${isLeft ? "justify-start" : "justify-end"} group`}
           >
             {isLeft && (
-              <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center text-sm shrink-0 mb-1">
+              <div className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm">
                 {getAvatar(line.speaker)}
               </div>
             )}
             <div
-              className={`relative max-w-[75%] rounded-2xl px-4 py-3 ${
+              className={`relative max-w-[80%] rounded-2xl px-4 py-3 ${
                 isLeft
-                  ? "bg-card border rounded-bl-sm shadow-soft"
-                  : "bg-primary text-primary-foreground rounded-br-sm"
+                  ? "rounded-bl-sm border bg-card"
+                  : "rounded-br-sm bg-primary/10 text-foreground"
               }`}
             >
-              <p className={`text-[11px] font-semibold mb-1 ${isLeft ? "text-primary" : "text-primary-foreground/80"}`}>
+              <p className="mb-1 text-xs font-semibold text-primary">
                 {line.speaker}
               </p>
-              <p className="text-sm">{line.text}</p>
+              <p className="text-base leading-relaxed">{line.text}</p>
               {/* Per-line listen */}
               <button
                 onClick={() => speak(line.text)}
-                className={`absolute -bottom-1 ${isLeft ? "-right-1" : "-left-1"} h-5 w-5 rounded-full bg-background border shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity`}
+                className={`absolute -bottom-2 ${isLeft ? "-right-2" : "-left-2"} flex h-8 w-8 items-center justify-center rounded-full border bg-background opacity-70 transition-opacity group-hover:opacity-100`}
               >
-                <Volume2 className="h-2.5 w-2.5 text-primary" />
+                <Volume2 className="h-3.5 w-3.5 text-primary" />
               </button>
             </div>
             {!isLeft && (
-              <div className="h-7 w-7 rounded-full bg-primary/20 flex items-center justify-center text-sm shrink-0 mb-1">
+              <div className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm">
                 {getAvatar(line.speaker)}
               </div>
             )}
@@ -884,26 +844,26 @@ function GrammarSlide({ rule }: { rule: { title: string; explanation: string; ex
     <div className="space-y-4">
       {/* Rule card with visual header */}
       {rule.explanation && (
-        <div className="rounded-xl border bg-card overflow-hidden shadow-soft">
-          <div className="bg-gradient-to-r from-violet-500/15 to-purple-500/10 p-4 flex items-center gap-3">
-            <div className="h-12 w-12 rounded-xl bg-background/70 backdrop-blur-sm flex items-center justify-center text-2xl shadow-sm">
+        <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
+          <div className="flex items-center gap-3 border-b p-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-2xl">
               📐
             </div>
             <div>
-              <h3 className="font-bold font-display text-lg">{rule.title}</h3>
-              <p className="text-[11px] text-muted-foreground">Grammar Rule</p>
+              <p className="text-sm text-muted-foreground">Grammar rule</p>
+              <h3 className="text-lg font-semibold">{rule.title}</h3>
             </div>
           </div>
           <div className="p-4">
-            <p className="text-sm text-muted-foreground leading-relaxed">{rule.explanation}</p>
+            <p className="text-base leading-relaxed text-muted-foreground">{rule.explanation}</p>
           </div>
         </div>
       )}
 
       {rule.examples.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-primary flex items-center gap-2">
-            <span>📝</span> Examples
+          <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            Examples
           </p>
           {rule.examples.map((ex, i) => (
             <motion.div
@@ -911,18 +871,18 @@ function GrammarSlide({ rule }: { rule: { title: string; explanation: string; ex
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.1 }}
-              className="rounded-lg border bg-card p-3 shadow-soft flex items-start gap-3 group hover:border-primary/20 transition-colors"
+              className="group flex items-start gap-3 rounded-lg border bg-card p-3 transition-colors hover:border-primary/40"
             >
-              <span className="text-xl mt-0.5">{grammarEmojis[i % grammarEmojis.length]}</span>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium">{ex.sentence}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{ex.note}</p>
+              <span className="mt-0.5 text-xl">{grammarEmojis[i % grammarEmojis.length]}</span>
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-medium">{ex.sentence}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{ex.note}</p>
               </div>
               <button
                 onClick={() => speak(ex.sentence)}
-                className="h-7 w-7 rounded-full bg-muted/50 flex items-center justify-center shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 transition-colors hover:bg-primary/15"
               >
-                <Volume2 className="h-3 w-3 text-primary" />
+                <Volume2 className="h-4 w-4 text-primary" />
               </button>
             </motion.div>
           ))}
@@ -1061,30 +1021,30 @@ function ExerciseSlide({ label, questions }: { label: string; questions: MCQItem
   return (
     <div className="space-y-4">
       {questions.map((q, qi) => (
-        <div key={qi} className="rounded-xl border bg-card p-4 shadow-soft">
-          <p className="text-sm font-semibold mb-3">
-            <span className="mr-1.5">{getQuestionEmoji(q.question)}</span>
-            <span className="text-primary mr-1.5">Q{qi + 1}.</span>
+        <div key={qi} className="rounded-xl border bg-card p-4 shadow-sm sm:p-5">
+          <p className="mb-3 text-base font-semibold sm:text-lg">
+            <span className="me-1.5">{getQuestionEmoji(q.question)}</span>
+            <span className="me-1.5 text-muted-foreground">{qi + 1}.</span>
             {q.question}
           </p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {q.options.map((opt, oi) => {
               const selected = answers[qi] === oi;
               const isCorrect = q.correct === oi;
-              let style = "border bg-muted/30 hover:bg-muted/60";
-              if (showResults && isCorrect) style = "border-emerald-500 bg-emerald-500/10 text-emerald-700";
-              else if (showResults && selected && !isCorrect) style = "border-destructive bg-destructive/10 text-destructive";
-              else if (selected) style = "border-primary bg-primary/10 text-primary";
+              let style = "border-border bg-card hover:border-primary hover:bg-primary/5";
+              if (showResults && isCorrect) style = "border-success bg-success/10 text-foreground";
+              else if (showResults && selected && !isCorrect) style = "border-destructive bg-destructive/10 text-foreground";
+              else if (selected) style = "border-primary bg-primary/10 text-foreground";
 
               return (
                 <button
                   key={oi}
                   onClick={() => selectAnswer(qi, oi)}
-                  className={`rounded-lg px-3 py-2 text-sm text-left transition-all ${style}`}
+                  className={`min-h-11 rounded-lg border px-4 py-3 text-start text-base transition-colors ${style}`}
                 >
-                  <span className="font-medium">{String.fromCharCode(65 + oi)}.</span> {opt}
-                  {showResults && isCorrect && <CheckCircle2 className="inline h-3.5 w-3.5 ml-1 text-emerald-500" />}
-                  {showResults && selected && !isCorrect && <XCircle className="inline h-3.5 w-3.5 ml-1 text-destructive" />}
+                  <span className="text-muted-foreground">{String.fromCharCode(65 + oi)}.</span> {opt}
+                  {showResults && isCorrect && <CheckCircle2 className="ms-1 inline h-4 w-4 text-success" />}
+                  {showResults && selected && !isCorrect && <XCircle className="ms-1 inline h-4 w-4 text-destructive" />}
                 </button>
               );
             })}
@@ -1095,20 +1055,19 @@ function ExerciseSlide({ label, questions }: { label: string; questions: MCQItem
       <div className="flex items-center justify-between pt-2">
         {showResults ? (
           <>
-            <p className="text-sm font-semibold">
-              Score: <span className="text-primary">{score}/{questions.length}</span>
+            <p className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${score === questions.length ? "bg-highlight text-highlight-foreground" : ""}`}>
+              Score: <span className="tabular-nums">{score}/{questions.length}</span>
               {score === questions.length && " 🎉 Perfect!"}
             </p>
-            <Button size="sm" variant="outline" onClick={reset} className="rounded-full text-xs gap-1.5">
-              <RotateCcw className="h-3 w-3" /> Try Again
+            <Button variant="outline" onClick={reset} className="min-h-11 gap-1.5">
+              <RotateCcw className="h-4 w-4" /> Try Again
             </Button>
           </>
         ) : (
           <Button
-            size="sm"
             onClick={() => setShowResults(true)}
             disabled={!allAnswered}
-            className="rounded-full text-xs font-semibold ml-auto"
+            className="ms-auto min-h-11"
           >
             Check Answers
           </Button>
@@ -1126,12 +1085,12 @@ function SummarySlide({ points }: { points: string[] }) {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 200, damping: 15 }}
-        className="text-6xl mb-6"
+        className="mb-4 text-5xl"
       >
         🎉
       </motion.div>
-      <h3 className="text-2xl font-bold font-display mb-6">Great Job!</h3>
-      <div className="space-y-3 text-left max-w-sm">
+      <h3 className="mb-6 text-2xl font-semibold">Great Job!</h3>
+      <div className="max-w-sm space-y-3 text-start">
         {points.map((p, i) => (
           <motion.div
             key={i}
@@ -1140,8 +1099,8 @@ function SummarySlide({ points }: { points: string[] }) {
             transition={{ delay: i * 0.15 }}
             className="flex items-center gap-3"
           >
-            <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
-            <p className="text-sm text-muted-foreground">{p}</p>
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />
+            <p className="text-base text-foreground">{p}</p>
           </motion.div>
         ))}
       </div>
@@ -1154,7 +1113,7 @@ function InfoSlide({ paragraphs }: { paragraphs: string[] }) {
   return (
     <div className="space-y-4">
       {paragraphs.map((p, i) => (
-        <p key={i} className="text-sm text-muted-foreground leading-relaxed">{p}</p>
+        <p key={i} className="text-base leading-relaxed text-foreground">{p}</p>
       ))}
     </div>
   );
@@ -1169,21 +1128,20 @@ function StoryTextSlide({ text, moral }: { text: string; moral?: string }) {
     <div className="space-y-4">
       <div className="flex justify-end">
         <Button
-          size="sm"
           variant="outline"
-          className="rounded-full gap-1.5 text-xs"
+          className="min-h-10 gap-1.5"
           onClick={() => speak(plainText, "en-US", 0.85)}
           disabled={speaking}
         >
-          <Volume2 className="h-3.5 w-3.5" />
+          <Volume2 className="h-4 w-4" />
           {speaking ? "Reading..." : "Listen 🔊"}
         </Button>
       </div>
-      <div className="bg-muted/30 rounded-xl p-5 text-base leading-relaxed border">
+      <div className="rounded-xl border bg-card p-5 text-lg leading-relaxed sm:p-6">
         {text}
       </div>
       {moral && (
-        <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm font-medium text-center">
+        <div className="rounded-lg bg-primary/5 p-3 text-center text-sm font-medium">
           💡 <strong>Moral:</strong> {moral}
         </div>
       )}
@@ -1204,11 +1162,11 @@ function VideoSlide({ youtubeId, sceneContext, culturalNote, movieTitle }: { you
           className="absolute inset-0 w-full h-full"
         />
       </div>
-      <div className="bg-muted/30 rounded-lg p-3 text-sm border">
+      <div className="rounded-lg bg-muted/50 p-3 text-sm">
         📝 <strong>Scene Context:</strong> {sceneContext}
       </div>
       {culturalNote && (
-        <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-sm">
+        <div className="rounded-lg bg-primary/5 p-3 text-sm">
           🎬 <strong>Did you know?</strong> {culturalNote}
         </div>
       )}
@@ -1225,17 +1183,17 @@ function ExpressionsSlide({ items }: { items: { phrase: string; meaning: string;
       {items.map((e) => (
         <div
           key={e.phrase}
-          className="p-4 rounded-xl border bg-gradient-to-r from-primary/5 to-accent/5 cursor-pointer hover:from-primary/10 hover:to-accent/10 transition-colors"
+          className="cursor-pointer rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-primary/5"
           onClick={() => speak(e.phrase)}
         >
           <div className="flex items-start gap-3">
             <span className="text-2xl">{e.emoji}</span>
             <div className="flex-1">
-              <p className="font-bold text-sm">"{e.phrase}"</p>
-              <p className="text-xs text-muted-foreground mt-1">{e.meaning}</p>
-              <p className="text-xs text-muted-foreground/70 mt-0.5">({e.arabic})</p>
+              <p className="text-base font-semibold">"{e.phrase}"</p>
+              <p className="mt-1 text-sm text-muted-foreground">{e.meaning}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">({e.arabic})</p>
             </div>
-            <Volume2 className="h-3.5 w-3.5 text-muted-foreground shrink-0 mt-1" />
+            <Volume2 className="mt-1 h-4 w-4 shrink-0 text-primary" />
           </div>
         </div>
       ))}
@@ -1291,24 +1249,23 @@ function TranscriptSlide({ lines, vocabWords }: { lines: { time: string; text: s
     <div className="space-y-3">
       {/* Controls */}
       <div className="flex items-center justify-between">
-        <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
           👆 Tap each line to reveal Arabic translation
         </p>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={revealAll} className="rounded-full text-xs gap-1.5">
-            {showAll ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+          <Button variant="ghost" onClick={revealAll} className="min-h-10 gap-1.5">
+            {showAll ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             {showAll ? "Hide All" : "Show All"}
           </Button>
           <Button
-            variant="ghost"
-            size="sm"
-            className="rounded-full text-xs gap-1.5"
+            variant="outline"
+            className="min-h-10 gap-1.5"
             onClick={() => {
               const fullText = lines.map(l => l.text).join('. ');
               speak(fullText, "en-US", 0.85);
             }}
           >
-            <Volume2 className="h-3 w-3" /> Listen All
+            <Volume2 className="h-4 w-4" /> Listen All
           </Button>
         </div>
       </div>
@@ -1324,29 +1281,29 @@ function TranscriptSlide({ lines, vocabWords }: { lines: { time: string; text: s
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
               onClick={() => toggle(i)}
-              className={`rounded-xl border cursor-pointer transition-all duration-200 overflow-hidden group ${
+              className={`group cursor-pointer overflow-hidden rounded-xl border transition-colors duration-200 ${
                 isRevealed
-                  ? "bg-primary/5 border-primary/20 shadow-sm"
-                  : "bg-card hover:bg-muted/40 hover:border-primary/10"
+                  ? "border-primary/30 bg-primary/5"
+                  : "bg-card hover:border-primary/30 hover:bg-muted/40"
               }`}
             >
               <div className="flex items-start gap-3 p-3.5">
                 {/* Timestamp */}
                 <div className="shrink-0 flex flex-col items-center gap-1">
-                  <span className="text-[10px] font-mono font-bold text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full">
+                  <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
                     {line.time}
                   </span>
                   <button
                     onClick={(e) => { e.stopPropagation(); speak(line.text); }}
-                    className="h-7 w-7 rounded-full bg-muted/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary/10"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 transition-colors hover:bg-primary/15"
                   >
-                    <Volume2 className="h-3 w-3 text-primary" />
+                    <Volume2 className="h-4 w-4 text-primary" />
                   </button>
                 </div>
 
                 {/* Text content */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm leading-relaxed">
+                  <p className="text-base leading-relaxed">
                     🇬🇧 {highlightVocab(line.text)}
                   </p>
 
@@ -1359,7 +1316,7 @@ function TranscriptSlide({ lines, vocabWords }: { lines: { time: string; text: s
                         transition={{ duration: 0.2 }}
                         className="overflow-hidden"
                       >
-                        <p className="text-sm text-muted-foreground mt-2 pt-2 border-t border-dashed border-primary/15" dir="rtl">
+                        <p className="mt-2 border-t pt-2 text-base text-muted-foreground" dir="rtl">
                           🇸🇦 {line.translation}
                         </p>
                       </motion.div>
@@ -1370,9 +1327,9 @@ function TranscriptSlide({ lines, vocabWords }: { lines: { time: string; text: s
                 {/* Reveal indicator */}
                 <div className="shrink-0 mt-1">
                   {isRevealed ? (
-                    <EyeOff className="h-3.5 w-3.5 text-primary/50" />
+                    <EyeOff className="h-4 w-4 text-primary" />
                   ) : (
-                    <Eye className="h-3.5 w-3.5 text-muted-foreground/30 group-hover:text-muted-foreground/60 transition-colors" />
+                    <Eye className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" />
                   )}
                 </div>
               </div>
@@ -1383,7 +1340,7 @@ function TranscriptSlide({ lines, vocabWords }: { lines: { time: string; text: s
 
       {/* Legend */}
       {vocabWords && vocabWords.length > 0 && (
-        <div className="flex items-center gap-2 text-[10px] text-muted-foreground/60 pt-2">
+        <div className="flex items-center gap-2 pt-2 text-xs text-muted-foreground">
           <span className="font-semibold text-primary underline decoration-primary/30 decoration-2 underline-offset-2">Highlighted words</span>
           <span>= vocabulary from this lesson</span>
         </div>
@@ -1408,17 +1365,17 @@ function DiscussionSlide({ questions }: { questions: { question: string; modelAn
   return (
     <div className="grid gap-3">
       {questions.map((q, i) => (
-        <div key={i} className="rounded-xl border bg-card p-4 space-y-2">
+        <div key={i} className="space-y-2 rounded-xl border bg-card p-4 shadow-sm">
           <div className="flex items-start gap-3">
-            <span className="text-2xl shrink-0">{q.emoji}</span>
-            <p className="font-semibold text-sm leading-relaxed">{q.question}</p>
+            <span className="shrink-0 text-2xl">{q.emoji}</span>
+            <p className="text-base font-semibold leading-relaxed sm:text-lg">{q.question}</p>
           </div>
 
           <button
             onClick={() => toggle(i)}
-            className="flex items-center gap-2 text-xs font-medium text-primary hover:text-primary/80 transition-colors ml-11"
+            className="ms-11 flex min-h-10 items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
           >
-            {revealed.has(i) ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+            {revealed.has(i) ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             {revealed.has(i) ? "Hide Model Answer" : "Show Model Answer"}
           </button>
 
@@ -1426,7 +1383,7 @@ function DiscussionSlide({ questions }: { questions: { question: string; modelAn
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
-              className="ml-11 rounded-lg bg-primary/5 border border-primary/10 p-3"
+              className="ms-11 rounded-lg bg-muted/60 p-3"
             >
               <p className="text-sm text-muted-foreground leading-relaxed">
                 <span className="font-semibold text-foreground">💡 Model Answer: </span>
@@ -1490,15 +1447,14 @@ function SongRewardSlide({ youtubeId, title, artist, message }: { youtubeId: str
           100% { opacity: 0; transform: translateY(420px) translateX(var(--drift)) rotate(var(--rotation)); }
         }
       `}</style>
-      <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500/10 to-purple-500/10 border border-pink-500/20 px-5 py-2 animate-scale-in">
-        <span className="text-2xl">🎵</span>
-        <span className="font-bold text-sm bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+      <div className="inline-flex items-center gap-2 rounded-full bg-highlight px-4 py-1.5 text-highlight-foreground animate-scale-in">
+        <span className="text-lg">🎵</span>
+        <span className="text-sm font-semibold">
           Song Reward
         </span>
-        <span className="text-2xl">🎵</span>
       </div>
       <p className="text-sm text-muted-foreground max-w-md mx-auto">{message}</p>
-      <div className="relative rounded-xl overflow-hidden border bg-black aspect-video max-w-lg mx-auto shadow-lg">
+      <div className="relative mx-auto aspect-video max-w-lg overflow-hidden rounded-2xl border bg-black">
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}?autoplay=0`}
           title={`${title} - ${artist}`}
@@ -1508,10 +1464,10 @@ function SongRewardSlide({ youtubeId, title, artist, message }: { youtubeId: str
         />
       </div>
       <div className="space-y-1">
-        <p className="font-bold text-lg">{title}</p>
+        <p className="text-lg font-semibold">{title}</p>
         <p className="text-sm text-muted-foreground">{artist}</p>
       </div>
-      <p className="text-xs text-muted-foreground/60">🎧 Enjoy the music — you earned it!</p>
+      <p className="text-sm text-muted-foreground">🎧 Enjoy the music — you earned it!</p>
     </div>
   );
 }
@@ -1530,29 +1486,29 @@ function ListeningSlide({ audioContext, tip, questions }: { audioContext: string
   const allAnswered = Object.keys(answers).length === questions.length;
 
   return (
-    <div className="space-y-4 max-w-lg mx-auto">
-      <div className="rounded-xl bg-cyan-500/10 p-4 text-center">
-        <span className="text-3xl block mb-2">🎧</span>
-        <p className="text-sm font-medium">{audioContext}</p>
-        <p className="text-xs text-muted-foreground mt-1">💡 {tip}</p>
+    <div className="mx-auto max-w-2xl space-y-4">
+      <div className="rounded-xl bg-primary/5 p-4 text-center">
+        <span className="mb-2 block text-3xl">🎧</span>
+        <p className="text-base font-medium">{audioContext}</p>
+        <p className="mt-1 text-sm text-muted-foreground">💡 {tip}</p>
       </div>
 
       {questions.map((q, qi) => {
         const selected = answers[qi];
         return (
-          <div key={qi} className="rounded-xl border bg-card p-4">
-            <p className="text-sm font-semibold mb-3">{qi + 1}. {q.question}</p>
+          <div key={qi} className="rounded-xl border bg-card p-4 shadow-sm sm:p-5">
+            <p className="mb-3 text-base font-semibold sm:text-lg">{qi + 1}. {q.question}</p>
             <div className="space-y-2">
               {q.options.map((opt, oi) => {
-                let cls = "rounded-lg border px-3 py-2 text-sm cursor-pointer transition-all hover:border-primary/30";
+                let cls = "min-h-11 rounded-lg border px-4 py-3 text-base cursor-pointer transition-colors hover:border-primary hover:bg-primary/5";
                 if (showResults) {
-                  if (oi === q.correct) cls += " bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300";
-                  else if (selected === oi) cls += " bg-destructive/10 border-destructive/30 text-destructive";
+                  if (oi === q.correct) cls += " border-success bg-success/10 text-foreground";
+                  else if (selected === oi) cls += " border-destructive bg-destructive/10 text-foreground";
                 } else if (selected === oi) {
-                  cls += " bg-primary/10 border-primary/30 text-primary";
+                  cls += " border-primary bg-primary/10 text-foreground";
                 }
                 return (
-                  <button key={oi} onClick={() => handleSelect(qi, oi)} className={`w-full text-left ${cls}`}>
+                  <button key={oi} onClick={() => handleSelect(qi, oi)} className={`w-full text-start ${cls}`}>
                     {opt}
                   </button>
                 );
@@ -1565,18 +1521,18 @@ function ListeningSlide({ audioContext, tip, questions }: { audioContext: string
       {allAnswered && !showResults && (
         <button
           onClick={() => setShowResults(true)}
-          className="w-full rounded-xl bg-primary text-primary-foreground py-2.5 text-sm font-semibold hover:opacity-90 transition-opacity"
+          className="min-h-11 w-full rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           Check Answers
         </button>
       )}
 
       {showResults && (
-        <div className="rounded-xl bg-muted/50 p-4 text-center">
-          <p className="text-lg font-bold font-display">
+        <div className={`rounded-xl p-4 text-center ${score === questions.length ? "bg-highlight/25" : "bg-muted/50"}`}>
+          <p className="text-lg font-semibold tabular-nums">
             {score}/{questions.length} correct
           </p>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="mt-1 text-sm text-muted-foreground">
             {score === questions.length ? "🎉 Perfect!" : score >= questions.length / 2 ? "👏 Good job!" : "Keep practicing!"}
           </p>
         </div>

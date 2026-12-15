@@ -48,7 +48,7 @@ export default function TeacherPerformance({ sessions, employees }: Props) {
     <div className="rounded-2xl border bg-card p-5 shadow-soft">
       <h3 className="text-sm font-semibold font-display flex items-center gap-2 mb-4">
         <Award className="h-4 w-4 text-primary" /> Teacher Performance
-        <span className="ml-auto text-[10px] font-normal text-muted-foreground">{stats.length} teachers</span>
+        <span className="ml-auto text-xs font-normal text-muted-foreground">{stats.length} teachers</span>
       </h3>
       <div className="space-y-3">
         {stats.slice(0, 8).map((t, i) => (
@@ -59,7 +59,7 @@ export default function TeacherPerformance({ sessions, employees }: Props) {
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-xs font-medium truncate">{t.name}</span>
-                <div className="flex items-center gap-2 text-[10px] text-muted-foreground shrink-0">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground shrink-0">
                   <span className="flex items-center gap-0.5"><Clock className="h-3 w-3" /> {t.totalHours}h</span>
                   {t.avgLateness > 0 && (
                     <span className={`flex items-center gap-0.5 ${t.avgLateness > 10 ? "text-red-500" : "text-amber-500"}`}>
@@ -77,8 +77,8 @@ export default function TeacherPerformance({ sessions, employees }: Props) {
                 />
               </div>
               <div className="flex justify-between mt-0.5">
-                <span className="text-[9px] text-muted-foreground">{t.totalSessions} sessions</span>
-                <span className="text-[9px] text-muted-foreground">{t.recentSessions} this month</span>
+                <span className="text-xs text-muted-foreground">{t.totalSessions} sessions</span>
+                <span className="text-xs text-muted-foreground">{t.recentSessions} this month</span>
               </div>
             </div>
           </div>

@@ -165,7 +165,7 @@ export default function MonthlyCollection({ receipts, schoolStudents, onRecord }
             <AlertTriangle className={`h-4 w-4 ${late ? "text-destructive" : "text-amber-500"}`} />
             <h4 className="text-sm font-semibold">Not paid yet ({unpaid.length})</h4>
             {late && (
-              <span className="ml-auto rounded-full bg-destructive/10 px-2 py-0.5 text-[10px] font-bold text-destructive">
+              <span className="ml-auto rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive">
                 Late
               </span>
             )}

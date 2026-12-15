@@ -300,7 +300,7 @@ export default function AdminNewSignups({ onRefresh }: Props) {
                         <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
                           Joined {new Date(s.created_at).toLocaleDateString()}
-                          {s.role && <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-[10px]">{s.role}</span>}
+                          {s.role && <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-xs">{s.role}</span>}
                         </p>
                         {s.block_reason && BLOCK_LABEL[s.block_reason] && (
                           <p className="mt-1 inline-flex rounded-full bg-destructive/10 text-destructive px-2 py-0.5 text-[11px] font-medium">{BLOCK_LABEL[s.block_reason]}</p>

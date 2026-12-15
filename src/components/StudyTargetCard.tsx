@@ -57,29 +57,29 @@ export default function StudyTargetCard({ className = "" }: { className?: string
   if (loading) return null;
 
   return (
-    <section className={`border border-border bg-card ${className}`} aria-label="Study time you still need">
+    <section className={`overflow-hidden rounded-xl border bg-card ${className}`} aria-label="Study time you still need">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center border border-primary/30 bg-primary/10">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
             {view.done ? <CheckCircle2 className="h-5 w-5 text-primary" /> : <Target className="h-5 w-5 text-primary" />}
           </div>
           <div>
-            <p className="text-[11px] font-semibold text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Study time you need
             </p>
-            <h2 className="font-display text-lg font-bold leading-tight">
+            <h2 className="text-base font-semibold leading-tight">
               {view.done
                 ? "Today's target is complete"
                 : `${formatDuration(view.todayLeft)} left today`}
             </h2>
           </div>
         </div>
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
+        <label className="flex items-center gap-2 text-sm text-muted-foreground">
           Daily target
           <select
             value={goalMinutes}
             onChange={(e) => setGoalMinutes(Number(e.target.value))}
-            className="border border-border bg-background px-2 py-1 text-xs font-semibold text-foreground"
+            className="min-h-10 rounded-lg border border-input bg-background px-2 py-1 text-sm font-medium text-foreground"
             aria-label="Daily study target in minutes"
           >
             {GOALS.map((g) => (
@@ -93,16 +93,16 @@ export default function StudyTargetCard({ className = "" }: { className?: string
 
       <div className="grid gap-px bg-border sm:grid-cols-2">
         <div className="bg-card p-4 sm:p-5">
-          <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-semibold text-muted-foreground">
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <span className="flex items-center gap-1.5 font-medium text-muted-foreground">
               <Clock className="h-3.5 w-3.5" /> Today
             </span>
             <span className="tabular-nums text-muted-foreground">
               {formatDuration(stats.todaySeconds)} / {goalMinutes} min
             </span>
           </div>
-          <div className="h-2 w-full bg-muted" role="progressbar" aria-valuenow={view.todayPct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-primary transition-all" style={{ width: `${view.todayPct}%` }} />
+          <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={view.todayPct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${view.todayPct}%` }} />
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
             {view.done
@@ -112,16 +112,16 @@ export default function StudyTargetCard({ className = "" }: { className?: string
         </div>
 
         <div className="bg-card p-4 sm:p-5">
-          <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-semibold text-muted-foreground">
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <span className="flex items-center gap-1.5 font-medium text-muted-foreground">
               <CalendarDays className="h-3.5 w-3.5" /> This week
             </span>
             <span className="tabular-nums text-muted-foreground">
               {formatDuration(stats.weekSeconds)} / {formatDuration(view.weekGoal)}
             </span>
           </div>
-          <div className="h-2 w-full bg-muted" role="progressbar" aria-valuenow={view.weekPct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-primary transition-all" style={{ width: `${view.weekPct}%` }} />
+          <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={view.weekPct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${view.weekPct}%` }} />
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
             {view.weekLeft === 0

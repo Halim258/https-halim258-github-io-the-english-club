@@ -347,7 +347,7 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
               </div>
               <div>
                 <p className="text-lg font-bold font-display">{s.value}</p>
-                <p className="text-[10px] text-muted-foreground">{s.label}</p>
+                <p className="text-xs text-muted-foreground">{s.label}</p>
               </div>
             </div>
           </div>
@@ -490,8 +490,8 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
                 <input type="checkbox" aria-label={`Select ${s.name}`} className="mt-1 h-5 w-5 shrink-0 accent-primary" checked={selectedIds.includes(s.id)} onClick={e => e.stopPropagation()} onChange={() => toggleOne(s.id)} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <div><p className="text-[10px] font-bold text-muted-foreground">Student {page * perPage + i + 1}</p><h3 className="mt-1 break-words font-display text-base font-bold text-primary">{s.name}</h3></div>
-                    <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusColors[s.status || "active"] || "bg-muted"}`}>{s.status || "active"}</span>
+                    <div><p className="text-xs font-bold text-muted-foreground">Student {page * perPage + i + 1}</p><h3 className="mt-1 break-words font-display text-base font-bold text-primary">{s.name}</h3></div>
+                    <span className={`shrink-0 rounded-full px-2 py-1 text-xs font-bold ${statusColors[s.status || "active"] || "bg-muted"}`}>{s.status || "active"}</span>
                   </div>
                   <p className="mt-1 break-all font-mono text-xs text-muted-foreground">{s.phone_number || "No phone"}</p>
                 </div>
@@ -547,14 +547,14 @@ export default function AdminStudents({ students, groups = [], receipts = [], on
                   {(() => { const m = money.get(s.id); return m?.latestStage
                     ? <span className="rounded-full bg-primary/10 text-primary px-2 py-0.5 font-semibold whitespace-nowrap">{STAGE_LABEL[m.latestStage]}</span>
                     : <span className="text-muted-foreground">—</span>; })()}
-                  {money.get(s.id) && <span className="block text-[10px] text-muted-foreground mt-0.5">{money.get(s.id)!.count} receipt{money.get(s.id)!.count === 1 ? "" : "s"}</span>}
+                  {money.get(s.id) && <span className="block text-xs text-muted-foreground mt-0.5">{money.get(s.id)!.count} receipt{money.get(s.id)!.count === 1 ? "" : "s"}</span>}
                 </td>
                 <td className="p-3 text-xs">{groupShortLabel(groups.find(g => g.id === s.school_group_id)) }</td>
                 <td className="p-3 font-mono">{s.fees?.toLocaleString() || 0}</td>
                 <td className="p-3 font-mono text-emerald-600">{(money.get(s.id)?.paid ?? s.paid_fees ?? 0).toLocaleString()}</td>
                 <td className="p-3 font-mono text-destructive">{(money.has(s.id) ? money.get(s.id)!.owed : s.remaining_fees ?? 0).toLocaleString()}</td>
                 <td className="p-3">
-                  <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 ${statusColors[s.status || "active"] || "bg-muted"}`}>
+                  <span className={`text-xs font-bold rounded-full px-2 py-0.5 ${statusColors[s.status || "active"] || "bg-muted"}`}>
                     {s.status || "active"}
                   </span>
                 </td>

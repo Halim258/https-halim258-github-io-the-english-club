@@ -23,31 +23,31 @@ export default function StudyTimeCard() {
   if (loading || stats.totalSeconds === 0) return null;
 
   return (
-    <div className="mb-6 rounded-2xl border bg-card p-4 shadow-soft">
+    <div className="mb-6 rounded-xl border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10">
-            <Clock className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+            <Clock className="h-4 w-4 text-primary" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold text-muted-foreground">Time studied</p>
-            <p className="font-display text-lg font-bold">
+            <p className="text-sm text-muted-foreground">Time studied</p>
+            <p className="text-base font-semibold">
               {formatDuration(stats.todaySeconds)} today · {formatDuration(stats.weekSeconds)} this week
             </p>
           </div>
         </div>
-        <div className="flex gap-6 text-sm">
+        <div className="flex flex-wrap gap-6 text-sm">
           <div>
-            <p className="text-[11px] text-muted-foreground">All time</p>
-            <p className="font-display font-bold">{formatDuration(stats.totalSeconds)}</p>
+            <p className="text-sm text-muted-foreground">All time</p>
+            <p className="text-lg font-semibold tabular-nums">{formatDuration(stats.totalSeconds)}</p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground">Daily average</p>
-            <p className="font-display font-bold">{formatDuration(average)}</p>
+            <p className="text-sm text-muted-foreground">Daily average</p>
+            <p className="text-lg font-semibold tabular-nums">{formatDuration(average)}</p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground">Days studied</p>
-            <p className="font-display font-bold">{stats.daysStudied}</p>
+            <p className="text-sm text-muted-foreground">Days studied</p>
+            <p className="text-lg font-semibold tabular-nums">{stats.daysStudied}</p>
           </div>
         </div>
       </div>
@@ -56,11 +56,11 @@ export default function StudyTimeCard() {
         {last7.map((d) => (
           <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
             <div
-              className={`w-full rounded-sm ${d.seconds > 0 ? "bg-sky-500/70" : "bg-muted"}`}
+              className={`w-full rounded-sm ${d.seconds > 0 ? "bg-primary/70" : "bg-muted"}`}
               style={{ height: `${Math.max(4, (d.seconds / best) * 46)}px` }}
               title={`${dayLabel(d.date)}: ${formatDuration(d.seconds)}`}
             />
-            <span className="text-[10px] text-muted-foreground">{dayLabel(d.date)}</span>
+            <span className="text-xs text-muted-foreground">{dayLabel(d.date)}</span>
           </div>
         ))}
       </div>

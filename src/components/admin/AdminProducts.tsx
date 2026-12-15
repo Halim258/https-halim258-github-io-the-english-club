@@ -100,7 +100,7 @@ export default function AdminProducts({ products, onRefresh }: Props) {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {products.map(p => (
-          <div key={p.id} className="rounded-xl border bg-card p-4 shadow-soft hover:shadow-md transition-shadow">
+          <div key={p.id} className="rounded-xl border bg-card p-4">
             <h4 className="font-semibold text-sm mb-2">{p.product}</h4>
             <div className="flex items-center gap-3 text-xs">
               <span className="font-mono font-bold text-primary">{p.price?.toLocaleString() || 0} ج.م</span>
@@ -108,7 +108,7 @@ export default function AdminProducts({ products, onRefresh }: Props) {
                 <span className="font-mono text-emerald-600">Members: {p.price_for_members.toLocaleString()} ج.م</span>
               )}
             </div>
-            {p.per && <p className="text-[10px] text-muted-foreground mt-1">Per: {p.per}</p>}
+            {p.per && <p className="text-xs text-muted-foreground mt-1">Per: {p.per}</p>}
             <div className="flex gap-1 mt-3 border-t pt-2">
               <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => openEdit(p)}>
                 <Pencil className="h-3 w-3 mr-1" /> Edit

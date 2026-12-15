@@ -298,7 +298,7 @@ export default function AdminNewcomers({ newcomers, onRefresh }: Props) {
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase text-left">
+            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground text-left">
               <th className="p-3">Name</th>
               <th className="p-3">Contact</th>
               <th className="p-3 hidden md:table-cell">Asked about</th>

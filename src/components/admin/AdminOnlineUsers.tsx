@@ -158,7 +158,7 @@ export default function AdminOnlineUsers({ profiles, testResults }: Props) {
                   </div>
                   <div className="text-right">
                     <span className="inline-block text-sm font-bold rounded-md px-2.5 py-1 bg-secondary text-secondary-foreground">{level || "—"}</span>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">{level ? levelSource : "No level yet"}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{level ? levelSource : "No level yet"}</p>
                   </div>
                 </div>
 

@@ -84,37 +84,32 @@ export default function TestimonialsSection() {
   const allReviews = reviews;
 
   return (
-    <section id="testimonials" className="py-16 md:py-28 relative overflow-hidden bg-background border-y border-foreground/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
+    <section id="testimonials" className="border-y bg-card py-14 md:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-6 border-b border-foreground/20"
+          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         >
-          <div>
-            <span className="eyebrow block mb-3">Vol. VI · Field Notes</span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display leading-[0.95]">
-              What our <em className="text-primary">students</em> say.
-            </h2>
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">What our students say</h2>
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              Reviews shared by learners who have chosen to publish their experience.
+            </p>
           </div>
-          <p className="text-sm md:text-base text-foreground/70 max-w-sm font-serif italic leading-relaxed">
-            Reviews shared by learners who have chosen to publish their experience.
-          </p>
-        </motion.div>
 
-        {/* Add Review Button */}
-        {user && !showForm && (
-          <div className="flex justify-center mb-8">
+          {/* Add Review Button */}
+          {user && !showForm && (
             <Button
               onClick={() => setShowForm(true)}
               variant="outline"
-              className="gap-2 rounded-full border-primary/30 hover:bg-primary/10"
+              className="shrink-0 self-start md:self-auto"
             >
-              <Plus className="h-4 w-4" /> Write a Review
+              <Plus className="h-4 w-4" /> Write a review
             </Button>
-          </div>
-        )}
+          )}
+        </motion.div>
 
         {/* Review Form */}
         <AnimatePresence>
@@ -123,12 +118,15 @@ export default function TestimonialsSection() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden mb-10"
+              className="overflow-hidden"
             >
-              <div className="max-w-md mx-auto rounded-2xl border bg-card p-6 shadow-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-semibold text-foreground">Share Your Experience</h3>
-                  <button onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-foreground">
+              <div className="mt-8 max-w-md rounded-xl border bg-background p-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <h3 className="text-base font-semibold text-foreground">Share your experience</h3>
+                  <button
+                    onClick={() => setShowForm(false)}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                  >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
@@ -142,13 +140,13 @@ export default function TestimonialsSection() {
                 />
 
                 {/* Star rating */}
-                <div className="flex items-center gap-1 mb-3">
-                  <span className="text-sm text-muted-foreground mr-2">Rating:</span>
+                <div className="mb-3 flex items-center gap-1">
+                  <span className="me-2 text-sm text-muted-foreground">Rating:</span>
                   {[1, 2, 3, 4, 5].map((s) => (
-                    <button key={s} onClick={() => setRating(s)} className="transition-transform hover:scale-125">
+                    <button key={s} onClick={() => setRating(s)} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-muted">
                       <Star
                         className={`h-5 w-5 transition-colors ${
-                          s <= rating ? "fill-amber-400 text-amber-400" : "text-muted-foreground/30"
+                          s <= rating ? "fill-primary text-primary" : "text-muted-foreground/40"
                         }`}
                       />
                     </button>
@@ -163,7 +161,7 @@ export default function TestimonialsSection() {
                   rows={3}
                   className="mb-1 resize-none"
                 />
-                <p className="text-[10px] text-muted-foreground text-right mb-3">{text.length}/500</p>
+                <p className="mb-3 text-end text-xs text-muted-foreground">{text.length}/500</p>
 
                 <Button
                   onClick={handleSubmit}
@@ -171,7 +169,7 @@ export default function TestimonialsSection() {
                   className="w-full gap-2"
                 >
                   {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                  Submit Review
+                  Submit review
                 </Button>
               </div>
             </motion.div>
@@ -179,39 +177,35 @@ export default function TestimonialsSection() {
         </AnimatePresence>
 
         {allReviews.length === 0 ? (
-          <div className="mx-auto max-w-xl rounded-2xl border border-dashed bg-muted/20 px-6 py-10 text-center">
-            <Quote className="mx-auto mb-3 h-6 w-6 text-primary/70" />
+          <div className="mt-10 max-w-xl rounded-xl border border-dashed bg-background px-6 py-8 md:mt-12">
+            <Quote className="mb-3 h-5 w-5 text-primary" />
             <p className="font-semibold text-foreground">Student reviews are coming soon.</p>
             <p className="mt-2 text-sm text-muted-foreground">We only display reviews submitted by learners and approved for public viewing.</p>
           </div>
         ) : (
-        <div className="-mr-5 flex gap-px overflow-x-auto bg-foreground/15 pr-10 snap-x snap-mandatory scrollbar-hide sm:-mr-8 sm:pr-16 md:mr-0 md:grid md:grid-cols-2 md:overflow-visible md:pr-0 lg:grid-cols-3">
+        <div className="-me-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto pe-5 scrollbar-hide sm:-me-8 sm:pe-8 md:me-0 md:mt-12 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-12 md:overflow-visible md:pe-0 lg:grid-cols-3">
           {allReviews.map((t, i) => (
-            <motion.div
+            <motion.figure
               key={t.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: Math.min(i, 6) * 0.05 }}
-              className="group relative flex min-w-[min(82vw,320px)] max-w-[320px] shrink-0 snap-start flex-col bg-background p-6 transition-colors hover:bg-card md:min-w-0 md:max-w-none md:shrink md:p-8"
+              className="flex min-w-[min(82vw,320px)] max-w-[320px] shrink-0 snap-start flex-col border-t-2 border-primary/30 pt-6 md:min-w-0 md:max-w-none md:shrink"
             >
-              <div className="flex items-start justify-between mb-4">
-                <span className="eyebrow">№ {String(i + 1).padStart(2, "0")}</span>
-                <div className="flex gap-px">
-                  {Array.from({ length: t.rating }).map((_, j) => (
-                    <Star key={j} className="h-3 w-3 fill-primary text-primary" />
-                  ))}
-                </div>
+              <div className="flex gap-0.5">
+                {Array.from({ length: t.rating }).map((_, j) => (
+                  <Star key={j} className="h-4 w-4 fill-primary text-primary" />
+                ))}
               </div>
-              <Quote className="h-5 w-5 text-primary mb-3" strokeWidth={2.5} />
-              <p className="font-display italic text-lg md:text-xl leading-snug text-foreground mb-6 flex-1">
+              <blockquote className="mt-4 flex-1 text-lg leading-8 text-foreground">
                 “{t.text}”
-              </p>
-              <div className="mt-auto pt-4 border-t border-foreground/15 flex items-center justify-between">
+              </blockquote>
+              <figcaption className="mt-5 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-semibold">{t.display_name}</p>
+                  <p className="text-sm font-semibold text-foreground">{t.display_name}</p>
                   {t.created_at && (
-                    <p className="text-[10px] font-editorial-mono text-foreground/50 mt-0.5">
+                    <p className="mt-0.5 text-sm text-muted-foreground">
                       {new Date(t.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                     </p>
                   )}
@@ -219,14 +213,14 @@ export default function TestimonialsSection() {
                 {user && t.is_mine && (
                   <button
                     onClick={() => handleDelete(t.id)}
-                    className="opacity-0 group-hover:opacity-100 text-foreground/40 hover:text-primary transition-all"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-destructive"
                     title="Delete review"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 )}
-              </div>
-            </motion.div>
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
         )}

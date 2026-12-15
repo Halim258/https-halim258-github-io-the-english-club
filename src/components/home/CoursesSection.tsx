@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, GraduationCap, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeInUp, staggerContainer, staggerItem } from "@/components/AnimatedSection";
 import { categories } from "@/data/course-categories";
@@ -8,21 +8,22 @@ import { categories } from "@/data/course-categories";
 export default function CoursesSection() {
 
   return (
-    <section id="courses" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="courses" className="bg-background py-14 md:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <FadeInUp>
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <GraduationCap className="h-4 w-4 text-primary" />
-            <p className="text-center text-xs font-semibold text-primary">
-              Our Courses
-            </p>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Complete course catalogue</h2>
+              <p className="mt-3 text-base leading-7 text-muted-foreground">
+                English and other language pathways, from foundational skills to exam preparation and professional communication.
+              </p>
+            </div>
+            <Button asChild className="shrink-0 self-start md:self-auto">
+              <Link to="/courses">
+                View full course catalogue <ArrowRight className="rtl:rotate-180" />
+              </Link>
+            </Button>
           </div>
-          <h2 className="text-center text-2xl md:text-3xl font-bold font-display">
-            Complete Course Catalog
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
-            Explore English and other language-learning pathways, from foundational skills to exam preparation and professional communication.
-          </p>
         </FadeInUp>
 
         <motion.div
@@ -30,70 +31,48 @@ export default function CoursesSection() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
-          className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-3"
         >
-          {categories.map((cat) => {
-            const CardContent = (
-              <>
+          {categories.map((cat) => (
+            <motion.div key={cat.title} variants={staggerItem}>
+              <Link
+                to={`/courses/category/${cat.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40"
+              >
                 {/* Category image */}
-                <div className="relative -mx-6 -mt-6 mb-4 h-32 overflow-hidden rounded-t-2xl">
+                <div className="h-36 overflow-hidden bg-muted">
                   <img
                     src={cat.image}
                     alt={cat.title}
-                    className="h-full w-full object-cover transition-transform group-hover:scale-110 duration-700"
+                    className="h-full w-full object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
-                  <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                    <div className={`h-8 w-8 rounded-lg ${cat.iconBg} flex items-center justify-center shrink-0 shadow-sm backdrop-blur-sm`}>
-                      <cat.icon className="h-4 w-4 text-foreground" />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <cat.icon className="h-4 w-4 text-primary" />
                     </div>
-                    <div>
-                      <h3 className="text-sm font-semibold font-display text-foreground drop-shadow-sm">{cat.title}</h3>
-                      <p className="text-[10px] text-muted-foreground">{cat.courses.length} courses</p>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-semibold text-foreground group-hover:text-primary">{cat.title}</h3>
+                      <p className="text-sm text-muted-foreground">{cat.courses.length} courses</p>
                     </div>
                   </div>
-                </div>
-                <div className="relative z-10">
-                  <ul className="space-y-2">
+                  <ul className="mt-4 flex-1 space-y-1.5 border-t pt-4">
                     {cat.courses.slice(0, 4).map((course) => (
-                      <li key={course.name} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-primary/60 mt-0.5 shrink-0" />
+                      <li key={course.name} className="text-sm text-muted-foreground">
                         {course.name}
                       </li>
                     ))}
                     {cat.courses.length > 4 && (
-                      <li className="text-xs text-primary font-medium">+{cat.courses.length - 4} more</li>
+                      <li className="text-sm font-medium text-primary">+{cat.courses.length - 4} more</li>
                     )}
                   </ul>
-                  <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                    <>Explore courses <ArrowRight className="h-3.5 w-3.5" /></>
-                  </div>
                 </div>
-              </>
-            );
-
-            const cardClass = `group relative block rounded-2xl border bg-gradient-to-br ${cat.color} p-6 shadow-soft transition-all hover:shadow-card hover:border-primary/30 hover:-translate-y-1 duration-300 overflow-hidden h-full`;
-
-            return (
-              <motion.div key={cat.title} variants={staggerItem}>
-                <Link to={`/courses/category/${cat.slug}`} className={cardClass}>
-                  {CardContent}
-                </Link>
-              </motion.div>
-            );
-          })}
+              </Link>
+            </motion.div>
+          ))}
         </motion.div>
-
-        <FadeInUp delay={0.2}>
-          <div className="mt-10 flex justify-center">
-            <Link to="/courses">
-              <Button className="rounded-full px-8 font-semibold font-display">
-                View Full Course Catalogue <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
-        </FadeInUp>
       </div>
     </section>
   );

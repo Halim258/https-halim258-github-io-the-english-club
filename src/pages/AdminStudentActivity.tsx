@@ -85,29 +85,29 @@ export default function AdminStudentActivity() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-5xl">
+    <div className="container mx-auto px-4 py-6 md:py-8 pb-24 md:pb-8 max-w-5xl">
       <div className="flex items-center gap-3 mb-6">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5">
-          <Activity className="h-6 w-6 text-primary" />
+        <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+          <Activity className="h-5 w-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold font-display">Student Activity Leaderboard</h1>
+          <h1 className="text-2xl md:text-3xl font-semibold">Student Activity Leaderboard</h1>
           <p className="text-sm text-muted-foreground">See what and where each student is studying — click a row for full progress.</p>
         </div>
       </div>
 
       <div className="relative mb-4">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search students by name..."
-          className="w-full rounded-xl border bg-card pl-9 pr-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+          className="h-10 w-full rounded-lg border border-input bg-background ps-9 pe-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </div>
 
-      <div className="rounded-2xl border bg-card overflow-hidden">
-        <div className="hidden md:grid grid-cols-[auto_1fr_auto_auto_auto_auto] gap-4 px-4 py-3 bg-muted/40 text-[10px] font-bold text-muted-foreground">
+      <div className="rounded-xl border bg-card overflow-hidden">
+        <div className="hidden md:grid grid-cols-[auto_1fr_auto_auto_auto_auto] gap-4 px-4 py-3 text-sm font-medium text-muted-foreground">
           <span>#</span><span>Student</span><span>XP</span><span>Streak</span><span>Lessons</span><span>Last studied</span>
         </div>
         {filtered.length === 0 && (
@@ -124,30 +124,30 @@ export default function AdminStudentActivity() {
               to={`/admin/students/${r.user_id}/progress`}
               className="grid grid-cols-[auto_1fr_auto] md:grid-cols-[auto_1fr_auto_auto_auto_auto] gap-3 md:gap-4 items-center px-4 py-3 border-t hover:bg-muted/40 transition-colors group"
             >
-              <span className={`text-sm font-bold w-6 text-center ${i < 3 ? "text-amber-500" : "text-muted-foreground"}`}>
+              <span className={`text-sm font-semibold w-6 text-center tabular-nums ${i < 3 ? "text-foreground" : "text-muted-foreground"}`}>
                 {i < 3 ? <Trophy className="h-4 w-4 mx-auto" /> : i + 1}
               </span>
               <div className="min-w-0 flex items-center gap-3">
-                <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary shrink-0 overflow-hidden">
+                <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center text-sm font-semibold shrink-0 overflow-hidden">
                   {r.avatar_url ? <img src={r.avatar_url} alt="" className="h-full w-full object-cover" /> : (r.full_name || "?")[0].toUpperCase()}
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold truncate group-hover:text-primary transition-colors">{r.full_name || "Unnamed"}</p>
-                  <p className="text-[11px] text-muted-foreground truncate">
-                    {r.last_level ? <>Last: <span className="font-medium uppercase">{r.last_level}</span> · Lesson {r.last_lesson}</> : "No lessons yet"}
+                  <p className="text-xs text-muted-foreground truncate">
+                    {r.last_level ? <>Last: <span className="font-medium">{r.last_level?.toUpperCase()}</span> · Lesson {r.last_lesson}</> : "No lessons yet"}
                   </p>
                 </div>
               </div>
-              <span className="hidden md:inline text-sm font-bold tabular-nums text-primary">{r.total_xp}</span>
+              <span className="hidden md:inline text-sm font-semibold tabular-nums">{r.total_xp}</span>
               <span className="hidden md:inline-flex items-center gap-1 text-sm font-semibold tabular-nums">
-                <Flame className="h-3.5 w-3.5 text-orange-500" /> {r.current_streak}
+                <Flame className="h-3.5 w-3.5 text-muted-foreground" /> {r.current_streak}
               </span>
               <span className="hidden md:inline-flex items-center gap-1 text-sm font-semibold tabular-nums">
                 <BookOpen className="h-3.5 w-3.5 text-muted-foreground" /> {r.completed_count}
               </span>
-              <span className="text-[11px] text-muted-foreground whitespace-nowrap flex items-center gap-1">
+              <span className="text-xs text-muted-foreground whitespace-nowrap flex items-center gap-1">
                 {timeAgo(r.last_activity)}
-                <ArrowRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
               </span>
             </Link>
           </motion.div>

@@ -239,35 +239,35 @@ export default function AdminStudentProgress() {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
+    <div className="max-w-6xl mx-auto p-4 sm:p-6 pb-24 md:pb-6 space-y-6">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" asChild>
-            <Link to="/admin?tab=reports"><ArrowLeft className="h-4 w-4 mr-1" /> Back to reports</Link>
+            <Link to="/admin?tab=reports"><ArrowLeft className="h-4 w-4 me-1 rtl:rotate-180" /> Back to reports</Link>
           </Button>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={downloadCSV}>
-            <Download className="h-4 w-4 mr-1.5" /> CSV
+            <Download className="h-4 w-4 me-1.5" /> CSV
           </Button>
           <Button size="sm" onClick={downloadPDF}>
-            <FileText className="h-4 w-4 mr-1.5" /> PDF report
+            <FileText className="h-4 w-4 me-1.5" /> PDF report
           </Button>
         </div>
       </div>
 
-      <div className="rounded-2xl border bg-card p-5 shadow-sm">
+      <div className="rounded-xl border bg-card p-5">
         <div className="flex items-center gap-4">
           {profile?.avatar_url ? (
-            <img src={profile.avatar_url} alt="" className="h-16 w-16 rounded-full object-cover ring-1 ring-border" />
+            <img src={profile.avatar_url} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-border" />
           ) : (
-            <div className="h-16 w-16 rounded-full bg-primary/10 text-primary flex items-center justify-center font-serif font-bold text-xl">
+            <div className="h-14 w-14 shrink-0 rounded-full bg-muted text-foreground flex items-center justify-center font-semibold text-lg">
               {(displayName).slice(0, 2).toUpperCase()}
             </div>
           )}
           <div className="min-w-0">
-            <p className="text-[11px] text-muted-foreground font-medium">Student progress</p>
-            <h1 className="text-xl font-serif font-bold truncate text-foreground">{displayName}</h1>
+            <p className="text-sm text-muted-foreground">Student progress</p>
+            <h1 className="text-2xl font-semibold truncate text-foreground">{displayName}</h1>
             {email && <p className="text-sm text-muted-foreground truncate">{email}</p>}
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
               <Calendar className="h-3 w-3" /> Last active: {xp?.last_activity_date || "Never"}
@@ -278,20 +278,19 @@ export default function AdminStudentProgress() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {kpis.map(k => (
-          <div key={k.label} className="rounded-xl border bg-card p-4 shadow-sm">
-            <k.icon className="h-4 w-4 mb-2 text-primary" />
-            <p className="font-serif text-2xl font-bold text-foreground leading-tight">{k.value}</p>
-            <p className="text-[10px] text-muted-foreground font-medium mt-0.5">{k.label}</p>
+          <div key={k.label} className="rounded-xl border bg-card p-4">
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><k.icon className="h-3.5 w-3.5 shrink-0" />{k.label}</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground leading-tight">{k.value}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
-        <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20">
-          <h2 className="font-serif text-sm font-bold text-foreground flex items-center gap-2">
+      <div className="rounded-xl border bg-card overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 border-b">
+          <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-primary" /> Weekly cadence
           </h2>
-          <span className="text-[11px] text-muted-foreground">Lessons completed · last 12 weeks</span>
+          <span className="text-xs text-muted-foreground">Lessons completed · last 12 weeks</span>
         </div>
         <div className="flex items-end gap-1.5 h-24 p-4">
           {weeklyCadence.buckets.map((v, i) => {
@@ -299,7 +298,7 @@ export default function AdminStudentProgress() {
             const isCurrent = i === weeklyCadence.buckets.length - 1;
             return (
               <div key={i} className="flex-1 flex flex-col items-center justify-end gap-1" title={`${v} lesson${v === 1 ? "" : "s"}`}>
-                <span className={`text-[9px] tabular-nums ${v > 0 ? "text-foreground" : "text-muted-foreground/40"}`}>{v || ""}</span>
+                <span className={`text-xs tabular-nums ${v > 0 ? "text-foreground" : "text-muted-foreground/40"}`}>{v || ""}</span>
                 <div
                   className={`w-full rounded-t ${isCurrent ? "bg-primary" : v > 0 ? "bg-primary/50" : "bg-muted"}`}
                   style={{ height: `${h}%` }}
@@ -313,13 +312,13 @@ export default function AdminStudentProgress() {
       <StudentProgressExtras userId={userId} />
 
       {badges.length > 0 && (
-        <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
-          <h2 className="font-serif text-sm font-bold text-foreground px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 flex items-center gap-2">
-            <Award className="h-4 w-4 text-accent" /> Badges ({badges.length})
+        <div className="rounded-xl border bg-card overflow-hidden">
+          <h2 className="text-base font-semibold text-foreground px-4 py-3 border-b flex items-center gap-2">
+            <Award className="h-4 w-4 text-primary" /> Badges ({badges.length})
           </h2>
           <div className="flex flex-wrap gap-2 p-4">
             {badges.map(b => (
-              <span key={b.badge_key} className="rounded-full bg-accent/15 text-accent text-xs px-3 py-1 font-medium">
+              <span key={b.badge_key} className="rounded-md border border-highlight/60 bg-highlight/15 text-foreground text-xs px-2.5 py-1 font-medium">
                 {b.badge_key.replace(/_/g, " ")}
               </span>
             ))}
@@ -337,12 +336,12 @@ export default function AdminStudentProgress() {
         );
         if (started.length === 0) return null;
         return (
-          <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
-            <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 gap-3 flex-wrap">
-              <h2 className="font-serif text-sm font-bold text-foreground flex items-center gap-2">
+          <div className="rounded-xl border bg-card overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b gap-3 flex-wrap">
+              <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-primary" /> Currently in progress
               </h2>
-              <span className="text-[11px] text-muted-foreground">{started.length} lesson(s) started, not finished</span>
+              <span className="text-xs text-muted-foreground">{started.length} lesson(s) started, not finished</span>
             </div>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 p-4">
               {started.map(r => {
@@ -351,15 +350,15 @@ export default function AdminStudentProgress() {
                 const num = r.lesson_key.slice(dash + 1);
                 const pct = Math.min(100, Math.round(((r.reached + 1) / Math.max(1, r.total)) * 100));
                 return (
-                  <div key={r.lesson_key} className="rounded-xl border bg-muted/20 p-3">
+                  <div key={r.lesson_key} className="rounded-lg border p-3">
                     <div className="flex items-center justify-between mb-1.5 gap-2">
-                      <span className="text-xs font-semibold truncate">
+                      <span className="text-sm font-medium truncate">
                         {levelLabel(level)} · Lesson {num}
                       </span>
-                      <span className="text-[11px] font-semibold text-primary">{pct}%</span>
+                      <span className="text-xs font-medium text-muted-foreground">{pct}%</span>
                     </div>
                     <Progress value={pct} className="h-1.5" />
-                    <div className="mt-1.5 flex items-center justify-between text-[10px] text-muted-foreground">
+                    <div className="mt-1.5 flex items-center justify-between text-xs text-muted-foreground">
                       <span>Slide {r.reached + 1} of {r.total}</span>
                       <span>{new Date(r.updated_at).toLocaleDateString()}</span>
                     </div>
@@ -374,8 +373,8 @@ export default function AdminStudentProgress() {
       <ActivityFeed items={activity} loading={activityLoading} title="What this student has done so far" />
 
       <div className="space-y-4">
-        <h2 className="font-serif text-lg font-bold text-foreground flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-primary" /> Lesson-by-lesson progress
+        <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
+          <BookOpen className="h-4 w-4 text-primary" /> Lesson-by-lesson progress
         </h2>
         {byLevel.length === 0 ? (
           <div className="rounded-xl border bg-card p-10 text-center text-sm text-muted-foreground">
@@ -383,35 +382,35 @@ export default function AdminStudentProgress() {
           </div>
         ) : (
           byLevel.map(group => (
-            <div key={group.level} className="rounded-2xl border bg-card shadow-sm overflow-hidden">
-              <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2 border-b border-border/60 bg-muted/20 flex-wrap">
+            <div key={group.level} className="rounded-xl border bg-card overflow-hidden">
+              <div className="flex items-center justify-between gap-3 px-4 py-3 border-b flex-wrap">
                 <div>
-                  <h3 className="font-serif font-bold text-foreground">{levelLabel(group.level)}</h3>
+                  <h3 className="text-base font-semibold text-foreground">{levelLabel(group.level)}</h3>
                   <p className="text-xs text-muted-foreground">
                     {group.completed}/{group.total} lessons · avg accuracy {group.avgAccuracy}% · reached lesson {Math.max(...group.rows.map(r => r.lesson_number))}
                   </p>
                 </div>
-                <div className="w-40">
+                <div className="w-full sm:w-40">
                   <Progress value={group.total ? (group.completed / group.total) * 100 : 0} className="h-2" />
                 </div>
               </div>
               <div className="overflow-x-auto p-4 pt-3">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-xs text-muted-foreground border-b">
-                      <th className="py-2 pr-3 font-medium">Lesson</th>
-                      <th className="py-2 pr-3 font-medium">Status</th>
-                      <th className="py-2 pr-3 font-medium">Exercise accuracy</th>
-                      <th className="py-2 pr-3 font-medium">Completed</th>
+                    <tr className="text-start text-sm text-muted-foreground border-b">
+                      <th className="py-2 pe-3 text-start font-medium">Lesson</th>
+                      <th className="py-2 pe-3 text-start font-medium">Status</th>
+                      <th className="py-2 pe-3 text-start font-medium">Exercise accuracy</th>
+                      <th className="py-2 pe-3 text-start font-medium">Completed</th>
                     </tr>
                   </thead>
                   <tbody>
                     {group.rows.map(r => (
                       <tr key={r.id} className="border-b last:border-0">
-                        <td className="py-2 pr-3 font-medium">Lesson {r.lesson_number}</td>
-                        <td className="py-2 pr-3">
+                        <td className="py-2 pe-3 font-medium">Lesson {r.lesson_number}</td>
+                        <td className="py-2 pe-3">
                           {r.completed ? (
-                            <span className="inline-flex items-center gap-1 text-emerald-600 text-xs">
+                            <span className="inline-flex items-center gap-1 text-success text-xs">
                               <CheckCircle2 className="h-3.5 w-3.5" /> Completed
                             </span>
                           ) : (
@@ -420,21 +419,21 @@ export default function AdminStudentProgress() {
                             </span>
                           )}
                         </td>
-                        <td className="py-2 pr-3">
+                        <td className="py-2 pe-3">
                           {typeof r.score === "number" ? (
                             <div className="flex items-center gap-2">
-                              <span className={`font-semibold ${r.score >= 80 ? "text-emerald-600" : r.score >= 50 ? "text-amber-600" : "text-red-600"}`}>
+                              <span className={`font-semibold tabular-nums ${r.score >= 80 ? "text-success" : r.score >= 50 ? "text-foreground" : "text-destructive"}`}>
                                 {r.score}%
                               </span>
                               <div className="w-24 h-1.5 bg-muted rounded-full overflow-hidden">
-                                <div className={`h-full ${r.score >= 80 ? "bg-emerald-500" : r.score >= 50 ? "bg-amber-500" : "bg-red-500"}`} style={{ width: `${r.score}%` }} />
+                                <div className={`h-full rounded-full ${r.score >= 80 ? "bg-success" : r.score >= 50 ? "bg-primary" : "bg-destructive"}`} style={{ width: `${r.score}%` }} />
                               </div>
                             </div>
                           ) : (
                             <span className="text-muted-foreground text-xs">—</span>
                           )}
                         </td>
-                        <td className="py-2 pr-3 text-xs text-muted-foreground">
+                        <td className="py-2 pe-3 text-xs text-muted-foreground">
                           {r.completed_at ? new Date(r.completed_at).toLocaleDateString() : "—"}
                         </td>
                       </tr>
