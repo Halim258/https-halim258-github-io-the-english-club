@@ -17,9 +17,9 @@ type Band = "a" | "b" | "c";
 type Lang = "en" | "es" | "it" | "de";
 
 function detectLang(levelId: string): Lang {
-  if (levelId.startsWith("es-")) return "es";
-  if (levelId.startsWith("it-")) return "it";
-  if (levelId.startsWith("de-")) return "de";
+  if (/^es-[abc][12]$/.test(levelId)) return "es";
+  if (/^it-[abc][12]$/.test(levelId)) return "it";
+  if (/^de-[abc][12]$/.test(levelId)) return "de";
   return "en";
 }
 

@@ -63,6 +63,7 @@ import { b1Readings } from "./core-readings/b1";
 import { b2Readings } from "./core-readings/b2";
 import { c1Readings } from "./core-readings/c1";
 import { coreLessons } from "./core";
+import { courseFixLessons } from "./course-fixes";
 import { readingLessons } from "./reading-lessons";
 import { sixWeekExamLessons } from "./exam-preparation-course";
 import { a1Lessons } from "./a1-lessons";
@@ -906,6 +907,8 @@ export const lessons: Record<string, LessonData> = {
   ...sixWeekExamLessons,
   // Hand-written core course A1–C2 replaces the older core lessons with the same ids.
   ...coreLessons,
+  // Hand-written replacements for lessons that were generated from a template.
+  ...courseFixLessons,
 };
 
 // Story-style readings for core A1–C1 lessons (an inline authored reading like a1-18 is kept).

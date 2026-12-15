@@ -28,7 +28,7 @@ const courseLevelMap: Record<string, string> = {
   "Fluency Development": "fluency",
   // Writing
   "English Writing Basics": "writing",
-  "Academic Writing": "writing",
+  "Academic Writing": "academic-writing",
   "Creative Writing": "writing",
   "Business Writing": "writing",
   "Email Writing": "writing",
@@ -42,8 +42,9 @@ const courseLevelMap: Record<string, string> = {
   "✍️ Writing Skills": "exam-prep-six-week",
   "🗣️ Speaking Skills": "exam-prep-six-week",
   "📋 Exam Overview & Strategies": "exam-prep-six-week",
+  "🎓 IELTS, TOEFL & Cambridge Prep": "exam-prep",
   // Professional
-  "Business English": "professional",
+  "Business English": "business",
   "English for Interviews": "professional",
   "Workplace Communication": "professional",
   "Presentation Skills": "professional",
@@ -53,6 +54,9 @@ const courseLevelMap: Record<string, string> = {
   "Intensive English Course": "a2",
   "Intermediate English": "b1",
   "Advanced English": "c1",
+  "Upper-Intermediate English (B2)": "b2",
+  "Proficiency English (C2)": "c2",
+  "English Phonics": "phonics",
   // Reading & Vocabulary
   "Reading Comprehension": "reading-comp",
   "Vocabulary Building": "vocab-build",

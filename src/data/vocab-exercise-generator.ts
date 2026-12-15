@@ -20,7 +20,15 @@ function shuffle<T>(arr: T[], seed: number): T[] {
 }
 
 function pickDistractors(pool: string[], correct: string, count: number, seed: number): string[] {
-  const filtered = pool.filter(d => d !== correct);
+  // Skip blanks, the answer itself and repeated values, so no question shows the same option twice.
+  const norm = (x: string) => x.trim().toLowerCase();
+  const seen = new Set<string>([norm(correct)]);
+  const filtered: string[] = [];
+  for (const d of pool) {
+    if (!d || !d.trim() || seen.has(norm(d))) continue;
+    seen.add(norm(d));
+    filtered.push(d);
+  }
   return shuffle(filtered, seed).slice(0, count);
 }
 
@@ -127,8 +135,9 @@ export function applyVocabExercises(allLessons: Record<string, LessonData>): voi
   for (const key of Object.keys(allLessons)) {
     const lesson = allLessons[key];
     if (lesson.vocabulary && lesson.vocabulary.length >= 4) {
-      const pre = lesson.levelId.slice(0, 3);
-      const lang: Lang = pre === "it-" ? "it" : pre === "es-" ? "es" : pre === "de-" ? "de" : "en";
+      // Only real language levels (it-a1 … de-c2) are non-English; "it-english" is an English course.
+      const m = /^(it|es|de)-[abc][12]$/.exec(lesson.levelId);
+      const lang: Lang = m ? (m[1] as Lang) : "en";
       lesson.vocabExercises = generateVocabExercises(lesson.vocabulary, lang);
     }
   }

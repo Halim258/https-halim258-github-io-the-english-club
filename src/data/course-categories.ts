@@ -64,7 +64,10 @@ export const categories: Category[] = [
       { name: "Intensive English Course", description: "Accelerated learning for students who want to progress quickly through focused daily sessions.", topics: ["Immersive", "Daily Practice", "Rapid Progress"] },
       { name: "English for Beginners", description: "Start your English journey with fundamentals — the alphabet, basic phrases, and simple conversations.", topics: ["Alphabet", "Basic Phrases", "Introductions"] },
       { name: "Intermediate English", description: "Strengthen your skills with complex grammar, expanded vocabulary, and fluent conversation practice.", topics: ["Complex Grammar", "Discussion", "Reading"] },
+      { name: "Upper-Intermediate English (B2)", description: "Discuss real issues, follow longer texts and write clear opinions with B2 grammar and vocabulary.", topics: ["B2", "Opinions", "Longer Texts"] },
       { name: "Advanced English", description: "Master nuanced language use, academic expression, and sophisticated communication.", topics: ["Academic English", "Nuance", "Critical Thinking"] },
+      { name: "Proficiency English (C2)", description: "Polish near-native English: precise style, subtle meaning and confident expression in any setting.", topics: ["C2", "Style", "Precision"] },
+      { name: "English Phonics", description: "Learn letter sounds, blending and reading words step by step. Ideal for children and true beginners.", topics: ["Letter Sounds", "Blending", "Early Reading"] },
     ],
   },
   {
@@ -130,6 +133,7 @@ export const categories: Category[] = [
       { name: "🎧 Listening Skills", description: "Bookings, maps, lectures, conversations, announcements and suitable responses.", topics: ["IELTS Parts 1–4", "TOEFL Listening", "Notes", "Corrections"] },
       { name: "✍️ Writing Skills", description: "IELTS reports and essays; TOEFL sentence building, email and academic discussion.", topics: ["IELTS Tasks 1 & 2", "General Training Letters", "TOEFL 2026 Writing"] },
       { name: "🗣️ Speaking Skills", description: "IELTS Parts 1–3; TOEFL Listen and Repeat and Take an Interview, with review criteria.", topics: ["IELTS Speaking", "TOEFL 2026 Speaking", "Teacher Feedback"] },
+      { name: "🎓 IELTS, TOEFL & Cambridge Prep", description: "Strategies, model answers and practice for IELTS, TOEFL and Cambridge exams across all four skills.", topics: ["IELTS", "TOEFL", "Cambridge", "Strategies"] },
       { name: "📋 Exam Overview & Strategies", description: "Diagnostics, target scores, timed mini-mocks, official sample rehearsals and readiness review.", topics: ["Six-week Plan", "Current Formats", "Four-skill Practice", "Error Log"] },
     ],
   },

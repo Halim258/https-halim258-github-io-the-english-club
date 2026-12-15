@@ -1497,7 +1497,7 @@ function tabIsVisible(tab: (typeof TABS)[number], lesson: { reading?: unknown; h
     // Written research activity — available for Spanish, German, and English lessons.
     const lid = typeof lesson.levelId === "string" ? lesson.levelId : "";
     if (!lid) return false;
-    if (lid.startsWith("it-")) return false;
+    if (/^it-[abc][12]$/.test(lid)) return false;
     return true;
   }
   return true;
@@ -1825,9 +1825,9 @@ function LessonPlayer({ lesson, levelId, lessonKey }: { lesson: LessonData; leve
         }
         const lid = lesson.levelId || "";
         const isCustomerService = lid === "customer-service";
-        const isEs = lid.startsWith("es-");
-        const isDe = lid.startsWith("de-");
-        const isIt = lid.startsWith("it-");
+        const isEs = /^es-[abc][12]$/.test(lid);
+        const isDe = /^de-[abc][12]$/.test(lid);
+        const isIt = /^it-[abc][12]$/.test(lid);
         const activityPrompt = isCustomerService
           ? `Write a professional response to this ${lesson.title.toLowerCase()} situation. Use at least 5 phrases from the workplace toolkit, include the next action and give the customer a clear time.`
           : isEs
