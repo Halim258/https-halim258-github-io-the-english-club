@@ -81,19 +81,12 @@ export default function AppDownloadDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <button
+        type="button"
         onClick={handleDownload}
-        className="group relative flex h-12 items-center justify-center gap-3 border border-secondary bg-secondary px-6 text-secondary-foreground shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:shadow-xl active:translate-y-0 active:shadow-inner w-full sm:w-auto sm:px-8 cursor-pointer"
+        className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <span className="pointer-events-none absolute inset-0.5 border border-accent/20 sm:group-hover:border-primary-foreground/20" />
-        <span className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-0 bg-accent opacity-30 transition-all duration-500 group-hover:w-full" />
-        {installed ? (
-          <CheckCircle2 className="h-5 w-5 transition-transform duration-300" />
-        ) : (
-          <Download className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5" />
-        )}
-        <span className="text-sm font-semibold uppercase tracking-wide">
-          {installed ? "Application Installed" : "Download Application"}
-        </span>
+        {installed ? <CheckCircle2 className="h-4 w-4 text-primary" /> : <Download className="h-4 w-4" />}
+        <span>{installed ? "App installed" : "Get the phone app"}</span>
       </button>
       <DialogContent className="max-w-md">
         <DialogHeader>
@@ -112,14 +105,14 @@ export default function AppDownloadDialog() {
         </DialogHeader>
 
         {installed && (
-          <div className="flex items-center gap-3 border-l-4 border-primary bg-muted/60 p-4 text-sm">
+          <div className="flex items-center gap-3 rounded-lg bg-muted/60 p-4 text-sm">
             <CheckCircle2 className="h-6 w-6 shrink-0 text-primary" />
             <p>The application is ready on this device.</p>
           </div>
         )}
 
         {!installed && instructions === "ios" && (
-          <div className="space-y-3 border-l-4 border-primary bg-muted/60 p-4 text-sm leading-6">
+          <div className="space-y-3 rounded-lg bg-muted/60 p-4 text-sm leading-6">
             <p className="font-semibold">Two quick steps in Safari</p>
             <p className="flex items-center gap-3"><span className="font-semibold">1</span><Share2 className="h-5 w-5 shrink-0" /> Tap the Share button.</p>
             <p className="flex items-center gap-3"><span className="font-semibold">2</span><Smartphone className="h-5 w-5 shrink-0" /> Tap “Add to Home Screen”, then “Add”.</p>
@@ -127,7 +120,7 @@ export default function AppDownloadDialog() {
         )}
 
         {!installed && instructions === "android" && (
-          <div className="space-y-3 border-l-4 border-primary bg-muted/60 p-4 text-sm leading-6">
+          <div className="space-y-3 rounded-lg bg-muted/60 p-4 text-sm leading-6">
             <p className="font-semibold">Install from Chrome</p>
             <p className="flex items-center gap-3"><MoreVertical className="h-5 w-5 shrink-0" /> Tap the menu, then “Install app”.</p>
           </div>

@@ -209,9 +209,9 @@ export default function TestimonialsSection() {
               </p>
               <div className="mt-auto pt-4 border-t border-foreground/15 flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-wider">{t.display_name}</p>
+                  <p className="text-sm font-semibold">{t.display_name}</p>
                   {t.created_at && (
-                    <p className="text-[10px] font-editorial-mono text-foreground/50 uppercase tracking-widest mt-0.5">
+                    <p className="text-[10px] font-editorial-mono text-foreground/50 mt-0.5">
                       {new Date(t.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                     </p>
                   )}

@@ -54,7 +54,7 @@
 .reader-prose h2,
 .reader-prose h3,
 .reader-prose h4 {
-  font-family: "IBM Plex Sans", "Inter", ui-sans-serif, sans-serif;
+  font-family: "Bricolage Grotesque", "Readex Pro", ui-sans-serif, sans-serif;
   letter-spacing: -0.01em;
   text-align: left;
   hyphens: manual;
@@ -96,69 +96,77 @@
 
 @layer base {
   :root {
-    /* British Heritage — warm paper, navy ink, signal red */
-    --background: 45 33% 95%;      /* #F7F5EF */
-    --foreground: 210 54% 20%;     /* #17324D */
+    /* Alexandria harbour: sea-blue ink on mist, tram-yellow for progress,
+       club red kept for the logo and brand moments. */
+    --background: 160 14% 96%;     /* mist #F3F6F5 */
+    --foreground: 195 61% 14%;     /* harbour ink #0E2F3A */
 
     --card: 0 0% 100%;
-    --card-foreground: 210 54% 20%;
+    --card-foreground: 195 61% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 54% 20%;
+    --popover-foreground: 195 61% 14%;
 
-    /* British signal red */
-    --primary: 353 67% 42%;        /* #B42332 */
+    /* Sea blue: buttons, links, focus */
+    --primary: 191 85% 28%;        /* #0B6E83 */
     --primary-foreground: 0 0% 100%;
 
-    /* Navy — used for dramatic surfaces */
-    --secondary: 210 54% 20%;
-    --secondary-foreground: 0 0% 100%;
+    /* Harbour ink: dark surfaces */
+    --secondary: 195 61% 14%;
+    --secondary-foreground: 160 20% 97%;
 
-    --muted: 41 23% 88%;
-    --muted-foreground: 210 18% 38%;
+    --muted: 165 16% 91%;          /* #E3EAE8 */
+    --muted-foreground: 198 18% 35%;
 
-    /* Ink accent — small caps eyebrows, hairline underlines */
-    --accent: 210 54% 20%;
-    --accent-foreground: 40 30% 96%;
+    /* Pale sea tint: hover and selected rows */
+    --accent: 185 40% 92%;
+    --accent-foreground: 195 61% 14%;
 
-    --destructive: 353 64% 33%;
+    /* Tram yellow: progress, current level, achievements */
+    --highlight: 43 90% 61%;       /* #F5C443 */
+    --highlight-foreground: 195 61% 14%;
+
+    /* Club red from the logo */
+    --brand: 353 67% 42%;          /* #B42332 */
+    --brand-foreground: 0 0% 100%;
+
+    --destructive: 356 70% 44%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 41 23% 79%;          /* #D6CDBD */
-    --input: 41 23% 79%;
-    --ring: 353 67% 42%;
+    --border: 165 15% 85%;         /* #D3DEDB */
+    --input: 165 15% 80%;
+    --ring: 191 85% 28%;
 
-    --radius: 0.375rem;
+    --radius: 0.75rem;
 
-    --success: 152 60% 40%;
+    --success: 152 60% 34%;
     --success-foreground: 0 0% 100%;
 
-    /* Petals retained but neutralised to ink-tinted greys */
-    --petal-teal: 30 10% 78%;
-    --petal-pink: 353 30% 82%;
-    --petal-orange: 30 15% 78%;
-    --petal-green: 30 8% 80%;
-    --petal-blue: 30 10% 82%;
-    --petal-lavender: 30 8% 84%;
+    --petal-teal: 185 30% 85%;
+    --petal-pink: 353 40% 90%;
+    --petal-orange: 43 70% 86%;
+    --petal-green: 152 25% 86%;
+    --petal-blue: 200 35% 88%;
+    --petal-lavender: 230 20% 90%;
 
-    --chart-1: 353 64% 33%;
-    --chart-2: 0 0% 12%;
-    --chart-3: 0 0% 38%;
-    --chart-4: 30 12% 60%;
-    --chart-5: 353 40% 55%;
+    --chart-1: 191 85% 28%;
+    --chart-2: 43 90% 55%;
+    --chart-3: 195 61% 14%;
+    --chart-4: 152 45% 40%;
+    --chart-5: 353 60% 48%;
 
-    --sidebar-background: 40 30% 97%;
-    --sidebar-foreground: 210 54% 20%;
-    --sidebar-primary: 353 67% 42%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 195 61% 14%;
+    --sidebar-primary: 191 85% 28%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 54% 20%;
-    --sidebar-accent-foreground: 40 30% 96%;
-    --sidebar-border: 41 23% 79%;
-    --sidebar-ring: 353 67% 42%;
+    --sidebar-accent: 185 40% 92%;
+    --sidebar-accent-foreground: 195 61% 14%;
+    --sidebar-border: 165 15% 87%;
+    --sidebar-ring: 191 85% 28%;
 
-    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Libre Baskerville', 'Lora', Georgia, ui-serif, serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-sans: 'Readex Pro', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Readex Pro', ui-sans-serif, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Crisp editorial shadows — low, hard, no glow */
     --shadow-2xs: 0 1px 0 0 hsl(0 0% 0% / 0.04);
@@ -172,58 +180,64 @@
   }
 
   .dark {
-    --background: 211 39% 9%;
-    --foreground: 40 20% 94%;
+    --background: 196 52% 9%;      /* #0B1E25 */
+    --foreground: 165 20% 93%;
 
-    --card: 211 34% 12%;
-    --card-foreground: 40 20% 94%;
+    --card: 195 50% 13%;
+    --card-foreground: 165 20% 93%;
 
-    --popover: 211 34% 13%;
-    --popover-foreground: 40 20% 94%;
+    --popover: 195 50% 13%;
+    --popover-foreground: 165 20% 93%;
 
-    --primary: 353 70% 55%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 190 58% 52%;        /* #3DB4CC */
+    --primary-foreground: 196 52% 9%;
 
-    --secondary: 41 28% 91%;
-    --secondary-foreground: 210 54% 20%;
+    --secondary: 165 20% 93%;
+    --secondary-foreground: 196 52% 9%;
 
-    --muted: 211 25% 17%;
-    --muted-foreground: 40 10% 65%;
+    --muted: 195 35% 17%;
+    --muted-foreground: 175 12% 68%;
 
-    --accent: 41 28% 91%;
-    --accent-foreground: 210 54% 20%;
+    --accent: 192 40% 20%;
+    --accent-foreground: 165 20% 93%;
 
-    --destructive: 353 70% 55%;
+    --highlight: 43 90% 61%;
+    --highlight-foreground: 196 52% 9%;
+
+    --brand: 353 70% 58%;
+    --brand-foreground: 0 0% 100%;
+
+    --destructive: 356 72% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 17% 27%;
-    --input: 210 17% 27%;
-    --ring: 353 70% 55%;
+    --border: 195 30% 24%;
+    --input: 195 30% 28%;
+    --ring: 190 58% 52%;
 
-    --success: 152 55% 48%;
-    --success-foreground: 0 0% 100%;
+    --success: 152 50% 48%;
+    --success-foreground: 196 52% 9%;
 
-    --petal-teal: 30 8% 25%;
-    --petal-pink: 353 20% 30%;
-    --petal-orange: 30 10% 25%;
-    --petal-green: 30 6% 22%;
-    --petal-blue: 30 6% 22%;
-    --petal-lavender: 30 6% 24%;
+    --petal-teal: 190 30% 20%;
+    --petal-pink: 353 25% 24%;
+    --petal-orange: 43 30% 22%;
+    --petal-green: 152 20% 20%;
+    --petal-blue: 200 30% 22%;
+    --petal-lavender: 230 15% 24%;
 
-    --chart-1: 353 70% 55%;
-    --chart-2: 40 20% 94%;
-    --chart-3: 40 10% 65%;
-    --chart-4: 30 6% 40%;
-    --chart-5: 353 40% 65%;
+    --chart-1: 190 58% 52%;
+    --chart-2: 43 90% 61%;
+    --chart-3: 165 20% 93%;
+    --chart-4: 152 45% 50%;
+    --chart-5: 353 70% 62%;
 
-    --sidebar-background: 211 39% 10%;
-    --sidebar-foreground: 40 20% 94%;
-    --sidebar-primary: 353 70% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 40 20% 94%;
-    --sidebar-accent-foreground: 0 0% 12%;
-    --sidebar-border: 210 17% 27%;
-    --sidebar-ring: 353 70% 55%;
+    --sidebar-background: 195 50% 11%;
+    --sidebar-foreground: 165 20% 93%;
+    --sidebar-primary: 190 58% 52%;
+    --sidebar-primary-foreground: 196 52% 9%;
+    --sidebar-accent: 192 40% 20%;
+    --sidebar-accent-foreground: 165 20% 93%;
+    --sidebar-border: 195 30% 22%;
+    --sidebar-ring: 190 58% 52%;
 
     --shadow-2xs: 0 1px 0 0 hsl(0 0% 0% / 0.3);
     --shadow-xs:  0 1px 0 0 hsl(0 0% 0% / 0.35);
@@ -290,9 +304,17 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Libre Baskerville', 'Lora', Georgia, serif;
+    font-family: 'Bricolage Grotesque', 'Readex Pro', ui-sans-serif, sans-serif;
     @apply font-bold;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Arabic headings read better in Readex Pro, which has Arabic letters. */
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4,
+  h1:lang(ar), h2:lang(ar), h3:lang(ar) {
+    font-family: 'Readex Pro', ui-sans-serif, sans-serif;
+    letter-spacing: 0;
   }
 
   /* Avoid iOS auto-zoom on focus by ensuring inputs are at least 16px */
@@ -412,21 +434,22 @@
   }
 
   .font-display {
-    font-family: 'Libre Baskerville', 'Lora', Georgia, serif;
+    font-family: 'Bricolage Grotesque', 'Readex Pro', ui-sans-serif, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   .font-editorial-mono {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-family: 'Readex Pro', ui-sans-serif, sans-serif;
   }
 
   /* Editorial eyebrow — small caps mono kicker */
+  /* Small label above a heading: sentence case, medium weight. */
   .eyebrow {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 0.68rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    color: hsl(var(--foreground) / 0.7);
+    font-family: 'Readex Pro', ui-sans-serif, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: hsl(var(--primary));
   }
 
   .rule-hairline {

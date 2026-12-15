@@ -58,7 +58,7 @@ export default function ReceiptView() {
       <div className="rounded-none border-2 bg-card p-6 shadow-soft">
         <div className="flex items-start justify-between border-b pb-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">The English Club Alexandria</p>
+            <p className="text-xs font-bold text-primary">The English Club Alexandria</p>
             <h1 className="mt-1 text-2xl font-bold font-display">Payment receipt</h1>
           </div>
           <div className="text-right">

@@ -209,106 +209,100 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       <OnboardingTour />
-      {/* ═══════════════ HERO — Editorial Academic Excellence ═══════════════ */}
-       <section dir="ltr" className="border-b bg-background text-foreground">
-         <div className="mx-auto grid min-h-[min(calc(100svh-4.5rem),720px)] max-w-7xl items-center gap-8 px-5 py-8 sm:px-8 md:py-10 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      {/* ═══════════════ HERO: level route ═══════════════ */}
+      <section dir="ltr" className="relative border-b bg-background text-foreground">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 sm:px-8 md:py-14 lg:grid-cols-12 lg:gap-14">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-             className="relative z-20 order-1 space-y-6 lg:col-span-5"
+            transition={{ duration: 0.5 }}
+            className="relative z-20 order-1 space-y-7 lg:col-span-6"
           >
-            <div className="inline-flex items-center gap-2 border border-foreground/10 bg-foreground/[0.035] px-3 py-2">
-              <span className="h-2 w-2 bg-primary" aria-hidden="true" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground">
-                Agamy, Alexandria · In-person & Online
-              </span>
-            </div>
+            <p className="text-sm font-medium text-primary">English school in Agamy, Alexandria, and online</p>
 
-            <div className="space-y-4">
-               <h1 className="font-display text-5xl leading-[1.07] sm:text-6xl md:text-7xl lg:text-[4.25rem]">
-                <SplitText text="The English" /><br />
-                <em className="text-primary"><SplitText text="Club." delay={0.4} /></em>
+            <div className="space-y-5">
+              <h1 className="font-display text-[2.75rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.5rem]">
+                The English Club
               </h1>
-              <p className="max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-                Learn English, Italian and other languages through structured courses, guided self-study, and live lessons with teachers. Join us at our Alexandria centre or learn online from anywhere.
+              <p className="max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+                Six levels, from your first words to fluent English. Learn with our teachers in small groups at the centre, or study online at your own pace.
               </p>
             </div>
 
-             <div className="relative z-20 grid gap-3 sm:flex sm:flex-row sm:flex-wrap">
-              <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center px-6 shadow-md transition-shadow hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/book-tutor">
-                  Book a Class <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button></Magnet>
-              <Magnet><Button asChild size="lg" variant="editorial" className="h-12 w-full justify-center bg-destructive px-6 shadow-md transition-shadow hover:bg-destructive/90 hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/placement-test">Find Your Level</Link>
-              </Button></Magnet>
-              <Magnet><Button asChild size="lg" variant="editorial" className="group h-12 w-full justify-center bg-foreground px-6 text-background shadow-md transition-all hover:bg-foreground/90 hover:shadow-lg sm:w-auto sm:px-8">
-                <Link to="/signup">
-                  Create Your Account <Video className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button></Magnet>
-              <AppDownloadDialog />
+            {/* Level route: A1 to C2 as a tram line, marker on the student's current level */}
+            <div className="rounded-xl border bg-card p-5 sm:p-6">
+              <div className="mb-5 flex items-baseline justify-between gap-3">
+                <h2 className="font-sans text-base font-semibold text-foreground">
+                  {user ? "Where you are now" : "Your route to fluent English"}
+                </h2>
+                <span className="shrink-0 text-sm text-muted-foreground">
+                  {user ? `${completedLessons} lessons done` : "Most students start at A1 or A2"}
+                </span>
+              </div>
+              <ol className="relative grid grid-cols-6" aria-label="English levels from A1 to C2">
+                <span className="absolute left-[8.33%] right-[8.33%] top-[11px] h-[3px] rounded-full bg-border" aria-hidden="true" />
+                <span
+                  className="absolute left-[8.33%] top-[11px] h-[3px] rounded-full bg-primary transition-all duration-700"
+                  style={{ width: `${(Math.max(user ? currentLevelIndex : 0, 0) / 5) * 83.34}%` }}
+                  aria-hidden="true"
+                />
+                {CEFR_LEVELS.map((level, index) => {
+                  const here = (user ? currentLevelIndex : 0) === index;
+                  const passed = user && index < currentLevelIndex;
+                  return (
+                    <li key={level} className="relative flex flex-col items-center gap-2" aria-current={here ? "step" : undefined}>
+                      <span
+                        className={`relative z-10 flex h-[25px] w-[25px] items-center justify-center rounded-full border-[3px] ${
+                          here
+                            ? "border-highlight bg-highlight shadow-[0_0_0_4px_hsl(var(--highlight)/0.25)]"
+                            : passed
+                              ? "border-primary bg-primary"
+                              : "border-border bg-card"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className={`text-sm font-semibold ${here ? "text-foreground" : "text-muted-foreground"}`}>{level}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className="mt-4 text-sm text-muted-foreground">
+                {user
+                  ? `You're on ${learningJourney.currentLevel ?? "A1"}. Keep going from your next lesson.`
+                  : "Take the free placement test and we'll show you which stop is yours."}
+              </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 border-t border-foreground/15 pt-6 sm:gap-6 md:pt-8">
-              <div>
-                <strong className="block font-display text-xl text-foreground sm:text-2xl">English</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Structured learning</span>
-              </div>
-              <div>
-                <strong className="block font-display text-xl text-foreground sm:text-2xl">Italian</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Language courses</span>
-              </div>
-              <div>
-                <strong className="block font-display text-xl text-foreground sm:text-2xl">Online + Centre</strong>
-                <span className="mt-1 block text-[9px] font-semibold uppercase leading-4 tracking-[0.12em] text-muted-foreground">Flexible learning</span>
-              </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button asChild size="lg" className="h-12 rounded-lg px-7 text-base font-semibold">
+                <Link to="/placement-test">Find your level</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-lg border-foreground/25 px-7 text-base font-semibold">
+                <Link to="/book-tutor">Book a class</Link>
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              {!user && (
+                <Link to="/signup" className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-primary">
+                  Create your account
+                </Link>
+              )}
+              <AppDownloadDialog />
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 22 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-             className="relative z-0 order-2 lg:col-span-7"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="relative z-0 order-2 lg:col-span-6"
           >
-             <div className="pointer-events-none absolute -right-3 -top-3 h-20 w-20 bg-primary/10 sm:-right-4 sm:-top-4 sm:h-28 sm:w-28" aria-hidden="true" />
-             <div className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-28 border border-foreground/15 sm:-bottom-4 sm:-left-4 sm:h-36 sm:w-40" aria-hidden="true" />
-
-            <div className="relative aspect-[4/5] overflow-hidden bg-muted shadow-2xl min-[420px]:aspect-[5/4] sm:aspect-[16/11] lg:aspect-[16/10]">
-              <Parallax amount={50} className="absolute -inset-y-8 inset-x-0"><HeroSlideshow /></Parallax>
-              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-secondary/50 via-transparent to-secondary/20" aria-hidden="true" />
-
-              <div className="absolute left-4 right-4 top-4 flex justify-center sm:left-8 sm:right-8 sm:top-6">
-                <div className="bg-primary px-4 py-2 text-center text-[9px] font-bold uppercase tracking-[0.18em] text-primary-foreground shadow-lg sm:px-6 sm:text-[10px]">
-                  Cambridge-aligned curriculum
-                </div>
-              </div>
-
-              <div className="absolute bottom-3 left-3 right-3 border-l-4 border-primary bg-card/95 p-3 shadow-xl backdrop-blur-md sm:bottom-8 sm:left-8 sm:right-8 sm:p-6">
-                <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4 sm:gap-4">
-                  <h2 className="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-foreground sm:text-xs">Your learning journey</h2>
-                  <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-                    {user ? `${learningJourney.currentLevel ?? "A1"} level` : "6 levels"}
-                  </span>
-                </div>
-                <div className="grid grid-cols-6 gap-1.5" aria-label="English levels from A1 to C2">
-                  {CEFR_LEVELS.map((level, index) => (
-                    <div key={level} className="space-y-2 text-center" aria-current={user && index === currentLevelIndex ? "step" : undefined}>
-                      <div className={`h-1.5 transition-colors ${user ? (index <= currentLevelIndex ? "bg-primary" : "bg-border") : (index < 2 ? "bg-primary" : "bg-border")}`} />
-                      <span className={`block text-[9px] font-bold sm:text-[10px] ${user && index === currentLevelIndex ? "text-primary" : "text-muted-foreground"}`}>
-                        {level}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-3 flex flex-wrap justify-between gap-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-muted-foreground sm:tracking-[0.12em]">
-                  <span>{user ? `${completedLessons} lessons complete` : "Beginner"}</span>
-                  <span>{user ? `Current: ${learningJourney.currentLevel ?? "A1"}` : "Fluent"}</span>
-                </div>
-              </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted min-[420px]:aspect-[5/4] lg:aspect-[4/5]">
+              <Parallax amount={40} className="absolute -inset-y-8 inset-x-0"><HeroSlideshow /></Parallax>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary/60 to-transparent" aria-hidden="true" />
+              <p className="absolute bottom-4 left-4 right-4 text-sm font-medium text-white sm:bottom-6 sm:left-6">
+                Classes at our centre in Agamy, Alexandria
+              </p>
             </div>
           </motion.div>
         </div>
@@ -409,7 +403,7 @@ export default function Home() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-2">
               <Zap className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">How It Works</p>
+              <p className="text-center text-xs font-semibold text-primary">How It Works</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
               Your Learning Journey in 4 Steps
@@ -467,7 +461,7 @@ export default function Home() {
             <div className="absolute bottom-0 left-0 w-72 h-72 bg-accent/10 rounded-full translate-y-1/3 -translate-x-1/4 blur-3xl" />
             <div className="relative z-10 grid gap-8 lg:grid-cols-2 items-center">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-primary">
+                <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[10px] font-bold text-primary">
                   <Target className="h-3.5 w-3.5" />
                   Step 1 — Know Your Level
                 </div>
@@ -514,7 +508,7 @@ export default function Home() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 md:gap-3 mb-3">
               <Sparkles className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-              <p className="text-center text-sm md:text-base lg:text-lg font-bold uppercase tracking-widest text-primary">Why Choose Us</p>
+              <p className="text-center text-sm md:text-base lg:text-lg font-bold text-primary">Why Choose Us</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
               A Complete English Learning Platform
@@ -573,7 +567,7 @@ export default function Home() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-2">
               <BookOpen className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Lesson Structure</p>
+              <p className="text-center text-xs font-semibold text-primary">Lesson Structure</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
               Every Lesson Includes
@@ -643,7 +637,7 @@ export default function Home() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-2">
               <Camera className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Gallery</p>
+              <p className="text-center text-xs font-semibold text-primary">Gallery</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display mb-3">
               Life at The English Club
@@ -679,7 +673,7 @@ export default function Home() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-2">
               <Award className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Competition</p>
+              <p className="text-center text-xs font-semibold text-primary">Competition</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold font-display">
               PCC — Presentation Course & Competition

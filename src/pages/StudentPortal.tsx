@@ -81,7 +81,7 @@ export default function StudentPortal() {
 
   return <main className="container mx-auto max-w-5xl px-4 py-8 pb-24 md:py-10">
     <header className="flex flex-col items-stretch gap-4 border-b-2 border-primary pb-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-      <div><p className="text-xs font-bold uppercase tracking-widest text-destructive">The English Club Alexandria</p><h1 className="mt-3 font-serif text-3xl font-bold">Student Portal</h1><p className="mt-2 break-words text-lg text-muted-foreground">{name}</p></div>
+      <div><p className="text-xs font-bold text-destructive">The English Club Alexandria</p><h1 className="mt-3 font-serif text-3xl font-bold">Student Portal</h1><p className="mt-2 break-words text-lg text-muted-foreground">{name}</p></div>
       <div className="grid grid-cols-2 gap-2 sm:flex"><Button variant="outline" asChild><Link to="/my-classes">My classes</Link></Button><Button asChild className="gap-2"><Link to="/courses">Browse courses<ArrowRight className="h-4 w-4" /></Link></Button></div>
     </header>
     <section className="grid grid-cols-2 gap-5 border-b py-6 sm:grid-cols-4" aria-label="Learning summary">

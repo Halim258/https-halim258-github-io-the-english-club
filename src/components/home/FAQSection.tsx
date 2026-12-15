@@ -41,7 +41,7 @@ export default function FAQSection() {
         <FadeInUp>
           <div className="flex items-center justify-center gap-2 mb-2">
             <HelpCircle className="h-4 w-4 text-primary" />
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">FAQ</p>
+            <p className="text-center text-xs font-semibold text-primary">FAQ</p>
           </div>
           <h2 className="text-center text-2xl md:text-3xl font-bold font-display">
             Frequently Asked Questions

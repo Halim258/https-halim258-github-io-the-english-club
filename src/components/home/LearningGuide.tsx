@@ -51,7 +51,7 @@ export default function LearningGuide() {
       <div className="container mx-auto px-4 relative z-10">
         <FadeInUp>
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="block text-[10px] uppercase tracking-[0.28em] font-bold text-primary">
+            <span className="block text-[10px] font-bold text-primary">
               Your Learning Path
             </span>
             <h2 className="font-display text-3xl md:text-4xl leading-tight">
@@ -76,7 +76,7 @@ export default function LearningGuide() {
                 to={!loading && !user && step.to !== "/placement-test" ? "/signup" : step.to}
                 className="group flex flex-col h-full space-y-4"
               >
-                <span className="inline-block self-start text-[10px] font-bold text-primary tracking-[0.25em] uppercase border-b border-primary pb-1">
+                <span className="inline-block self-start text-[10px] font-bold text-primary border-b border-primary pb-1">
                   {step.phase}
                 </span>
                 <h3 className="font-display text-2xl md:text-[26px] leading-snug text-foreground group-hover:italic group-hover:text-primary transition-all duration-300">
@@ -85,7 +85,7 @@ export default function LearningGuide() {
                 <p className="text-sm text-muted-foreground leading-relaxed font-serif flex-1">
                   {step.desc}
                 </p>
-                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground/80 group-hover:text-primary transition-colors">
+                <span className="inline-flex items-center gap-2 text-[11px] font-bold text-foreground/80 group-hover:text-primary transition-colors">
                   {step.cta}
                   <span className="w-6 h-px bg-current group-hover:w-10 transition-all" />
                 </span>

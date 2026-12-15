@@ -253,8 +253,8 @@ export default function AdminDashboard() {
         <div className="min-w-0">
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
             <Shield className="h-4 w-4 text-primary" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Admin workspace</span>
-            <span className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
+            <span className="text-[10px] font-bold text-primary">Admin workspace</span>
+            <span className={`px-2 py-0.5 text-[10px] font-bold ${
               role === "admin" ? "bg-destructive/10 text-destructive" : "bg-amber-500/10 text-amber-600"
             }`}>
               {role}
@@ -315,7 +315,7 @@ export default function AdminDashboard() {
           <nav className="max-h-none space-y-4 lg:max-h-[70vh] lg:overflow-y-auto lg:pr-1">
             {visibleGroups.map((g) => (
               <div key={g.title}>
-                <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{g.title}</p>
+                <p className="mb-1.5 px-1 text-[10px] font-bold text-muted-foreground">{g.title}</p>
                 <div className="grid grid-cols-1 gap-px bg-border min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-1">
                   {g.items.map((t) => (
                     <button
@@ -488,7 +488,7 @@ export default function AdminDashboard() {
       {tab === "tests" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <div className="rounded-2xl border bg-card shadow-soft overflow-hidden">
-            <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 p-4 border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 p-4 border-b bg-muted/50 text-xs font-semibold text-muted-foreground">
               <span>Student</span><span>Level</span><span>Score</span><span>Time</span><span>Date</span>
             </div>
             {testResults.slice(0, 50).map((t: any) => {

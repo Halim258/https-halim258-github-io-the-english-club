@@ -12,7 +12,7 @@ export default function BookTeacherFAB() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={(event) => openWhatsAppUrl(WHATSAPP_URL, event)}
-        className="group flex items-center gap-2 h-11 md:h-10 px-3 md:px-4 border border-foreground/20 bg-background/95 backdrop-blur text-foreground shadow-md hover:border-foreground/50 hover:-translate-y-0.5 active:translate-y-0 transition-all text-[11px] font-editorial-mono uppercase tracking-widest font-semibold"
+        className="group flex items-center gap-2 h-11 md:h-10 px-3 md:px-4 border border-foreground/20 bg-background/95 backdrop-blur text-foreground shadow-md hover:border-foreground/50 hover:-translate-y-0.5 active:translate-y-0 transition-all text-[11px] font-editorial-mono font-semibold"
       >
         <span className="h-1.5 w-1.5 bg-[#25D366] rounded-full" aria-hidden />
         <MessageCircle className="h-4 w-4" />
@@ -20,7 +20,7 @@ export default function BookTeacherFAB() {
       </a>
       <Link
         to="/teachers"
-        className="group flex items-center gap-2 h-11 md:h-10 px-3 md:px-4 bg-foreground text-background shadow-md hover:bg-primary hover:-translate-y-0.5 active:translate-y-0 transition-all text-[11px] font-editorial-mono uppercase tracking-widest font-semibold"
+        className="group flex items-center gap-2 h-11 md:h-10 px-3 md:px-4 bg-foreground text-background shadow-md hover:bg-primary hover:-translate-y-0.5 active:translate-y-0 transition-all text-[11px] font-editorial-mono font-semibold"
       >
         <span className="h-1.5 w-1.5 bg-primary group-hover:bg-background rounded-full" aria-hidden />
         <GraduationCap className="h-4 w-4" />

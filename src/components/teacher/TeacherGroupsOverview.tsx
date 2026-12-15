@@ -85,7 +85,7 @@ export default function TeacherGroupsOverview() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                <thead className="text-left text-xs text-muted-foreground">
                   <tr className="border-b"><th className="px-4 py-2">Student</th><th className="px-4 py-2">Lessons</th><th className="px-4 py-2">Accuracy</th><th className="px-4 py-2">Month 1</th><th className="px-4 py-2">Month 2</th><th className="px-4 py-2">Final (online · teacher)</th><th className="px-4 py-2">Last active</th></tr>
                 </thead>
                 <tbody>

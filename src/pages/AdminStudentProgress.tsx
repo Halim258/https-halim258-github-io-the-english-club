@@ -266,7 +266,7 @@ export default function AdminStudentProgress() {
             </div>
           )}
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium">Student progress</p>
+            <p className="text-[11px] text-muted-foreground font-medium">Student progress</p>
             <h1 className="text-xl font-serif font-bold truncate text-foreground">{displayName}</h1>
             {email && <p className="text-sm text-muted-foreground truncate">{email}</p>}
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
@@ -281,7 +281,7 @@ export default function AdminStudentProgress() {
           <div key={k.label} className="rounded-xl border bg-card p-4 shadow-sm">
             <k.icon className="h-4 w-4 mb-2 text-primary" />
             <p className="font-serif text-2xl font-bold text-foreground leading-tight">{k.value}</p>
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground font-medium mt-0.5">{k.label}</p>
+            <p className="text-[10px] text-muted-foreground font-medium mt-0.5">{k.label}</p>
           </div>
         ))}
       </div>

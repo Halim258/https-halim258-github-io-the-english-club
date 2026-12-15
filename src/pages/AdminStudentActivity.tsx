@@ -107,7 +107,7 @@ export default function AdminStudentActivity() {
       </div>
 
       <div className="rounded-2xl border bg-card overflow-hidden">
-        <div className="hidden md:grid grid-cols-[auto_1fr_auto_auto_auto_auto] gap-4 px-4 py-3 bg-muted/40 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+        <div className="hidden md:grid grid-cols-[auto_1fr_auto_auto_auto_auto] gap-4 px-4 py-3 bg-muted/40 text-[10px] font-bold text-muted-foreground">
           <span>#</span><span>Student</span><span>XP</span><span>Streak</span><span>Lessons</span><span>Last studied</span>
         </div>
         {filtered.length === 0 && (

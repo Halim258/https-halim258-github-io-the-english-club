@@ -76,16 +76,16 @@ export default function LearningBadge({ compact = false, stats, className = "" }
       <div className="flex flex-wrap items-center gap-4 border-b border-border p-4 sm:p-5">
         <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center border ${result.rank.medal}`}>
           <Award className="h-5 w-5" />
-          <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wide">Lv {result.level}</span>
+          <span className="mt-0.5 text-[10px] font-bold">Lv {result.level}</span>
         </div>
         <div className="min-w-[180px] flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Learning badge</p>
+          <p className="text-[11px] font-semibold text-muted-foreground">Learning badge</p>
           <h2 className="font-display text-xl font-bold leading-tight">{result.rank.name}</h2>
           <p className="text-sm text-muted-foreground">{result.rank.tagline}</p>
         </div>
         <div className="text-right">
           <p className="font-display text-2xl font-bold tabular-nums">{result.points.toLocaleString()}</p>
-          <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Learning points</p>
+          <p className="text-[11px] text-muted-foreground">Learning points</p>
         </div>
       </div>
 
@@ -109,7 +109,7 @@ export default function LearningBadge({ compact = false, stats, className = "" }
             <div key={f.label} className="bg-card p-3">
               <f.icon className="mb-1 h-4 w-4 text-primary" />
               <p className="font-display text-base font-bold tabular-nums">{f.value}</p>
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{f.label}</p>
+              <p className="text-[11px] text-muted-foreground">{f.label}</p>
             </div>
           ))}
         </div>

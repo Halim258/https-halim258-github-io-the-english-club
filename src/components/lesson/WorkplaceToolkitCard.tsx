@@ -29,7 +29,7 @@ export default function WorkplaceToolkitCard({
             <BriefcaseBusiness className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">Workplace toolkit · Lesson {lessonNumber}</p>
+            <p className="text-[10px] font-bold text-primary">Workplace toolkit · Lesson {lessonNumber}</p>
             <h2 className="mt-1 text-lg font-bold text-foreground">Use it on the job</h2>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Study the goal, practise the phrases, then use them in the role-play.</p>
           </div>

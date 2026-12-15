@@ -72,7 +72,7 @@ export default function DailyAdviceSection() {
       <div className="container mx-auto px-4 py-10">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-primary">
+            <p className="flex items-center gap-2 text-sm font-semibold text-primary">
               <Lightbulb className="h-4 w-4" /> Advice of the day
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">
@@ -98,7 +98,7 @@ export default function DailyAdviceSection() {
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <article className="rounded-lg border bg-card p-4 shadow-soft sm:p-6 min-w-0">
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-primary">
+              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                 {advice.category}
               </span>
               {activeIndex === todayIndex && (
@@ -141,7 +141,7 @@ export default function DailyAdviceSection() {
           </article>
 
           <aside className="min-w-0">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            <p className="mb-3 text-xs font-semibold text-muted-foreground">
               Next days
             </p>
             <div className="space-y-2">
@@ -156,7 +156,7 @@ export default function DailyAdviceSection() {
                       active ? "border-primary bg-primary/10" : "bg-card hover:bg-muted/60"
                     }`}
                   >
-                    <span className="block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                    <span className="block text-[10px] font-semibold text-muted-foreground">
                       {i === 0 ? "Today" : `Day +${i}`} · {item.category}
                     </span>
                     <span className="mt-0.5 block text-sm font-medium">{item.title}</span>

@@ -143,7 +143,7 @@ export default function Navbar() {
             transition={{ type: "spring", stiffness: 400 }}
           />
           <span className="hidden flex-col leading-none min-[390px]:flex mt-1.5">
-            <span className="text-[9px] font-editorial-mono uppercase tracking-[0.22em] text-foreground/60">Est. 2019</span>
+            <span className="text-xs text-muted-foreground">Agamy, Alexandria</span>
             <span className="text-lg font-bold text-foreground font-display tracking-tight whitespace-nowrap group-hover:text-primary transition-colors duration-200 mt-0.5">
               The English Club
             </span>
@@ -158,7 +158,7 @@ export default function Navbar() {
               <Link
                 key={l.to}
                 to={l.to}
-                className="group relative px-3 py-3 font-editorial-mono text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-200"
+                className="group relative px-3 py-3 text-sm font-medium transition-colors duration-200"
               >
                 <span className={isActive ? "text-primary" : "text-foreground/65 group-hover:text-foreground"}>
                   {l.label}
@@ -178,7 +178,7 @@ export default function Navbar() {
           <div className="relative" ref={moreRef}>
             <button
               onClick={() => setMoreOpen(!moreOpen)}
-              className={`relative flex items-center gap-1 px-2 py-2 text-[11px] font-editorial-mono uppercase tracking-[0.15em] font-semibold transition-all duration-200 ${
+              className={`relative flex items-center gap-1 px-3 py-3 text-sm font-medium transition-all duration-200 ${
                 moreLinks.some(l => location.pathname === l.to) ? "text-primary" : "text-foreground/65 hover:text-foreground"
               }`}
             >
@@ -427,7 +427,7 @@ export default function Navbar() {
                 </Link>
               )}
               <hr className="my-2 border-border/60" />
-              <p className="px-4 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">Jump to</p>
+              <p className="px-4 text-xs font-medium text-muted-foreground">Jump to</p>
               <div className="grid grid-cols-2 gap-1">
                 {homeSections.map((s) => (
                   <button

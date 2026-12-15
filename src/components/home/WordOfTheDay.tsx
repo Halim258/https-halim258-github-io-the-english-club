@@ -45,7 +45,7 @@ export default function WordOfTheDay() {
           Word of the Day
         </h3>
         <div className="flex items-center gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 rounded-full px-2 py-0.5">
+          <span className="text-[10px] font-bold text-primary bg-primary/10 rounded-full px-2 py-0.5">
             {word.level}
           </span>
           <button onClick={shuffle} className="p-1.5 rounded-full hover:bg-muted/50 text-muted-foreground transition-colors" title="New word">

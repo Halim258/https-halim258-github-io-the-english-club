@@ -408,7 +408,7 @@ export default function AdminOverview({ profiles, testResults, progressData, sch
           exit={{ opacity: 0, height: 0 }}
           className="rounded-xl border bg-card p-4 shadow-soft"
         >
-          <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">Toggle Widgets — Drag to Reorder</p>
+          <p className="text-xs font-semibold text-muted-foreground mb-3">Toggle Widgets — Drag to Reorder</p>
           <div className="flex flex-wrap gap-2">
             {orderedWidgets.map(id => {
               const def = getWidgetDef(id);

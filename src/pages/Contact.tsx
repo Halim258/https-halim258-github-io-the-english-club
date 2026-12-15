@@ -16,7 +16,7 @@ export default function Contact() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-4">
               <MessageCircle className="h-4 w-4 text-primary" />
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Get in Touch</p>
+              <p className="text-center text-xs font-semibold text-primary">Get in Touch</p>
             </div>
             <h1 className="text-center text-3xl md:text-5xl font-bold font-display">
               Contact Us
@@ -92,7 +92,7 @@ export default function Contact() {
       <section className="border-y bg-muted/30 py-14 md:py-16">
         <div className="container mx-auto px-4">
           <FadeInUp>
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Stay Connected</p>
+            <p className="text-center text-xs font-semibold text-primary">Stay Connected</p>
             <h2 className="mt-2 text-center text-2xl md:text-3xl font-bold font-display">Follow The English Club</h2>
             <p className="mx-auto mt-3 max-w-lg text-center text-sm text-muted-foreground">
               Course announcements, event photos and daily English tips — we post them on Facebook and Instagram first.
@@ -150,7 +150,7 @@ export default function Contact() {
               <div className="lg:pl-8">
                 <div className="flex items-center gap-2 mb-3">
                   <Mail className="h-4 w-4 text-primary" />
-                  <p className="text-xs font-semibold uppercase tracking-widest text-primary">Ready to start?</p>
+                  <p className="text-xs font-semibold text-primary">Ready to start?</p>
                 </div>
                 <h2 className="text-2xl md:text-3xl font-bold font-display">
                   Book a free placement test

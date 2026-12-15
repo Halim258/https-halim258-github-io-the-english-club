@@ -162,14 +162,14 @@ export default function ContinueLearning() {
               <Flame className="h-6 w-6 text-primary" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+              <p className="text-[10px] font-bold text-primary">
                 {next.fresh ? "Start Learning" : "Continue Learning"}
               </p>
               <p className="mt-1 font-display text-base font-bold text-foreground truncate group-hover:underline decoration-1 underline-offset-4">
                 Lesson {next.lesson_number}
                 {next.title && <span className="font-normal text-muted-foreground"> — {next.title}</span>}
               </p>
-              <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="mt-0.5 text-[11px] font-semibold text-muted-foreground">
                 {next.level_id} level
               </p>
             </div>

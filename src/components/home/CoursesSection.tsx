@@ -13,7 +13,7 @@ export default function CoursesSection() {
         <FadeInUp>
           <div className="flex items-center justify-center gap-2 mb-2">
             <GraduationCap className="h-4 w-4 text-primary" />
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">
+            <p className="text-center text-xs font-semibold text-primary">
               Our Courses
             </p>
           </div>

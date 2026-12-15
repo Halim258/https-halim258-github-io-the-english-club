@@ -207,7 +207,7 @@ export default function AdminAttendance({ sessions }: Props) {
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
         <table className="hidden w-full text-sm md:table">
           <thead>
-            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground">
               <th className="p-3 text-left">Student</th>
               <th className="p-3 text-left">Session</th>
               <th className="p-3 text-center">Status</th>

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold ring-offset-background transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -16,14 +16,14 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         editorial:
-          "rounded-none bg-primary text-primary-foreground font-editorial-mono uppercase tracking-[0.18em] text-xs font-semibold hover:bg-primary/90 hover:-translate-y-0.5 shadow-sm",
+          "bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90",
         "ghost-ink":
-          "rounded-none border border-foreground text-foreground font-editorial-mono uppercase tracking-[0.18em] text-xs font-semibold hover:bg-foreground hover:text-background",
+          "border border-foreground/80 text-foreground text-sm font-semibold hover:bg-foreground hover:text-background",
       },
       size: {
         default: "h-11 px-4 py-2",
-        sm: "h-11 rounded-md px-3 sm:h-9 sm:min-h-9",
-        lg: "h-12 rounded-md px-6 sm:px-8",
+        sm: "h-11 rounded-lg px-3 sm:h-9 sm:min-h-9",
+        lg: "h-12 rounded-lg px-6 sm:px-8",
         icon: "h-11 w-11 p-0 sm:h-10 sm:min-h-10 sm:w-10",
       },
     },

@@ -80,7 +80,7 @@ export default function Schedule() {
         <header className="border-b border-foreground bg-secondary px-5 py-7 text-secondary-foreground sm:px-9 sm:py-9">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
             <div>
-              <p className="font-editorial-mono text-[10px] font-semibold uppercase tracking-[0.2em] opacity-75">The English Club · Alexandria</p>
+              <p className="font-editorial-mono text-[10px] font-semibold opacity-75">The English Club · Alexandria</p>
               <h1 className="mt-2 text-3xl sm:text-5xl">{monthEn}</h1>
               <p className="mt-2 text-sm opacity-75">Monthly programme · Learn, play, meet</p>
             </div>

@@ -77,7 +77,7 @@ export default function LevelExam() {
         <ArrowLeft className="h-4 w-4" /> Back to {levelId.toUpperCase()}
       </Link>
       <header className="mb-5">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-destructive">{isFinal ? "Final exam · Part 1 of 2 (website)" : `End of month ${stage}`}</p>
+        <p className="text-xs font-bold text-destructive">{isFinal ? "Final exam · Part 1 of 2 (website)" : `End of month ${stage}`}</p>
         <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">{part.title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {isFinal ? `Covers all lessons 1–${part.to}.` : `Covers lessons ${part.from}–${part.to}.`} Pass mark {PASS_MARK}%.
@@ -87,7 +87,7 @@ export default function LevelExam() {
       <Progress value={(index / questions.length) * 100} className="mb-6 h-1.5" />
       <section className="border bg-card p-5 shadow-soft sm:p-7">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">Section · {current.section}</span>
+          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">Section · {current.section}</span>
         </div>
         {current.passage && (
           <div className="mb-5 max-h-[min(42dvh,24rem)] overflow-y-auto overscroll-contain border-l-4 border-l-primary bg-muted/30 p-4 sm:max-h-96">

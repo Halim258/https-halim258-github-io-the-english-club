@@ -69,7 +69,7 @@ export default function Menu() {
     <div className="min-h-screen bg-background px-4 py-10">
       <div className="mx-auto max-w-xl">
         <header className="mb-8 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">The English Club</p>
+          <p className="text-xs font-semibold text-primary">The English Club</p>
           <h1 className="mt-2 font-display text-4xl font-bold text-foreground">Menu</h1>
           <p className="mt-2 text-sm text-muted-foreground">All prices in Egyptian pounds (EGP)</p>
           {isAdmin && (

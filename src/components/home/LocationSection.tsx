@@ -12,7 +12,7 @@ export default function LocationSection() {
         <FadeInUp>
           <div className="flex items-center justify-center gap-2 mb-2">
             <MapPin className="h-4 w-4 text-primary" />
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Location</p>
+            <p className="text-center text-xs font-semibold text-primary">Location</p>
           </div>
           <h2 className="text-center text-2xl md:text-3xl font-bold font-display">
             Visit Us in Alexandria

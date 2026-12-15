@@ -291,7 +291,7 @@ export default function CategoryDetail() {
                         {i + 1}
                       </div>
                       {hasLessons && (
-                        <span className="absolute top-3 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+                        <span className="absolute top-3 right-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-white">
                           {lessonCount} Lessons
                         </span>
                       )}

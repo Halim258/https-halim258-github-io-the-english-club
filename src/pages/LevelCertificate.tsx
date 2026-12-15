@@ -64,7 +64,7 @@ export default function LevelCertificate() {
               <span className="text-[8px] font-bold tracking-[0.2em]">EST. 2019</span>
             </div>
             <div className="relative">
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-foreground">The English Club · Alexandria</p>
+            <p className="text-[11px] font-bold text-foreground">The English Club · Alexandria</p>
             <h1 className="mt-4 font-serif text-3xl font-bold sm:text-5xl">Certificate of Achievement</h1>
             <div className="mx-auto mt-3 h-px w-40 bg-destructive" />
             <p className="mt-6 text-sm text-muted-foreground">This is to certify that</p>
@@ -74,7 +74,7 @@ export default function LevelCertificate() {
             <p className="mt-2 text-[11px] text-muted-foreground">Common European Framework of Reference for Languages (CEFR)</p>
             <div className="mx-auto mt-6 grid max-w-lg grid-cols-3 gap-2">
               {[["Written (online)", `${web}%`], ["Oral (teacher)", `${row!.teacher_score}%`], ["Pass mark", `${PASS_MARK}%`]].map(([l, v]) => (
-                <div key={l} className="border p-2"><p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">{l}</p><p className="font-serif text-xl font-bold">{v}</p></div>
+                <div key={l} className="border p-2"><p className="text-[9px] font-bold text-muted-foreground">{l}</p><p className="font-serif text-xl font-bold">{v}</p></div>
               ))}
             </div>
             <div className="mt-8 flex items-end justify-between gap-4 text-xs text-muted-foreground">

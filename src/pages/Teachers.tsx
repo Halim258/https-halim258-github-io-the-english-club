@@ -9,7 +9,7 @@ export default function Teachers() {
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
           <Users2 className="h-7 w-7 text-primary" />
         </div>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Learn with a teacher</p>
+        <p className="text-xs font-semibold text-primary">Learn with a teacher</p>
         <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">Find the right teacher for your goals</h1>
         <p className="mt-4 text-muted-foreground leading-relaxed">
           Browse teachers who are currently listed with The English Club, check available class times, and choose online lessons or in-person classes in Alexandria.

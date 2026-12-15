@@ -143,7 +143,7 @@ export default function WritingPractice() {
                 <div className="flex items-start gap-3">
                   <span className="text-2xl">{p.emoji}</span>
                   <div className="flex-1 min-w-0">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-1.5">{p.level}</span>
+                    <span className="inline-block text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full mb-1.5">{p.level}</span>
                     <p className="text-sm font-semibold group-hover:text-primary transition-colors">{p.topic}</p>
                     <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{p.hint}</p>
                   </div>
@@ -160,7 +160,7 @@ export default function WritingPractice() {
             <div className="flex items-start gap-3">
               <span className="text-3xl">{selectedPrompt.emoji}</span>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-primary">{selectedPrompt.level}</span>
+                <span className="text-[10px] font-bold text-primary">{selectedPrompt.level}</span>
                 <h2 className="text-lg font-bold font-display">{selectedPrompt.topic}</h2>
                 <p className="text-sm text-muted-foreground mt-1">{selectedPrompt.hint}</p>
               </div>

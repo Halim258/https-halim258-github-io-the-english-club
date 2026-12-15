@@ -30,7 +30,7 @@ export default function StudyTimeCard() {
             <Clock className="h-4 w-4 text-sky-600 dark:text-sky-400" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Time studied</p>
+            <p className="text-[11px] font-semibold text-muted-foreground">Time studied</p>
             <p className="font-display text-lg font-bold">
               {formatDuration(stats.todaySeconds)} today · {formatDuration(stats.weekSeconds)} this week
             </p>
@@ -38,15 +38,15 @@ export default function StudyTimeCard() {
         </div>
         <div className="flex gap-6 text-sm">
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-muted-foreground">All time</p>
+            <p className="text-[11px] text-muted-foreground">All time</p>
             <p className="font-display font-bold">{formatDuration(stats.totalSeconds)}</p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Daily average</p>
+            <p className="text-[11px] text-muted-foreground">Daily average</p>
             <p className="font-display font-bold">{formatDuration(average)}</p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Days studied</p>
+            <p className="text-[11px] text-muted-foreground">Days studied</p>
             <p className="font-display font-bold">{stats.daysStudied}</p>
           </div>
         </div>

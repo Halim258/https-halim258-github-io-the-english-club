@@ -221,7 +221,7 @@ function DialogueCard({ line, index, speak, speaking }: { line: DialogueLine; in
     <div className="flex flex-1 items-center justify-center px-4">
       <div className={`w-full max-w-sm rounded-2xl border-2 p-8 shadow-lg ${index % 2 === 0 ? "bg-card border-primary/20" : "bg-muted/30 border-muted"}`}>
         <div className="flex items-center justify-between mb-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-primary font-sans">{line.speaker}</p>
+          <p className="text-xs font-bold text-primary font-sans">{line.speaker}</p>
           <AudioButton text={line.text} speak={speak} speaking={speaking} />
         </div>
         <p className="text-xl font-sans leading-relaxed">{line.text}</p>
@@ -243,7 +243,7 @@ function GrammarCard({ lesson, speak, speaking }: { lesson: typeof lessons[strin
         <p className="text-sm text-muted-foreground leading-relaxed font-sans">{lesson.grammar.explanation}</p>
         {example && (
           <div className="mt-4 rounded-xl border border-accent/30 bg-primary/5 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary font-sans mb-1.5">Example</p>
+            <p className="text-[10px] font-bold text-primary font-sans mb-1.5">Example</p>
             <div className="flex items-start justify-between gap-3">
               <p className="text-base font-semibold text-foreground font-sans leading-relaxed">{example}</p>
               <AudioButton text={example} speak={speak} speaking={speaking} />
@@ -291,14 +291,14 @@ function GrammarPointCard({
   return (
     <div className="flex flex-1 items-center justify-center px-4">
       <div className="w-full max-w-md rounded-2xl border-2 border-primary/20 bg-card p-6 shadow-lg">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground font-sans">
+        <p className="text-[10px] font-bold text-muted-foreground font-sans">
           Grammar point {index + 1} of {total}
         </p>
         <h3 className="mt-2 text-xl font-bold text-foreground">{point.title.replace(/^\d+\.\s*/, "")}</h3>
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed font-sans">{point.explanation}</p>
         {point.example && (
           <div className="mt-4 rounded-xl border border-accent/30 bg-primary/5 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary font-sans mb-1.5">Example</p>
+            <p className="text-[10px] font-bold text-primary font-sans mb-1.5">Example</p>
             <div className="flex items-start justify-between gap-3">
               <p className="text-base font-semibold text-foreground font-sans leading-relaxed">{point.example}</p>
               <AudioButton text={point.example} speak={speak} speaking={speaking} />
@@ -333,7 +333,7 @@ function MCQCard({ item, onAnswer, label, passage }: { item: MCQItem; onAnswer?:
       {reward && <AnswerReward correct={reward.correct} combo={reward.combo} xp={reward.xp} />}
       <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{label ?? "Choose the answer"}</span>
+          <span className="text-[11px] font-semibold text-accent">{label ?? "Choose the answer"}</span>
           {passage && (
             <button
               type="button"
@@ -623,7 +623,7 @@ function DiscussionPromptCard({ prompt, index, levelId, lessonNumber, userId, sp
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <span className="text-3xl">{prompt.emoji}</span>
-            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
               Question {index + 1}
             </span>
           </div>
@@ -681,7 +681,7 @@ function SoundIntroCard({
   return (
     <div className="flex flex-1 items-center justify-center px-4">
       <div className="w-full max-w-sm rounded-3xl border-2 border-primary/20 bg-gradient-to-b from-primary/10 to-background p-6 text-center shadow-sm">
-        <p className="text-xs font-sans font-semibold uppercase tracking-widest text-primary">
+        <p className="text-xs font-sans font-semibold text-primary">
           This lesson's sound
         </p>
 
@@ -737,7 +737,7 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
         <div className="border-b border-border bg-primary/10 px-5 py-5 sm:px-7">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold text-primary">
                 <span>Role-play</span>
                 <span className="text-muted-foreground">{index + 1} / {total}</span>
               </div>
@@ -751,17 +751,17 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
         <div className="space-y-5 px-5 py-5 sm:px-7">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl bg-muted/50 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Your roles</p>
+              <p className="text-[10px] font-bold text-muted-foreground">Your roles</p>
               <p className="mt-2 text-sm font-semibold text-foreground">{scenario.roles.join(" · ")}</p>
             </div>
             <div className="rounded-2xl bg-muted/50 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Your goal</p>
+              <p className="text-[10px] font-bold text-muted-foreground">Your goal</p>
               <p className="mt-2 text-sm leading-relaxed text-foreground">{scenario.goal}</p>
             </div>
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-foreground">Do this</p>
+            <p className="mb-3 text-xs font-bold text-foreground">Do this</p>
             <ol className="grid gap-2 sm:grid-cols-3">
               {scenario.steps.map((step, stepIndex) => (
                 <li key={step} className="flex gap-2 rounded-xl border border-border px-3 py-3 text-sm leading-relaxed text-muted-foreground">
@@ -773,7 +773,7 @@ function RolePlayCard({ scenario, index, total, speak, speaking }: { scenario: R
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-foreground">Useful phrases</p>
+            <p className="mb-2 text-xs font-bold text-foreground">Useful phrases</p>
             <div className="flex flex-wrap gap-2">
               {scenario.usefulPhrases.map((phrase) => (
                 <button key={phrase} type="button" onClick={() => speak(phrase)} className="rounded-full border border-primary/20 bg-primary/5 px-3 py-2 text-left text-xs font-medium text-primary transition-colors hover:bg-primary/10">
@@ -843,7 +843,7 @@ function SectionTitleCard({ title, icon, note }: { title: string; icon: string; 
         <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-accent/20 sm:h-20 sm:w-20">
           <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.6} />
         </div>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{meta.label}</p>
+        <p className="text-xs font-semibold text-accent">{meta.label}</p>
         <h2 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">{cleanTitle}</h2>
         <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">{note ?? defaultNote(title)}</p>
         {count && (
@@ -892,7 +892,7 @@ function ScrambleCard({ item, onAnswer }: { item: VocabWord; onAnswer?: (correct
   return (
     <div className="flex flex-1 items-center justify-center px-4">
       <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-sm">
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-sans">Rearrange the letters</p>
+        <p className="text-[11px] text-muted-foreground font-sans">Rearrange the letters</p>
         <p className="mt-2 text-sm text-foreground font-sans">
           Meaning: <span className="font-semibold">{item.meaning}</span> {item.emoji}
         </p>
@@ -951,7 +951,7 @@ function SentenceScrambleCard({ sentence, hint }: { sentence: string; hint?: str
   return (
     <div className="flex flex-1 items-center justify-center px-4">
       <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-sm">
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-sans">Rearrange to make a sentence</p>
+        <p className="text-[11px] text-muted-foreground font-sans">Rearrange to make a sentence</p>
         {hint && <p className="mt-2 text-xs text-muted-foreground font-sans">Hint: {hint}</p>}
         <div className="mt-4 min-h-[56px] rounded-xl border-2 border-dashed border-primary/30 bg-muted/40 p-3 text-center text-base font-medium text-foreground">
           {guess || "…"}
@@ -1021,7 +1021,7 @@ function MatchCard({ items }: { items: VocabWord[] }) {
   return (
     <div className="flex flex-1 items-center justify-center px-4">
       <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-sm">
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-sans">Match the pairs</p>
+        <p className="text-[11px] text-muted-foreground font-sans">Match the pairs</p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div className="space-y-2">
             {items.map((v) => (
@@ -1093,7 +1093,7 @@ function HeroImageCard({ src, title }: { src: string; title: string }) {
           />
         )}
         <div className="p-4 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-primary font-sans">Lección</p>
+          <p className="text-[10px] font-bold text-primary font-sans">Lección</p>
           <h3 className="mt-1 text-lg font-bold text-foreground">{title}</h3>
         </div>
       </div>
@@ -1169,7 +1169,7 @@ function ReadingPassageCard({
         <header className="px-5 sm:px-8 pt-5 pb-3 border-b border-border">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent font-sans">
+              <p className="mb-1 flex items-center gap-2 text-[11px] font-bold text-accent font-sans">
                 <BookOpen className="h-3.5 w-3.5" />
                 {totalParts && totalParts > 1 && part ? `Reading · Part ${part} of ${totalParts}` : "Reading"}
               </p>

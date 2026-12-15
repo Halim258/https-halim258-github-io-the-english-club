@@ -293,7 +293,7 @@ export default function AdminCommandCenter({
             <button
               key={r.id}
               onClick={() => setRange(r.id)}
-              className={`px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
+              className={`px-3.5 py-1.5 text-[11px] font-bold transition-colors ${
                 range === r.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"
               }`}
             >
@@ -318,7 +318,7 @@ export default function AdminCommandCenter({
             className="group bg-card p-5 text-left transition-colors hover:bg-primary/5"
           >
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{k.label}</span>
+              <span className="text-[10px] font-bold text-muted-foreground">{k.label}</span>
               <k.icon className="h-4 w-4 text-primary" />
             </div>
             <p className="font-display text-2xl font-bold">{k.value}</p>
@@ -348,7 +348,7 @@ export default function AdminCommandCenter({
             { label: "Average per payer", value: money(monthMoney.average), note: `${monthMoney.payers} ${monthMoney.payers === 1 ? "person" : "people"} paid` },
           ].map((c) => (
             <div key={c.label} className="bg-card p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{c.label}</p>
+              <p className="text-[10px] font-bold text-muted-foreground">{c.label}</p>
               <p className="mt-1.5 font-display text-xl font-bold">{c.value}</p>
               <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{c.note}</p>
             </div>
@@ -368,7 +368,7 @@ export default function AdminCommandCenter({
 
         {/* 14-day mini chart */}
         <div className="mt-6">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Last 14 days of payments</p>
+          <p className="mb-2 text-[10px] font-bold text-muted-foreground">Last 14 days of payments</p>
           <div className="flex h-24 items-end gap-1">
             {monthMoney.bars.map((b) => {
               const max = Math.max(...monthMoney.bars.map((x) => x.value), 1);
@@ -419,7 +419,7 @@ export default function AdminCommandCenter({
             ].map((s) => (
               <div key={s.label} className="bg-card px-3 py-3">
                 <p className="font-display text-lg font-bold">{s.value}</p>
-                <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{s.label}</p>
+                <p className="text-[9px] font-bold text-muted-foreground">{s.label}</p>
               </div>
             ))}
           </div>
@@ -482,7 +482,7 @@ export default function AdminCommandCenter({
                     <p className="truncate text-sm font-semibold">{r.name}</p>
                     <p className="truncate text-[11px] text-muted-foreground">{r.detail}</p>
                   </div>
-                  <span className="border border-border px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+                  <span className="border border-border px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
                     {r.badge}
                   </span>
                   <span className="text-[11px] text-muted-foreground">{r.lessons} lessons · {r.streak}-day streak</span>

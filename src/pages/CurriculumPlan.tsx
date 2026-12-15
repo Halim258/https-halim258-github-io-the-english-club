@@ -260,7 +260,7 @@ export default function CurriculumPlan() {
               {IconComp && <IconComp className="h-6 w-6 text-foreground" />}
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">{cat.title}</p>
+              <p className="text-xs text-muted-foreground font-semibold">{cat.title}</p>
               <h1 className="text-2xl md:text-3xl font-bold font-display leading-tight">{course.name}</h1>
             </div>
           </div>
@@ -283,7 +283,7 @@ export default function CurriculumPlan() {
 
       <section className="container mx-auto px-4 pb-16 grid gap-6 md:grid-cols-[280px_1fr] max-w-6xl">
         <aside className="rounded-2xl border bg-card p-3 h-fit md:sticky md:top-20">
-          <p className="px-2 pt-1 pb-2 text-[11px] uppercase tracking-wider font-bold text-muted-foreground">Roadmap</p>
+          <p className="px-2 pt-1 pb-2 text-[11px] font-bold text-muted-foreground">Roadmap</p>
           <ol className="space-y-1">
             {modules.map((m, i) => {
               const done = completed.has(i);
@@ -300,7 +300,7 @@ export default function CurriculumPlan() {
                       {done ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : <Circle className={`h-4 w-4 ${active ? "text-primary" : "text-muted-foreground"}`} />}
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{m.week}</span>
+                      <span className="block text-[10px] font-bold text-muted-foreground">{m.week}</span>
                       <span className={`block text-sm font-semibold leading-snug truncate ${active ? "text-primary" : ""}`}>{m.title}</span>
                     </span>
                   </button>
@@ -321,7 +321,7 @@ export default function CurriculumPlan() {
               className="rounded-2xl border bg-card shadow-sm overflow-hidden"
             >
               <div className={`bg-gradient-to-br ${cat.color} p-6 border-b`}>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 flex-wrap">
+                <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground mb-2 flex-wrap">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Step {activeStep + 1} of {totalSteps} · {currentModule.week}</span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-background/60 px-2 py-0.5 normal-case tracking-normal">

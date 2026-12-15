@@ -143,7 +143,7 @@ export default function StudyReminder() {
           <div className="border border-border p-4">
             <div className="flex items-end justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Today</p>
+                <p className="text-xs font-semibold text-muted-foreground">Today</p>
                 <p className="font-display text-3xl font-bold leading-none">
                   {formatDuration(stats.todaySeconds)}
                 </p>
@@ -168,19 +168,19 @@ export default function StudyReminder() {
           {/* Totals */}
           <div className="grid grid-cols-3 gap-px border border-border bg-border">
             <div className="bg-card p-3">
-              <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <p className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
                 <TrendingUp className="h-3 w-3" /> 7 days
               </p>
               <p className="mt-1 font-display text-lg font-bold">{formatDuration(stats.weekSeconds)}</p>
             </div>
             <div className="bg-card p-3">
-              <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <p className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
                 <Flame className="h-3 w-3" /> All time
               </p>
               <p className="mt-1 font-display text-lg font-bold">{formatDuration(stats.totalSeconds)}</p>
             </div>
             <div className="bg-card p-3">
-              <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <p className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
                 <Target className="h-3 w-3" /> Average
               </p>
               <p className="mt-1 font-display text-lg font-bold">{formatDuration(dailyAverage)}</p>
@@ -189,7 +189,7 @@ export default function StudyReminder() {
 
           {/* Last 7 days */}
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Last 7 days</p>
+            <p className="mb-2 text-xs font-semibold text-muted-foreground">Last 7 days</p>
             <div className="flex h-24 items-end gap-2">
               {last7.map((d) => (
                 <div key={d.date} className="flex flex-1 flex-col items-center gap-1">

@@ -41,7 +41,7 @@ export default function ExamResults(props: Props) {
     <main className="container mx-auto max-w-4xl px-4 py-8 sm:py-12">
       <Link to={`/courses/${props.levelId}`} className="mb-7 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" />Back to {props.levelId.toUpperCase()}</Link>
       <header className="border-b-2 border-primary pb-7">
-        <p className="text-xs font-bold uppercase tracking-widest text-destructive">The English Club Alexandria · Exam results</p>
+        <p className="text-xs font-bold text-destructive">The English Club Alexandria · Exam results</p>
         <h1 className="mt-3 font-serif text-2xl font-bold sm:text-3xl">{props.title}</h1>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <p className="break-words text-lg font-semibold">{props.studentName}</p>

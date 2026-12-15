@@ -64,7 +64,7 @@ export default function StudyTargetCard({ className = "" }: { className?: string
             {view.done ? <CheckCircle2 className="h-5 w-5 text-primary" /> : <Target className="h-5 w-5 text-primary" />}
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <p className="text-[11px] font-semibold text-muted-foreground">
               Study time you need
             </p>
             <h2 className="font-display text-lg font-bold leading-tight">
@@ -94,7 +94,7 @@ export default function StudyTargetCard({ className = "" }: { className?: string
       <div className="grid gap-px bg-border sm:grid-cols-2">
         <div className="bg-card p-4 sm:p-5">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="flex items-center gap-1.5 font-semibold text-muted-foreground">
               <Clock className="h-3.5 w-3.5" /> Today
             </span>
             <span className="tabular-nums text-muted-foreground">
@@ -113,7 +113,7 @@ export default function StudyTargetCard({ className = "" }: { className?: string
 
         <div className="bg-card p-4 sm:p-5">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="flex items-center gap-1.5 font-semibold text-muted-foreground">
               <CalendarDays className="h-3.5 w-3.5" /> This week
             </span>
             <span className="tabular-nums text-muted-foreground">

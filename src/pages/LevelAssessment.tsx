@@ -88,7 +88,7 @@ export default function LevelAssessment() {
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
               {passed ? <Trophy className="h-8 w-8" /> : <ClipboardCheck className="h-8 w-8" />}
             </div>
-            <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-primary">{test.title}</p>
+            <p className="mt-4 text-xs font-bold text-primary">{test.title}</p>
             <h1 className="mt-2 text-3xl font-bold">{finalScore} / {test.questions.length}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{passed ? "You are ready for a teacher review." : "Review the lessons and try the test again when you feel ready."}</p>
           </div>
@@ -120,7 +120,7 @@ export default function LevelAssessment() {
       <div className="mb-6">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Final level check</p>
+            <p className="text-xs font-bold text-primary">Final level check</p>
             <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{test.title}</h1>
           </div>
           <span className="shrink-0 text-sm font-semibold tabular-nums text-muted-foreground">{questionIndex + 1}/{test.questions.length}</span>
@@ -129,7 +129,7 @@ export default function LevelAssessment() {
         <Progress value={percentage} className="mt-4 h-2" />
       </div>
       <section className="rounded-2xl border bg-card p-5 shadow-soft sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Question {questionIndex + 1}</p>
+        <p className="text-xs font-semibold text-muted-foreground">Question {questionIndex + 1}</p>
         <h2 className="mt-3 text-xl font-bold leading-relaxed">{current?.question}</h2>
         <div className="mt-6 grid gap-3">
           {current?.options.map((option, index) => {

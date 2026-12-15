@@ -57,7 +57,7 @@ export default function Footer() {
               </div>
               <div>
                 <h3 className="text-lg font-bold font-display leading-tight">The English Club</h3>
-                <p className="text-[11px] text-secondary-foreground/50 font-medium tracking-wider uppercase">Language School</p>
+                <p className="text-[11px] text-secondary-foreground/50 font-medium">Language School</p>
               </div>
             </div>
             <p className="text-sm text-secondary-foreground/60 leading-relaxed max-w-xs">
@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-secondary-foreground/40 mb-4">Navigate</h4>
+            <h4 className="text-xs font-bold text-secondary-foreground/40 mb-4">Navigate</h4>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.to}>
@@ -111,7 +111,7 @@ export default function Footer() {
 
           {/* Levels */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-secondary-foreground/40 mb-4">Levels</h4>
+            <h4 className="text-xs font-bold text-secondary-foreground/40 mb-4">Levels</h4>
             <ul className="space-y-2.5">
               {levels.map((level) => (
                 <li key={level.to}>
@@ -126,7 +126,7 @@ export default function Footer() {
 
           {/* Tools & Contact */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-secondary-foreground/40 mb-4">Tools</h4>
+            <h4 className="text-xs font-bold text-secondary-foreground/40 mb-4">Tools</h4>
             <ul className="space-y-2.5 mb-6">
               {tools.map((tool) => (
                 <li key={tool.to}>
@@ -138,7 +138,7 @@ export default function Footer() {
               ))}
             </ul>
 
-            <h4 className="text-xs font-bold uppercase tracking-widest text-secondary-foreground/40 mb-4">Popular Courses</h4>
+            <h4 className="text-xs font-bold text-secondary-foreground/40 mb-4">Popular Courses</h4>
             <ul className="space-y-2.5 mb-6">
               {popularCourses.map((course) => (
                 <li key={course.to}>
@@ -150,7 +150,7 @@ export default function Footer() {
               ))}
             </ul>
 
-            <h4 className="text-xs font-bold uppercase tracking-widest text-secondary-foreground/40 mb-3">Contact</h4>
+            <h4 className="text-xs font-bold text-secondary-foreground/40 mb-3">Contact</h4>
             <ul className="space-y-2.5">
               <li>
                 <Link

@@ -158,7 +158,7 @@ function InAppReader({ url, title, subtitle, onClose }: { url: string; title: st
           </PopoverTrigger>
           <PopoverContent align="end" className="w-64 p-4 space-y-4">
             <div>
-              <p className="text-[11px] font-semibold mb-2 opacity-60 uppercase tracking-wider">Text size</p>
+              <p className="text-[11px] font-semibold mb-2 opacity-60">Text size</p>
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm" className="flex-1 h-9" onClick={() => setFontSize((s) => Math.max(14, s - 2))}>A−</Button>
                 <span className="text-sm w-10 text-center tabular-nums font-medium">{fontSize}</span>
@@ -166,7 +166,7 @@ function InAppReader({ url, title, subtitle, onClose }: { url: string; title: st
               </div>
             </div>
             <div>
-              <p className="text-[11px] font-semibold mb-2 opacity-60 uppercase tracking-wider">Theme</p>
+              <p className="text-[11px] font-semibold mb-2 opacity-60">Theme</p>
               <div className="grid grid-cols-3 gap-2">
                 {(["light", "sepia", "dark"] as const).map((t) => (
                   <button

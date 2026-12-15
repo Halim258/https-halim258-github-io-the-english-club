@@ -138,7 +138,7 @@ export default function AdminUnpaidStudents({ students }: Props) {
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground">
               <th className="p-3 text-left cursor-pointer select-none" onClick={() => { setSortField("name"); setSortDir(d => sortField === "name" ? (d === "asc" ? "desc" : "asc") : "asc"); }}>
                 Student
               </th>

@@ -341,7 +341,7 @@ function ExamCard({ part, levelId, levelLabel, result, locked, studentName }: { 
             {done ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : locked ? <Lock className="h-4 w-4" /> : <GraduationCap className="h-5 w-5" />}
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-destructive">{isFinal ? "Final exam · certificate" : `End of month ${part.stage}`}</p>
+            <p className="text-[10px] font-bold text-destructive">{isFinal ? "Final exam · certificate" : `End of month ${part.stage}`}</p>
             <h3 className="font-serif text-base font-bold">{part.title}</h3>
             <p className="mt-0.5 text-xs text-muted-foreground">{locked ? `Pass the Month ${part.stage - 1} exam first.` : statusText}</p>
             {result?.teacher_note && <p className="mt-1 text-xs italic text-muted-foreground">Teacher: “{result.teacher_note}”</p>}
@@ -535,7 +535,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                   <BriefcaseBusiness className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">A practical path to work</p>
+                  <p className="text-xs font-bold text-primary">A practical path to work</p>
                   <h2 className="mt-1 text-base font-bold text-foreground">Study, practise, then use it at work</h2>
                   <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">Every lesson combines customer-service English, a realistic role-play and a written workplace task. Finish all 27 lessons to unlock your course certificate.</p>
                 </div>
@@ -546,7 +546,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                   return (
                     <div key={module.code} className="rounded-xl border border-border/70 bg-card p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-primary">{module.code}</span>
+                        <span className="text-[10px] font-bold text-primary">{module.code}</span>
                         <span className="text-[10px] tabular-nums text-muted-foreground">{moduleDone}/{module.to - module.from + 1}</span>
                       </div>
                       <p className="mt-1 text-xs font-semibold text-foreground">{module.title}</p>
@@ -561,7 +561,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
             <div className="mt-5 rounded-2xl border bg-card p-4 shadow-soft">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">Ministry-style yearly plan</p>
+                  <p className="text-xs font-semibold text-primary">Ministry-style yearly plan</p>
                   <label htmlFor="ministry-stage" className="mt-2 block text-sm font-semibold text-foreground">
                     Select school stage
                   </label>
@@ -588,7 +588,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
           {selectedPublicStageDetails && (
             <div className="mt-5 space-y-4">
               <div className="rounded-2xl border bg-muted/30 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary">Actual public-school curriculum match</p>
+                <p className="text-xs font-semibold text-primary">Actual public-school curriculum match</p>
                 <div className="mt-3 grid gap-3">
                   {selectedPublicStageDetails.map((detail) => (
                     <div key={detail} className="flex items-start gap-3 rounded-xl bg-card p-3 shadow-soft">
@@ -637,7 +637,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
         <FadeInUp>
           <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-accent/5 p-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Not sure where to start?</p>
+              <p className="text-xs font-semibold text-primary">Not sure where to start?</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 Take the 15-question phonics diagnostic and we'll place you in the right stage.
               </p>
@@ -699,7 +699,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
               {isMilestone && (
                 <div className="flex items-center gap-2 mb-2 mt-4 px-1">
                   <div className="h-px flex-1 bg-primary/20" />
-                  <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Checkpoint — Lesson {l.lessonNumber}</span>
+                  <span className="text-[10px] font-bold text-primary">Checkpoint — Lesson {l.lessonNumber}</span>
                   <div className="h-px flex-1 bg-primary/20" />
                 </div>
               )}
@@ -712,7 +712,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="font-semibold text-sm text-muted-foreground">{l.title}</h3>
-                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${diffColor}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${diffColor}`}>
                           {difficulty}
                         </span>
                       </div>
@@ -742,7 +742,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="font-serif font-bold text-[15px] leading-snug text-foreground group-hover:text-primary transition-colors">{l.title}</h3>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${diffColor}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${diffColor}`}>
                         {difficulty}
                       </span>
                       <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
@@ -799,7 +799,7 @@ function LevelLessons({ levelId, levelLabel }: { levelId: string; levelLabel: st
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-primary">Next step</p>
+                  <p className="text-xs font-bold text-primary">Next step</p>
                   <h2 className="mt-1 text-base font-bold">Take your {levelId.toUpperCase()} level test</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Check your progress, then finish the level with your teacher.</p>
                 </div>
@@ -1108,7 +1108,7 @@ export default function Courses() {
       <div className="sticky top-14 md:top-16 z-30 border-y bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-1.5 overflow-x-auto py-2.5 scrollbar-hide -mx-1 px-1">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground pr-2 shrink-0 hidden sm:inline">Filter</span>
+            <span className="text-[10px] font-bold text-muted-foreground pr-2 shrink-0 hidden sm:inline">Filter</span>
             {([
               { id: "all", label: "All Courses", anchor: null },
               { id: "beginners", label: "For Beginners & Kids", anchor: "beginners" },
@@ -1248,7 +1248,7 @@ export default function Courses() {
                       <div className="mb-4 flex items-start justify-between gap-3">
                         <div>
                           <h3 className="font-display text-lg font-bold group-hover:text-primary transition-colors">{track.title}</h3>
-                          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-primary">{track.audience}</p>
+                          <p className="mt-1 text-xs font-semibold text-primary">{track.audience}</p>
                         </div>
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                           <BookMarked className="h-5 w-5" />
@@ -1259,7 +1259,7 @@ export default function Courses() {
                         {track.ministryBooks.map((book) => (
                           <div key={`${track.levelId}-${book.stage}`} className="rounded-xl border bg-muted/40 p-3">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
+                              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">
                                 {book.stage}
                               </span>
                               <span className="text-xs font-semibold text-foreground">{book.grades}</span>
@@ -1288,7 +1288,7 @@ export default function Courses() {
             <FadeInUp>
               <div className="flex items-center justify-center gap-2 mb-2">
                 <Sparkles className="h-4 w-4 text-primary" />
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary">Start Here</p>
+                <p className="text-xs font-semibold text-primary">Start Here</p>
               </div>
               <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
                 For Beginners & Kids
@@ -1306,7 +1306,7 @@ export default function Courses() {
                   <div className="relative h-44 overflow-hidden">
                     <img src={introductory.image} alt={introductory.label} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-primary px-3 py-1 text-[10px] font-bold text-primary-foreground uppercase tracking-wider">
+                    <span className="absolute top-3 left-3 rounded-full bg-primary px-3 py-1 text-[10px] font-bold text-primary-foreground">
                       Start Here
                     </span>
                   </div>
@@ -1333,7 +1333,7 @@ export default function Courses() {
                   <div className="relative h-44 overflow-hidden">
                     <img src={phonicsLevel.image} alt={phonicsLevel.label} loading="lazy" decoding="async" width={1024} height={640} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-sky-600 px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">
+                    <span className="absolute top-3 left-3 rounded-full bg-sky-600 px-3 py-1 text-[10px] font-bold text-white">
                       Sound by Sound
                     </span>
                   </div>
@@ -1366,7 +1366,7 @@ export default function Courses() {
                   <div className="relative h-44 overflow-hidden">
                     <img src={kidsLevel.image} alt={kidsLevel.label} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">
+                    <span className="absolute top-3 left-3 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold text-white">
                       For Kids
                     </span>
                   </div>
@@ -1395,7 +1395,7 @@ export default function Courses() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-2">
               <BookOpen className="h-4 w-4 text-primary" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">English Course · Cambridge-Aligned Curriculum</p>
+              <p className="text-xs font-semibold text-primary">English Course · Cambridge-Aligned Curriculum</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
               English Course — Choose Your Level
@@ -1466,7 +1466,7 @@ export default function Courses() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-2">
               <GraduationCap className="h-4 w-4 text-primary" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Browse by Category</p>
+              <p className="text-xs font-semibold text-primary">Browse by Category</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
               Specialized Courses
@@ -1504,7 +1504,7 @@ export default function Courses() {
                       </div>
                       <span className="font-display text-base font-bold text-background">{cat.title}</span>
                     </div>
-                    <span className="absolute right-3 top-3 border border-background/40 bg-background/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground">
+                    <span className="absolute right-3 top-3 border border-background/40 bg-background/90 px-2.5 py-1 text-[10px] font-bold text-foreground">
                       {cat.courses.length} {cat.courses.length === 1 ? "course" : "courses"}
                     </span>
                   </div>
@@ -1522,7 +1522,7 @@ export default function Courses() {
                         <li className="text-[11px] text-primary font-semibold">+{cat.courses.length - 3} more</li>
                       )}
                     </ul>
-                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                    <div className="mt-auto flex items-center gap-1.5 border-l-2 border-primary pl-2.5 text-[11px] font-bold text-primary">
                       Explore courses <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
@@ -1562,7 +1562,7 @@ export default function Courses() {
           <FadeInUp>
             <div className="flex items-center justify-center gap-2 mb-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Practice & Review</p>
+              <p className="text-xs font-semibold text-primary">Practice & Review</p>
             </div>
             <h2 className="text-center text-2xl md:text-3xl font-bold font-display mb-3">
               Learning Tools
@@ -1605,7 +1605,7 @@ export default function Courses() {
                     <h3 className="font-display text-base font-bold leading-tight">{tool.label}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{tool.desc}</p>
                   </div>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs font-semibold text-primary">
                     Open
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>

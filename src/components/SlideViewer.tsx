@@ -902,7 +902,7 @@ function GrammarSlide({ rule }: { rule: { title: string; explanation: string; ex
 
       {rule.examples.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary flex items-center gap-2">
+          <p className="text-xs font-semibold text-primary flex items-center gap-2">
             <span>📝</span> Examples
           </p>
           {rule.examples.map((ex, i) => (

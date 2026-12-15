@@ -32,7 +32,7 @@ export default function NotificationPreferences({ onClose }: { onClose?: () => v
   return (
     <div className="max-h-[60vh] space-y-4 overflow-y-auto p-3 sm:p-4">
       <div>
-        <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">Delivery</h4>
+        <h4 className="text-xs font-bold text-muted-foreground mb-2">Delivery</h4>
         <div className="space-y-1.5">
           <button
             onClick={() => setPrefs({ ...prefs, sound: !prefs.sound })}
@@ -78,7 +78,7 @@ export default function NotificationPreferences({ onClose }: { onClose?: () => v
       </div>
 
       <div>
-        <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">Quiet hours</h4>
+        <h4 className="text-xs font-bold text-muted-foreground mb-2">Quiet hours</h4>
         <button
           onClick={() => setPrefs({ ...prefs, quietHours: !prefs.quietHours })}
           className="flex min-h-11 w-full items-center justify-between px-3 py-2 transition-colors hover:bg-muted"
@@ -110,7 +110,7 @@ export default function NotificationPreferences({ onClose }: { onClose?: () => v
       </div>
 
       <div>
-        <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">Mute categories</h4>
+        <h4 className="text-xs font-bold text-muted-foreground mb-2">Mute categories</h4>
         <div className="grid grid-cols-1 gap-1.5 min-[380px]:grid-cols-2">
           {NOTIF_CATEGORIES.map(c => {
             const muted = prefs.muted.includes(c.key);

@@ -63,7 +63,7 @@ export default function ReflectionCard({ lessonTitle, levelLabel, storageKey }: 
       <div className="bg-gradient-to-r from-primary/15 to-accent/15 px-5 py-4 border-b border-border">
         <div className="flex items-center gap-2 text-primary">
           <Sparkles className="h-4 w-4" />
-          <span className="text-xs font-semibold uppercase tracking-widest">Write what you learned</span>
+          <span className="text-xs font-semibold">Write what you learned</span>
         </div>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Write <strong className="text-foreground">5 sentences</strong> about what you learned in this lesson. Your

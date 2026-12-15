@@ -101,7 +101,7 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
     <Sheet open={!!studentId} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="w-full sm:max-w-md overflow-y-auto bg-background">
         <SheetHeader className="pb-4 border-b bg-muted/30">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium">Student record</p>
+          <p className="text-[11px] text-muted-foreground font-medium">Student record</p>
           <SheetTitle className="font-serif text-xl leading-tight text-foreground">{s?.name || "Student"}</SheetTitle>
           {s?.student_number && (
             <div className="flex flex-wrap gap-2 pt-1">
@@ -127,7 +127,7 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
                   <div className="grid grid-cols-2 gap-2">
                     {[["Last 30 days", `${fmt(study.month)}`, `${study.days} active day${study.days === 1 ? "" : "s"}`], ["All time", fmt(study.total), `${study.lessons} lessons done`], ["XP", study.xp.toLocaleString(), `${study.streak}-day streak`], ["Level (test)", study.level || "—", study.lastActive ? `active ${d(study.lastActive)}` : "no activity yet"]].map(([k, v, sub]) => (
                       <div key={k as string} className="rounded-lg bg-muted/40 p-2.5">
-                        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{k}</p>
+                        <p className="text-[10px] text-muted-foreground">{k}</p>
                         <p className="font-serif text-base font-bold text-foreground leading-tight">{v}</p>
                         <p className="text-[11px] text-muted-foreground">{sub}</p>
                       </div>
@@ -135,7 +135,7 @@ export default function StudentRecordSheet({ studentId, onClose }: { studentId: 
                   </div>
                   <p className="text-[11px] text-muted-foreground -mt-2">Tutor classes attended: <span className="font-semibold text-foreground">{study.attended}</span></p>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">Courses</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1.5">Courses</p>
                     {study.courses.length === 0 ? <p className="text-xs text-muted-foreground">No courses started yet.</p> : study.courses.map(([id, c]: any) => (
                       <div key={id} className="flex justify-between gap-3 py-2 border-b border-border/40 text-xs last:border-0">
                         <span className="font-semibold text-foreground">{courseLabel(id)}</span>

@@ -51,7 +51,7 @@ export function XPBadge({ xp, combo }: { xp: number; combo: number }) {
   return (
     <div className="flex items-center gap-1.5">
       <div
-        className={`flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] font-sans text-primary transition-transform duration-300 ${
+        className={`flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[10px] font-bold font-sans text-primary transition-transform duration-300 ${
           bump ? "scale-110" : "scale-100"
         }`}
         aria-label={`${xp} experience points earned this lesson`}
@@ -136,12 +136,12 @@ export function AnswerReward({
           {message}
         </p>
         {correct ? (
-          <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.16em] font-sans text-accent">
+          <p className="flex items-center gap-1 text-[11px] font-bold font-sans text-accent">
             <Sparkles className="h-3 w-3" /> +{xp} XP
             {combo >= 2 && <span className="ml-1">· {combo}x streak</span>}
           </p>
         ) : (
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] font-sans text-muted-foreground">
+          <p className="text-[11px] font-semibold font-sans text-muted-foreground">
             No XP — streak reset
           </p>
         )}

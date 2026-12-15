@@ -121,7 +121,7 @@ export default function LibraryProgressCard() {
           </div>
 
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Recently opened</h3>
+            <h3 className="text-xs font-semibold text-muted-foreground">Recently opened</h3>
             <span className="text-[10px] text-muted-foreground">{totalCompleted}/{totalViewed} completed</span>
           </div>
           <div className="space-y-1.5">

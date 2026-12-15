@@ -186,7 +186,7 @@ export default function CsvImport({ table, mappings, transformRow, onComplete, l
 
               {/* Column mapping */}
               <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-primary">📋 Map Columns</p>
+                <p className="text-xs font-bold text-primary">📋 Map Columns</p>
                 {mappings.map(m => (
                   <div key={m.dbField} className="flex items-center gap-2">
                     <span className="text-xs w-32 truncate font-medium">
@@ -214,7 +214,7 @@ export default function CsvImport({ table, mappings, transformRow, onComplete, l
 
               {/* Preview table */}
               <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-primary">👀 Preview (first 5 rows)</p>
+                <p className="text-xs font-bold text-primary">👀 Preview (first 5 rows)</p>
                 <div className="rounded-lg border overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead>

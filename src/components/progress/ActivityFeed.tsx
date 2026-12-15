@@ -112,7 +112,7 @@ export default function ActivityFeed({
                       <span className="text-[10px] text-muted-foreground shrink-0">{timeAgo(it.happened_at)}</span>
                     </div>
                     <p className="text-[11px] text-muted-foreground truncate">
-                      <span className="uppercase tracking-wide">{meta.label}</span>
+                      <span className="">{meta.label}</span>
                       {it.detail ? ` · ${it.detail}` : ""}
                       {typeof it.amount === "number" ? ` · ${it.amount}${it.kind === "xp" ? " XP" : it.kind === "lesson" ? "%" : ""}` : ""}
                     </p>

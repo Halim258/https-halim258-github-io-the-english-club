@@ -119,7 +119,7 @@ export default function StudentAnswersReview() {
                   {studentAnswers.map((a) => (
                     <div key={a.id} className="px-4 py-3">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-foreground">
+                        <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
                           {COURSE_LABELS[a.level_id] || a.level_id} L{a.lesson_number}
                         </span>
                         <span className="text-[10px] text-muted-foreground flex items-center gap-1">

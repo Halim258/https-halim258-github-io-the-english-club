@@ -228,7 +228,7 @@ export default function AdminTeacherHours({ sessions, employees }: Props) {
       <div className="rounded-2xl border bg-card shadow-soft overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            <tr className="border-b bg-muted/50 text-xs font-semibold text-muted-foreground">
               <th className="p-3 text-left cursor-pointer select-none" onClick={() => toggleSort("name")}>
                 <span className="flex items-center gap-1">Teacher <SortIcon field="name" /></span>
               </th>
